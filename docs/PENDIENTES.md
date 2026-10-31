@@ -23,9 +23,9 @@
   y con tráilers**. Bloqueado: Higgsfield pide iniciar sesión (/mcp). Al conectar: NB Pro 4K (~4 créditos), base = GPT
   `dd852462…` + las 5 fotos reales a nivel de suelo; prompt: «Edit the first image. Keep exactly the same camera, framing,
   sky, light and the same warehouses (do not change structure, height, colors, windows, white columns, red pipe or
-  roofline; they must match the real warehouses in the other photos). Remove all cars and pickups. Instead, white
-  Mexican tractor-trailers (53 ft dry van) backed into the covered loading bays recessed under the building, and one
-  or two on the street. Flat ground at street level, empty blue accessible spaces, no ramps; only truck bays slope
+  roofline; they must match the real warehouses in the other photos). Remove all cars and pickups. Instead, one white
+  Mexican trailer (53 ft dry van) backed into EACH warehouse's covered truck bay, rear end inside the bay recessed under
+  the building, tractor attached sticking out (Max: «metidos en la entrada de tráilers de cada bodega»). Flat ground at street level, empty blue accessible spaces, no ramps; only truck bays slope
   slightly down. Dry pavement, daylight. Real photograph, ultra-detailed, no text, no logos.» (NB Pro antes dejó rampas:
   revisar eso.) Luego reemplazar `img/portada-celular-dia.webp` y aplicar B al sitio.
 - **Siguiente paso (anterior):** que Max apruebe la de GPT; hacer la de computadora igual (GPT Sunburst max 3:2 con las mismas
