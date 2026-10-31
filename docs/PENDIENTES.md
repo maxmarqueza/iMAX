@@ -19,7 +19,16 @@
 - **2026-10-31:** vista previa de celular A (como está) / B (de día, foto fija sin video de obra) en
   `/opciones/secciones/portada-dia/` (`?v=dia-b`, `img/portada-celular-dia.webp`). Higgsfield pide volver a iniciar
   sesión (/mcp) antes de poder hacer la de computadora.
-- **Siguiente paso:** que Max apruebe la de GPT; hacer la de computadora igual (GPT Sunburst max 3:2 con las mismas
+- **2026-10-31, Max eligió B (de día)** pero quiere rehacerla con **Nano Banana Pro en máxima calidad (4K), sin carros
+  y con tráilers**. Bloqueado: Higgsfield pide iniciar sesión (/mcp). Al conectar: NB Pro 4K (~4 créditos), base = GPT
+  `dd852462…` + las 5 fotos reales a nivel de suelo; prompt: «Edit the first image. Keep exactly the same camera, framing,
+  sky, light and the same warehouses (do not change structure, height, colors, windows, white columns, red pipe or
+  roofline; they must match the real warehouses in the other photos). Remove all cars and pickups. Instead, white
+  Mexican tractor-trailers (53 ft dry van) backed into the covered loading bays recessed under the building, and one
+  or two on the street. Flat ground at street level, empty blue accessible spaces, no ramps; only truck bays slope
+  slightly down. Dry pavement, daylight. Real photograph, ultra-detailed, no text, no logos.» (NB Pro antes dejó rampas:
+  revisar eso.) Luego reemplazar `img/portada-celular-dia.webp` y aplicar B al sitio.
+- **Siguiente paso (anterior):** que Max apruebe la de GPT; hacer la de computadora igual (GPT Sunburst max 3:2 con las mismas
   referencias, ~15 créditos) y, si quiere, rehacer el video de obra para que termine en la nueva imagen (pedir permiso:
   Seedance 2.5 12 s ≈ 192 créditos, luego acelerar a 4 s y ampliar a 4K con ByteDance ≈ 3 créditos).
 - Versiones intermedias con cielo azul (descartadas por estructura): `portada-*-cielo-azul*-4k.png`, `rampas-*-4k.png`.

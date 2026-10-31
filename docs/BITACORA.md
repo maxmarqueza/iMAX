@@ -160,3 +160,5 @@ Las citas entre comillas son palabras de Max.
 - Max: «continuar». Vista previa de la portada de celular de día (GPT Sunburst max fiel a las reales) junto a la actual:
   `/opciones/secciones/portada-dia/` (A como está, B de día). En B va como foto fija, sin el video de obra (termina al
   atardecer y no empataría). Higgsfield desconectado en esta sesión: falta que Max inicie sesión para hacer la de computadora.
+- Portada celular: eligió **B, de día**, pero rehecha con Nano Banana Pro en máxima calidad, sin carros y con tráilers.
+  Esperando que inicie sesión en Higgsfield.
