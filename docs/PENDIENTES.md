@@ -5,6 +5,11 @@
 de Nano Banana Pro, original `Material/fotos-elegidas/dia-trailers-2-4k.png`), foto fija: se quitó el video de obra en
 celular (`fx/obra.js` ya no se carga). **Siguiente:** la de computadora igual (de día, tráilers en cada andén, misma
 hilera de frente; NB Pro 4K ~4 créditos/imagen) y, si Max quiere, rehacer el video de obra de día (pedir permiso).
+**Computadora (2026-10-31):** 4 imágenes NB Pro 4K (16 créditos, 2 intentos). Intento 1 (base + celular elegida + 5
+reales) cambió el encuadre (`pc-trailers-1/2-4k.png`). Intento 2 (solo base `portada-pc-cielo-azul-4k.png` + celular
+elegida, «do not change the camera…») → `pc-trailers-3-4k.png` (más fiel a las reales, menos cielo) y `-4-4k.png` (toda
+la hilera, mucho cielo). Vista previa A/B/C en `/opciones/secciones/portada-pc-dia/` (`?v=pc-b|c`,
+`img/portada-pc-dia-b|c.webp` 3840×2576). Falta que Max elija; al aplicar, cambiar también el pie si se quiere igual.
 Higgsfield: el conector de esta sesión pedía iniciar sesión; se trabajó desde el Chrome de Max (higgsfield.ai, sesión
 abierta) con Claude in Chrome: subir referencias con «+» → Subir multimedia, elegir modelo, 4K, generar, Descargar.
 

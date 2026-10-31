@@ -114,6 +114,14 @@
     root.classList.add("v-hero-b");
     real(hero.querySelector(".hero__video"), hero.querySelector(".hero__scene img"), "real-nave");
   }
+  // ---------------------------------------------------------------- Portada en computadora de día (?v=pc-b|c)
+  // Igual que la de celular: cielo azul, sin carros y un tráiler en el andén de cada bodega (Nano Banana Pro 4K).
+  // b: más fiel a las bodegas reales; c: toda la hilera de frente con mucho cielo. La portada espera a la foto nueva.
+  if (hero && V("pc") !== "a") {
+    const img = hero.querySelector(".hero__scene img");
+    img.src = "img/portada-pc-dia-" + V("pc") + ".webp";
+    FX.espera.push(FX.cargada(img));
+  }
   const proc = document.getElementById("proceso");
   if (proc && V("proc") === "b") {
     root.classList.add("v-proc-b");

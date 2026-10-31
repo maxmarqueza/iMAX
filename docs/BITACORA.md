@@ -166,3 +166,5 @@ Las citas entre comillas son palabras de Max.
   cada bodega; 2 versiones (B cuatro tráilers, C tres más grandes) en `/opciones/secciones/portada-dia/`.
 - Eligió la **2** (C, tres tráilers grandes) → publicada en la portada de celular como foto fija; se quitó el video de
   obra en celular. Computadora sigue con la hilera al atardecer hasta hacer su versión de día.
+- «Sí, hazla» (computadora igual): primer intento cambió el encuadre; segundo, solo con la base y la de celular, salió
+  bien. Vista previa en computadora: B más fiel a sus bodegas (menos cielo), C toda la hilera con mucho cielo.

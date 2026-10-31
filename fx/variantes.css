@@ -141,3 +141,6 @@
 .v-entra .hero__say { opacity: 1 !important; transform: none !important; }
 .v-entra .hero__say p .w { display: inline-block; opacity: 1; }
 .ent-l { display: inline-block; }
+
+/* Portada en computadora de día B (?v=pc-b): tiene menos cielo; se sube la foto para que el título no tape los techos */
+@media (min-width: 861px) { html[data-v-pc="b"] .hero__scene img { object-position: 50% 0%; } }
