@@ -155,3 +155,8 @@ Las citas entre comillas son palabras de Max.
 
 ## 2026-10-20
 - Prompt que funcionó (GPT Sunburst max, `dd852462…`): base = portada celular cielo azul `07f39761…` + 5 fotos reales a nivel de suelo; «Recreate the first image (same camera, low street-level perspective…) but make the buildings and the ground exactly like the real warehouses in the other five photos: two-story units, white corrugated upper walls, salmon-pink brick with gray block band at the bottom, black windows, thin white columns, red pipe; deep covered loading bays recessed under the building; flat ground: street, parking and blue accessible spaces at street level, no ramps; only truck bays ramp slightly DOWN; real photograph, daylight, dry pavement…».
+
+## 2026-10-31
+- Max: «continuar». Vista previa de la portada de celular de día (GPT Sunburst max fiel a las reales) junto a la actual:
+  `/opciones/secciones/portada-dia/` (A como está, B de día). En B va como foto fija, sin el video de obra (termina al
+  atardecer y no empataría). Higgsfield desconectado en esta sesión: falta que Max inicie sesión para hacer la de computadora.

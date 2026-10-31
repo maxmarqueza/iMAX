@@ -114,6 +114,15 @@
     root.classList.add("v-hero-b");
     real(hero.querySelector(".hero__video"), hero.querySelector(".hero__scene img"), "real-nave");
   }
+  // ---------------------------------------------------------------- Portada en celular de día (?v=dia-b)
+  // Cielo azul y bodegas fieles a las reales (GPT Image 2.5 con sus fotos a nivel de suelo). Foto fija: el video de
+  // obra termina al atardecer, así que fx/obra.js no corre con esta variante. La portada espera a que cargue la foto nueva.
+  if (hero && V("dia") === "b") {
+    const s = hero.querySelector(".hero__scene source");
+    s.srcset = "img/portada-celular-dia.webp";
+    const pre = new Image(); pre.src = s.srcset;
+    FX.espera.push(FX.cargada(pre));
+  }
   const proc = document.getElementById("proceso");
   if (proc && V("proc") === "b") {
     root.classList.add("v-proc-b");

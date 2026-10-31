@@ -16,6 +16,9 @@
 - Mejor resultado hasta ahora: **GPT Image 2.5 Sunburst max** celular `dd852462…` →
   `Material/fotos-elegidas/real-suelo-gpt-4k.png` (2160×3840). NB Pro `76de6222…` falló (rampas). Comparación
   `docs/repaso/real-suelo-comparacion.jpg`. Prompt: ver BITÁCORA 2026-10-20.
+- **2026-10-31:** vista previa de celular A (como está) / B (de día, foto fija sin video de obra) en
+  `/opciones/secciones/portada-dia/` (`?v=dia-b`, `img/portada-celular-dia.webp`). Higgsfield pide volver a iniciar
+  sesión (/mcp) antes de poder hacer la de computadora.
 - **Siguiente paso:** que Max apruebe la de GPT; hacer la de computadora igual (GPT Sunburst max 3:2 con las mismas
   referencias, ~15 créditos) y, si quiere, rehacer el video de obra para que termine en la nueva imagen (pedir permiso:
   Seedance 2.5 12 s ≈ 192 créditos, luego acelerar a 4 s y ampliar a 4K con ByteDance ≈ 3 créditos).
