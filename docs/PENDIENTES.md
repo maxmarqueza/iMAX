@@ -1,6 +1,13 @@
 # Pendientes — IMAX (al 2026-10-20)
 
-## PARA RETOMAR (leer primero) — estado al 2026-10-20
+## PARA RETOMAR (leer primero) — estado al 2026-10-31
+**Novedad 2026-10-31:** portada de celular publicada **de día con tráilers** (`img/portada-celular-dia.webp`, versión 2
+de Nano Banana Pro, original `Material/fotos-elegidas/dia-trailers-2-4k.png`), foto fija: se quitó el video de obra en
+celular (`fx/obra.js` ya no se carga). **Siguiente:** la de computadora igual (de día, tráilers en cada andén, misma
+hilera de frente; NB Pro 4K ~4 créditos/imagen) y, si Max quiere, rehacer el video de obra de día (pedir permiso).
+Higgsfield: el conector de esta sesión pedía iniciar sesión; se trabajó desde el Chrome de Max (higgsfield.ai, sesión
+abierta) con Claude in Chrome: subir referencias con «+» → Subir multimedia, elegir modelo, 4K, generar, Descargar.
+
 **Publicado en grupoimax.mx:**
 - Portada computadora: `img/portada-parque.webp` (hilera de frente al atardecer, 3504×2336, 4K), título centrado en el
   cielo, sin botones ni etiqueta. Pie con la misma imagen.

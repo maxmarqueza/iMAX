@@ -2,11 +2,12 @@
 // media/obra-m.mp4). Las letras IMAX muestran el terreno vacío (cartel del video). El video se corta a los 3.2 s, antes
 // de que la nave quede terminada, y se funde con la foto 4K: la nave terminada se ve una sola vez. El título empieza a
 // caer palabra por palabra en el segundo 2 y todo queda listo antes del 4. En computadora no cambia nada.
+// Apagado desde 2026-10-31 (index.html ya no lo carga): la portada de celular es una foto de día y el video termina al
+// atardecer. Se vuelve a usar si se rehace la obra de día.
 (function obra() {
   const hero = document.getElementById("inicio");
+  if (!hero || FX.reduce || !matchMedia("(max-width: 860px)").matches) return;
   const root = document.documentElement;
-  // Vista previa ?v=dia-b|c: foto de día fija, sin la obra (fx/variantes.js)
-  if (!hero || FX.reduce || !matchMedia("(max-width: 860px)").matches || (root.getAttribute("data-v-dia") || "a") !== "a") return;
   const scene = hero.querySelector(".hero__scene"), stage = hero.querySelector(".hero__stage");
   const CORTE = 3.2, FUNDIDO = 550, TEXTO = 2;
   const v = document.createElement("video");

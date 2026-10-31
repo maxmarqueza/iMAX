@@ -164,3 +164,5 @@ Las citas entre comillas son palabras de Max.
   Esperando que inicie sesión en Higgsfield.
 - Rehecha con Nano Banana Pro 4K (desde su Chrome en higgsfield.ai, 8 créditos): sin carros y un tráiler en el andén de
   cada bodega; 2 versiones (B cuatro tráilers, C tres más grandes) en `/opciones/secciones/portada-dia/`.
+- Eligió la **2** (C, tres tráilers grandes) → publicada en la portada de celular como foto fija; se quitó el video de
+  obra en celular. Computadora sigue con la hilera al atardecer hasta hacer su versión de día.
