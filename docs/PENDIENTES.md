@@ -28,6 +28,11 @@
   the building, tractor attached sticking out (Max: «metidos en la entrada de tráilers de cada bodega»). Flat ground at street level, empty blue accessible spaces, no ramps; only truck bays slope
   slightly down. Dry pavement, daylight. Real photograph, ultra-detailed, no text, no logos.» (NB Pro antes dejó rampas:
   revisar eso.) Luego reemplazar `img/portada-celular-dia.webp` y aplicar B al sitio.
+- **Hecho 2026-10-31** (desde el Chrome de Max, sesión abierta en higgsfield.ai; 8 créditos, 2 imágenes 3072×5504):
+  `Material/fotos-elegidas/dia-trailers-1-4k.png` y `-2-4k.png` → `img/portada-celular-dia.webp` (B) y `-dia2.webp` (C),
+  2286×4096. Vista previa A/B/C en `/opciones/secciones/portada-dia/`; comparación `docs/repaso/dia-trailers-comparacion.jpg`.
+  **Falta:** que Max elija B o C y aplicarla al sitio (quitar el video de obra en celular o rehacerlo de día) y hacer la
+  de computadora igual.
 - **Siguiente paso (anterior):** que Max apruebe la de GPT; hacer la de computadora igual (GPT Sunburst max 3:2 con las mismas
   referencias, ~15 créditos) y, si quiere, rehacer el video de obra para que termine en la nueva imagen (pedir permiso:
   Seedance 2.5 12 s ≈ 192 créditos, luego acelerar a 4 s y ampliar a 4K con ByteDance ≈ 3 créditos).

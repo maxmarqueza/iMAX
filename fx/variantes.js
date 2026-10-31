@@ -114,12 +114,13 @@
     root.classList.add("v-hero-b");
     real(hero.querySelector(".hero__video"), hero.querySelector(".hero__scene img"), "real-nave");
   }
-  // ---------------------------------------------------------------- Portada en celular de día (?v=dia-b)
-  // Cielo azul y bodegas fieles a las reales (GPT Image 2.5 con sus fotos a nivel de suelo). Foto fija: el video de
-  // obra termina al atardecer, así que fx/obra.js no corre con esta variante. La portada espera a que cargue la foto nueva.
-  if (hero && V("dia") === "b") {
+  // ---------------------------------------------------------------- Portada en celular de día (?v=dia-b|c)
+  // Cielo azul, bodegas fieles a las reales y un tráiler en el andén de cada bodega (Nano Banana Pro 4K sobre la de GPT
+  // Image 2.5 con sus fotos a nivel de suelo); b y c son las dos versiones. Foto fija: el video de obra termina al
+  // atardecer, así que fx/obra.js no corre con esta variante. La portada espera a que cargue la foto nueva.
+  if (hero && V("dia") !== "a") {
     const s = hero.querySelector(".hero__scene source");
-    s.srcset = "img/portada-celular-dia.webp";
+    s.srcset = V("dia") === "c" ? "img/portada-celular-dia2.webp" : "img/portada-celular-dia.webp";
     const pre = new Image(); pre.src = s.srcset;
     FX.espera.push(FX.cargada(pre));
   }

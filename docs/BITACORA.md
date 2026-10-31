@@ -162,3 +162,5 @@ Las citas entre comillas son palabras de Max.
   atardecer y no empataría). Higgsfield desconectado en esta sesión: falta que Max inicie sesión para hacer la de computadora.
 - Portada celular: eligió **B, de día**, pero rehecha con Nano Banana Pro en máxima calidad, sin carros y con tráilers.
   Esperando que inicie sesión en Higgsfield.
+- Rehecha con Nano Banana Pro 4K (desde su Chrome en higgsfield.ai, 8 créditos): sin carros y un tráiler en el andén de
+  cada bodega; 2 versiones (B cuatro tráilers, C tres más grandes) en `/opciones/secciones/portada-dia/`.

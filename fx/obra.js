@@ -5,8 +5,8 @@
 (function obra() {
   const hero = document.getElementById("inicio");
   const root = document.documentElement;
-  // Vista previa ?v=dia-b: foto de día fija, sin la obra (fx/variantes.js)
-  if (!hero || FX.reduce || !matchMedia("(max-width: 860px)").matches || root.getAttribute("data-v-dia") === "b") return;
+  // Vista previa ?v=dia-b|c: foto de día fija, sin la obra (fx/variantes.js)
+  if (!hero || FX.reduce || !matchMedia("(max-width: 860px)").matches || (root.getAttribute("data-v-dia") || "a") !== "a") return;
   const scene = hero.querySelector(".hero__scene"), stage = hero.querySelector(".hero__stage");
   const CORTE = 3.2, FUNDIDO = 550, TEXTO = 2;
   const v = document.createElement("video");
