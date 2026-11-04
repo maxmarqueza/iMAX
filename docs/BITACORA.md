@@ -185,3 +185,14 @@ Las citas entre comillas son palabras de Max.
   Vista previa `/opciones/secciones/portada-rampas/` (computadora A/B/C con `?v=atpc-b|c`, celular 1/2/3 con
   `?v=atcel-b|c`; `img/portada-pc-atardecer-b|c.webp` 3504×2336, `img/portada-celular-atardecer-b|c.webp` 2304×4096).
   Hoja: `docs/repaso/atardecer-rampas-comparacion.jpg`. Total del día: 76 créditos.
+- Max rechazó las cuatro de las rampas: «no tienen coherencia los espacios de los cajones de estacionamiento, ni el
+  espacio de entrada de los tráilers, debes ser preciso en eso», y pidió «un atardecer más bonito, no tan pronunciado a
+  nube gris». Diagnóstico sobre las imágenes: cajones pintados frente a los andenes (incluidos los azules), anchos
+  desiguales, andenes de distinto tamaño, bultos sueltos; cielo tapizado de nube gris. Se escribió un pedido exacto
+  (`Material/prompt-portada-rampas/`): un solo andén por nave, todos iguales, con el frente libre y dos líneas amarillas
+  guía; cajones iguales, perpendiculares a la fachada y solo entre andenes; dos azules junto a las puertas de personal;
+  piso plano a nivel de calle; cielo dorado-rosa con pocas nubes altas. Se le dijo el costo (60 créditos) y autorizó
+  («Sí, dale»). GPT Image 2.5 Sunburst máximo 4K, 2 + 2 imágenes: las cuatro salieron coherentes. Originales
+  `Material/fotos-elegidas/atardecer-v2-gpt-{pc,cel}-{1,2}-4k.png`; reemplazan a las rechazadas en los mismos archivos
+  `img/portada-pc-atardecer-b|c.webp` y `img/portada-celular-atardecer-b|c.webp` y en la misma vista previa
+  `/opciones/secciones/portada-rampas/`. Hoja: `docs/repaso/atardecer-dorado-comparacion.jpg`. Total del día: 136 créditos.

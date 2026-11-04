@@ -22,6 +22,15 @@ computadora A (como está) / B / C (`?v=atpc-b|c`) y celular 1 (día, publicada)
 igual, quitar variantes `pc`, `cel`, `atpc`, `atcel` y las páginas de opciones de portada; borrar imágenes sin uso.
 Higgsfield: el conector de esta sesión pedía iniciar sesión; se trabajó desde el Chrome de Max (higgsfield.ai, sesión
 abierta) con Claude in Chrome: subir referencias con «+» → Subir multimedia, elegir modelo, 4K, generar, Descargar.
+**2026-11-03, noche:** Max rechazó B/C y 2/3 («no tienen coherencia los espacios de los cajones de estacionamiento, ni el
+espacio de entrada de los tráilers, debes ser preciso en eso») y pidió «un atardecer más bonito, no tan pronunciado a nube
+gris». Autorizó 60 créditos y se rehicieron con GPT Image 2.5 Sunburst máximo 4K (prompts en
+`Material/prompt-portada-rampas/`): un andén idéntico por nave con el frente libre y dos líneas amarillas guía, cajones
+iguales perpendiculares a la fachada solo entre andenes, dos azules junto a puertas de personal, piso plano; cielo dorado y
+rosa con pocas nubes altas. Resultados: `Material/fotos-elegidas/atardecer-v2-gpt-pc-1/2-4k.png` (3504×2336) →
+`img/portada-pc-atardecer-b/c.webp`; `atardecer-v2-gpt-cel-1/2-4k.png` (2160×3840) → `img/portada-celular-atardecer-b/c.webp`
+(2304×4096). Reemplazan a las rechazadas en la misma vista previa `/opciones/secciones/portada-rampas/` (A/B/C y 1/2/3).
+Comparación `docs/repaso/atardecer-dorado-comparacion.jpg`. **Espera letra + número** (mismos pasos de aplicación).
 
 **Publicado en grupoimax.mx:**
 - Portada computadora: `img/portada-parque.webp` (hilera de frente al atardecer, 3504×2336, 4K), título centrado en el
