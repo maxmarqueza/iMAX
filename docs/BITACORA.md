@@ -175,3 +175,13 @@ Las citas entre comillas son palabras de Max.
   (computadora 1440×900 y celular 390×844 en marcos escalados). Computadora A/B/C (como está, fiel, toda la hilera) y
   celular 1/2 (la publicada con tres tráilers grandes y la otra toma del mismo intento, `?v=cel-b`,
   `img/portada-celular-dia-b.webp`). Sin créditos nuevos. Hoja: `docs/repaso/portada-dos-comparacion.jpg`.
+- Max pidió nuevas propuestas de portada con las rampas corregidas (Nano Banana Pro y GPT Image 2.5 Sunburst) y luego
+  precisó: **mejor sobre las fotos del atardecer** (computadora y celular), solo arreglando las rampas. Lo que estaba mal:
+  plataformas elevadas con rampas inclinadas de borde amarillo y el cajón azul en pendiente; en las bodegas reales el piso
+  es plano a nivel de calle y los andenes de tráiler van techados y hundidos bajo la nave. Referencias: la foto del
+  atardecer como base + `suelo-01/04/08/13/14`. Resultado: **Nano Banana Pro 4K (8 + 8 créditos) casi no cambió nada**
+  (en celular hundió los andenes pero dejó las rampas); **GPT Image 2.5 Sunburst máximo (30 + 30 créditos) sí corrigió**
+  piso y andenes en las dos. Originales en `Material/fotos-elegidas/atardecer-rampas-{nb,gpt}-{pc,cel}-{1,2}-4k.png`.
+  Vista previa `/opciones/secciones/portada-rampas/` (computadora A/B/C con `?v=atpc-b|c`, celular 1/2/3 con
+  `?v=atcel-b|c`; `img/portada-pc-atardecer-b|c.webp` 3504×2336, `img/portada-celular-atardecer-b|c.webp` 2304×4096).
+  Hoja: `docs/repaso/atardecer-rampas-comparacion.jpg`. Total del día: 76 créditos.

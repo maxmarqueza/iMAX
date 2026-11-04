@@ -15,6 +15,11 @@ dos pantallas a escala; `?v=` acepta varias con coma, ej. `?v=pc-c,cel-b`). Comp
 2 (la otra toma, `?v=cel-b`, `img/portada-celular-dia-b.webp` de `dia-trailers-1-4k.png`). Espera letra + número.
 Al aplicar: quitar las variantes `pc` y `cel` de `fx/variantes.js/.css`, borrar `opciones/secciones/portada-pc-dia/` y
 `portada-dos/`, y borrar las imágenes que no se usen.
+**2026-11-03, tarde:** Max prefiere **el atardecer con las rampas corregidas** (piso a nivel, andenes techados bajo la
+nave). GPT Image 2.5 Sunburst máximo lo hizo bien (NB Pro no). Vista previa `/opciones/secciones/portada-rampas/`:
+computadora A (como está) / B / C (`?v=atpc-b|c`) y celular 1 (día, publicada) / 2 / 3 (`?v=atcel-b|c`). **Espera letra
++ número.** Al aplicar: `index.html` (`img` de computadora, `source` de celular y los dos preload), pie si se quiere
+igual, quitar variantes `pc`, `cel`, `atpc`, `atcel` y las páginas de opciones de portada; borrar imágenes sin uso.
 Higgsfield: el conector de esta sesión pedía iniciar sesión; se trabajó desde el Chrome de Max (higgsfield.ai, sesión
 abierta) con Claude in Chrome: subir referencias con «+» → Subir multimedia, elegir modelo, 4K, generar, Descargar.
 

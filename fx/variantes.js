@@ -130,6 +130,18 @@
     src.srcset = "img/portada-celular-dia-b.webp";
     FX.espera.push(FX.cargada(hero.querySelector(".hero__scene img")));
   }
+  // ---------------------------------------------------------------- Portada al atardecer con las rampas corregidas
+  // (?v=atpc-b|c computadora, ?v=atcel-b|c celular). Las fotos del atardecer de siempre, pero con el piso a nivel de
+  // calle y los andenes techados bajo la nave, como las bodegas reales (GPT Image 2.5 Sunburst, dos tomas b y c).
+  if (hero && V("atpc") !== "a") {
+    const img = hero.querySelector(".hero__scene img");
+    img.src = "img/portada-pc-atardecer-" + V("atpc") + ".webp";
+    FX.espera.push(FX.cargada(img));
+  }
+  if (hero && V("atcel") !== "a") {
+    hero.querySelector(".hero__scene source").srcset = "img/portada-celular-atardecer-" + V("atcel") + ".webp";
+    FX.espera.push(FX.cargada(hero.querySelector(".hero__scene img")));
+  }
   const proc = document.getElementById("proceso");
   if (proc && V("proc") === "b") {
     root.classList.add("v-proc-b");
