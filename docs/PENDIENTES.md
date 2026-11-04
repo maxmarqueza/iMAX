@@ -10,6 +10,11 @@ reales) cambió el encuadre (`pc-trailers-1/2-4k.png`). Intento 2 (solo base `po
 elegida, «do not change the camera…») → `pc-trailers-3-4k.png` (más fiel a las reales, menos cielo) y `-4-4k.png` (toda
 la hilera, mucho cielo). Vista previa A/B/C en `/opciones/secciones/portada-pc-dia/` (`?v=pc-b|c`,
 `img/portada-pc-dia-b|c.webp` 3840×2576). Falta que Max elija; al aplicar, cambiar también el pie si se quiere igual.
+**2026-11-03:** Max pidió ver computadora y celular juntos → `/opciones/secciones/portada-dos/` (cada opción con las
+dos pantallas a escala; `?v=` acepta varias con coma, ej. `?v=pc-c,cel-b`). Computadora A/B/C y celular 1 (publicada) /
+2 (la otra toma, `?v=cel-b`, `img/portada-celular-dia-b.webp` de `dia-trailers-1-4k.png`). Espera letra + número.
+Al aplicar: quitar las variantes `pc` y `cel` de `fx/variantes.js/.css`, borrar `opciones/secciones/portada-pc-dia/` y
+`portada-dos/`, y borrar las imágenes que no se usen.
 Higgsfield: el conector de esta sesión pedía iniciar sesión; se trabajó desde el Chrome de Max (higgsfield.ai, sesión
 abierta) con Claude in Chrome: subir referencias con «+» → Subir multimedia, elegir modelo, 4K, generar, Descargar.
 

@@ -168,3 +168,10 @@ Las citas entre comillas son palabras de Max.
   obra en celular. Computadora sigue con la hilera al atardecer hasta hacer su versión de día.
 - «Sí, hazla» (computadora igual): primer intento cambió el encuadre; segundo, solo con la base y la de celular, salió
   bien. Vista previa en computadora: B más fiel a sus bodegas (menos cielo), C toda la hilera con mucho cielo.
+
+## 2026-11-03
+- Max pidió ver las opciones de portada **para computadora y celular juntas**. Página nueva
+  `/opciones/secciones/portada-dos/`: cada opción muestra las dos pantallas a escala, una al lado de la otra
+  (computadora 1440×900 y celular 390×844 en marcos escalados). Computadora A/B/C (como está, fiel, toda la hilera) y
+  celular 1/2 (la publicada con tres tráilers grandes y la otra toma del mismo intento, `?v=cel-b`,
+  `img/portada-celular-dia-b.webp`). Sin créditos nuevos. Hoja: `docs/repaso/portada-dos-comparacion.jpg`.

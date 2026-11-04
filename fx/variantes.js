@@ -122,6 +122,14 @@
     img.src = "img/portada-pc-dia-" + V("pc") + ".webp";
     FX.espera.push(FX.cargada(img));
   }
+  // ---------------------------------------------------------------- Portada en celular: la otra toma de día (?v=cel-b)
+  // La otra imagen de Nano Banana Pro del mismo intento (tráilers más chicos, más bodegas a la vista). Se cambia la
+  // fuente de celular del <picture>; en computadora no se nota.
+  if (hero && V("cel") === "b") {
+    const src = hero.querySelector(".hero__scene source");
+    src.srcset = "img/portada-celular-dia-b.webp";
+    FX.espera.push(FX.cargada(hero.querySelector(".hero__scene img")));
+  }
   const proc = document.getElementById("proceso");
   if (proc && V("proc") === "b") {
     root.classList.add("v-proc-b");
