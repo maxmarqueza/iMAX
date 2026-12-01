@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portada con movimiento: opciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #111416; --soft: #59616a; --accent: #ffc20e; --gutter: clamp(14px, 3vw, 40px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f3f1; color: var(--ink); font: 400 17px/1.5 Archivo, system-ui, sans-serif; }
+header, .op, footer, .sep { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+header { padding-top: 40px; }
+h1 { margin: 0; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); font-stretch: 118%; font-weight: 850; letter-spacing: -.02em; line-height: 1.05; }
+h2 { margin: 0; font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); font-stretch: 112%; font-weight: 800; letter-spacing: -.015em; }
+header p, .sep p { color: var(--soft); max-width: 46em; margin: 10px 0 0; }
+.sep { padding-top: 70px; }
+.op { padding-top: 36px; }
+.op__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 12px; }
+.op__tag b { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 1rem; }
+.op__tag span { color: var(--soft); font-weight: 600; max-width: 60em; }
+.op__tag button { min-height: 36px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; font: 700 .85rem Archivo, sans-serif; cursor: pointer; }
+/* Cada opción muestra la computadora y el celular lado a lado, a escala, como si fueran una pantalla real */
+.par { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; }
+.dev { position: relative; }
+.dev__cap { position: absolute; left: 12px; top: 10px; z-index: 2; padding: 4px 10px; border-radius: 999px; background: rgba(17, 20, 22, .72); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .02em; backdrop-filter: blur(4px); }
+.shell { position: relative; overflow: hidden; border-radius: 14px; background: #e9ebe8; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .55); }
+.shell iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+/* Computadora: 1440 × 900 a escala; celular: 390 × 844 con borde de teléfono */
+.pc .shell { aspect-ratio: 1440 / 900; }
+.pc .shell iframe { width: 1440px; height: 900px; }
+.cel { width: clamp(150px, 19vw, 230px); }
+.cel .shell { box-sizing: content-box; aspect-ratio: 390 / 844; border-radius: 26px; border: 6px solid #1c2024; background: #1c2024; }
+.cel .shell iframe { width: 390px; height: 844px; }
+.e { margin-top: 10px; padding: 22px 24px; border-radius: 14px; background: #fff; border: 1.5px dashed rgba(17, 20, 22, .25); }
+.e p { margin: 0; color: var(--soft); max-width: 52em; }
+footer { padding-top: 50px; padding-bottom: 80px; color: var(--soft); }
+@media (max-width: 720px) {
+  .par { grid-template-columns: 1fr; }
+  .cel { width: min(62vw, 250px); margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portada con movimiento</h1>
+  <p>Cuatro entradas nuevas con el parque clase A ya corregido. Cada una corre sola al abrir la página (unos 3 segundos) y no depende del scroll. Se ven la computadora y el celular juntos; usa «Repetir» para volver a verla.</p>
+</header>
+
+<section class="op" data-v="mov-a">
+  <div class="op__tag"><b>A. Cortina de andén</b><span>Las letras se abren y toda la pantalla sube como una cortina metálica con franja amarilla. El título sube palabra por palabra y se subraya; después flota polvo dorado en la luz del sol.</span><button type="button">Repetir</button></div>
+</section>
+<section class="op" data-v="mov-b">
+  <div class="op__tag"><b>B. Estallido</b><span>IMAX entra de golpe y las letras salen volando hacia las orillas; el parque rebota al quedar completo. El título cae letra por letra y rebota, como las tarjetas; el sol brilla con destellos.</span><button type="button">Repetir</button></div>
+</section>
+<section class="op" data-v="mov-c">
+  <div class="op__tag"><b>C. Se enciende el atardecer</b><span>Por las letras se ve el parque apagado; sale la luz del sol, baña la pantalla y la cámara cruza la M con un destello. El título se enfoca y lo recorre un brillo; quedan rayos de sol girando despacio.</span><button type="button">Repetir</button></div>
+</section>
+<section class="op" data-v="mov-d">
+  <div class="op__tag"><b>D. Del plano a la nave</b><span>Dentro de IMAX se dibuja el plano en líneas; una línea amarilla lo recorre y lo vuelve foto. La pantalla se abre en dos y el título se escribe con un cursor amarillo.</span><button type="button">Repetir</button></div>
+</section>
+<section class="op">
+  <div class="op__tag"><b>E. Video real</b><span>Además de cualquiera de las anteriores.</span></div>
+  <div class="e"><p>El parque cobra vida en video: tráilers que circulan por el bulevar, la pluma de la caseta que sube, las luces que se encienden y el sol que baja, con la cámara de dron casi quieta. Cuesta 160 créditos (80 por la de computadora y 80 por la de celular, 5 segundos en 1080p). Solo se hace si me dices que sí.</p></div>
+</section>
+
+<footer>Dime una letra (A, B, C o D) y si quieres también la E con video real.</footer>
+
+<script>
+// Cada opción arma sus dos pantallas (computadora y celular) con la misma portada y la variante que le toca
+const base = "../../../?solo=inicio";
+document.querySelectorAll(".op[data-v]").forEach((op) => {
+  const par = document.createElement("div");
+  par.className = "par";
+  par.innerHTML =
+    '<div class="dev pc"><span class="dev__cap">Computadora</span><div class="shell"><iframe title="Computadora"></iframe></div></div>' +
+    '<div class="dev cel"><span class="dev__cap">Celular</span><div class="shell"><iframe title="Celular"></iframe></div></div>';
+  op.append(par);
+  const vs = { pc: op.dataset.v, cel: op.dataset.v };
+  const url = (k) => base + (vs[k] ? "&v=" + vs[k] : "") + "&t=" + Date.now();
+  const frames = [...par.querySelectorAll("iframe")];
+  const load = () => { frames[0].src = url("pc"); frames[1].src = url("cel"); };
+  frames.forEach((f) => f.addEventListener("load", () => {
+    const d = f.contentDocument;
+    if (!d) return;
+    const s = d.createElement("style");
+    s.textContent = "html[data-solo] .top { display: block !important; }";
+    d.head.appendChild(s);
+    f.contentWindow.scrollTo(0, 0);
+  }));
+  op.querySelector("button").addEventListener("click", load);
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { threshold: 0.3 });
+  io.observe(par);
+});
+// Las pantallas se achican a la medida de su marco (la portada se renderiza a tamaño real y se escala)
+const ajusta = () => document.querySelectorAll(".shell").forEach((sh) => {
+  const f = sh.querySelector("iframe");
+  f.style.transform = "scale(" + sh.clientWidth / f.offsetWidth + ")";
+});
+new ResizeObserver(ajusta).observe(document.body);
+ajusta();
+</script>
+</body>
+</html>

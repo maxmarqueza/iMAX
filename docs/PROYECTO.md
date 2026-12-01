@@ -129,7 +129,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
-`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A). `/vista/` redirige al sitio.
+`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A). `/opciones/secciones/portada-mov/` (portada con movimiento A–D; su código va aparte en `fx/portada-mov.js/.css`, activado con `?v=mov-…`). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max
 

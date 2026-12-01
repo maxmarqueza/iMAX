@@ -142,6 +142,18 @@
     hero.querySelector(".hero__scene source").srcset = "img/portada-celular-atardecer-" + V("atcel") + ".webp";
     FX.espera.push(FX.cargada(hero.querySelector(".hero__scene img")));
   }
+  // ---------------------------------------------------------------- Portada con las fotos reales mejoradas
+  // (?v=rcel-1 celular, ?v=rpc-1 computadora). Fotos reales de Max de su hilera, mejoradas con GPT Image 2.6 Sunburst:
+  // sin carros, un tráiler completo en cada cochera, la hilera de corrido (2026-11-30).
+  if (hero && V("rcel") !== "a") {
+    hero.querySelector(".hero__scene source").srcset = "img/portada-celular-real-" + V("rcel") + ".webp";
+    FX.espera.push(FX.cargada(hero.querySelector(".hero__scene img")));
+  }
+  if (hero && V("rpc") !== "a") {
+    const img = hero.querySelector(".hero__scene img");
+    img.src = "img/portada-pc-real-" + V("rpc") + ".webp";
+    FX.espera.push(FX.cargada(img));
+  }
   const proc = document.getElementById("proceso");
   if (proc && V("proc") === "b") {
     root.classList.add("v-proc-b");

@@ -1,5 +1,23 @@
 # Pendientes — IMAX (al 2026-10-20)
 
+## Para retomar — 2026-11-30 (noche)
+
+**Lo último:** Max pidió opciones de portada «extraordinarias» con movimiento. Están en `/opciones/secciones/portada-mov/` (A cortina de andén, B estallido, C se enciende el atardecer, D del plano a la nave; código en `fx/portada-mov.js/.css`, `?v=mov-a|b|c|d`) y la E con video real (160 créditos, pendiente su «sí»). Cuando elija, hay que pasar la opción a `fx/portada.js`, `auto.js` y `kinetic.js`; cambiar la imagen de la portada a `-real-5` en `index.html` (img, source y los dos preloads); borrar `fx/portada-mov.*` y su página; revisar en 1440×900 y 390×844 y publicar.
+
+Última idea de Max para la portada: **parque clase A moderno, distinto a sus naves** (rechazó el de estilo IMAX, `-real-3`). Ya están las dos imágenes: `img/portada-pc-real-4.webp` (`?v=rpc-4`) e `img/portada-celular-real-4.webp` (`?v=rcel-4`). Los tráilers ya se corrigieron (metidos de reversa en cada andén): versión buena `img/portada-pc-real-5.webp` (`?v=rpc-5`) e `img/portada-celular-real-5.webp` (`?v=rcel-5`); hoja `docs/repaso/portada-clase-a-corregida.jpg`. Falta que Max las apruebe o pida ajustes (cada corrección cuesta 12 créditos; no usar Flux 3). Al aprobar: cambiar `img`, `source` y los dos preloads de `index.html`, revisar en 1440×900 y 390×844, publicar y limpiar las variantes viejas. Quedan como alternativas las fotos reales mejoradas (`-real-1` celular, `-real-2` computadora con rampa).
+
+## Para retomar — 2026-11-30
+
+Max cambió el plan de la portada: usar **sus dos fotos reales** (vertical y horizontal), mejoradas con Sunburst 2.6 en 4K y calidad máxima. Hay que quitar los carros, poner un tráiler completo en cada cochera, alargar la hilera en la vertical y subir la cámara a media altura en la horizontal. Prompts en `docs/prompts/portada-fotos-reales.md`. Se va paso a paso. **Paso 1 listo:** la vertical ya se generó (12 créditos) y está en `img/portada-celular-real-1.webp`; se puede ver con `?v=rcel-1` y falta que Max la apruebe. Se probó Flux 3 dos veces (38 créditos) y los tráilers salieron mal. **Max eligió la de Sunburst y no quiere más Flux 3.** **Paso 2 listo:** la horizontal ya se generó (`img/portada-pc-real-1.webp`, `?v=rpc-1`). Falta que Max apruebe las dos para aplicarlas al sitio: cambiar `img`, `source` y los dos preloads de `index.html`, revisar en 1440×900 y 390×844, y publicar. Con cada resultado se arma la vista previa y, si la aprueba, se aplica (celular `img/portada-celular-dia.webp`, computadora `img/portada-parque.webp`). Esto deja en pausa las ideas del 2026-11-28 (imagen desde cero y fotos de EE. UU.).
+
+## Para retomar — 2026-11-28
+
+La cuenta Ultra (1,269 créditos) ya está conectada directamente en esta sesión, así que no hace falta Chrome. Sigue pendiente que Max autorice 24 créditos para las dos portadas con Sunburst 2.6 en 4K y calidad máxima (12 por la de computadora y 12 por la de celular). Con su «sí», se generan, se arma la vista previa y él elige.
+
+## Para retomar — 2026-11-20
+
+Max autorizó 24 créditos en Gmail para dos imágenes al atardecer con Sunburst 2.6, una para computadora y otra para celular. La cuenta tiene 25.5 créditos y plan gratuito. Higgsfield rechazó ambas solicitudes porque exige un plan Básico o superior. Se enviaron cero trabajos a generación y se gastaron cero créditos. La sesión abierta en Chrome usa Outlook, con plan Ultra, y muestra la opción de generar con Sunburst 2.6 en 4K y calidad máxima por 12 créditos por imagen. Pendiente que Max autorice usar los 24 créditos en Outlook.
+
 ## PARA RETOMAR (leer primero) — estado al 2026-10-31
 **Novedad 2026-10-31:** portada de celular publicada **de día con tráilers** (`img/portada-celular-dia.webp`, versión 2
 de Nano Banana Pro, original `Material/fotos-elegidas/dia-trailers-2-4k.png`), foto fija: se quitó el video de obra en

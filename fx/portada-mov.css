@@ -1,0 +1,47 @@
+/* Portada con movimiento: opciones para Max (?v=mov-a|b|c|d, fx/portada-mov.js). Sin ?v=mov-… no aplica nada. */
+.vm .hero__plate, .vm .hero__edge { display: none; }
+.vm .hero__scene { transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -10px), 0) scale(var(--vm-z, 1.04)); }
+.vm .hero__scrim { opacity: var(--vm-scrim, 0); }
+.vm .hero__intro { opacity: 1; will-change: transform; }
+.vm .hero__intro > * { animation: none; }
+.vm .hero__say { opacity: 1; transform: none; }
+.vm-plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 2; pointer-events: none; }
+.vm-fx { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 3; pointer-events: none; mix-blend-mode: screen; }
+
+/* A. Palabras que suben desde su máscara y raya amarilla debajo */
+.vm-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.vm-w > span { display: inline-block; transform-origin: 0 100%; }
+.vm-raya { display: block; width: clamp(72px, 9vw, 150px); height: 6px; margin: clamp(14px, 1.6vw, 22px) auto 0; border-radius: 3px; background: #ffc20e; box-shadow: 0 2px 18px rgba(0, 0, 0, .25); }
+
+/* B y D. Palabras que no se parten; letras sueltas */
+.vm-pal { display: inline-block; white-space: nowrap; }
+.vm-c { display: inline-block; }
+
+/* C. Parque apagado al inicio; título que se enfoca y lo recorre un brillo */
+.vm-noche { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #0a1426 0%, #16223a 55%, #1d2436 100%); mix-blend-mode: multiply; }
+.vm-c .hero__say { text-shadow: none; }
+.vm-c .hero__say p { filter: drop-shadow(0 2px 16px rgba(0, 0, 0, .4)); }
+.vm-w2 { display: inline-block; color: transparent; background: linear-gradient(100deg, #fff 0 42%, #ffe1a0 49%, #fff7e6 51%, #fff 58% 100%); background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; }
+
+/* D. Plano en líneas dentro de las letras, línea de escaneo y máquina de escribir */
+.vm-plano { background: #0c2642; }
+.vm-lineas { position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(150, 190, 240, .1) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(150, 190, 240, .1) 0 1px, transparent 1px 46px), var(--plano) 50% 60% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(0deg, #000 var(--d, -20%), transparent calc(var(--d, -20%) + 14%)); mask-image: linear-gradient(0deg, #000 var(--d, -20%), transparent calc(var(--d, -20%) + 14%)); }
+.vm-scan { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 3px; margin-left: -1.5px; background: #ffc20e; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 16px 3px rgba(255, 194, 14, .75), 0 0 70px 14px rgba(255, 194, 14, .28); will-change: transform; }
+.vm-t { visibility: hidden; }
+.vm-t.on { visibility: visible; }
+.vm-cur { display: inline-block; width: .46em; height: .84em; margin-left: .05em; vertical-align: -.06em; background: #ffc20e; box-shadow: 0 0 14px rgba(255, 194, 14, .6); animation: vm-parpadeo .8s steps(1) infinite; }
+.vm-cur.fin { animation: vm-apaga .5s ease-out forwards; }
+@keyframes vm-parpadeo { 50% { opacity: 0; } }
+@keyframes vm-apaga { to { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .vm-raya { margin-right: 0; width: 72px; height: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-t { visibility: visible; }
+  .vm-w2 { background-position: 0 0; }
+}
