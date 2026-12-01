@@ -5,7 +5,7 @@
 **Dominio arreglado (2026-11-30):** en GoDaddy se pusieron los cuatro registros A de GitHub Pages en `@` y el CNAME `www` → `maxmarqueza.github.io` (con permiso de Max, desde su Chrome). `grupoimax.mx` ya abre con HTTPS. El certificado nuevo ya cubre `www` y «Enforce HTTPS» quedó activo: `http://` y `www` redirigen a `https://grupoimax.mx`.
 
 **Lo último:** Max eligió la **A «Cortina de andén»** y ya está publicada como portada, con las imágenes clase A corregidas (`-real-5`). Se borraron las opciones B, C y D y su página. La E con video real (160 créditos) no se hizo.
-Pendiente de decidir: el pie de página (la salida por la M) todavía usa la imagen vieja del parque estilo IMAX (`img/portada-parque{,-m}.webp`); preguntarle a Max si lo cambia al parque clase A para que la página empiece y termine igual. Las páginas de opciones viejas de la portada (`portada`, `portada-dos`, `portada-pc-dia`, `portada-rampas`, `real`) ya no reflejan la entrada actual.
+Se le preguntó si el pie (la salida por la M, que todavía usa el parque viejo `img/portada-parque{,-m}.webp`) pasa al parque clase A. Max: «no, vamos pantalla por pantalla». El pie se queda así hasta que lleguemos a él. **Siguiente: pantalla 2, Servicios («Cuatro formas de trabajar con IMAX»).** Las páginas de opciones viejas de la portada (`portada`, `portada-dos`, `portada-pc-dia`, `portada-rampas`, `real`) ya no reflejan la entrada actual.
 
 ## Para retomar — 2026-11-30
 
