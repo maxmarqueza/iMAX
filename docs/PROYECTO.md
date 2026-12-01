@@ -29,16 +29,18 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 
 ### 1. Portada — `#inicio` (`.hero`)
 - La palabra **IMAX** gigante es una «placa» de concreto con las letras recortadas; dentro de las letras se ve
-  **el parque de IMAX al atardecer** (imagen fija desde 2026-10-18): `img/portada-parque.webp` (computadora, 21:9 para
-  que quepa la hilera completa) e `img/portada-parque-m.webp` (celular), con `<picture>`. Recreado con GPT Image 2.5
-  (variante Sunburst, calidad máxima, 4K) en Higgsfield a partir de sus tomas de dron, sin cambiar las bodegas; lleva «Imagen ilustrativa». La misma imagen va
-  en el pie. El video anterior (`media/hero-loop*.mp4`) ya no se usa.
-- Al cargar, cada letra se abre de abajo hacia arriba como cortina de andén con un filo amarillo (`fx/portada.js`).
-- A los ~1.4 s la cámara entra sola por el asta de la M (zoom ~1.2 s) y queda la nave a pantalla completa con la
-  frase «Una sola empresa responde por el terreno, el proyecto, la obra y el inmueble.» (palabra por palabra,
-  `fx/kinetic.js`) y botones Renta / Venta / Construcción a la medida / Parques industriales.
+  **un parque industrial clase A al atardecer** (imagen fija desde 2026-11-30): `img/portada-pc-real-5.webp`
+  (computadora, 3:2) e `img/portada-celular-real-5.webp` (celular, vertical), con `<picture>`. Hechas con GPT Image 2.6
+  Sunburst 4K en Higgsfield, solo con texto, y corregidas para que los tráilers queden de reversa en los andenes
+  (originales en `material-real/portada/clasea-*-2.png`). Sin etiqueta (Max la quitó de la portada).
+- Entrada «Cortina de andén» (`fx/portada.js`, todo en ~3 s, sin scroll): las letras se abren de abajo hacia arriba;
+  la placa toma acanalado de cortina metálica y franja amarilla y negra abajo; a los ~1.5 s se destraba (baja un
+  poco) y sube de golpe, llevándose el texto de abajo; la foto se asienta (zoom 1.12 → 1.04) y el menú pasa a blanco.
+  El título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra desde su máscara y se
+  abre una raya amarilla debajo. Después queda el brillo del sol respirando y polvo dorado (canvas `.hero__luz`).
+  La posición del sol en cada imagen está en `SOL` dentro de `fx/portada.js`.
 - Bajo IMAX: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
-- En celular la palabra va más al centro y el zoom se compensa (`dive` en `fx/portada.js`).
+- La escena flota un poco con el cursor. Con «reducir movimiento» se ve directo el parque con el título.
 
 ### 2. Servicios — `#servicios` (`.svc`)
 - Título «Cuatro formas de trabajar con IMAX» + texto; **4 tarjetas en cuadrícula** (Renta, Venta, A la medida,
@@ -95,7 +97,8 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 | Archivo | Qué es | Origen |
 |---|---|---|
 | `media/hero-loop{,-4k,-m}.mp4` | Nave de noche en bucle (portada y pie hasta 2026-10-17; ya no se usa) | Kling 3.0 4K, 2026-10-06 |
-| `img/portada-parque{,-m}.webp` | Su parque al atardecer con luces (portada y pie) | GPT Image 2.5 Sunburst max + outpaint, Higgsfield, 2026-10-18 |
+| `img/portada-parque{,-m}.webp` | Su parque al atardecer con luces (pie; portada hasta 2026-11-30) | GPT Image 2.5 Sunburst max + outpaint, Higgsfield, 2026-10-18 |
+| `img/portada-{pc,celular}-real-5.webp` | Parque clase A al atardecer (portada desde 2026-11-30) | GPT Image 2.6 Sunburst 4K, Higgsfield, 2026-11-30 |
 | `media/despiece{,-4k,-m}.mp4` | De polvo a nave, 5.4 s | Kling 3.0 4K (2 tomas unidas) |
 | `media/obra{,-4k,-m}.mp4` | Obra de noche, 5 s | Kling 3.0 4K (2 tomas unidas) |
 | `media/parque{,-4k,-m}.mp4` | Dron sobre el parque, 5 s | Kling 3.0 4K, 2026-10-07 |
@@ -129,7 +132,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
-`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A). `/opciones/secciones/portada-mov/` (portada con movimiento A–D; su código va aparte en `fx/portada-mov.js/.css`, activado con `?v=mov-…`). `/vista/` redirige al sitio.
+`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max
 

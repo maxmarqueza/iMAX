@@ -27,8 +27,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/portada-parque.webp" media="(min-width: 861px)">
-  <link rel="preload" as="image" href="img/portada-celular-dia.webp" media="(max-width: 860px)">
+  <link rel="preload" as="image" href="img/portada-pc-real-5.webp" media="(min-width: 861px)">
+  <link rel="preload" as="image" href="img/portada-celular-real-5.webp" media="(max-width: 860px)">
   <link rel="stylesheet" href="scrollcraft.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fx/portada.css">
@@ -39,7 +39,6 @@
   <link rel="stylesheet" href="fx/salida.css">
   <link rel="stylesheet" href="fx/sin-scroll.css">
   <link rel="stylesheet" href="fx/variantes.css">
-  <link rel="stylesheet" href="fx/portada-mov.css">
   <noscript><style>[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}.hero__plate{display:none}</style></noscript>
 </head>
 <body>
@@ -86,15 +85,15 @@
 
   <main id="contenido">
 
-    <!-- 1. Portada: el nombre es una ventana hacia el parque de IMAX al atardecer; al cargar, la cámara entra sola por la M.
-         La imagen es su parque terminado recreado de frente con IA (Higgsfield) a partir de sus tomas de dron. -->
+    <!-- 1. Portada «Cortina de andén»: el nombre es una ventana hacia un parque industrial clase A al atardecer; al cargar,
+         la placa sube como cortina y queda el parque a pantalla completa (fx/portada.js). Imágenes hechas con IA (Higgsfield). -->
     <section class="hero" id="inicio" data-sc-drift="#e9ebe8">
       <div data-sc-stage class="hero__stage">
         <div class="hero__scene" aria-hidden="true">
           <picture>
-            <!-- En el teléfono, imagen vertical de día: la hilera en perspectiva con un tráiler en cada andén -->
-            <source media="(max-width: 860px)" srcset="img/portada-celular-dia.webp">
-            <img src="img/portada-parque.webp" alt="">
+            <!-- En el teléfono, la misma escena en vertical -->
+            <source media="(max-width: 860px)" srcset="img/portada-celular-real-5.webp">
+            <img src="img/portada-pc-real-5.webp" alt="">
           </picture>
         </div>
         <div class="hero__scrim" aria-hidden="true"></div>
@@ -523,6 +522,5 @@
   <script src="fx/salida.js"></script>
   <script src="fx/auto.js"></script>
   <script src="fx/variantes.js"></script>
-  <script src="fx/portada-mov.js"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 // Tipografía en movimiento.
 // 1. Títulos de sección: las palabras suben desde su máscara y se ensanchan hasta su ancho final.
-// 2. La frase de la portada se enciende palabra por palabra con el scroll.
 // 4. La banda de servicios del contacto se desliza con el scroll.
 (function kinetic() {
   const R = FX.reduce;
@@ -19,12 +18,6 @@
     heads.forEach((h) => io.observe(h));
   }
 
-  // 2. Frase de la portada
-  const hero = document.getElementById("inicio");
-  const say = hero && hero.querySelector(".hero__say p");
-  let words = [];
-  if (say) { splitWords(say); words = [...say.querySelectorAll(".w")]; }
-
   // 4. Banda de servicios del contacto
   const band = document.querySelector(".contact__band");
   const track = document.querySelector(".contact__track");
@@ -32,17 +25,12 @@
   // <html data-sin-scroll>: nada sigue la velocidad del scroll
   const sinScroll = document.documentElement.hasAttribute("data-sin-scroll");
   let bandX = 0;
-  let lastY = scrollY, vel = 0, lastT = performance.now(), lastN = -1;
+  let lastY = scrollY, vel = 0, lastT = performance.now();
   function frame(t) {
     const dt = Math.min(64, t - lastT); lastT = t;
     const dy = scrollY - lastY; lastY = scrollY;
     vel = sinScroll ? 0 : FX.lerp(vel, dy, 0.18);
 
-    if (say && words.length) {
-      const p = FX.actP(hero);
-      const n = R ? words.length : Math.round(FX.clamp01((p - 0.58) / 0.16) * words.length);
-      if (n !== lastN) { words.forEach((w, i) => w.classList.toggle("on", i < n)); lastN = n; }
-    }
     if (band && track && !R) {
       const r = band.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {

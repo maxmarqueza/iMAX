@@ -43,13 +43,14 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 8. **Tema claro «Concreto»**: fondo concreto `#e9ebe8`, papel `#f7f8f6`, tinta `#111416`, acento amarillo de
    seguridad `#ffc20e`, tipografía Archivo (Google Fonts, ancho variable). La sección Proceso es la única oscura
    (`#0b1218`). Max no quiere el sitio todo oscuro.
-9. Portada: la palabra **IMAX** grande como protagonista, con **su propio parque terminado al atardecer** dentro de las
-   letras (imagen fija, desde 2026-10-18); poco texto al inicio. Debajo de IMAX dice «Inmobiliaria, desarrolladora y
-   constructora de naves y parques industriales.» Al final, nada de texto encima de las bodegas: en computadora el
-   título va **centrado en el cielo**; en celular va la hilera en perspectiva **de día con un tráiler
-   en cada andén** (foto fija, desde 2026-10-31; `fx/obra.js` quedó apagado porque el video de obra termina al atardecer)
-   y el título arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-10. **Las naves deben parecer las de IMAX** (lámina blanca, techos de dientes de sierra, ladrillo rosa, columnas
+9. Portada (desde 2026-11-30): la palabra **IMAX** grande como protagonista, con un **parque industrial clase A moderno
+   al atardecer** dentro de las letras (imagen fija `img/portada-*-real-5.webp`; Max pidió que fuera distinto a sus
+   naves). Debajo de IMAX dice «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.» Entrada
+   **«Cortina de andén»** (la eligió Max): las letras se abren, la placa sube como cortina metálica y queda el parque a
+   pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
+   una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
+   arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
+10. **Las naves deben parecer las de IMAX** (salvo la portada, ver regla 9) (lámina blanca, techos de dientes de sierra, ladrillo rosa, columnas
    blancas, cortinas, escala mexicana), no centros de distribución de EE. UU. Al recrear con IA, **no modificar las
    bodegas reales**: usar sus tomas como referencia y cambiar solo cámara, luz o cielo.
 

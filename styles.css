@@ -98,31 +98,32 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .mega__preview img.is-on { opacity: 1; transform: none; }
 @keyframes mega-in { from { opacity: 0; transform: translateY(-8px); } }
 
-/* 1. Portada: placa de concreto con IMAX recortado; por las letras se ve la nave en video.
-   Al bajar, la cámara atraviesa la M (fx/portada.js) y queda la nave a pantalla completa con la frase. */
+/* 1. Portada «Cortina de andén» (fx/portada.js): placa de concreto con IMAX recortado; por las letras se ve el parque.
+   Al cargar, la placa sube como cortina metálica y queda el parque a pantalla completa con la frase. */
 .hero__stage { background: var(--concrete); }
 .hero__stage.is-dentro { background-color: #0d1923; }
 .hero__scene {
   position: absolute; inset: 0; will-change: transform;
-  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -10px + (1 - clamp(0, calc((var(--sc-p, 0) - .03) / .3), 1)) * var(--hero-shift, -19svh)), 0) scale(calc(1.13 - .09 * var(--sc-p, 0)));
+  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -10px), 0) scale(var(--hero-z, 1.04));
 }
 .hero__scene > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
 .hero__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 /* En computadora la imagen es 3:2 (más cielo y calle): cabe la hilera completa */
 @media (min-width: 861px) { .hero__scene img { object-position: 50% 60%; } }
 /* El texto va en el cielo para no tapar las bodegas: la sombra baja desde arriba */
-.hero__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10, 14, 18, .55) 0%, rgba(10, 14, 18, .22) 30%, rgba(10, 14, 18, 0) 46%); opacity: clamp(0, calc((var(--sc-p, 0) - .46) / .14), 1); }
+.hero__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10, 14, 18, .55) 0%, rgba(10, 14, 18, .22) 30%, rgba(10, 14, 18, 0) 46%); opacity: var(--hero-scrim, 0); }
 .hero__plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 2; pointer-events: none; }
-.hero__edge { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 3; pointer-events: none; }
-.hero__intro { position: absolute; z-index: 4; left: var(--sc-gutter); right: var(--sc-gutter); top: var(--wm-bottom, 62%); display: grid; justify-items: center; gap: 22px; text-align: center; opacity: calc(1 - clamp(0, calc(var(--sc-p, 0) / .1), 1)); }
+.hero__luz { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 3; pointer-events: none; mix-blend-mode: screen; }
+.hero__intro { position: absolute; z-index: 4; left: var(--sc-gutter); right: var(--sc-gutter); top: var(--wm-bottom, 62%); display: grid; justify-items: center; gap: 22px; text-align: center; will-change: transform; }
 .hero__h1 { font-size: clamp(1.05rem, .9rem + .7vw, 1.6rem); font-weight: 760; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.2; }
-.hero__say { --s: clamp(0, calc((var(--sc-p, 0) - .56) / .16), 1); position: absolute; z-index: var(--sc-z-copy); left: var(--sc-gutter); right: var(--sc-gutter); top: calc(66px + clamp(26px, 6vh, 64px)); max-width: 82rem; margin-inline: auto; color: #fff; text-align: center; text-shadow: 0 2px 28px rgba(0, 0, 0, .35);
-  opacity: var(--s); transform: translate3d(0, calc((1 - var(--s)) * 40px), 0); }
+.hero__say { position: absolute; z-index: var(--sc-z-copy); left: var(--sc-gutter); right: var(--sc-gutter); top: calc(66px + clamp(26px, 6vh, 64px)); max-width: 82rem; margin-inline: auto; color: #fff; text-align: center; text-shadow: 0 2px 28px rgba(0, 0, 0, .35); }
 .hero__say p { max-width: 17em; margin-inline: auto; font-size: clamp(1.8rem, 1rem + 2.8vw, 3.9rem); font-weight: 800; font-stretch: 116%; letter-spacing: -.025em; line-height: 1.04; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero__intro > * { animation: sube .9s var(--ease) both; }
-  .hero__intro > :nth-child(1) { animation-delay: 1.15s; }
-}
+/* Cada palabra del título sube desde su máscara; la raya amarilla se abre debajo (fx/portada.js las suelta) */
+.hero__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+/* Escondidas también sin opacidad: la sombra del texto se asomaría por la máscara */
+.hero__w > span { display: inline-block; transform-origin: 0 100%; transform: translate3d(0, 110%, 0) scaleX(.6) rotate(3deg); opacity: 0; }
+.hero__raya { display: block; width: clamp(72px, 9vw, 150px); height: 6px; margin: clamp(14px, 1.6vw, 22px) auto 0; border-radius: 3px; background: #ffc20e;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, .25); transform: scaleX(0); }
 @keyframes sube { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
 
 
@@ -362,6 +363,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   /* Teléfono: la hilera en perspectiva queda libre; el título va arriba a la derecha, donde el cielo queda más abierto */
   .hero__say { top: calc(66px + 14px); text-align: right; }
   .hero__say p { margin-inline: auto 0; max-width: 8em; font-size: 2rem; }
+  .hero__raya { margin-right: 0; width: 72px; height: 5px; transform-origin: 100% 50%; }
 
   .svc__lead { grid-template-columns: 1fr; }
   .svc__grid { grid-template-columns: 1fr 1fr; }
@@ -403,7 +405,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .faq__list:not(.cayo) > .faq__slot { opacity: 1; }
   .build__lot, .plan { display: none; }
-  .hero__plate, .hero__edge { display: none; }
+  .hero__plate, .hero__luz { display: none; }
+  .hero__w > span, .hero__raya { transform: none; opacity: 1; }
   .hero__stage { background-color: #0d1923; }
   .hero__scene { transform: none; }
   .hero__scrim { opacity: 1; }

@@ -95,15 +95,7 @@
     return b;
   }
 
-  // 1. Portada: se abren las letras al cargar y, enseguida, la cámara entra sola por la M
-  const hero = document.getElementById("inicio");
-  if (hero) {
-    const s = scene(hero);
-    const go = () => s.tween(0.9, 1200);
-    // Igual que las letras (fx/portada.js), espera a que carguen las imágenes de la portada
-    // FX.retrasoM: una variante puede pedir que la cámara entre más tarde (p. ej. mientras corre un video en las letras)
-    FX.portadaLista.then(() => setTimeout(go, FX.reduce ? 0 : FX.retrasoM || 1400));
-  }
+  // 1. Portada: su entrada (la cortina que sube) va completa en fx/portada.js
 
   // 2 y 5. Escenas con video: el video corre solo y el avance sale de su tiempo
   function videoScene(id, { rate, end, tail }) {
