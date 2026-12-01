@@ -2,7 +2,7 @@
 
 ## Para retomar — 2026-11-30 (noche)
 
-**Dominio arreglado (2026-11-30):** en GoDaddy se pusieron los cuatro registros A de GitHub Pages en `@` y el CNAME `www` → `maxmarqueza.github.io` (con permiso de Max, desde su Chrome). `grupoimax.mx` ya abre con HTTPS. GitHub estaba sacando el certificado nuevo que también cubre `www` (tarda hasta 15 min). Cuando termine, falta activar «Enforce HTTPS» en GitHub → Settings → Pages (hoy `http://` no redirige a `https://`); es un ajuste de la cuenta, pedirle permiso a Max.
+**Dominio arreglado (2026-11-30):** en GoDaddy se pusieron los cuatro registros A de GitHub Pages en `@` y el CNAME `www` → `maxmarqueza.github.io` (con permiso de Max, desde su Chrome). `grupoimax.mx` ya abre con HTTPS. El certificado nuevo ya cubre `www` y «Enforce HTTPS» quedó activo: `http://` y `www` redirigen a `https://grupoimax.mx`.
 
 **Lo último:** Max pidió opciones de portada «extraordinarias» con movimiento. Están en `/opciones/secciones/portada-mov/` (A cortina de andén, B estallido, C se enciende el atardecer, D del plano a la nave; código en `fx/portada-mov.js/.css`, `?v=mov-a|b|c|d`) y la E con video real (160 créditos, pendiente su «sí»). Cuando elija, hay que pasar la opción a `fx/portada.js`, `auto.js` y `kinetic.js`; cambiar la imagen de la portada a `-real-5` en `index.html` (img, source y los dos preloads); borrar `fx/portada-mov.*` y su página; revisar en 1440×900 y 390×844 y publicar.
 
@@ -317,7 +317,7 @@ Max dejó la carpeta `IMAX/` (y `IMAX-tomas-4K/`, que son las imágenes de inici
 - Revisar los textos de servicios, parque, proceso y preguntas.
 
 ## Técnico
-- Dominio: los DNS de GoDaddy quedaron bien el 2026-11-30 (cuatro A en `@` y CNAME `www` → `maxmarqueza.github.io`). Revisar que `https://www.grupoimax.mx` ya tenga certificado y que esté activo «Enforce HTTPS».
+- Dominio: todo bien desde el 2026-11-30 (cuatro A en `@`, CNAME `www` → `maxmarqueza.github.io`, certificado que cubre `www` y HTTPS obligatorio). Si vuelve a fallar, revisar primero los DNS de GoDaddy.
 - Probar en un **iPhone real** (solo se probó en simulador).
 - `fx/variantes.*` todavía tiene las opciones B/C de «De polvo a nave»; se pueden borrar si Max no las quiere ver más.
 - `scrollcraft.js` (motor heredado) sigue cargado para textos `data-sc-cue` y videos; podría retirarse con cuidado
