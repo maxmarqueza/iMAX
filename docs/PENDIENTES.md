@@ -1,5 +1,9 @@
 # Pendientes — IMAX (al 2026-10-20)
 
+## Para retomar — 2026-12-20
+
+**Tres páginas completas para elegir** publicadas en `grupoimax.mx/opciones/landing/`: A «Película», B «Plano de obra», C «Revista gigante» (misma portada y contenido, todas las secciones rediseñadas, con «Nuestras obras»). Revisadas en computadora y celular. **Espera que Max elija una letra.** Al elegir: pasar esa página a `index.html`/`styles.css`/`fx/` del sitio, revisar en 1440×900 y 390×844, publicar y borrar `opciones/landing/`. Esto sustituye el repaso pantalla por pantalla (Servicios en adelante).
+
 ## Para retomar — 2026-11-30 (noche)
 
 **Dominio arreglado (2026-11-30):** en GoDaddy se pusieron los cuatro registros A de GitHub Pages en `@` y el CNAME `www` → `maxmarqueza.github.io` (con permiso de Max, desde su Chrome). `grupoimax.mx` ya abre con HTTPS. El certificado nuevo ya cubre `www` y «Enforce HTTPS» quedó activo: `http://` y `www` redirigen a `https://grupoimax.mx`.

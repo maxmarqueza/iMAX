@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>IMAX | Opción A «Película»</title>
+  <meta name="theme-color" content="#e9ebe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../img/favicon-32.png">
+  <link rel="preload" as="image" href="../../../img/portada-pc-real-5.webp" media="(min-width: 861px)">
+  <link rel="preload" as="image" href="../../../img/portada-celular-real-5.webp" media="(max-width: 860px)">
+  <link rel="stylesheet" href="../../../scrollcraft.css">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../fx/sin-scroll.css">
+  <link rel="stylesheet" href="a.css">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("pa-js");</script>
+</head>
+<body class="pa">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top" id="top">
+    <div class="top__bar">
+      <a class="brand" href="#inicio"><img src="../../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"><img class="brand__blanco" src="../../../img/logo-blanco.webp" width="372" height="132" alt=""></a>
+      <nav class="nav" aria-label="Principal">
+        <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mega">Qué hacemos</button>
+        <a class="nav__link" href="#anatomia">La nave</a>
+        <a class="nav__link" href="#parque">Parques</a>
+        <a class="nav__link" href="#proceso">Proceso</a>
+        <a class="nav__link" href="#obras">Obras</a>
+      </nav>
+      <a class="btn btn--accent btn--small top__cta" href="#contacto">Cotizar</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mega" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+    <div class="mega" id="mega" hidden>
+      <div class="mega__list">
+        <a class="mega__item is-on" href="#contacto" data-interes="Rentar una nave"><strong>Renta de naves</strong><span>Naves terminadas dentro de nuestros parques, listas para operar.</span></a>
+        <a class="mega__item" href="#contacto" data-interes="Comprar una nave"><strong>Venta de naves</strong><span>Naves y lotes industriales para patrimonio propio o inversión.</span></a>
+        <a class="mega__item" href="#proceso"><strong>Construcción a la medida</strong><span>Proyecto y obra de tu nave, en tu terreno o en el nuestro.</span></a>
+        <a class="mega__item" href="#parque"><strong>Parques industriales</strong><span>Desarrollo completo: urbanización, vialidades, redes y naves.</span></a>
+        <a class="mega__item mega__item--mobile" href="#contacto"><strong>Cotizar</strong><span>Cuéntanos qué nave necesitas.</span></a>
+      </div>
+      <div class="mega__preview" aria-hidden="true">
+        <img src="../../../img/andenes.webp" alt="" loading="lazy">
+        <img src="../../../img/oficinas.webp" alt="" loading="lazy">
+        <img src="../../../img/obra.webp" alt="" loading="lazy">
+        <img src="../../../img/parque.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1. Portada «Cortina de andén» (la aprobada, sin cambios: ../../../fx/portada.js) -->
+    <section class="hero" id="inicio">
+      <div data-sc-stage class="hero__stage">
+        <div class="hero__scene" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 860px)" srcset="../../../img/portada-celular-real-5.webp">
+            <img src="../../../img/portada-pc-real-5.webp" alt="">
+          </picture>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <canvas class="hero__plate" aria-hidden="true"></canvas>
+        <div class="hero__intro">
+          <h1 class="hero__h1">Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</h1>
+        </div>
+        <div class="hero__say">
+          <p>Naves industriales para rentar, comprar o construir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Servicios: cuatro tarjetas que caen, cada una con su clip en bucle -->
+    <section class="pa-svc" id="servicios">
+      <div class="pa-wrap">
+        <header class="pa-head">
+          <p class="pa-cap"><b>01</b>Qué hacemos</p>
+          <h2 class="pa-t" data-t>Cuatro formas de trabajar con IMAX</h2>
+          <p class="pa-lede pa-in">Somos inmobiliaria, desarrolladora y constructora. Puedes ocupar una nave nuestra, comprarla o encargarnos la tuya.</p>
+        </header>
+        <div class="pa-grid pa-grid--4" data-drop>
+          <div class="pa-slot"><a class="pa-card pa-svc__card" href="#contacto" data-interes="Rentar una nave">
+            <figure><img src="media/renta.webp" alt="Nave industrial de noche con los andenes iluminados" loading="lazy"><video muted loop playsinline preload="none" data-src="media/renta.mp4" data-loop aria-hidden="true"></video><b class="pa-badge">Renta</b></figure>
+            <div class="pa-card__body"><h3>Naves listas para operar</h3><p>Naves terminadas o en obra dentro de nuestros parques, con contrato de arrendamiento y entrega lista para instalar tu operación.</p><span class="pa-go">Preguntar por naves en renta</span></div>
+          </a></div>
+          <div class="pa-slot"><a class="pa-card pa-svc__card" href="#contacto" data-interes="Comprar una nave">
+            <figure><img src="media/venta.webp" alt="Una nave industrial que se arma pieza por pieza" loading="lazy"><video muted loop playsinline preload="none" data-src="media/venta.mp4" data-loop aria-hidden="true"></video><b class="pa-badge">Venta</b></figure>
+            <div class="pa-card__body"><h3>Patrimonio industrial</h3><p>Naves y lotes industriales para empresas que quieren patrimonio propio y para inversionistas que buscan renta industrial.</p><span class="pa-go">Preguntar por naves en venta</span></div>
+          </a></div>
+          <div class="pa-slot"><a class="pa-card pa-svc__card" href="#proceso">
+            <figure><img src="media/medida.webp" alt="Estructura de una nave industrial levantándose de noche" loading="lazy"><video muted loop playsinline preload="none" data-src="media/medida.mp4" data-loop aria-hidden="true"></video><b class="pa-badge">A la medida</b></figure>
+            <div class="pa-card__body"><h3>Tu nave, a tu manera</h3><p>Diseñamos y construimos tu nave (build-to-suit) en tu terreno o en uno de los nuestros: claros, altura libre y andenes definidos por tu operación.</p><span class="pa-go">Ver el proceso de obra</span></div>
+          </a></div>
+          <div class="pa-slot"><a class="pa-card pa-svc__card" href="#parque">
+            <figure><img src="media/parques.webp" alt="Vista aérea de un parque industrial" loading="lazy"><video muted loop playsinline preload="none" data-src="media/parques.mp4" data-loop aria-hidden="true"></video><b class="pa-badge">Parques</b></figure>
+            <div class="pa-card__body"><h3>Un parque completo</h3><p>Desarrollamos parques industriales completos, desde la urbanización del terreno hasta la última nave.</p><span class="pa-go">Ver cómo se arma un parque</span></div>
+          </a></div>
+        </div>
+        <div class="pa-svc__note pa-in">
+          <p class="pa-lede">¿No sabes cuál te conviene? Cuéntanos tu operación y te decimos qué opción encaja.</p>
+          <a class="btn btn--accent" href="#contacto">Cotizar</a>
+          <p class="note">Imágenes ilustrativas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. De polvo a nave: el video corre solo, se detiene en la nave desarmada, aparecen las piezas y luego se arma -->
+    <section class="pa-anat" id="anatomia">
+      <div class="pa-stage pa-ap">
+        <img class="pa-stage__poster" src="../../../img/despiece-poster.webp" alt="Terreno nivelado con polvo levantado por el viento, antes de construir la nave">
+        <video muted playsinline preload="none" data-src="../../../media/despiece.mp4" data-src-m="../../../media/despiece-m.mp4" data-src-4k="../../../media/despiece-4k.mp4" aria-hidden="true"></video>
+        <div class="pa-stage__shade" aria-hidden="true"></div>
+        <div class="pa-anat__world" aria-hidden="true">
+          <span class="pa-tag pa-tag--m" style="--x:47%;--y:15%"><span>Lámina de cubierta</span></span>
+          <span class="pa-tag" style="--x:31%;--y:25.5%"><span>Armaduras</span></span>
+          <span class="pa-tag pa-tag--m" style="--x:46%;--y:52%"><span>Columnas</span></span>
+          <span class="pa-tag" style="--x:78%;--y:66%"><span>Paneles de muro</span></span>
+          <span class="pa-tag pa-tag--m pa-tag--ml" style="--x:59%;--y:59%"><span>Andenes</span></span>
+          <span class="pa-tag" style="--x:23%;--y:71%"><span>Oficinas</span></span>
+          <span class="pa-tag pa-tag--m" style="--x:39%;--y:63%"><span>Piso industrial</span></span>
+          <span class="pa-tag" style="--x:55%;--y:88%"><span>Patio de maniobras</span></span>
+        </div>
+        <div class="pa-anat__copy">
+          <p class="pa-cap pa-cap--light"><b>02</b>La nave</p>
+          <h2 class="pa-t pa-t--light" data-t>De polvo a nave</h2>
+          <p class="pa-anat__say" aria-live="polite">Así empieza: un terreno nivelado y viento.</p>
+        </div>
+        <ol class="pa-rail" aria-hidden="true">
+          <li>Terreno</li><li>Terracerías</li><li>Estructura</li><li>Piezas</li><li>Montaje</li><li>Entrega</li>
+          <i class="pa-rail__fill"></i>
+        </ol>
+        <button class="pa-again" type="button">Repetir</button>
+        <p class="note pa-stage__note">Imagen ilustrativa</p>
+      </div>
+    </section>
+
+    <!-- 4. Parque: el dron recorre el parque solo y después caen las cinco partes -->
+    <section class="pa-tour" id="parque">
+      <div class="pa-stage pa-ap">
+        <img class="pa-stage__poster" src="../../../img/parque-poster.webp" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central">
+        <video muted playsinline preload="none" data-src="../../../media/parque.mp4" data-src-m="../../../media/parque-m.mp4" data-src-4k="../../../media/parque-4k.mp4" data-once aria-hidden="true"></video>
+        <div class="pa-stage__shade pa-stage__shade--low" aria-hidden="true"></div>
+        <div class="pa-stage__copy">
+          <p class="pa-cap pa-cap--light"><b>03</b>Parques</p>
+          <h2 class="pa-t pa-t--light" data-t>Así se arma un parque industrial</h2>
+          <p class="pa-lede pa-lede--light pa-in">Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
+        </div>
+        <p class="note pa-stage__note">Imagen ilustrativa</p>
+      </div>
+      <div class="pa-wrap">
+        <div class="pa-grid pa-grid--5" data-drop>
+          <div class="pa-slot"><article class="pa-card pa-num"><b>1</b><h3>Acceso controlado</h3><p>Caseta de vigilancia, barda perimetral y un solo punto de entrada y salida, con carriles separados para carga y para personal.</p></article></div>
+          <div class="pa-slot"><article class="pa-card pa-num"><b>2</b><h3>Vialidad interna</h3><p>Vialidades de concreto para tractocamiones, con guarniciones, banquetas y alumbrado. Debajo van las redes de agua, drenaje, energía y telecomunicaciones.</p></article></div>
+          <div class="pa-slot"><article class="pa-card pa-num"><b>3</b><h3>Patios y andenes</h3><p>Cada nave tiene su patio de concreto para maniobrar tractocamiones y andenes con rampa niveladora, sello, topes y retenedor.</p></article></div>
+          <div class="pa-slot"><article class="pa-card pa-num"><b>4</b><h3>Naves</h3><p>Naves de inventario listas para ocupar y lotes para naves a la medida, cada uno con su área verde y su estacionamiento.</p></article></div>
+          <div class="pa-slot"><article class="pa-card pa-num"><b>5</b><h3>Oficinas</h3><p>Oficinas integradas a cada nave, con acceso y estacionamiento separados del tránsito de carga.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Proceso (la única sección oscura): video de obra y los cinco pasos que se encienden solos -->
+    <section class="pa-build" id="proceso">
+      <div class="pa-build__stage pa-ap">
+        <picture>
+          <source media="(max-width: 860px)" srcset="../../../img/obra-m-poster.webp">
+          <img class="pa-stage__poster" src="../../../img/build-poster.webp" alt="Terreno preparado para construir una nave, de noche">
+        </picture>
+        <video muted playsinline preload="none" data-src="../../../media/obra.mp4" data-src-m="../../../media/obra-m.mp4" data-src-4k="../../../media/obra-4k.mp4" aria-hidden="true"></video>
+        <div class="pa-build__shade" aria-hidden="true"></div>
+        <div class="pa-build__copy">
+          <p class="pa-cap pa-cap--light"><b>04</b>Proceso</p>
+          <h2 class="pa-t pa-t--light" data-t>De un terreno vacío a una nave operando</h2>
+          <p class="pa-lede pa-lede--light pa-in">Cinco pasos, una sola empresa responsable de todos.</p>
+        </div>
+        <button class="pa-again" type="button">Repetir</button>
+        <p class="note pa-stage__note">Imagen ilustrativa</p>
+      </div>
+      <ol class="pa-steps" data-drop>
+        <li class="pa-slot"><article class="pa-step"><i></i><b>01</b><h3>Terreno y factibilidad</h3><p>Revisamos uso de suelo, mecánica de suelos, topografía y factibilidades de agua, drenaje y energía antes de comprometer el proyecto.</p></article></li>
+        <li class="pa-slot"><article class="pa-step"><i></i><b>02</b><h3>Proyecto e ingeniería</h3><p>Proyecto arquitectónico, estructural y de instalaciones a partir de cómo va a trabajar tu operación.</p></article></li>
+        <li class="pa-slot"><article class="pa-step"><i></i><b>03</b><h3>Permisos</h3><p>Uso de suelo, impacto ambiental, impacto vial, Protección Civil y licencia de construcción: gestionamos lo que pida cada municipio.</p></article></li>
+        <li class="pa-slot"><article class="pa-step"><i></i><b>04</b><h3>Obra</h3><p>Terracerías, cimentación, estructura, cubierta, muros, piso industrial, instalaciones, red contra incendio y urbanización.</p></article></li>
+        <li class="pa-slot"><article class="pa-step"><i></i><b>05</b><h3>Entrega</h3><p>Pruebas de instalaciones, terminación de obra y entrega de la nave lista para instalar equipo y empezar a operar.</p></article></li>
+      </ol>
+    </section>
+
+    <!-- 6. Nuestras obras: solo material real de IMAX (sin etiqueta) -->
+    <section class="pa-obras" id="obras">
+      <div class="pa-stage pa-stage--reel pa-ap">
+        <img class="pa-stage__poster" src="../../../img/trabajos/reel.webp" alt="Obra de IMAX">
+        <video muted loop playsinline preload="none" data-src="../../../media/trabajos/reel.mp4" data-src-m="../../../media/trabajos/reel-m.mp4" data-loop aria-hidden="true"></video>
+        <div class="pa-stage__shade pa-stage__shade--low" aria-hidden="true"></div>
+        <div class="pa-stage__copy">
+          <p class="pa-cap pa-cap--light"><b>05</b>Obras</p>
+          <h2 class="pa-t pa-t--light" data-t>Nuestras obras</h2>
+          <p class="pa-lede pa-lede--light pa-in">Tomas de nuestras obras: del terreno a la nave terminada.</p>
+        </div>
+      </div>
+      <div class="pa-wrap">
+        <div class="pa-grid pa-grid--4" data-drop>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/terreno.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/terreno-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Terreno</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/estructura.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/estructura-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Estructura de acero</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/colado.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/colado-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Colado de piso</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/bomba.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/bomba-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Bombeo de concreto</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/obra-frente.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/obra-frente-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Naves en obra</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/nave.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/nave-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Nave terminada</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/calle.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/calle-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Parque en operación</figcaption></figure></div>
+          <div class="pa-slot"><figure class="pa-card pa-clip"><div><img src="../../../img/trabajos/escalera.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="../../../media/trabajos/escalera-m.mp4" data-loop aria-hidden="true"></video></div><figcaption>Oficinas y mezzanine</figcaption></figure></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Preguntas + contacto -->
+    <section class="pa-contact" id="contacto">
+      <div class="pa-wrap pa-faq">
+        <header class="pa-head pa-faq__head">
+          <p class="pa-cap"><b>06</b>Contacto</p>
+          <h2 class="pa-t" data-t>Preguntas que nos hacen antes de cotizar</h2>
+          <p class="pa-lede pa-in">Si la tuya no está aquí, escríbenos y la resolvemos.</p>
+        </header>
+        <div class="pa-faq__list" data-drop>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Qué es una nave a la medida o build-to-suit?</summary><p>Es una nave que se proyecta y se construye para una empresa en particular. La superficie, la altura libre, los andenes, la energía y las oficinas salen de su operación. A cambio suele firmarse un contrato de mayor plazo que en una nave ya construida.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Y una nave de inventario o especulativa?</summary><p>Es la que se construye antes de tener inquilino, con especificaciones estándar de mercado, para entregarla en poco tiempo. Las adecuaciones que necesite cada inquilino se acuerdan aparte.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Cómo se cotiza la renta de una nave industrial?</summary><p>Por metro cuadrado al mes. Además de la renta suelen pagarse predial, seguro y mantenimiento, y el contrato es de varios años con un ajuste anual. Las condiciones de cada nave te las confirmamos al cotizar.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Qué datos necesito para pedir una cotización?</summary><p>El giro de tu operación, superficie, altura libre, número de andenes y rampas, energía eléctrica en kVA, ciudad o zona, fecha de ocupación y plazo. Con eso sabemos si te sirve una nave disponible o conviene construir.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Cuántos andenes necesita mi nave?</summary><p>Depende de cuántos camiones recibes y despachas por turno: una nave logística necesita más que una de manufactura. Lo definimos contigo y dejamos preparaciones en el muro para abrir más puertas después.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Cuánto tarda en construirse una nave a la medida?</summary><p>Depende del tamaño, del terreno y, sobre todo, de los permisos y de la energía eléctrica. El plazo de tu proyecto se fija en el programa de obra.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Qué trámites lleva construir una nave?</summary><p>Cambian en cada municipio. Lo habitual: dictamen de uso de suelo, factibilidades de agua, drenaje y energía, autorización de impacto ambiental, dictamen de impacto vial, visto bueno de Protección Civil y licencia de construcción con un Director Responsable de Obra.</p></details></div>
+          <div class="pa-slot"><details class="pa-q"><summary>¿Qué debe tener un parque industrial?</summary><p>La norma mexicana NMX-R-046-SCFI-2015 lo define: título de propiedad, autorización de impacto ambiental, proyecto ejecutivo, reglamento interno y administración permanente; vialidades pavimentadas, alumbrado y señalización; y redes de agua, drenaje, energía en media tensión y telecomunicaciones.</p></details></div>
+        </div>
+      </div>
+
+      <div class="pa-band" aria-hidden="true"><div class="pa-band__track"><span>Renta</span><span>Venta</span><span>Construcción a la medida</span><span>Parques industriales</span><span>Renta</span><span>Venta</span><span>Construcción a la medida</span><span>Parques industriales</span></div></div>
+
+      <div class="pa-wrap pa-form-wrap">
+        <div class="pa-form-intro">
+          <h2 class="pa-t" data-t>Cuéntanos qué nave necesitas</h2>
+          <p class="pa-lede pa-in">Con la superficie aproximada y el uso que le darás podemos decirte qué hay disponible o preparar una cotización de construcción.</p>
+          <dl class="contact__data pa-data pa-in">
+            <div><dt>WhatsApp</dt><dd><a data-cfg="whatsappText" href="#contacto">Por definir</a></dd></div>
+            <div><dt>Teléfono</dt><dd><a data-cfg="phone" href="#contacto">Por definir</a></dd></div>
+            <div><dt>Correo</dt><dd><a data-cfg="email" href="#contacto">Por definir</a></dd></div>
+            <div><dt>Oficina</dt><dd data-cfg="address">Por definir</dd></div>
+          </dl>
+        </div>
+        <form class="form pa-form pa-in" id="form-contacto" novalidate>
+          <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+          <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+          <div class="field"><label for="f-telefono">Teléfono</label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="f-interes">Me interesa</label>
+            <select id="f-interes" name="interes"><option>Rentar una nave</option><option>Comprar una nave</option><option>Construir una nave a la medida</option><option>Desarrollar un parque industrial</option></select></div>
+          <div class="field"><label for="f-superficie">Superficie en m² <span class="opt">(opcional)</span></label><input id="f-superficie" name="superficie" inputmode="numeric"></div>
+          <div class="field"><label for="f-zona">Ciudad o zona <span class="opt">(opcional)</span></label><input id="f-zona" name="zona"></div>
+          <div class="field"><label for="f-altura">Altura libre en m <span class="opt">(opcional)</span></label><input id="f-altura" name="altura" inputmode="decimal"></div>
+          <div class="field"><label for="f-andenes">Andenes <span class="opt">(opcional)</span></label><input id="f-andenes" name="andenes" inputmode="numeric"></div>
+          <div class="field"><label for="f-energia">Energía en kVA <span class="opt">(opcional)</span></label><input id="f-energia" name="energia" inputmode="numeric"></div>
+          <div class="field"><label for="f-fecha">Fecha de ocupación <span class="opt">(opcional)</span></label><input id="f-fecha" name="fecha" placeholder="Mes y año"></div>
+          <div class="field field--wide"><label for="f-mensaje">Detalles <span class="opt">(opcional)</span></label><textarea id="f-mensaje" name="mensaje" rows="3"></textarea></div>
+          <div class="field field--wide form__end"><button class="btn btn--accent" type="submit">Enviar por WhatsApp</button><p class="form__status" role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Pie: como el final de una película, IMAX se abre letra por letra sobre el parque -->
+  <footer class="pa-foot">
+    <div class="pa-foot__stage">
+      <video muted loop playsinline preload="none" poster="../../../img/parque-poster.webp" data-src="../../../media/parque.mp4" data-src-m="../../../media/parque-m.mp4" aria-hidden="true"></video>
+      <canvas class="pa-foot__plate" aria-hidden="true"></canvas>
+    </div>
+    <div class="pa-wrap pa-foot__row">
+      <div>
+        <img class="pa-foot__logo" src="../../../img/logo.webp" width="372" height="132" alt="i-MAX" loading="lazy">
+        <p class="pa-foot__claim">Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+      </div>
+      <nav class="pa-foot__nav" aria-label="Pie de página">
+        <a href="#servicios">Qué hacemos</a><a href="#anatomia">La nave</a><a href="#parque">Parques</a><a href="#proceso">Proceso</a><a href="#obras">Obras</a><a href="#contacto">Cotizar</a>
+      </nav>
+    </div>
+    <div class="pa-wrap pa-foot__end"><span>© <span id="anio">2026</span> IMAX</span><span>Imágenes ilustrativas, salvo «Nuestras obras»</span><span>grupoimax.mx</span></div>
+  </footer>
+
+  <script src="../../../fx/core.js"></script>
+  <script>window.ScrollCraft = { mount: function () {} };</script>
+  <script src="../../../script.js"></script>
+  <script src="../../../fx/portada.js"></script>
+  <script src="a.js"></script>
+</body>
+</html>
