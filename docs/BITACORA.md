@@ -59,9 +59,9 @@ Las citas entre comillas son palabras de Max.
 - Pidió dejar todo documentado para continuar en **Codex** → `AGENTS.md` + `docs/`.
 
 ## Rechazado (no volver a proponer)
-- Efectos ligados al scroll de cualquier tipo (pin, scrub, parallax, snap por pasos).
+- Efectos ligados al scroll de cualquier tipo (pin, scrub, parallax, snap por pasos). *Desde el 2026-12-21 la portada es la excepción: Max pidió ahí una scroll story.*
 - Sitio todo oscuro.
-- Modelos 3D o ilustración en lugar de imagen/video fotorrealista.
+- Modelos 3D o ilustración en lugar de imagen/video fotorrealista. *Excepción desde el 2026-12-21: la portada, en 3D estilizado como su video de muestra.*
 - Carruseles que se deslizan de lado.
 - Efectos de cursor complejos (inclinación 3D, cortina con panel, cursor personalizado, plano técnico, foco que apaga a las demás, expansión).
 - Ficha técnica y cualquier cifra técnica fija.
@@ -294,3 +294,21 @@ Se retomó un trabajo que quedó a medias el 2026-11-30 por la noche y sin anota
 - **B. Plano de obra:** retícula de plano, trazos que se dibujan sobre las fotos, franjas amarillas y negras, números de rotulación, «hoja de pedido» en contacto.
 - **C. Revista gigante:** títulos enormes con subrayado amarillo y mosaicos de fotos y videos.
 Revisadas completas en 1440×900 y 390×844: sin errores, sin imágenes rotas, sin desborde lateral y los videos corren. Se hicieron las miniaturas de la página de opciones (`opciones/landing/img/`). Publicada la vista previa. **Espera que Max elija A, B o C.**
+
+## 2026-12-21
+
+Max no eligió letra de las tres páginas completas y pidió otra cosa: «Me gustaría que la portada la hiciéramos con una scroll story. Para eso necesitamos GSAP + ScrollTrigger, three, framer motion, Paralax etc. […] podemos iniciar con la story con esta seccion de portada. Dale upgrade impresionante a las opciones de portada. Te adjunto video de muestra. QUiero que lo nuestro sea sobre un parque industrial y quuiero que sea sumamente increible». Y luego: «igual siguiendo el mismo formato y patron de fondo blanco con las reticulas de puntos», «haz algo impresionante».
+
+El video de muestra es un sitio con escena 3D azul marino sobre blanco puro: la escena se queda fija y avanza con el scroll, los textos van arriba o a un lado y el fondo se desvanece a blanco.
+
+Se hizo la **«Portada con recorrido»**, publicada solo como vista previa en `/opciones/portada-historia/` (no toca el sitio). Todo el parque es 3D hecho por código, sin gastar créditos:
+1. IMAX formado con miles de esferas que salen de la retícula del piso; al bajar se dispersan.
+2. Entrada por la caseta: tablero «Bienvenido», plumas que se levantan y un tráiler que entra.
+3. **Renta:** el tráiler se acomoda de reversa en el andén, se abre la cortina y se recorre la nave por dentro.
+4. **A la medida:** la nave se arma pieza por pieza con grúa (trazo, cimentación, estructura, muros, cubierta, andenes).
+5. **Venta:** el lote se levanta con un pin de esferas amarillas.
+6. **Parques:** la cámara sube y las azoteas forman la palabra IMAX; al pasar el cursor las naves se levantan y al hacer clic llevan a su capítulo.
+
+Los textos son los mismos del sitio (nada inventado, sin cifras). Con «reducir movimiento», sin 3D o sin JavaScript, la portada sale fija con todos los textos. Revisado en 1440×900 y 390×844 (y otros seis tamaños), sin errores ni cuadros lentos, y en Safari del simulador de iPhone 16 Pro. **No se ha probado en un iPhone físico ni en Safari de computadora.** Espera el visto bueno de Max para ponerla como portada.
+
+Trampas ya pagadas: el simulador de iPhone no compara sombras por hardware y todo el piso salía en sombra (la página se prueba a sí misma al cargar y, si falla, compara las sombras a mano); el viaje a un capítulo con el ScrollTo de GSAP no se movía en Safari de iPhone (se hace con un avance propio); GSAP descuadra lo que se centra con `translateX(-50%)` en Safari (se centra con márgenes).

@@ -12,3 +12,9 @@ Requiere Node 20+ y Google Chrome en `/Applications/Google Chrome.app`. Una vez:
    - `node movil-tira.mjs <carpeta> <desde> <hasta> <paso>` — tira de cuadros en tamaño celular (pantallas de scroll).
    - `node secciones.mjs 390 844` — posición y alto de cada sección.
    - `node jank.mjs` — busca tirones de página/video con Chrome visible.
+
+Portada con recorrido en 3D (correr desde la raíz del repo, con el servidor local encendido; ver `docs/PORTADA-3D.md`):
+   - `node tools/build-historia.mjs` — junta `historia/src/` en `historia/historia.js` (`--ver` lo rehace al guardar).
+   - `node tools/historia-hoja.mjs <salida.jpg> <ancho> <alto> <columnas> T1,T2,…` — cuadros del recorrido en una sola imagen.
+   - `node tools/historia-shots.mjs <carpeta> <ancho> <alto> [dpr] -- "nombre?T=28&fijo=2000" …` — capturas sueltas.
+   - `node tools/historia-fluidez.mjs <ancho> <alto> <dpr> [segundos] [celular]` — baja y sube con scroll y cuenta cuadros lentos.

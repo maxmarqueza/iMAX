@@ -1,6 +1,6 @@
 # IMAX — estado completo del proyecto
 
-Última actualización: 2026-10-11. Sitio en vivo: **https://grupoimax.mx** (GitHub Pages, rama `gh-pages`).
+Última actualización: 2026-12-21. Sitio en vivo: **https://grupoimax.mx** (GitHub Pages, rama `gh-pages`).
 Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` (historial de decisiones),
 `docs/PENDIENTES.md` y `docs/VIDEO.md`.
 
@@ -41,6 +41,8 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
   La posición del sol en cada imagen está en `SOL` dentro de `fx/portada.js`.
 - Bajo IMAX: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - La escena flota un poco con el cursor. Con «reducir movimiento» se ve directo el parque con el título.
+- **Propuesta para sustituirla (vista previa desde 2026-12-21):** «Portada con recorrido», un parque en 3D sobre blanco
+  con retícula de puntos que avanza con el scroll. Está en `/opciones/portada-historia/`; ver `docs/PORTADA-3D.md`.
 
 ### 2. Servicios — `#servicios` (`.svc`)
 - Título «Cuatro formas de trabajar con IMAX» + texto; **4 tarjetas en cuadrícula** (Renta, Venta, A la medida,
@@ -132,7 +134,8 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
-`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A). `/vista/` redirige al sitio.
+`/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir)
+y `/opciones/portada-historia/` (portada con recorrido en 3D, en espera). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max
 

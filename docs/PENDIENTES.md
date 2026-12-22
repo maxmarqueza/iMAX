@@ -1,8 +1,17 @@
-# Pendientes — IMAX (al 2026-10-20)
+# Pendientes — IMAX (al 2026-12-21)
+
+## Para retomar — 2026-12-21
+
+**Portada con recorrido (scroll story en 3D)** publicada como vista previa en `grupoimax.mx/opciones/portada-historia/`. **Espera el visto bueno de Max.** Guía para cambiarla: `docs/PORTADA-3D.md`. Al aprobarla:
+1. Pasar la sección `.hist` a `index.html` en lugar de `#inicio`, con `historia/historia.css` y `historia/historia.js`; juntar su barra de arriba con el menú del sitio; quitar `fx/portada.js` y los preloads de `img/portada-*-real-5.webp`.
+2. Revisar 1440×900, 390×844 y «reducir movimiento», y publicar.
+3. Preguntar por las demás secciones: Max dijo «podemos iniciar» por la portada; no convertirlas a scroll sin que lo pida.
+
+Falta probarla en un iPhone físico y en Safari de computadora.
 
 ## Para retomar — 2026-12-20
 
-**Tres páginas completas para elegir** publicadas en `grupoimax.mx/opciones/landing/`: A «Película», B «Plano de obra», C «Revista gigante» (misma portada y contenido, todas las secciones rediseñadas, con «Nuestras obras»). Revisadas en computadora y celular. **Espera que Max elija una letra.** Al elegir: pasar esa página a `index.html`/`styles.css`/`fx/` del sitio, revisar en 1440×900 y 390×844, publicar y borrar `opciones/landing/`. Esto sustituye el repaso pantalla por pantalla (Servicios en adelante).
+**Tres páginas completas para elegir** publicadas en `grupoimax.mx/opciones/landing/`: A «Película», B «Plano de obra», C «Revista gigante» (misma portada y contenido, todas las secciones rediseñadas, con «Nuestras obras»). Revisadas en computadora y celular. **Espera que Max elija una letra.** Al elegir: pasar esa página a `index.html`/`styles.css`/`fx/` del sitio, revisar en 1440×900 y 390×844, publicar y borrar `opciones/landing/`. Esto sustituye el repaso pantalla por pantalla (Servicios en adelante). **2026-12-21:** Max no eligió letra; pidió primero la portada con recorrido (arriba). No volver a preguntarle por la letra si él no lo menciona.
 
 ## Para retomar — 2026-11-30 (noche)
 
