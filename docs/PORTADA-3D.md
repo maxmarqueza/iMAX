@@ -43,6 +43,7 @@ escena, **sin cifras ni datos de IMAX**. Rampas: siempre hacia abajo, la caja al
 - Si se mueve la cámara o cambia el número de piezas, hay que rehacer los cuatro pasos (y `PIEZAS` en `escena.js`).
 
 **Probar:** las mismas herramientas de abajo con `URL_VIVA=http://localhost:4173/opciones/portada-real/` y opción `a`. `?fijo` la deja quieta.
+**Video para enseñársela a Max sin abrir la página:** `node tools/toma-video.mjs tools/lab/portada-real.mp4` (31 s, un minuto de cálculo; `tools/lab/` no se sube).
 **Sin 3D o sin JavaScript:** imagen fija `historia/toma/fija-{d,m}.webp` (captura de la nave terminada sin textos; rehacerla si cambia la escena).
 Con «reducir movimiento» aparece terminada y quieta.
 
