@@ -1,14 +1,59 @@
 # Portada en 3D
 
-Todo el parque se hace por código (three.js): no hay modelos ni imágenes que descargar, así que cambiarla **no cuesta créditos**.
-Hay tres páginas de vista previa:
+Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
+Hay cuatro páginas de vista previa:
 
-- **Portada en puntos** (la vigente, 2026-12-22): `/opciones/portada-puntos/`, estilo de la portada de Nydo de Max, opciones A y B.
+- **Portada real** (la vigente, 2026-12-22): `/opciones/portada-real/`, una sola toma realista e interactiva. Sección 0.
+- **Portada en puntos** (2026-12-22; Max: «se ve bastante genérico y cero profesional»): `/opciones/portada-puntos/`, opciones A y B.
 - **Portada viva** (2026-12-22, anterior): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 0. Portada en puntos (vigente)
+# 0. Portada real (vigente)
+
+Página `opciones/portada-real/index.html` · estilos `historia/toma.css` · código `historia/src/toma/` → `historia/toma.js`
+(`node tools/build-historia.mjs toma`; WebGL2 directo, sin three.js) · imágenes y datos en `historia/toma/`.
+
+**Idea:** la nave está modelada pieza por pieza en Blender y se fotografía con luz real (Cycles). La página recibe esas fotos con cada
+luz por separado (cielo, sol, lámparas) y con la profundidad de cada punto. Por eso es una sola toma, se ve real y aun así la cámara
+se mueve un poco, el techo se abre, el sol da sombra, pasan tráilers por detrás de las columnas y se puede hacer de noche.
+
+| Quien visita hace… | Pasa |
+|---|---|
+| Entra | Plano → terreno → cimentación → estructura → muros y techo → operación, solo, en unos 6 s |
+| Cursor o dedo sobre el techo | Las láminas se abren ahí y se ve trabajar por dentro |
+| Clic en el techo | Se abre todo; otro clic lo cierra |
+| Clic en un andén o en el patio | Entra o sale un tráiler |
+| rentar · comprar · construir (en el título) | Techo abierto con áreas señaladas · plano del inmueble y su lote · la obra completa otra vez |
+| Línea de obra (abajo) | Arrastra la obra a cualquier etapa |
+| Ver de noche | Se apaga el sol y se prenden lámparas, letrero y faros |
+
+**Dónde se cambia cada cosa** (`historia/src/toma/`): textos de avisos, etapas y verbos `interfaz.js` · tiempos y estado `escena.js` ·
+encuadre según la pantalla `camara.js` · cómo se juntan las fotos y se resuelve la profundidad `fondo.js` · piezas que caen `piezas.js` ·
+tráilers, gente, montacargas y robots `actores.js` y `ruta.js` · nitidez automática y arranque `app.js`. Los avisos solo describen la
+escena, **sin cifras ni datos de IMAX**. Rampas: siempre hacia abajo, la caja al ras del piso.
+
+**Rehacer la escena** (`historia/blender/`; unos 22 min de cálculo; usar carpetas fuera del repo). `B=/Applications/Blender.app/Contents/MacOS/Blender`:
+1. Logos: pasar `img/logo.webp` y `img/logo-blanco.webp` a PNG en `historia/blender/salida/logos/` (`logo.png`, `logo-blanco.png`), o indicar otra carpeta con `IMAX_LOGOS`.
+2. Fotos: `$B -b --factory-startup -P historia/blender/render.py -- <fotos> 3456 288 C:ids,O:ids,C:cielo,C:sol,C:luces,O:cielo,O:sol,O:luces` y
+   `… 2304 224 G:cielo,G:sol,T:cielo,T:sol,M:cielo,M:sol`. Una a la vez.
+3. Piezas: `$B … -P historia/blender/exporta.py -- toma.bin` y luego `gzip -9 -n -c toma.bin > historia/toma/toma.bin`.
+4. Para la página: `$B … -P historia/blender/codifica.py -- <fotos> historia/toma d` y lo mismo con `m` (celular). Se puede pedir solo una parte: `… d datos`.
+- El modelo está en `escena.py` y `piezas.py`, los materiales en `materiales.py`, la cámara en `render.py` (`CAM`), la luz en `luz.py`.
+- Si se mueve la cámara o cambia el número de piezas, hay que rehacer los cuatro pasos (y `PIEZAS` en `escena.js`).
+
+**Probar:** las mismas herramientas de abajo con `URL_VIVA=http://localhost:4173/opciones/portada-real/` y opción `a`. `?fijo` la deja quieta.
+**Sin 3D o sin JavaScript:** imagen fija `historia/toma/fija-{d,m}.webp` (captura de la nave terminada sin textos; rehacerla si cambia la escena).
+Con «reducir movimiento» aparece terminada y quieta.
+
+**Trampas ya pagadas:** el iPhone acepta 16 texturas a la vez y ya se usan todas: un dato nuevo va dentro de una que ya exista ·
+puntos negros en Safari: no usar `alpha: false` · AVIF pide medidas pares · el simulador de iPhone no compara sombras por hardware (hay respaldo a mano) ·
+al mover la cámara, lo que queda al descubierto detrás de una orilla se rellena con el fondo (`resuelve` en `fondo.js`): si sale un «peine» junto a postes o armaduras, es ahí.
+
+**Al aprobarla:** pasar la sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
+`img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
+
+# 0b. Portada en puntos (anterior)
 
 Página `opciones/portada-puntos/index.html` · estilos `historia/trama.css` · código `historia/src/trama/` → `historia/trama.js`
 (`node tools/build-historia.mjs trama`). `?v=a` o `?v=b` muestra una sola.

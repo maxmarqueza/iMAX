@@ -13,7 +13,7 @@ await p.waitForFunction((op) => { const s = window.__viva?.secciones.find((x) =>
 const i = await p.evaluate((op) => window.__viva.secciones.findIndex((x) => x.raiz.dataset.opcion === op), op); let n = 0; const fotos = [];
 if (!(await p.evaluate(() => window.__error))) for (const q of JSON.parse(pasos)) {
   await p.evaluate(([i, q]) => { const s = window.__viva.secciones[i], P = s.esc?.P; if (!P) return; const en = (r) => { P.nuevo = !P.dentro; [P.x, P.y] = r; P.dentro = 1; };
-    if ("v" in q) s.ui.poner(q.v); if (q.raton) en(q.raton); if (q.fuera) P.dentro = 0; if (q.clic) { en(q.clic); s.con((e) => e.toque()); } if (q.iman) { en(q.iman); s.con((e) => e.presiona(true)); } if (q.suelta) s.con((e) => e.presiona(false)); if (q.pasar) s.con((e) => e.pasar(q.pasar)); if (q.js) s.con((e) => new Function("s", "e", q.js)(s, e)); window.__viva.avanzar(i, q.t); }, [i, q]);
+    if ("v" in q) s.ui.poner(q.v); if (q.raton) en(q.raton); if (q.fuera) P.dentro = 0; if (q.clic) { en(q.clic); s.con((e) => (e.toque ? e.toque() : s.ui.clic())); } if (q.iman) { en(q.iman); s.con((e) => e.presiona(true)); } if (q.suelta) s.con((e) => e.presiona(false)); if (q.pasar) s.con((e) => e.pasar(q.pasar)); if (q.js) s.con((e) => new Function("s", "e", q.js)(s, e)); window.__viva.avanzar(i, q.t); }, [i, q]);
   fotos.push(await p.screenshot({ path: `${dir}/${op}-${String(++n).padStart(2, "0")}.jpg`, type: "jpeg", quality: 90 }));
 }
 if (fotos.length > 1) {                                               // hoja con todos los cuadros

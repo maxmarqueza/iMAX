@@ -341,3 +341,12 @@ Se hizo la **«Portada en puntos»** en `/opciones/portada-puntos/` (solo vista 
 - **B «El parque»:** el parque completo desde el aire, con I, M, A y X en los techos.
 
 En las dos: se construye sola al entrar, el techo se abre con el cursor o el dedo, un control del terreno a la obra terminada, los verbos del título como controles y avisos cortos que señalan la pieza de la que hablan (sin cifras ni datos de IMAX). Sin gastar créditos. Revisadas en 1440×900, 390×844 y otros tres tamaños, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en el simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.
+
+Max, sobre la «Portada en puntos»: «Se ve bastante genérico y cero profesional. Quiero que sea mucho más complejo, más elaborado, mucho más avanzado, con razón de ser. Quiero que sea interactivo y con motion effects, que se vea profesional.» Y después: «Quiero que genuinamente te esfuerces y me crees algo impresionante. Recuerda que es solamente una toma, una vista, pero tiene que ser interactiva con motion effects, tiene que ser increíble, compleja, avanzado, profesional y real.»
+
+Se empezó de cero y se hizo la **«Portada real»** en `/opciones/portada-real/` (solo vista previa; no toca el sitio). Se dejó la ilustración: la nave se modeló pieza por pieza y se fotografió con luz real en la Mac de Max, **sin gastar créditos**. Es una sola toma y una sola propuesta, no dos opciones. Cada efecto explica algo del negocio:
+- Al entrar se construye sola: plano, terreno, cimentación, estructura, muros y techo, operación.
+- El techo se abre con el cursor o el dedo y se ve la operación por dentro; con clic se abre todo.
+- «Rentar», «comprar» y «construir» del título muestran cada uno su parte; la línea de abajo deja recorrer la obra a mano; hay día y noche; los tráilers entran y salen de los andenes con rampa.
+
+Mismos textos del sitio, sin cifras ni datos de IMAX. La nave sigue el estilo de las suyas (lámina blanca, dientes de sierra, ladrillo rosa, columnas blancas, rampas hacia abajo). Revisada en 1440×900, 390×844 y otros ocho tamaños, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en el simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.

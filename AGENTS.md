@@ -53,9 +53,11 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
    una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
    arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-   **Propuesta vigente (2026-12-22, en vista previa, falta que elija letra): «Portada en puntos»**, en `/opciones/portada-puntos/`,
-   con el estilo de la portada de Nydo que mandó Max («más limpio, profesional, tecnológico, avanzado y de software»): blanco, una
-   sola tinta `#16397a` en puntos, amarillo solo de acento, sin scroll. **A «La nave»** y **B «El parque»**.
+   **Propuesta vigente (2026-12-22, en vista previa, espera su visto bueno): «Portada real»**, en `/opciones/portada-real/`: **una sola
+   toma** realista de una nave de IMAX sobre blanco, modelada pieza por pieza y con luz real (sin créditos), **interactiva**: se construye
+   sola, el techo se abre con el cursor o el dedo, los verbos del título y la línea de obra son los controles, día y noche. Max pidió
+   «compleja, avanzado, profesional y real», «con razón de ser»: cada efecto debe explicar algo del negocio.
+   Propuesta anterior (la rechazó: «bastante genérico y cero profesional»; no borrar): «Portada en puntos», en `/opciones/portada-puntos/`.
    Propuesta anterior (la pasó por alto, no borrar): **«Portada viva»**, en `/opciones/portada-viva/`:
    una sola toma en 3D sobre **fondo blanco con retícula de puntos**, sin scroll. **A «Parque vivo»** (maqueta con I, M, A, X
    en los techos, que se abren) y **B «Letras vivas»** (IMAX hecho de esferas que se deshacen y se rearman). Los verbos del
@@ -106,5 +108,6 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 - `fx/variantes.js/.css` — solo para las páginas de opciones (vista previa); sin `?v=` no cambian nada.
 - `script.js` — `CONFIG` de contacto (vacío), menú, formulario → WhatsApp.
 - `historia/` — portada 3D: el código va en `historia/src/` (lo de la portada viva en `historia/src/viva/`) y se junta en
-  `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `viva.js` ni `historia.js` a mano**). Guía: `docs/PORTADA-3D.md`.
+  `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `viva.js`, `toma.js` ni `historia.js` a mano**). La portada real:
+  `historia/src/toma/` (página), `historia/blender/` (modelo y luz) y `historia/toma/` (imágenes). Guía: `docs/PORTADA-3D.md`.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.
