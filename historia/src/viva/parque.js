@@ -28,7 +28,7 @@ function coche(m) {
 }
 
 // Hojas del techo: cada una tiene su resorte. Se apartan del cursor, se levantan de la orilla de afuera y se quedan paradas como pétalos
-class Techo {
+export class Techo {
   constructor(kit, tabla) {
     this.t = tabla; this.h = kit.lista.filter((q) => q.g === "cubierta"); const n = this.n = this.h.length; this.q = new Float32Array(n * 2); this.v = new Float32Array(n * 2); this.vivo = false;
     this.az = this.h.map((_, i) => { const s = Math.sin(i * 91.7) * 43758.5; return s - Math.floor(s); });

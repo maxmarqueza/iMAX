@@ -2,7 +2,7 @@
 import { ShaderMaterial, Vector2, Vector3, Vector4, FrontSide, DoubleSide, RGBADepthPacking, DataTexture, RGBAFormat, FloatType, NearestFilter } from "three";
 import { COMUN, FONDO, con, VIVA } from "./comun.js";
 
-const VERT_PIEZAS = /* glsl */`
+export const VERT_PIEZAS = /* glsl */`
 #ifdef PIEZAS
   attribute float aPieza;
   uniform sampler2D uPiezas;
@@ -19,7 +19,7 @@ const VERT_PIEZAS = /* glsl */`
 `;
 
 // Instancias (tarimas, racks, tráilers estacionados): aparecen cuando el frente uCrece pasa por su lugar
-const VERT_INST = /* glsl */`
+export const VERT_INST = /* glsl */`
 #ifdef USE_INSTANCING
   attribute vec4 aInst; uniform vec2 uCrece;
   float crecer(mat4 M){ float t = clamp((M[3].z - uCrece.x) / uCrece.y - aInst.w * 0.9, 0.0, 1.0); float q = t - 1.0; return t <= 0.0 ? 0.0 : 1.0 + 2.4 * q * q * q + 1.4 * q * q; }
@@ -164,7 +164,7 @@ void main(){
 }`;
 const SOMBRA_F = "void main(){ gl_FragColor = vec4(1.0); }";
 
-const FIJO = new Vector2(-9999, 1);
+export const FIJO = new Vector2(-9999, 1);
 export function material({ piezas = null, dos = false, crece = FIJO } = {}) {
   const def = {}; if (piezas) def.PIEZAS = 1;
   const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, defines: def, lights: true, side: dos ? DoubleSide : FrontSide,

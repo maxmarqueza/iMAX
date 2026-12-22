@@ -1,7 +1,7 @@
 // Constructor de geometría: junta cajas, vigas, cilindros y perfiles en una sola malla.
 // Cada vértice lleva: posición, normal, uv en metros (para los patrones del sombreador), color, material y número de pieza.
 // Las medidas van en metros; y es la altura.
-import { VIVA } from "./comun.js";
+import { VIVA, TRAMA } from "./comun.js";
 import { BufferGeometry, BufferAttribute, ShapeUtils, Vector2 } from "three";
 
 // Patrones que dibuja el sombreador sobre cada cara (ver material.js)
@@ -32,7 +32,7 @@ function cortes(len, seg) {
 export class Malla {
   constructor() {
     this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.k = []; this.i = [];
-    this.nv = 0; this.parte = 0; this.pivotes = [];
+    this.nv = 0; this.w = []; this.cara = [0, 0, 0, 0]; this.parte = 0; this.pivotes = [];
     this.T = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]; this.pila = []; this.voltea = false;
   }
 
@@ -75,7 +75,7 @@ export class Malla {
     this.u.push(u, w);
     this.c.push(c[0], c[1], c[2]);
     this.m.push(o.p || 0, Math.round((o.e || 0) * 255), Math.round((o.g === undefined ? 0.25 : o.g) * 255), o.q || 0);
-    this.k.push(this.parte);
+    this.k.push(this.parte); if (TRAMA) this.w.push(...this.cara);
     return this.nv++;
   }
 
@@ -89,7 +89,7 @@ export class Malla {
     const l = Math.hypot(...n) || 1; n = n.map((q) => q / l);
     const lu = Math.hypot(...ab), lv = Math.hypot(...ad);
     const cu = o.cu || cortes(lu, o.seg), cv = o.cv || cortes(lv, o.seg);
-    const u0 = o.u0 || 0, v0 = o.v0 || 0, base = this.nv, nu = cu.length;
+    const u0 = o.u0 || 0, v0 = o.v0 || 0, base = this.nv, nu = cu.length; this.cara = [lu, lv, u0, v0];
     for (const w of cv) {
       const s = w / lv;
       for (const q of cu) {
@@ -111,7 +111,7 @@ export class Malla {
 
   // Calca (letrero, número o logo) tomada del atlas: r = [u0, v0, u1, v1]. Si la malla está en espejo, no se voltea el texto.
   calca(a, b, c, d, r, o = {}) {
-    o = { g: 0.2, ...o, p: P.CALCA }; o._c = col(o.c || C.blanco);
+    this.cara = [-1, 0, 0, 0]; o = { g: 0.2, ...o, p: P.CALCA }; o._c = col(o.c || C.blanco);
     const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ad = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
     const n = [ab[1] * ad[2] - ab[2] * ad[1], ab[2] * ad[0] - ab[0] * ad[2], ab[0] * ad[1] - ab[1] * ad[0]];
     const [ua, ub] = this.voltea ? [r[2], r[0]] : [r[0], r[2]], k = this.nv;
@@ -154,7 +154,7 @@ export class Malla {
     o._c = col(o.c || C.blanco);
     const at = (e, c, s) => eje === "y" ? [x + c, y + e, z + s] : eje === "x" ? [x + e, y + s, z + c] : [x + s, y + c, z + e];
     const nn = (c, s) => eje === "y" ? [c, 0, s] : eje === "x" ? [0, s, c] : [s, c, 0];
-    const cu = o.cv || [0, L], base = this.nv, N = lados + 1;
+    const cu = o.cv || [0, L], base = this.nv, N = lados + 1; this.cara = [2 * Math.PI * r, L, 0, 0];
     for (const e of cu) for (let i = 0; i < N; i++) {
       const a = i / lados * Math.PI * 2, rr = r + (r2 - r) * e / L, c = Math.cos(a), s = Math.sin(a);
       this.v(...at(e, c * rr, s * rr), ...nn(c, s), i / lados * 2 * Math.PI * r, e, o);
@@ -167,7 +167,7 @@ export class Malla {
       if (rr < 1e-4) continue;
       const ot = { ...o, ...(o.tapa || {}) }; ot._c = col(ot.c || C.blanco);
       const nrm = eje === "y" ? [0, sg, 0] : eje === "x" ? [sg, 0, 0] : [0, 0, sg];
-      const c0 = this.v(...at(e, 0, 0), ...nrm, 0, 0, ot);
+      this.cara = [0, 0, 0, 0]; const c0 = this.v(...at(e, 0, 0), ...nrm, 0, 0, ot);
       const b0 = this.nv;
       for (let i = 0; i < N; i++) { const a = i / lados * Math.PI * 2; this.v(...at(e, Math.cos(a) * rr, Math.sin(a) * rr), ...nrm, Math.cos(a) * rr, Math.sin(a) * rr, ot); }
       for (let i = 0; i < lados; i++) sg > 0 ? this.tri(c0, b0 + i + 1, b0 + i) : this.tri(c0, b0 + i, b0 + i + 1);
@@ -187,7 +187,7 @@ export class Malla {
     const tris = ShapeUtils.triangulateShape(pts.map((q) => new Vector2(q[0], q[1])), []);
     for (const lado of [-1, 1]) {
       const ol = { ...o, ...(o.lado || {}) }; ol._c = col(ol.c || C.blanco);
-      if (ol.oculto) continue;
+      if (ol.oculto) continue; this.cara = [0, 0, 0, 0];
       const n = plano === "zy" ? [lado, 0, 0] : [0, 0, lado], base = this.nv;
       pts.forEach((q, i) => this.v(...P3(i, lado), ...n, q[0], q[1], ol));
       for (const [a, b, c] of tris) {
@@ -210,7 +210,7 @@ export class Malla {
 
   esfera(x, y, z, r, o = {}, nx = 12, ny = 8, y0 = 0, y1 = 1) {
     o._c = col(o.c || C.blanco);
-    const base = this.nv;
+    const base = this.nv; this.cara = [-1, 0, 0, 0];
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
       const t = (y0 + (y1 - y0) * j / ny) * Math.PI, f = i / nx * Math.PI * 2;
       const a = Math.sin(t) * Math.cos(f), b = Math.cos(t), c = Math.sin(t) * Math.sin(f);
@@ -235,6 +235,7 @@ export class Malla {
     for (let i = 0; i < nv; i++) { c[i * 4] = this.c[i * 3]; c[i * 4 + 1] = this.c[i * 3 + 1]; c[i * 4 + 2] = this.c[i * 3 + 2]; c[i * 4 + 3] = ao ? ao[i] : 255; }
     g.setAttribute("aCol", new BufferAttribute(c, 4, true));
     g.setAttribute("aMat", new BufferAttribute(new Uint8Array(this.m), 4, false));
+    if (TRAMA) g.setAttribute("aCara", new BufferAttribute(new Float32Array(this.w), 4));
     if (conPiezas) g.setAttribute("aPieza", new BufferAttribute(new Float32Array(this.k), 1));
     g.setIndex(new BufferAttribute(nv > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), 1));
     g.computeBoundingSphere();

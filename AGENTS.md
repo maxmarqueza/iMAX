@@ -53,7 +53,10 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
    una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
    arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-   **Propuesta nueva (2026-12-22, en vista previa, falta que elija letra): «Portada viva»**, en `/opciones/portada-viva/`:
+   **Propuesta vigente (2026-12-22, en vista previa, falta que elija letra): «Portada en puntos»**, en `/opciones/portada-puntos/`,
+   con el estilo de la portada de Nydo que mandó Max («más limpio, profesional, tecnológico, avanzado y de software»): blanco, una
+   sola tinta `#16397a` en puntos, amarillo solo de acento, sin scroll. **A «La nave»** y **B «El parque»**.
+   Propuesta anterior (la pasó por alto, no borrar): **«Portada viva»**, en `/opciones/portada-viva/`:
    una sola toma en 3D sobre **fondo blanco con retícula de puntos**, sin scroll. **A «Parque vivo»** (maqueta con I, M, A, X
    en los techos, que se abren) y **B «Letras vivas»** (IMAX hecho de esferas que se deshacen y se rearman). Los verbos del
    título (rentar, comprar, construir) son los controles. Colores: tinta `#12243b`, amarillo `#ffc20e` y blanco. Guía:

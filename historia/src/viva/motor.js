@@ -13,7 +13,7 @@ export function conU(S, fn) { for (const k in TODO) TODO[k].value = S[k]; try { 
 export const hayGL = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
 
 // ¿El equipo compara bien la profundidad de las sombras? Con el fondo a 0.5, 0.3 debe dar luz y 0.8 sombra
-function comparaSombras(r, aMano) {
+export function comparaSombras(r, aMano) {
   if (aMano) return false;
   const d = new DepthTexture(4, 4, UnsignedIntType); d.compareFunction = LessEqualCompare; d.minFilter = d.magFilter = LinearFilter;
   const a = new WebGLRenderTarget(4, 4, { depthTexture: d }), b = new WebGLRenderTarget(1, 1), px = new Uint8Array(4), gl = r.getContext(), e = new Scene();

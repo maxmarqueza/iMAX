@@ -1,11 +1,24 @@
 # Portada en 3D
 
 Todo el parque se hace por código (three.js): no hay modelos ni imágenes que descargar, así que cambiarla **no cuesta créditos**.
-Hay dos páginas de vista previa:
+Hay tres páginas de vista previa:
 
-- **Portada viva** (la vigente, 2026-12-22): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
+- **Portada en puntos** (la vigente, 2026-12-22): `/opciones/portada-puntos/`, estilo de la portada de Nydo de Max, opciones A y B.
+- **Portada viva** (2026-12-22, anterior): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
+
+# 0. Portada en puntos (vigente)
+
+Página `opciones/portada-puntos/index.html` · estilos `historia/trama.css` · código `historia/src/trama/` → `historia/trama.js`
+(`node tools/build-historia.mjs trama`). `?v=a` o `?v=b` muestra una sola.
+
+- **A «La nave»** y **B «El parque»** salen de la misma escena (`escena.js`); lo que cambia entre ellas está en `CFG` (cámara, tamaño de punto, nave de cada verbo).
+- `tinta.js`: el tono de cada cara es el tamaño de su punto; `uTin` (tinta) y `uAma` (amarillo) están en `comun.js`. Amarillo solo en el verbo activo, su nave, algún tráiler y las líneas de aviso.
+- `motor.js`: trazo fino de las orillas. `suelo.js`: retícula del piso y árboles. `interfaz.js`: verbos, control de avance, avisos y turnos automáticos (`DURA`).
+- Los textos de los avisos están en `avisos()` de `escena.js`: solo describen la escena, **sin cifras ni datos de IMAX**.
+- La trama se retira sola de los textos (`limite()` mide dónde están). Las etapas del control: `ETAPA` y `ETAPA_B`.
+- Probar: las mismas herramientas con `URL_VIVA=http://localhost:4173/opciones/portada-puntos/`. Imágenes fijas: `node tools/viva-fija.mjs puntos`.
 
 # 1. Portada viva
 

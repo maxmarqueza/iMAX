@@ -41,7 +41,9 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
   La posición del sol en cada imagen está en `SOL` dentro de `fx/portada.js`.
 - Bajo IMAX: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - La escena flota un poco con el cursor. Con «reducir movimiento» se ve directo el parque con el título.
-- **Propuesta para sustituirla (vista previa desde 2026-12-22):** «Portada viva», una sola toma en 3D sobre blanco con
+- **Propuesta vigente para sustituirla (vista previa desde 2026-12-22):** «Portada en puntos», A «La nave» y B «El parque», en
+  `/opciones/portada-puntos/`; ver `docs/PORTADA-3D.md`.
+- Propuesta anterior: «Portada viva», una sola toma en 3D sobre blanco con
   retícula de puntos, interactiva y sin scroll, opciones A y B. Está en `/opciones/portada-viva/`; ver `docs/PORTADA-3D.md`.
 
 ### 2. Servicios — `#servicios` (`.svc`)
@@ -135,7 +137,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
 `/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir),
-`/opciones/portada-viva/` (portada viva A/B, sin elegir) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
+`/opciones/portada-puntos/` (portada en puntos A/B, espera letra), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
 por sus encuadres). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max

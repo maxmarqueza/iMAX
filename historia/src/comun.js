@@ -3,6 +3,8 @@ import { Vector2, Vector3, Vector4, Color, DataTexture, UniformsLib, UniformsUti
 
 // VIVA: portada de un solo encuadre (historia/src/viva). Lleva luz de estudio y sombras más suaves; el recorrido queda como estaba.
 export const VIVA = typeof __VIVA__ !== "undefined" && __VIVA__;
+// TRAMA: portada en puntos de una sola tinta (historia/src/trama)
+export const TRAMA = typeof __TRAMA__ !== "undefined" && __TRAMA__;
 
 // Hay equipos que no comparan la profundidad de la sombra por su cuenta (todo saldría sombreado). Para ellos se compara a mano, con orilla suave.
 ShaderChunk.shadowmap_pars_fragment = /* glsl */`
@@ -54,6 +56,18 @@ export const U = {
   uSombraP: { value: new Vector2(55, 95) },             // hasta qué distancia de la cámara dan sombra los puntos del piso
   uOndasF: { value: 0 },                                // cuánto levantan los puntos (m)
 };
+
+if (TRAMA) Object.assign(U, {
+  uPto: { value: 0.4 },                                 // separación de los puntos de la trama (m)
+  uTin: { value: new Vector3(0.086, 0.224, 0.478) },    // tinta #16397a, tal como se ve en pantalla
+  uAma: { value: new Vector3(1.0, 0.761, 0.055) },      // amarillo #ffc20e
+  uBa: { value: new Vector3(-999, 6, 0) },              // barrido de código: posición en x, ancho, fuerza
+  uCg: { value: [0, 1, 2, 3].map(() => new Vector4(0, 0, 0, 0)) }, uCw: { value: [0, 1, 2, 3].map(() => new Vector2(4, 0)) },   // ondas: centro, radio · grueso, fuerza
+  uLr: { value: [0, 1, 2].map(() => new Vector4(-9999, -9999, 1, 1)) },   // cuadros de texto (px): la trama se retira de ellos
+  uIsla: { value: new Vector4(0, 0, 40, 40) },          // predio: centro y medios lados
+  uLejos: { value: new Vector2(20, 90) },               // qué tan lejos del predio se desvanecen las calles
+  uDedo: { value: new Vector4(0, 0, 0, 14) },           // cursor en el piso: x, z, fuerza, radio
+});
 
 export const con = (extra, luces = true) => {
   const u = luces ? UniformsUtils.clone(UniformsLib.lights) : {};

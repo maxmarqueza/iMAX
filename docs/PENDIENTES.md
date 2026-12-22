@@ -2,7 +2,9 @@
 
 ## Para retomar — 2026-12-22
 
-**«Portada viva»** publicada como vista previa en `grupoimax.mx/opciones/portada-viva/`: un solo encuadre, sin scroll, opciones **A «Parque vivo»** y **B «Letras vivas»**. **Espera que Max elija una letra.** Al elegir, seguir «Al aprobar una letra» en `docs/PORTADA-3D.md`.
+**«Portada en puntos»** (estilo de su portada de Nydo) publicada como vista previa en `grupoimax.mx/opciones/portada-puntos/`: **A «La nave»** y **B «El parque»**. **Espera que Max elija una letra.** Al elegir: seguir «Al aplicar» de `docs/PORTADA-3D.md`, cambiando `viva` por `trama`.
+
+Anterior, la pasó por alto (no volver a pedirle letra; no borrar): **«Portada viva»** publicada como vista previa en `grupoimax.mx/opciones/portada-viva/`: un solo encuadre, sin scroll, opciones **A «Parque vivo»** y **B «Letras vivas»**. **Espera que Max elija una letra.** Al elegir, seguir «Al aprobar una letra» en `docs/PORTADA-3D.md`.
 
 Después: usar los otros encuadres de la prueba con recorrido (`/opciones/portada-historia/`, no borrarla) en las demás secciones, una por una y cuando él lo pida.
 
