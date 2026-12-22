@@ -12,8 +12,15 @@ const raiz = document.querySelector(".hist"), lienzo = raiz.querySelector(".hist
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches && !q.has("fijo"), chico = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 
 const conGL = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
-if (quieto || !conGL()) raiz.classList.add("hist--simple"); if (!conGL()) raiz.classList.add("hist--sin3d");
+if (quieto || !conGL()) raiz.classList.add("hist--simple"); if (!conGL()) sin3d();
 let ui = null;
+
+// equipos sin 3D: el mismo recorrido, pero grabado en video (con «reducir movimiento» queda solo la foto, que pone el CSS)
+function sin3d() {
+  raiz.classList.add("hist--simple", "hist--sin3d"); if (matchMedia("(prefers-reduced-motion: reduce)").matches || raiz.querySelector(".hist__video")) return;
+  const v = document.createElement("video"); v.className = "hist__video"; v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.src = base + "historia/recorrido.mp4";
+  v.addEventListener("playing", () => raiz.classList.add("hist--video"), { once: true }); raiz.querySelector(".hist__foto")?.append(v); v.play().catch(() => {});
+}
 
 // ¿El equipo compara bien la profundidad de las sombras? Con el fondo a 0.5, 0.3 debe dar luz y 0.8 sombra
 function comparaSombras(r) {
@@ -29,6 +36,8 @@ function comparaSombras(r) {
 }
 
 async function iniciar() {
+  // Safari puede correr esto antes de tener los estilos: sin ellos las medidas salen mal
+  const hoja = document.querySelector('link[rel="stylesheet"][href*="historia.css"]'); if (hoja && !hoja.sheet) await new Promise((s) => { hoja.addEventListener("load", s); hoja.addEventListener("error", s); setTimeout(s, 4000); });
   const simple = raiz.classList.contains("hist--simple"); ui = simple ? null : crearInterfaz(raiz);
   if (!conGL()) return;
   await new Promise((s) => setTimeout(s, 0));                     // deja pintar el título antes de armar la escena
@@ -93,13 +102,14 @@ async function iniciar() {
 
   // --- se adapta al equipo: si no alcanza la velocidad, baja un poco la resolución
   // (si ni con la mínima mejora, el tope lo pone el sistema, como el ahorro de batería: se regresa a la nítida y ya no se mueve)
-  let media = 14, cuenta = -90, ant = 0, visible = true, primera = 0, adaptar = true; const PISO = chico ? 1.2 : 0.9, NITIDA = dpr, tope30 = (x) => x > 30 && x < 37;
+  // si la lentitud fue pasajera (la compu ocupada, la pestaña atrás), vuelve a subir; a la tercera se queda como está
+  let media = 14, cuenta = -90, ant = 0, visible = true, primera = 0, adaptar = true, subidas = 0; const PISO = Math.min(dpr, chico ? 1.2 : 1), NITIDA = dpr, tope30 = (x) => x > 30 && x < 37;
   const cuadro = (ms) => {
     if (!visible) { ant = 0; return; }
     if (ant) { const d = ms - ant; if (d < 120 && ++cuenta > 0) { media += (d - media) * 0.05; if (adaptar && cuenta > 60 && media > 21.5) {
       if (dpr > PISO) { primera ||= media; dpr = Math.max(PISO, dpr * 0.86); } else { adaptar = false; if (tope30(media) && tope30(primera)) dpr = NITIDA; else return void (ant = ms, dibujar(ms)); }
       cuenta = -30; media = 15; tamano();
-    } } } ant = ms; dibujar(ms);
+    } else if (adaptar && dpr < NITIDA && subidas < 3 && cuenta > 200 && media < 17.6) { subidas++; dpr = Math.min(NITIDA, dpr / 0.86); cuenta = -30; media = 15; tamano(); } } } ant = ms; dibujar(ms);
   };
   lienzo.addEventListener("webglcontextlost", (e) => e.preventDefault()); lienzo.addEventListener("webglcontextrestored", () => { tamano(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: "80px" }).observe(raiz.querySelector(".hist__escena"));
@@ -111,5 +121,5 @@ async function iniciar() {
   if (fijo || simple) { if (fijo) window.__hist.ir(Tf, +q.get("fijo") || 2000); else { dibujar(2000); raiz.classList.add("lista"); } } else { ui.presentar(); r.setAnimationLoop(cuadro); }
 }
 iniciar().catch((e) => {                                           // si algo falla, queda la versión quieta con todos los textos
-  console.error(e); window.__error = String(e.stack || e); ui?.quitar(); raiz.classList.add("hist--simple", "hist--sin3d");
+  console.error(e); window.__error = String(e.stack || e); ui?.quitar(); sin3d();
 });

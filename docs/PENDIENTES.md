@@ -1,4 +1,4 @@
-# Pendientes — IMAX (al 2026-12-21)
+# Pendientes — IMAX (al 2026-12-22)
 
 ## Para retomar — 2026-12-21
 
@@ -7,7 +7,9 @@
 2. Revisar 1440×900, 390×844 y «reducir movimiento», y publicar.
 3. Preguntar por las demás secciones: Max dijo «podemos iniciar» por la portada; no convertirlas a scroll sin que lo pida.
 
-Falta probarla en un iPhone físico y en Safari de computadora.
+**2026-12-22:** Max dijo «no puedo verlo». Se le mandó en video y se reforzó la página (ver bitácora). **Falta saber qué le aparece a él y en qué equipo.** No pedirle el visto bueno hasta que la haya visto.
+
+Falta probarla en un iPhone físico.
 
 ## Para retomar — 2026-12-20
 

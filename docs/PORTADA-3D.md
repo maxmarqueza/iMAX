@@ -1,8 +1,11 @@
 # Portada con recorrido en 3D
 
 Guía para cambiar la «scroll story» de la portada (pedida por Max el 2026-12-21). Vista previa:
-`/opciones/portada-historia/`. Todo el parque se hace por código: no hay modelos, videos ni imágenes que descargar
-(solo los logos), así que cambiarla no cuesta créditos.
+`/opciones/portada-historia/`. Todo el parque se hace por código: no hay modelos ni imágenes que descargar (solo los
+logos), así que cambiarla no cuesta créditos.
+
+**Equipos sin 3D:** ven el mismo recorrido grabado en video (`historia/recorrido.mp4`) con los textos abajo. Con «reducir
+movimiento» o sin JavaScript queda una vista fija. Mientras se arma en equipos lentos dice «Cargando el parque…».
 
 ## Cómo está hecha
 
@@ -40,6 +43,11 @@ Con el servidor local encendido, desde la raíz del repo:
   vez de números acepta cámaras de prueba: `'[[28,{"fov":14,"tx":38}]]'`; `SOLO3D=1` quita los textos.
 - `node tools/historia-fluidez.mjs 1512 982 2` y `390 844 3 18 celular`: cuenta cuadros lentos. Hacerlo sin otros programas
   pesados abiertos, porque si no salen lentos aunque la página esté bien.
+- `node tools/historia-video.mjs salida.mp4 1920 1080 1.5 21`: graba el recorrido completo en video (42 s) para enseñárselo a
+  Max sin que abra la página; dejarlo en `tools/lab/` (no se sube). Es de nuestra página: no gasta créditos.
+- **Si cambia algo que se vea, rehacer el respaldo:** `SOLO3D=1 node tools/historia-video.mjs historia/recorrido.mp4 1280 720 1.5 31`,
+  y la foto con `SOLO3D=1 node tools/historia-hoja.mjs foto.jpg 1600 900 1 '[[97,{"sy":0.02}]]' 9000 2` → `historia/recorrido.webp`.
+- `tools/safari.swift`: fotos en el motor de Safari de computadora (el uso viene al principio del archivo).
 - En la dirección: `?T=28&fijo=2000` deja quieto ese momento; `?sombra=mano` prueba las sombras de respaldo.
 - Revisar también con «reducir movimiento» y sin JavaScript: ahí la portada queda fija, con todos los textos a la vista.
 
@@ -50,3 +58,8 @@ Con el servidor local encendido, desde la raíz del repo:
 - El ScrollTo de GSAP no movía la página en Safari de iPhone: los botones de capítulo usan un avance propio (`interfaz.js`).
 - GSAP descuadra en Safari lo que se centra con `translateX(-50%)`: centrar con márgenes.
 - Dos caras en el mismo plano salen con manchas que parpadean: separar las piezas o quitar la cara tapada (`caras` en `caja()`).
+- En Safari de computadora las esferas salían con puntos negros en la orilla: su transparencia se quedaba en el lienzo. Se
+  evita con `OPACO` en `esferas.js`. No usar un lienzo sin transparencia (`alpha: false`): si algo falla se ve negro.
+- Safari puede correr el código antes de tener los estilos y medir mal el lienzo: `iniciar()` espera a `historia.css`.
+- Con la ventana escondida Safari vacía el lienzo después de enseñarlo: una captura negra o blanca así no es falla de la página.
+- La nitidez baja sola si el equipo no alcanza, y vuelve a subir si la lentitud fue pasajera (`cuadro` en `app.js`).

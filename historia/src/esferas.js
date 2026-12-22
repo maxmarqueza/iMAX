@@ -1,6 +1,9 @@
 // La retícula de puntos: miles de esferas (cuadros que miran a la cámara) que hacen de piso, forman letras y copas de árbol.
-import { InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, ShaderMaterial, Mesh, Vector2, Vector3, Vector4 } from "three";
+import { InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, ShaderMaterial, Mesh, Vector2, Vector3, Vector4, CustomBlending, OneFactor, ZeroFactor } from "three";
 import { COMUN, FONDO, con } from "./comun.js";
+
+// La orilla suave de las esferas sale de su transparencia, pero esa transparencia no debe quedarse en el lienzo: Safari la ensuciaba con puntos negros
+const OPACO = { blending: CustomBlending, blendSrc: OneFactor, blendDst: ZeroFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor };
 
 export const PASO = 1.2;                                        // separación de la retícula del piso (m)
 
@@ -105,7 +108,7 @@ void poner(vec3 c, float r){
 const cuadro = () => { const g = new InstancedBufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
 
 function malla(geo, vert, uniforms, def = {}) {
-  const m = new Mesh(geo, new ShaderMaterial({ vertexShader: CABEZA + vert, fragmentShader: FRAG, uniforms: con(uniforms), lights: true, defines: def, alphaToCoverage: true }));
+  const m = new Mesh(geo, new ShaderMaterial({ vertexShader: CABEZA + vert, fragmentShader: FRAG, uniforms: con(uniforms), lights: true, defines: def, alphaToCoverage: true, ...OPACO }));
   m.frustumCulled = false; m.receiveShadow = true; return m;
 }
 

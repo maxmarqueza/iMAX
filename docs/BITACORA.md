@@ -309,6 +309,17 @@ Se hizo la **«Portada con recorrido»**, publicada solo como vista previa en `/
 5. **Venta:** el lote se levanta con un pin de esferas amarillas.
 6. **Parques:** la cámara sube y las azoteas forman la palabra IMAX; al pasar el cursor las naves se levantan y al hacer clic llevan a su capítulo.
 
-Los textos son los mismos del sitio (nada inventado, sin cifras). Con «reducir movimiento», sin 3D o sin JavaScript, la portada sale fija con todos los textos. Revisado en 1440×900 y 390×844 (y otros seis tamaños), sin errores ni cuadros lentos, y en Safari del simulador de iPhone 16 Pro. **No se ha probado en un iPhone físico ni en Safari de computadora.** Espera el visto bueno de Max para ponerla como portada.
+Los textos son los mismos del sitio (nada inventado, sin cifras). Con «reducir movimiento», sin 3D o sin JavaScript, la portada sale fija con todos los textos. Revisado en 1440×900 y 390×844 (y otros seis tamaños), sin errores ni cuadros lentos, y en Safari del simulador de iPhone 16 Pro. **No se ha probado en un iPhone físico** (en Safari de computadora se probó el 2026-12-22). Espera el visto bueno de Max para ponerla como portada.
 
 Trampas ya pagadas: el simulador de iPhone no compara sombras por hardware y todo el piso salía en sombra (la página se prueba a sí misma al cargar y, si falla, compara las sombras a mano); el viaje a un capítulo con el ScrollTo de GSAP no se movía en Safari de iPhone (se hace con un avance propio); GSAP descuadra lo que se centra con `translateX(-50%)` en Safari (se centra con márgenes).
+
+## 2026-12-22
+
+Max: «no puedo verlo» (la portada con recorrido). La página estaba en línea y abría bien en Chrome, en el motor de Safari de computadora y en el simulador de iPhone, así que **no se sabe todavía qué le falló a él**. Se hizo lo siguiente:
+- Se le mandó el recorrido completo en video (42 s, grabado de la propia página, sin gastar créditos) y se le abrió la página en su Chrome.
+- Los equipos sin 3D antes veían solo textos sobre blanco; ahora ven el recorrido en video.
+- Aviso «Cargando el parque…» si tarda más de un segundo.
+- En Safari de computadora las esferas salían con puntos negros en la orilla: corregido.
+- Si la computadora estaba ocupada, la imagen bajaba de nitidez y ya no se recuperaba: ahora vuelve a subir.
+
+Revisado otra vez en 1440×900 y 390×844, sin 3D, sin JavaScript, con «reducir movimiento» y en el motor de Safari de computadora: sin errores ni cuadros lentos.

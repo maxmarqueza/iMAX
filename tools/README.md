@@ -17,4 +17,6 @@ Portada con recorrido en 3D (correr desde la raíz del repo, con el servidor loc
    - `node tools/build-historia.mjs` — junta `historia/src/` en `historia/historia.js` (`--ver` lo rehace al guardar).
    - `node tools/historia-hoja.mjs <salida.jpg> <ancho> <alto> <columnas> T1,T2,…` — cuadros del recorrido en una sola imagen.
    - `node tools/historia-shots.mjs <carpeta> <ancho> <alto> [dpr] -- "nombre?T=28&fijo=2000" …` — capturas sueltas.
+   - `node tools/historia-video.mjs <salida.mp4> [ancho] [alto] [dpr] [crf]` — graba el recorrido en video (`SOLO3D=1` sin textos).
+   - `tools/safari.swift` — fotos en el motor de Safari de computadora (uso al principio del archivo).
    - `node tools/historia-fluidez.mjs <ancho> <alto> <dpr> [segundos] [celular]` — baja y sube con scroll y cuenta cuadros lentos.
