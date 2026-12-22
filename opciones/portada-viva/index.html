@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IMAX — Portada viva, opciones A y B (vista previa)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../historia/viva.css?v=1">
+<link rel="modulepreload" href="../../historia/viva.js?v=1">
+<style>
+html{background:#fff}body{margin:0;-webkit-font-smoothing:antialiased}
+.rotulo{display:flex;align-items:center;gap:12px 16px;padding:12px clamp(20px,4.6vw,76px);background:#fff;border-bottom:1px solid rgba(18,36,59,.14);color:#12243b;font:500 15.5px/1.4 Archivo,system-ui,sans-serif}
+.viva + .rotulo{border-top:1px solid rgba(18,36,59,.14)}
+.rotulo b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#ffc20e;font-weight:800;font-size:21px}
+.rotulo strong{display:block;font-weight:800;font-size:17px}.rotulo span{color:#46566a}
+.rotulo a{margin-left:auto;flex:none;color:#12243b;font-weight:700;text-decoration:underline;text-decoration-color:#ffc20e;text-decoration-thickness:3px;text-underline-offset:5px}
+@media (max-width:860px){.rotulo{font-size:14.5px;padding:11px 20px}.rotulo a{display:none}}
+/* ?v=a o ?v=b: muestra solo esa opción, tal como quedaría en el sitio */
+html[data-v] .rotulo{display:none}html[data-v="a"] [data-opcion="b"],html[data-v="b"] [data-opcion="a"]{display:none}
+</style>
+<script>(function(){var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase();if(v==="a"||v==="b")document.documentElement.setAttribute("data-v",v);window.sin3d=function(){document.querySelectorAll(".viva").forEach(function(s){s.classList.add("viva--sin3d")})}})()</script>
+<noscript><link rel="stylesheet" href="../../historia/viva-fija.css?v=1"></noscript>
+</head>
+<body>
+<div class="rotulo"><b>A</b><div><strong>Parque vivo</strong><span>Pasa el cursor o toca los techos: se abren. Toca «rentar», «comprar» o «construir».</span></div><a href="?v=a">Ver sola</a></div>
+<section class="viva viva--izq" data-opcion="a" data-base="../../" aria-label="Portada, opción A">
+  <canvas class="viva__lienzo" aria-hidden="true"></canvas>
+  <header class="viva__top">
+    <a class="viva__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
+    <nav class="viva__nav" aria-label="Secciones"><a href="../../#servicios">Qué hacemos</a><a href="../../#anatomia">La nave</a><a href="../../#parque">Parques</a><a href="../../#proceso">Proceso</a></nav>
+    <a class="viva__btn" href="../../#contacto">Cotizar</a>
+  </header>
+  <div class="viva__texto">
+    <h1>Naves industriales para <span><button type="button" data-verbo="rentar">rentar</button>,</span> <span><button type="button" data-verbo="comprar">comprar</button></span> o <span><button type="button" data-verbo="construir">construir</button>.</span></h1>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<div class="rotulo"><b>B</b><div><strong>Letras vivas</strong><span>Pasa el cursor o toca las letras: se deshacen y se rearman. Toca «rentar», «comprar» o «construir».</span></div><a href="?v=b">Ver sola</a></div>
+<section class="viva" data-opcion="b" data-base="../../" aria-label="Portada, opción B">
+  <canvas class="viva__lienzo" aria-hidden="true"></canvas>
+  <header class="viva__top">
+    <a class="viva__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
+    <nav class="viva__nav" aria-label="Secciones"><a href="../../#servicios">Qué hacemos</a><a href="../../#anatomia">La nave</a><a href="../../#parque">Parques</a><a href="../../#proceso">Proceso</a></nav>
+    <a class="viva__btn" href="../../#contacto">Cotizar</a>
+  </header>
+  <div class="viva__texto">
+    <h2>Naves industriales para <span><button type="button" data-verbo="rentar">rentar</button>,</span> <span><button type="button" data-verbo="comprar">comprar</button></span> o <span><button type="button" data-verbo="construir">construir</button>.</span></h2>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script type="module" src="../../historia/viva.js?v=1" onerror="sin3d()"></script>
+<script nomodule>sin3d()</script>
+</body>
+</html>

@@ -1,19 +1,16 @@
 # Pendientes — IMAX (al 2026-12-22)
 
-## Para retomar — 2026-12-21
+## Para retomar — 2026-12-22
 
-**Portada con recorrido (scroll story en 3D)** publicada como vista previa en `grupoimax.mx/opciones/portada-historia/`. **Espera el visto bueno de Max.** Guía para cambiarla: `docs/PORTADA-3D.md`. Al aprobarla:
-1. Pasar la sección `.hist` a `index.html` en lugar de `#inicio`, con `historia/historia.css` y `historia/historia.js`; juntar su barra de arriba con el menú del sitio; quitar `fx/portada.js` y los preloads de `img/portada-*-real-5.webp`.
-2. Revisar 1440×900, 390×844 y «reducir movimiento», y publicar.
-3. Preguntar por las demás secciones: Max dijo «podemos iniciar» por la portada; no convertirlas a scroll sin que lo pida.
+**«Portada viva»** publicada como vista previa en `grupoimax.mx/opciones/portada-viva/`: un solo encuadre, sin scroll, opciones **A «Parque vivo»** y **B «Letras vivas»**. **Espera que Max elija una letra.** Al elegir, seguir «Al aprobar una letra» en `docs/PORTADA-3D.md`.
 
-**2026-12-22:** Max dijo «no puedo verlo». Se le mandó en video y se reforzó la página (ver bitácora). **Falta saber qué le aparece a él y en qué equipo.** No pedirle el visto bueno hasta que la haya visto.
+Después: usar los otros encuadres de la prueba con recorrido (`/opciones/portada-historia/`, no borrarla) en las demás secciones, una por una y cuando él lo pida.
 
 Falta probarla en un iPhone físico.
 
 ## Para retomar — 2026-12-20
 
-**Tres páginas completas para elegir** publicadas en `grupoimax.mx/opciones/landing/`: A «Película», B «Plano de obra», C «Revista gigante» (misma portada y contenido, todas las secciones rediseñadas, con «Nuestras obras»). Revisadas en computadora y celular. **Espera que Max elija una letra.** Al elegir: pasar esa página a `index.html`/`styles.css`/`fx/` del sitio, revisar en 1440×900 y 390×844, publicar y borrar `opciones/landing/`. Esto sustituye el repaso pantalla por pantalla (Servicios en adelante). **2026-12-21:** Max no eligió letra; pidió primero la portada con recorrido (arriba). No volver a preguntarle por la letra si él no lo menciona.
+**Tres páginas completas para elegir** publicadas en `grupoimax.mx/opciones/landing/`: A «Película», B «Plano de obra», C «Revista gigante» (misma portada y contenido, todas las secciones rediseñadas, con «Nuestras obras»). Revisadas en computadora y celular. **Max no eligió letra y pidió otra portada; no volver a preguntarle por ellas salvo que las mencione.** Si elige: pasar esa página a `index.html`/`styles.css`/`fx/` del sitio, revisar en 1440×900 y 390×844, publicar y borrar `opciones/landing/`. Esto sustituye el repaso pantalla por pantalla (Servicios en adelante). **2026-12-21:** Max no eligió letra; pidió primero la portada con recorrido (arriba). No volver a preguntarle por la letra si él no lo menciona.
 
 ## Para retomar — 2026-11-30 (noche)
 

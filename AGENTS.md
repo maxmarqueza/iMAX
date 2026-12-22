@@ -26,14 +26,12 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 1. **Nada ligado al scroll.** Nada de efectos que avancen al hacer scroll (scrollytelling, pin, scrub, parallax de
    scroll, snap). Cada sección se anima **sola, rápido (1–2 s), al aparecer en pantalla**, y luego la página se
    recorre normal. Esto aplica en computadora y celular.
-   **Excepción desde 2026-12-21: la portada.** Max pidió que sea una «scroll story» (GSAP + ScrollTrigger, three.js,
-   Framer Motion, parallax) sobre un parque industrial y «podemos iniciar» por esa sección. Las demás secciones siguen
-   sin nada ligado al scroll mientras él no lo pida. En la portada tampoco van saltos forzados (snap) ni textos que se
-   desfasen de la imagen.
+   **La portada tampoco.** El 2026-12-21 Max pidió ahí una «scroll story»; el 2026-12-22, ya con la prueba hecha, dijo
+   «prefiero que no sea scroll story»: un **solo encuadre**, con todos los efectos y la interacción (cursor, clic, toque).
 2. **Video real, fotorrealista, fluido.** Donde haya imagen protagonista, Max prefiere **video** de pocos segundos que
    corre solo (no fotos con movimiento de cámara simulado, no 3D, no ilustración). Los videos deben verse continuos,
    sin trabarse (ver `docs/VIDEO.md`: se publican ya acelerados a 30 fps y se reproducen a 1×).
-   Excepción: la portada con recorrido es 3D estilizado, como el video de muestra que mandó Max (ver regla 9).
+   Excepción: la portada nueva es 3D estilizado, como el video de muestra que mandó Max (ver regla 9).
 3. **Todo a la vista.** Nada de carruseles que se deslizan de lado: las tarjetas van en cuadrícula
    (4 o 5 columnas en computadora, 2 en celular).
 4. **Entrada de tarjetas:** «caen» desde arriba una tras otra, un poco giradas, y rebotan al asentarse.
@@ -55,10 +53,12 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
    una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
    arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-   **Propuesta nueva (2026-12-21, en vista previa, falta su visto bueno): «Portada con recorrido»**, en
-   `/opciones/portada-historia/`: un parque industrial en 3D sobre **fondo blanco con retícula de puntos** que se recorre
-   con el scroll (ver `docs/PORTADA-3D.md`). Colores: tinta `#12243b`, amarillo `#ffc20e` y blanco. Si la aprueba,
-   sustituye a la portada de arriba.
+   **Propuesta nueva (2026-12-22, en vista previa, falta que elija letra): «Portada viva»**, en `/opciones/portada-viva/`:
+   una sola toma en 3D sobre **fondo blanco con retícula de puntos**, sin scroll. **A «Parque vivo»** (maqueta con I, M, A, X
+   en los techos, que se abren) y **B «Letras vivas»** (IMAX hecho de esferas que se deshacen y se rearman). Los verbos del
+   título (rentar, comprar, construir) son los controles. Colores: tinta `#12243b`, amarillo `#ffc20e` y blanco. Guía:
+   `docs/PORTADA-3D.md`. La prueba con recorrido (`/opciones/portada-historia/`) **no se borra**: Max quiere usar sus otros
+   encuadres en las demás secciones.
 10. **Las naves deben parecer las de IMAX** (salvo la portada, ver regla 9) (lámina blanca, techos de dientes de sierra, ladrillo rosa, columnas
    blancas, cortinas, escala mexicana), no centros de distribución de EE. UU. Al recrear con IA, **no modificar las
    bodegas reales**: usar sus tomas como referencia y cambiar solo cámara, luz o cielo.
@@ -86,8 +86,8 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   - `node tools/src4k.mjs` → confirma qué archivo de video carga cada pantalla (4K / 1440p / celular).
   - `?solo=<id>` en la URL muestra **solo esa sección** (ej. `/?solo=parque`); `?v=<seccion>-<letra>` activa una
     variante de vista previa (ver `fx/variantes.js`).
-- Portada 3D: `node tools/historia-hoja.mjs` (hoja de cuadros del recorrido) y `node tools/historia-fluidez.mjs` (baja y
-  sube con scroll y cuenta cuadros lentos). Uso en `docs/PORTADA-3D.md`.
+- Portada viva: `node tools/viva-hoja.mjs` (capturas paso a paso de A o B) y `node tools/viva-fluidez.mjs` (mueve el cursor,
+  hace clics y cuenta cuadros lentos). Uso en `docs/PORTADA-3D.md`.
 - Revisar siempre en computadora (1440×900) **y** celular (390×844) antes de publicar.
 
 ## Mapa rápido del código
@@ -102,6 +102,6 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 - `fx/sin-scroll.css` — deja cada escena de una pantalla y quita lo ligado al scroll.
 - `fx/variantes.js/.css` — solo para las páginas de opciones (vista previa); sin `?v=` no cambian nada.
 - `script.js` — `CONFIG` de contacto (vacío), menú, formulario → WhatsApp.
-- `historia/` — portada con recorrido en 3D: el código va en `historia/src/` y se junta en `historia/historia.js` con
-  `node tools/build-historia.mjs` (**no editar `historia.js` a mano**). Guía: `docs/PORTADA-3D.md`.
+- `historia/` — portada 3D: el código va en `historia/src/` (lo de la portada viva en `historia/src/viva/`) y se junta en
+  `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `viva.js` ni `historia.js` a mano**). Guía: `docs/PORTADA-3D.md`.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.

@@ -1,22 +1,23 @@
 // La retícula de puntos: miles de esferas (cuadros que miran a la cámara) que hacen de piso, forman letras y copas de árbol.
 import { InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, ShaderMaterial, Mesh, Vector2, Vector3, Vector4, CustomBlending, OneFactor, ZeroFactor } from "three";
-import { COMUN, FONDO, con } from "./comun.js";
+import { COMUN, FONDO, con, VIVA } from "./comun.js";
 
 // La orilla suave de las esferas sale de su transparencia, pero esa transparencia no debe quedarse en el lienzo: Safari la ensuciaba con puntos negros
-const OPACO = { blending: CustomBlending, blendSrc: OneFactor, blendDst: ZeroFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor };
+export const OPACO = { blending: CustomBlending, blendSrc: OneFactor, blendDst: ZeroFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor };
 
 export const PASO = 1.2;                                        // separación de la retícula del piso (m)
 
 // Altura y tamaño de cada punto del piso. Lo usan las esferas y también el piso para dibujar su sombra.
 export const OLAS = /* glsl */`
 uniform vec4 uAuto[6]; uniform vec4 uPuntero, uOnda, uPlanoR; uniform vec4 uLote, uRed; uniform float uMar, uLoteF, uAltura; uniform sampler2D uPlano;
-const float PASO = ${PASO.toFixed(3)};
+${VIVA ? "uniform float uPaso;\n#define PASO uPaso" : `const float PASO = ${PASO.toFixed(3)};`}
+${VIVA ? "uniform sampler2D uOndas; uniform vec4 uOndasR; uniform float uOndasF;" : ""}
 // devuelve: altura del centro, radio, tinte amarillo
 vec3 puntoPiso(vec2 c){
   vec4 pl = texture2D(uPlano, (c - uPlanoR.xy) / uPlanoR.zw);
   vec2 k = floor(c / PASO + 0.5);
   float gr = step(0.5, 1.0 - min(1.0, mod(k.x, 6.0) + mod(k.y, 6.0)));
-  float r = mix(0.135 * (1.0 - smoothstep(0.25, 0.8, uAltura)), 0.215 + 0.40 * uAltura, gr) * smoothstep(0.35, 0.65, pl.r);
+  float r = mix(0.135 * (1.0 - smoothstep(0.25, 0.8, uAltura)), 0.215 + 0.40 * uAltura, gr) * smoothstep(0.35, 0.65, pl.r)${VIVA ? " * PASO / 1.2" : ""};
   // el lote se despeja del centro hacia afuera cuando empieza la obra
   vec2 ql = abs(c - uLote.xy) - uLote.zw; float dl = max(ql.x, ql.y), lt = 0.0;
   if (dl < 1.2) { float fr = clamp(uLoteF * 1.35 - length((c - uLote.xy) / uLote.zw) * 0.25, 0.0, 1.0); r *= 1.0 - fr * step(dl, 0.6); lt = sin(fr * 3.1416) * step(dl, 0.6); }
@@ -38,11 +39,14 @@ vec3 puntoPiso(vec2 c){
   }
   float dp = distance(c, uPuntero.xy), lp = exp(-dp * dp / (uPuntero.w * uPuntero.w + 0.001)) * uPuntero.z; y += lp * 1.25; am = max(am, smoothstep(0.12, 0.7, lp));
   float ro = distance(c, uOnda.xy) - uOnda.z, on = exp(-ro * ro / 22.0) * uOnda.w; y += on * 3.2; am = max(am, smoothstep(0.25, 0.85, on));
-  return vec3(y, r, am);
+${VIVA ? `  vec2 uo = (c - uOndasR.xy) / uOndasR.zw;
+  if (uo.x > 0.0 && uo.x < 1.0 && uo.y > 0.0 && uo.y < 1.0) { float w = textureLod(uOndas, uo, 0.0).r; y = max(y + w * uOndasF, -r * 1.5); am = max(am, smoothstep(0.22, 0.85, w)); }
+` : ""}${VIVA ? `  float cre = 1.0 + (PASO / 1.2 - 1.0) * 0.95 * smoothstep(0.25, 0.6, am); y += r * (cre - 1.0); r *= cre;
+` : ""}  return vec3(y, r, am);
 }
 `;
 
-const FRAG = /* glsl */`
+export const FRAG = /* glsl */`
 #include <common>
 ${COMUN}
 ${FONDO}
@@ -64,7 +68,7 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
-const CABEZA = /* glsl */`
+export const CABEZA = /* glsl */`
 #include <common>
 #include <shadowmap_pars_vertex>
 ${COMUN}
@@ -105,9 +109,9 @@ void poner(vec3 c, float r){
 }
 `;
 
-const cuadro = () => { const g = new InstancedBufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
+export const cuadro = () => { const g = new InstancedBufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
 
-function malla(geo, vert, uniforms, def = {}) {
+export function malla(geo, vert, uniforms, def = {}) {
   const m = new Mesh(geo, new ShaderMaterial({ vertexShader: CABEZA + vert, fragmentShader: FRAG, uniforms: con(uniforms), lights: true, defines: def, alphaToCoverage: true, ...OPACO }));
   m.frustumCulled = false; m.receiveShadow = true; return m;
 }
@@ -124,7 +128,7 @@ attribute vec2 aIJ; uniform vec2 uCentro, uHueco;
 void main(){
   vec2 k = floor(uCentro / PASO), c = (floor(k / ${salto.toFixed(1)}) * ${salto.toFixed(1)} + aIJ) * PASO;
   vec3 p = puntoPiso(c); vec3 w = vec3(c.x, p.x, c.y);
-  vCol = mix(vec3(0.0085, 0.030, 0.078), vec3(1.0, 0.54, 0.006), p.z);
+  vCol = mix(vec3(0.0085, 0.030, 0.078), vec3(1.0, 0.54, 0.006), ${VIVA ? "smoothstep(0.43, 0.50, p.z)" : "p.z"});
   float f = bruma(w); vS = f > 0.97 ? 1.0 : sombraEn(w);
   if (uHueco.x > 0.0) { vec2 q = abs(c - k * PASO); p.y *= q.x < uHueco.x && q.y < uHueco.y ? 0.0 : smoothstep(0.55, 0.95, uAltura); }
   poner(w, f > 0.985 || p.x < -p.y ? 0.0 : p.y);
@@ -232,7 +236,7 @@ vec3 lugar(out float r, out float fl){
 void main(){
   float r, fl; vec3 w = lugar(r, fl); float f = bruma(w);
   vec3 tinta = mix(vec3(0.010, 0.040, 0.10), vec3(0.055, 0.15, 0.30), aAzar.w * 0.75);
-  vCol = mix(tinta, mix(vec3(1.0, 0.44, 0.002), vec3(1.0, 0.66, 0.05), aAzar.y), fl);
+  vCol = mix(tinta, mix(vec3(1.0, 0.44, 0.002), vec3(1.0, 0.66, 0.05), aAzar.y), ${VIVA ? "smoothstep(-0.05, 0.05, fl - 0.25 - 0.5 * aAzar.y)" : "fl"});
   vS = f > 0.97 ? 1.0 : mix(0.35, 1.0, aAzar.w) ; poner(w, f > 0.985 ? 0.0 : r);
 }`, u);
   m.castShadow = true;

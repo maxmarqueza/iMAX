@@ -1,0 +1,4 @@
+/* Solo se carga si el navegador tiene apagado JavaScript: pone la imagen fija y deja el título a la vista. */
+.viva::after { content: ""; position: absolute; inset: 0; z-index: 0; background: #fff 50% 100% / cover no-repeat; }
+.viva[data-opcion="a"]::after { background-image: url("fija/a-d.webp"); } .viva[data-opcion="b"]::after { background-image: url("fija/b-d.webp"); }
+@media (max-aspect-ratio: 4/5) { .viva[data-opcion="a"]::after { background-image: url("fija/a-m.webp"); } .viva[data-opcion="b"]::after { background-image: url("fija/b-m.webp"); } }

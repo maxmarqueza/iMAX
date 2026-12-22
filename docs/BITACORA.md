@@ -323,3 +323,11 @@ Max: «no puedo verlo» (la portada con recorrido). La página estaba en línea 
 - Si la computadora estaba ocupada, la imagen bajaba de nitidez y ya no se recuperaba: ahora vuelve a subir.
 
 Revisado otra vez en 1440×900 y 390×844, sin 3D, sin JavaScript, con «reducir movimiento» y en el motor de Safari de computadora: sin errores ni cuadros lentos.
+
+Max, sobre la portada: «prefiero que no sea scroll story, pero mantener todos los efectos, el que sea interactivo y demas. QUiero que lo mejores a grado maximo. […] mantener solo un cuadro de enfoque sin la historia de scroll. Dame 2 opciones increbles, mejoradas y avanzadas. los demas enfoques y encuadres que ya tenemos por la prueba con la story scroll podremos utilizar esos otros enfoques y encuadres para otras secciones».
+
+Se hizo la **«Portada viva»** en `/opciones/portada-viva/` (solo vista previa; no toca el sitio): una sola toma en 3D sobre blanco con retícula de puntos, sin nada ligado al scroll, en dos opciones una debajo de la otra:
+- **A «Parque vivo»:** maqueta de un parque con I, M, A y X en los techos. Se construye sola al entrar; los techos se abren con el cursor o el dedo y dejan ver la operación.
+- **B «Letras vivas»:** la palabra IMAX hecha de esferas que chocan, se deshacen y se rearman como tráiler, llave o nave en obra.
+
+En las dos, «rentar», «comprar» y «construir» del título son los controles, y si nadie toca nada pasan solos. Mismos textos del sitio, sin cifras, sin gastar créditos. Luz, sombras de contacto y desenfoque nuevos. Revisadas en 1440×900, 390×844 y otros siete tamaños, al girar el celular, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en el simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo sin cuadros lentos. Falta un iPhone físico. **Espera que Max elija A o B.** La prueba con recorrido se queda en línea y sus encuadres se reservan (ver `docs/PORTADA-3D.md`).

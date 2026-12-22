@@ -1,5 +1,5 @@
 // Material único para naves, tráilers, caseta, grúa… Los detalles (lámina, juntas, cortinas, puntos) se dibujan en el sombreador.
-import { ShaderMaterial, Vector2, Vector4, FrontSide, DoubleSide, RGBADepthPacking, DataTexture, RGBAFormat, FloatType, NearestFilter } from "three";
+import { ShaderMaterial, Vector2, Vector3, Vector4, FrontSide, DoubleSide, RGBADepthPacking, DataTexture, RGBAFormat, FloatType, NearestFilter } from "three";
 import { COMUN, FONDO, con } from "./comun.js";
 
 const VERT_PIEZAS = /* glsl */`
@@ -62,7 +62,7 @@ const FRAG = /* glsl */`
 ${COMUN}
 ${FONDO}
 uniform sampler2D uAtlas, uMascara;
-uniform float uLuces, uOpaco; uniform vec4 uLetra;
+uniform float uLuces, uOpaco; uniform vec4 uLetra; uniform vec3 uLetraC;
 #ifdef USE_INSTANCING
   flat varying vec4 vInst;
 #endif
@@ -115,7 +115,7 @@ void main(){
       float pz = 1.35; vec2 c = floor(vU / pz), f2 = (fract(vU / pz) - 0.5) * pz, cc = (c + 0.5) * pz; vec2 lc = vec2(cc.x / 47.3, cc.y / 55.3); if (uLetra.z < 0.0) lc.x = 1.0 - lc.x;
       float cob = texture2D(uAtlas, uLetra.xy + lc * abs(uLetra.z)).a; float rr = 0.70 * cob * clamp(uLetra.w * 2.2 - length(lc - 0.5) * 1.6, 0.0, 1.0);
       float aa = max(fu, fv), dd = 1.0 - smoothstep(rr - aa * 0.7, rr + aa * 0.7, length(f2)); dd = mix(dd, min(1.0, 3.1416 * rr * rr / (pz * pz)), smoothstep(0.3, 0.7, aa / pz));
-      alb = mix(alb, vec3(0.0085, 0.030, 0.078), dd * step(0.01, rr));
+      alb = mix(alb, uLetraC, dd * step(0.01, rr));
     }
     alb *= 1.0 - 0.30 * linea(vU.x, 0.6, 0.06); N = normalize(N + vec3(sign(t) * smoothstep(0.40, 0.5, abs(t)) * 0.6 * ve, 0.0, 0.0));
   } else if (p == 6) {                                                   // franja de seguridad
@@ -168,7 +168,7 @@ const FIJO = new Vector2(-9999, 1);
 export function material({ piezas = null, dos = false, crece = FIJO } = {}) {
   const def = {}; if (piezas) def.PIEZAS = 1;
   const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, defines: def, lights: true, side: dos ? DoubleSide : FrontSide,
-    uniforms: con({ uPiezas: { value: piezas }, uLuces: { value: 1 }, uOpaco: { value: 1 }, uCrece: { value: crece }, uLetra: { value: new Vector4(0, 0, 0, 0) } }) });
+    uniforms: con({ uPiezas: { value: piezas }, uLuces: { value: 1 }, uOpaco: { value: 1 }, uCrece: { value: crece }, uLetra: { value: new Vector4(0, 0, 0, 0) }, uLetraC: { value: new Vector3(0.0085, 0.030, 0.078) } }) });
   return m;
 }
 export function sombra(piezas = null, crece = FIJO) {

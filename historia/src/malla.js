@@ -1,6 +1,7 @@
 // Constructor de geometría: junta cajas, vigas, cilindros y perfiles en una sola malla.
 // Cada vértice lleva: posición, normal, uv en metros (para los patrones del sombreador), color, material y número de pieza.
 // Las medidas van en metros; y es la altura.
+import { VIVA } from "./comun.js";
 import { BufferGeometry, BufferAttribute, ShapeUtils, Vector2 } from "three";
 
 // Patrones que dibuja el sombreador sobre cada cara (ver material.js)
@@ -18,7 +19,7 @@ const col = (h) => cache[h] || (cache[h] = rgb(h));
 
 // Cortes para que la sombra de contacto (oclusión) se vea suave cerca de las orillas
 function cortes(len, seg) {
-  if (!seg || len < 1.6) return [0, len];
+  if (VIVA || !seg || len < 1.6) return [0, len];
   const orilla = [0, 0.3, 0.9].filter((v) => v < len / 2);
   const ini = orilla[orilla.length - 1], fin = len - ini;
   const n = Math.max(1, Math.round((fin - ini) / seg));

@@ -1,8 +1,50 @@
-# Portada con recorrido en 3D
+# Portada en 3D
 
-Guía para cambiar la «scroll story» de la portada (pedida por Max el 2026-12-21). Vista previa:
-`/opciones/portada-historia/`. Todo el parque se hace por código: no hay modelos ni imágenes que descargar (solo los
-logos), así que cambiarla no cuesta créditos.
+Todo el parque se hace por código (three.js): no hay modelos ni imágenes que descargar, así que cambiarla **no cuesta créditos**.
+Hay dos páginas de vista previa:
+
+- **Portada viva** (la vigente, 2026-12-22): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
+- **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
+  guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
+
+# 1. Portada viva
+
+Página: `opciones/portada-viva/index.html` · estilos `historia/viva.css` · código `historia/src/viva/` → `historia/viva.js`
+(`node tools/build-historia.mjs`; una vez antes, `cd tools && npm install`). `?v=a` o `?v=b` muestra una sola, como quedaría en el sitio.
+
+| | A «Parque vivo» (`parque.js`) | B «Letras vivas» (`letras.js`) |
+|---|---|---|
+| Escena | Maqueta aérea: cuatro naves con I, M, A, X en el techo; en celular dos por dos | IMAX hecho de miles de esferas, naves de dientes de sierra y un tráiler que cruza atrás |
+| Al entrar | Las cuatro naves se construyen solas y una ola recorre los techos | Las esferas suben del piso y forman la palabra |
+| Cursor | El techo se abre como flor y se ve la operación; en el piso, la retícula se mueve y los árboles florecen | Abre un hueco en las letras |
+| Clic o toque | Ola por piso y techos; en un techo, se abre completo | Las letras revientan y se rearman |
+| Dejar presionado | El hueco crece; arrastrar de lado gira la maqueta | Las esferas se juntan en un planeta |
+| rentar | Un tráiler entra de reversa al andén y se abre la nave M | Las esferas forman un tráiler |
+| comprar | La nave A sube con su terreno y cae la señal de ubicación | Forman una llave |
+| construir | La nave X se desarma y se levanta pieza por pieza con la grúa | Forman una nave en obra con grúa |
+
+- Si nadie toca nada, va pasando sola por los tres verbos (`DURA` en `interfaz.js`).
+- `app.js` arma cada opción al aparecer, dibuja solo la que más se ve, baja la nitidez si el equipo no alcanza y rearma al girar el celular.
+- `motor.js`: luz, sombra de contacto, desenfoque de fondo. `ondas.js`: agua del piso. `fisica.js`: choque de las esferas (en la tarjeta de video).
+- `figuras.js` y `historia/esferas-{d,m}.bin`: lugar de cada esfera en cada figura; se rehacen con `node tools/viva-figuras.mjs`
+  (tarda varios minutos) solo si cambia una figura. `d` = palabra en un renglón, `m` = en dos.
+- **Sin 3D o sin JavaScript:** imagen fija `historia/fija/{a,b}-{d,m}.webp` (si cambia la escena, volver a sacarla sin textos).
+  **Con «reducir movimiento»:** la escena queda quieta y los verbos cambian de una imagen a otra.
+- El código compartido (`historia/src/*.js`) distingue con `VIVA`; la prueba con recorrido se junta aparte con
+  `node tools/build-historia.mjs recorrido` y debe verse igual que hoy.
+
+Probar (servidor local encendido):
+- `node tools/viva-hoja.mjs <carpeta> <a|b> 1440 900 1 '[{"t":3},{"v":"rentar","t":3},{"raton":[0.1,-0.3],"t":1},{"clic":[0.2,-0.6],"t":0.5}]' [celular]`
+- `node tools/viva-fluidez.mjs <a|b> 1440 900 2 14 [celular]` (sola, sin otra cosa corriendo).
+- `tools/lab/safari "http://localhost:4173/opciones/portada-viva/?fijo&v=a" foto.jpg 1440 900 8 4 comprar`.
+
+Al aprobar una letra: pasar su sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, dejar en `app.js` solo esa
+opción, quitar `fx/portada.js` y los preloads de `img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
+
+# 2. Prueba con recorrido (encuadres reservados)
+
+**Encuadres para otras secciones** (momento `T`, se ven con `/opciones/portada-historia/?fijo=9000` y `__hist.ir(T, 9000)`): 14 caseta de entrada ·
+28 andenes (Renta) · 36–40 interior de la nave · 50–62 obra (A la medida) · 72–76 lote con su pin (Venta) · 86–97 vistas aéreas (Parques).
 
 **Equipos sin 3D:** ven el mismo recorrido grabado en video (`historia/recorrido.mp4`) con los textos abajo. Con «reducir
 movimiento» o sin JavaScript queda una vista fija. Mientras se arma en equipos lentos dice «Cargando el parque…».
@@ -12,7 +54,7 @@ movimiento» o sin JavaScript queda una vista fija. Mientras se arma en equipos 
 - **GSAP + ScrollTrigger:** un solo avance `T` (0 a 100) ligado al scroll mueve a la vez la cámara y los textos; por eso
   no se desfasan. Sin saltos forzados. **Motion** (la librería de Framer Motion): botones, etiquetas y naves que se
   levantan. **three.js:** la escena.
-- El código está en `historia/src/` y se junta en `historia/historia.js`: `node tools/build-historia.mjs`
+- El código está en `historia/src/` y se junta en `historia/historia.js`: `node tools/build-historia.mjs recorrido`
   (una vez antes: `cd tools && npm install`). **No editar `historia.js` a mano.**
 - `t` es el reloj: mueve lo que tiene vida propia (gente, montacargas, puntos). `T` depende solo del scroll.
 

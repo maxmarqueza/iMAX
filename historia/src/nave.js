@@ -1,6 +1,7 @@
 // Naves del parque. Coordenadas locales: x va del bulevar (0) hacia adentro (ANCHO), z de la fachada de andenes (0) hacia
 // atrás (-FONDO), y hacia arriba. Las naves del lado izquierdo se construyen en espejo.
 import { Malla, P, C } from "./malla.js";
+import { VIVA } from "./comun.js";
 
 export const ANCHO = 48, FONDO = 56, ALTO = 13, HONDO = 1.25, RAMPA = 14;
 export const POZO = [12.2, 46.6];                              // de dónde a dónde corre la rampa de andenes (x)
@@ -110,8 +111,9 @@ export function azotea(m, y = 12.25, { orilla = 0.35, fondo = FONDO } = {}) {
   m.cuad([orilla, y, -orilla], [ANCHO - orilla, y, -orilla], [ANCHO - orilla, y, -fondo + orilla], [orilla, y, -fondo + orilla], { c: "#e9eef3", p: P.CUBIERTA, seg: 3.2, g: 0.2 });
   equipos(m, y);
 }
-export function equipos(m, y = 12.25, reg = null) {
-  [[12.6, -9.2], [35, -20.8], [23.8, -40.2], [35, -48]].forEach(([x, z], i) => {
+export const LAMINAS = [12, 14];                               // láminas del techo (a lo ancho, a lo largo) en la portada viva
+export function equipos(m, y = 12.25, reg = null, donde = [[12.6, -9.2], [35, -20.8], [23.8, -40.2], [35, -48]]) {
+  donde.forEach(([x, z], i) => {
     if (reg) reg("equipo", i / 3, [x, y, z]);
     m.caja(x - 1.6, y + 0.3, z - 1.1, x + 1.6, y + 1.9, z + 1.1, { c: C.aceroClaro, p: P.PANEL, q: 11, g: 0.3 });
     m.cil(x - 0.7, y + 1.9, z, 0.52, 0.16, "y", 14, { c: C.tinta }); m.cil(x + 0.7, y + 1.9, z, 0.52, 0.16, "y", 14, { c: C.tinta });
@@ -177,13 +179,15 @@ export function naveA(m, gm, { reg = null, numero = 0 } = {}) {
   for (let i = 0; i < 4; i++) { const a = e - i * (D + 2 * e) / 4, b = a - (D + 2 * e) / 4; R("remate", i / 7, [W, y0, (a + b) / 2]); m.caja(W - 0.35, y0, b, W + e, y1, a, r); }
   R("remate", 0.8, [W / 2, y0, -D]); m.caja(0.35, y0, -D - e, W - 0.35, y1, -D + 0.35, r);
   // --- cubierta en 42 hojas, con sus tragaluces
-  for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) {
-    const x = 0.35 + i * 7.883, z = -0.35 - j * 7.9, a = 7.883, b = 7.9, y = 12.25; R("cubierta", (i / 5 + j / 6) / 2, [x + a / 2, y, z - b / 2], { i, j });
+  const fina = VIVA && kit, [nx, nz] = fina ? LAMINAS : [6, 7], a = 47.3 / nx, b = 55.3 / nz;
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+    const x = 0.35 + i * a, z = -0.35 - j * b, y = 12.25; R("cubierta", (i / (nx - 1) + j / (nz - 1)) / 2, [x + a / 2, y, z - b / 2], { i, j });
     m.cuad([x, y, z], [x + a, y, z], [x + a, y, z - b], [x, y, z - b], { c: "#e9eef3", p: P.CUBIERTA, seg: 3.4, g: 0.2, u0: i * a, v0: j * b });
-    if (kit) { m.cuad([x, y - 0.14, z - b], [x + a, y - 0.14, z - b], [x + a, y - 0.14, z], [x, y - 0.14, z], { c: "#f3f6f9", e: 0.25 }); m.caja(x, y - 0.14, z - b, x + a, y, z, { c: C.concreto, caras: "xXzZ" }); }
-    if ((i === 1 || i === 3 || i === 5 || i === 0) && j % 2 === 0 || (j % 2 && (i === 2 || i === 4))) { const cx = x + a / 2, cz = z - b / 2; m.caja(cx - 0.8, y, cz - 2.9, cx + 0.8, y + 0.3, cz + 2.9, { c: "#f7fbff", Y: { c: "#dcecff", e: 0.55, g: 0.6 } }); }
+    if (kit) { m.cuad([x, y - 0.14, z - b], [x + a, y - 0.14, z - b], [x + a, y - 0.14, z], [x, y - 0.14, z], fina ? { c: C.amarillo, e: 0.35 } : { c: "#f3f6f9", e: 0.25 }); m.caja(x, y - 0.14, z - b, x + a, y, z, { c: C.concreto, caras: "xXzZ" }); }
+    if (fina) { if ((i % (nx - 1) === 0 && j % 3 === 2) || (j % (nz - 1) === 0 && i % 3 === 2)) { const cx = x + a / 2, cz = z - b / 2; m.caja(cx - 0.85, y, cz - 1.35, cx + 0.85, y + 0.34, cz + 1.35, { c: "#f7fbff", Y: { c: "#cfe3fb", e: 0.5, g: 0.8 } }); } }
+    else if ((i === 1 || i === 3 || i === 5 || i === 0) && j % 2 === 0 || (j % 2 && (i === 2 || i === 4))) { const cx = x + a / 2, cz = z - b / 2; m.caja(cx - 0.8, y, cz - 2.9, cx + 0.8, y + 0.3, cz + 2.9, { c: "#f7fbff", Y: { c: "#dcecff", e: 0.55, g: 0.6 } }); }
   }
-  equipos(m, 12.25, reg ? R : null);
+  equipos(m, 12.25, reg ? R : null, fina ? [[5.6, -5.2], [42.6, -5.2], [5.6, -50.8], [42.6, -50.8]] : undefined);
   // --- oficina, marquesina, andenes, rampa
   R("oficina", 0, [4.5, 0, -6]); oficina(m, gm, reg ? R : null);
   R("marquesina", 0, [29.5, 5, 0]);
