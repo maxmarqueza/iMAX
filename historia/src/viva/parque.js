@@ -132,11 +132,14 @@ export function crearParque({ lienzo, chico, alto, sombraAMano, nivel = 0 }) {
   for (let k = 1; k < (chico ? 3 : 4); k++) { const g = new Group(), mm = []; for (const h of it0.grupo.children) { let n; if (h.isInstancedMesh) { n = new InstancedMesh(h.geometry, h.material, h.count); n.instanceMatrix = h.instanceMatrix; n.castShadow = n.receiveShadow = true; n.customDepthMaterial = h.customDepthMaterial; n.frustumCulled = false; } else if (h.isGroup) { n = new Group(); for (const q of h.children) { const w = q.clone(); w.customDepthMaterial = q.customDepthMaterial; n.add(w); } n.userData.horquilla = n.children[1]; mm.push(n); } else { n = h.clone(); n.customDepthMaterial = h.customDepthMaterial; } g.add(n); } interiores.push({ grupo: g, montacargas: mm }); }
   for (const t of interiores) { t.grupo.visible = false; t.nave = -1; escena.add(t.grupo); }
   const grua = crearGrua(mat, ms), nX = naves[3]; grua.grupo.position.set(nX.X + (alto ? ANCHO + 6 : 24), 0, nX.Z - (alto ? 22 : 66)); escena.add(grua.grupo);
-  const pin = [], Rp = 6.6, NP = chico ? 900 : 1900; for (let i = 0; i < NP; i++) {
+  // señal de ubicación: el círculo del centro va hundido y mira hacia la cámara, que ve desde arriba
+  const pin = [], Rp = 6.6, NP = chico ? 900 : 1900, rp = chico ? 0.66 : 0.5, el = alto ? 0.72 : 0.60, ab = 0.47, ce = Math.cos(el), se = Math.sin(el); for (let i = 0; i < NP; i++) {
     const v = (i + 0.5) / NP, ang = i * 2.399963, cy = 1 - 2 * v; let y = cy * Rp, rr = Math.sqrt(1 - cy * cy) * Rp; const c = Math.cos(ang), s = Math.sin(ang);
     if (cy < -0.42) { const k = (cy + 1) / 0.58, y0 = -0.42 * Rp, r0 = Math.sqrt(1 - 0.42 * 0.42) * Rp; y = -2.25 * Rp + (y0 + 2.25 * Rp) * Math.pow(k, 0.72); rr = r0 * (y + 2.25 * Rp) / (y0 + 2.25 * Rp); }
-    pin.push({ x: c * rr, y: 2.25 * Rp + y, z: s * rr, r: chico ? 0.66 : 0.5, tono: Math.abs(s * rr) / Rp > 0.55 && Math.hypot(c * rr, y) < Rp * 0.46 ? 0 : 1 });
+    if (cy >= -0.42 && (y * se + s * rr * ce) / Rp > Math.cos(ab + 0.05)) continue; pin.push({ x: c * rr, y: 2.25 * Rp + y, z: s * rr, r: rp, tono: 1 });
   }
+  const enPin = (a, b, d, tono) => pin.push({ x: a, y: 2.25 * Rp + d * se + b * ce, z: d * ce - b * se, r: rp, tono }), ro = Rp * Math.sin(ab), nO = Math.round(6.2832 * ro / (rp * 1.1)), nD = Math.round(2.6 * (ro / rp) ** 2);
+  for (let i = 0; i < nO; i++) enPin(ro * Math.cos(i / nO * 6.2832), ro * Math.sin(i / nO * 6.2832), Rp * Math.cos(ab), 1); for (let i = 0; i < nD; i++) { const q = Math.sqrt((i + 0.5) / nD) * (ro - rp * 0.5), g = i * 2.399963; enPin(q * Math.cos(g), q * Math.sin(g), Rp * Math.cos(ab) - rp * 1.3, 0); }
   const nA = naves[2], pX = nA.X + 23.5, pZ = nA.Z - 21.5, senal = letrasDePuntos(pin.map((q) => ({ ...q, x: q.x + pX, z: q.z + pZ, y: q.y + 14.2 })), { semilla: 9, piso: (a) => [pX - 34 + a() * 68, pZ + 34 + a() * 22] }); senal.u.uMueve.value.set(pX, pZ, 0, 0); senal.u.uSale.value.set(0, 0.1, 5, 9); escena.add(senal.malla);
 
   // ------------------------------------------------------------------ Tráilers: unos pasan por la calle y otros entran de reversa a los andenes
@@ -209,7 +212,8 @@ export function crearParque({ lienzo, chico, alto, sombraAMano, nivel = 0 }) {
 
       // comprar: la nave A sube con todo y terreno, gira despacio y encima se arma la señal de ubicación
       { const n = nA, s = E.verbo === "comprar" ? 1 : 0; n.va += ((s - n.alza) * 26 - n.va * 7.4) * dt; n.alza += n.va * dt; const h = Math.max(0, n.alza); n.eje.position.y = h * 7.5; n.giro += ((s ? -0.20 + 0.16 * Math.sin(E.tv * 0.7) : 0) - n.giro) * (1 - Math.exp(-dt * 3)); n.eje.rotation.y = n.giro; n.placa.visible = n.tapa.visible = h > 0.004;
-        const u = senal.u; u.uForma.value = s ? Math.min(1, u.uForma.value + dt / 1.5) : Math.max(0, u.uForma.value - dt / 0.8); senal.malla.visible = u.uForma.value > 0.001; u.uMueve.value.z = -c.a + 0.5 * Math.sin(t * 1.15); u.uMueve.value.w = h * 7.5 + Math.sin(t * 1.7) * 0.5; }
+        const u = senal.u; u.uForma.value = s ? Math.min(1.36, u.uForma.value + dt / 1.15) : Math.max(0, u.uForma.value - dt / 0.6);     // pasa de 1 porque la señal está en alto y las de arriba llegan al final
+         senal.malla.visible = u.uForma.value > 0.001; u.uMueve.value.z = -c.a + 0.3 * Math.sin(t * 1.15); u.uMueve.value.w = h * 7.5 + Math.sin(t * 1.7) * 0.5; }
       // construir: la nave X se desarma y se vuelve a levantar pieza por pieza con la grúa
       { const n = nX; if (E.fase === "abre") { E.obra -= dt / 1.15; if (E.obra <= 0.02) { E.obra = 0.02; E.fase = E.verbo === "construir" ? "obra" : "cierra"; } if (E.verbo !== "construir") E.fase = "cierra"; }
         else if (E.fase === "obra") { E.obra += dt / 8.2; if (E.verbo !== "construir") E.fase = "cierra"; } else if (E.fase === "cierra") E.obra += dt / 1.4;

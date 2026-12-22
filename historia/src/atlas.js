@@ -1,6 +1,7 @@
 // Letreros del parque: los recortes son fijos y aquí se dibujan en un lienzo.
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, NoColorSpace } from "three";
 import { A } from "./nave.js";
+import { VIVA } from "./comun.js";
 
 const L = 2048;
 // recorte en pixeles (y hacia abajo) → uv
@@ -36,7 +37,7 @@ export async function crearAtlas(base) {
   if ("fontStretch" in q) q.fontStretch = "ultra-expanded";
   q.fillStyle = "#000"; q.fillRect(0, 0, 1050, 225); q.fillStyle = "#fff"; q.textAlign = "center"; q.textBaseline = "alphabetic"; q.font = fuente(900, 236);
   q.fillText("IMAX", 525, 196, 900);
-  const k = new CanvasTexture(m); k.colorSpace = NoColorSpace; k.minFilter = LinearFilter; k.generateMipmaps = false;
+  const k = new CanvasTexture(m); k.colorSpace = NoColorSpace; k.minFilter = LinearFilter; k.generateMipmaps = false; if (VIVA) { k.minFilter = LinearMipmapLinearFilter; k.generateMipmaps = true; k.anisotropy = 8; }
   return { atlas: t, mascara: k };
 }
 

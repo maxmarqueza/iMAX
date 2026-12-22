@@ -48,7 +48,7 @@ export function crearLetras({ lienzo, chico, alto, sombraAMano, nivel = 0, esfer
 
   // ------------------------------------------------------------------ Estado
   const P = crearPuntero(cam), E = { t: 0, verbo: null, sig: null, nace: 0, listo: false, pres: 0, quieto: 0, tope: null, espera: 0, lado: 1 }, ta = new Vector3(), tb = new Vector3(), dedo = new Vector3(), antesDedo = new Vector3(), camBase = {};
-  const POSES = alto ? { palabra: [0, 0, 0.95, 0], trailer: [-0.60, 0, 0.74, 0.5], llave: [0, 1.7, 0.66, 0], obra: [-0.62, 0, 0.52, 0] } : { palabra: [0, 0, 1, 0], trailer: [-0.95, 0, 1, 0], llave: [0, 0.25, 0.9, 0], obra: [-0.12, 0, 0.8, -0.4] };
+  const POSES = alto ? { palabra: [0, 0, 0.95, 0], trailer: [-0.60, 0, 0.74, 0.5], llave: [0, 1.75, 0.62, 0.3], obra: [-0.62, 0, 0.52, 0] } : { palabra: [0, 0, 1, 0], trailer: [-0.95, 0, 1, 0], llave: [0, 0.25, 0.9, 0], obra: [-0.12, 0, 0.8, -0.4] };
   const COMO = { palabra: { modo: [0.55, 0.15, 0, 0.28], dura: 1.5, sube: 9, frente: 5 }, trailer: { modo: [0, 0.72, 0, 0.22], dura: 1.45, sube: 8, frente: 7 }, llave: { modo: [0.3, 0.3, 0.1, 0.28], dura: 1.35, sube: 11, frente: 6 }, obra: { modo: [0, 0.10, 0.70, 0.18], dura: 2.1, sube: 5, frente: 6 } };
   const VERBO = { rentar: "trailer", comprar: "llave", construir: "obra" };
   const pose = (t, v) => { const p = POSES[t] || POSES.palabra; v.set(p[0], p[1], p[2], p[3]); };
@@ -86,7 +86,9 @@ export function crearLetras({ lienzo, chico, alto, sombraAMano, nivel = 0, esfer
       const pA = F.com.uPoseA.value, pB = F.com.uPoseB.value, tipo = (F.sig || F.actual).tipo, act = F.sig ? pB : pA, ts = t - (E.desde || 0);
       if (tipo === "llave") { act.x = 0.85 * Math.sin(ts * 0.75 - 0.5) * Math.min(1, ts / 1.6); act.y = POSES.llave[1] + 0.25 * Math.sin(t * 1.2); }
       if (tipo === "trailer") { act.w = POSES.trailer[3] + 0.18 * Math.sin(ts * 0.9); act.x = POSES.trailer[0] + 0.10 * Math.sin(ts * 0.5) + P.sx * 0.12; }
-      if (tipo === "obra") act.x = POSES.obra[0] + 0.12 * Math.sin(ts * 0.6) + P.sx * 0.1;
+      if (tipo === "obra") { act.x = POSES.obra[0] + 0.12 * Math.sin(ts * 0.6) + P.sx * 0.1; const e = act.z, a = act.x; U.uLote.value.set(act.w - 2 * e * Math.cos(a), ZL + 2 * e * Math.sin(a), 10.9 * e, 2.8 * e); U.uLoteG.value = a; }
+      // los puntos del piso brincan y dejan libre el firme de la obra
+      E.lote = lim((E.lote || 0) + (tipo === "obra" ? dt / 1.3 : -dt / 0.6)); U.uLoteF.value = suave(E.lote);
       if (tipo === "palabra") act.x = P.sx * 0.06;
 
       // cursor: empuja esferas y agua

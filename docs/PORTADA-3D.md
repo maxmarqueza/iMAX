@@ -27,8 +27,8 @@ Página: `opciones/portada-viva/index.html` · estilos `historia/viva.css` · c�
 - `app.js` arma cada opción al aparecer, dibuja solo la que más se ve, baja la nitidez si el equipo no alcanza y rearma al girar el celular.
 - `motor.js`: luz, sombra de contacto, desenfoque de fondo. `ondas.js`: agua del piso. `fisica.js`: choque de las esferas (en la tarjeta de video).
 - `figuras.js` y `historia/esferas-{d,m}.bin`: lugar de cada esfera en cada figura; se rehacen con `node tools/viva-figuras.mjs`
-  (tarda varios minutos) solo si cambia una figura. `d` = palabra en un renglón, `m` = en dos.
-- **Sin 3D o sin JavaScript:** imagen fija `historia/fija/{a,b}-{d,m}.webp` (si cambia la escena, volver a sacarla sin textos).
+  (todas) o `node tools/viva-figuras.mjs "" obra` (una sola, segundos), solo si cambia una figura. `d` = palabra en un renglón, `m` = en dos.
+- **Sin 3D o sin JavaScript:** imagen fija `historia/fija/{a,b}-{d,m}.webp` (si cambia la escena: `node tools/viva-fija.mjs`).
   **Con «reducir movimiento»:** la escena queda quieta y los verbos cambian de una imagen a otra.
 - El código compartido (`historia/src/*.js`) distingue con `VIVA`; la prueba con recorrido se junta aparte con
   `node tools/build-historia.mjs recorrido` y debe verse igual que hoy.

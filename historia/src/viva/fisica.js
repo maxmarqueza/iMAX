@@ -100,6 +100,8 @@ void main(){
   vec3 V = normalize(cameraPosition - vC), N = normalize(X * vQ.x + Y * vQ.y + V * z), w = vC + N * vR;
   float oc = mix(1.0, clamp(vNo.w + dot(N, vNo.xyz), 0.0, 1.0), vQuieta), piso = smoothstep(0.0, 0.6, w.y + 0.25);
   vec3 c = iluminar(vCol, N, V, (0.66 + 0.34 * smoothstep(-1.0, 0.5, N.y)) * oc * mix(0.7, 1.0, piso), sombraAqui(w + uSol * 0.10 + N * 0.03), 0.92);
+  // el amarillo deja pasar algo de luz: así la sombra se queda dorada y no se ve verdosa
+  c += vCol * smoothstep(0.15, 0.6, vCol.r - vCol.b) * 0.30 * oc * (0.62 + 0.38 * N.y);
   c = mix(c, fondo(vC), bruma(vC)); gl_FragColor = vec4(c, al);
   vec4 cp = projectionMatrix * viewMatrix * vec4(w, 1.0); gl_FragDepth = cp.z / cp.w * 0.5 + 0.5;
   #include <colorspace_fragment>

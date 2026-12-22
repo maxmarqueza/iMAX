@@ -8,7 +8,7 @@ const PALETA = ["#12305f", "#15408f", "#1f66cf", "#ffb700", "#f39a00", "#f6f8fb"
 export const TAM = { d: [128, 64], m: [64, 64] };
 
 export async function bajarEsferas(base, alto) {
-  const r = await fetch(`${base}historia/esferas-${alto ? "m" : "d"}.bin?v=3`); if (!r.ok) throw new Error("esferas " + r.status);
+  const r = await fetch(`${base}historia/esferas-${alto ? "m" : "d"}.bin?v=4`); if (!r.ok) throw new Error("esferas " + r.status);
   return new DataView(await r.arrayBuffer());
 }
 const textura = (d, TX, TY, t) => { const e = new DataTexture(d, TX, TY, RGBAFormat, t); e.minFilter = e.magFilter = NearestFilter; e.needsUpdate = true; return e; };

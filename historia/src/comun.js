@@ -50,6 +50,7 @@ export const U = {
   uOndas: { value: vacia },                             // (viva) altura de las ondas del piso, simuladas
   uOndasR: { value: new Vector4(0, 0, 1, 1) },          // x0, z0, ancho y largo que cubren
   uPaso: { value: 1.2 },                                // separación de la retícula del piso (m)
+  uLoteG: { value: 0 },                                 // giro del lote en obra (rad)
   uSombraP: { value: new Vector2(55, 95) },             // hasta qué distancia de la cámara dan sombra los puntos del piso
   uOndasF: { value: 0 },                                // cuánto levantan los puntos (m)
 };

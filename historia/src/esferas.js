@@ -10,7 +10,7 @@ export const PASO = 1.2;                                        // separación d
 // Altura y tamaño de cada punto del piso. Lo usan las esferas y también el piso para dibujar su sombra.
 export const OLAS = /* glsl */`
 uniform vec4 uAuto[6]; uniform vec4 uPuntero, uOnda, uPlanoR; uniform vec4 uLote, uRed; uniform float uMar, uLoteF, uAltura; uniform sampler2D uPlano;
-${VIVA ? "uniform float uPaso;\n#define PASO uPaso" : `const float PASO = ${PASO.toFixed(3)};`}
+${VIVA ? "uniform float uPaso, uLoteG;\n#define PASO uPaso" : `const float PASO = ${PASO.toFixed(3)};`}
 ${VIVA ? "uniform sampler2D uOndas; uniform vec4 uOndasR; uniform float uOndasF;" : ""}
 // devuelve: altura del centro, radio, tinte amarillo
 vec3 puntoPiso(vec2 c){
@@ -19,7 +19,7 @@ vec3 puntoPiso(vec2 c){
   float gr = step(0.5, 1.0 - min(1.0, mod(k.x, 6.0) + mod(k.y, 6.0)));
   float r = mix(0.135 * (1.0 - smoothstep(0.25, 0.8, uAltura)), 0.215 + 0.40 * uAltura, gr) * smoothstep(0.35, 0.65, pl.r)${VIVA ? " * PASO / 1.2" : ""};
   // el lote se despeja del centro hacia afuera cuando empieza la obra
-  vec2 ql = abs(c - uLote.xy) - uLote.zw; float dl = max(ql.x, ql.y), lt = 0.0;
+  vec2 ql = abs(${VIVA ? "mat2(cos(uLoteG), sin(uLoteG), -sin(uLoteG), cos(uLoteG)) * (c - uLote.xy)" : "c - uLote.xy"}) - uLote.zw; float dl = max(ql.x, ql.y), lt = 0.0;
   if (dl < 1.2) { float fr = clamp(uLoteF * 1.35 - length((c - uLote.xy) / uLote.zw) * 0.25, 0.0, 1.0); r *= 1.0 - fr * step(dl, 0.6); lt = sin(fr * 3.1416) * step(dl, 0.6); }
   float t = uTiempo;
   float o = sin(c.x * 0.21 + t * 0.75) + sin(c.y * 0.155 - t * 0.6 + c.x * 0.06) + 0.6 * sin((c.x - c.y) * 0.11 + t * 0.9);

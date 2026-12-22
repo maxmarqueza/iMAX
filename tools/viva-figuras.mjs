@@ -24,16 +24,17 @@ function edt(f, w, h) {
   const o = Float64Array.from(f), c = new Float64Array(h); for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) c[y] = o[y * w + x]; const r = d1(c, h); for (let y = 0; y < h; y++) o[y * w + x] = r[y]; } for (let y = 0; y < h; y++) o.set(d1(o.slice(y * w, y * w + w), w), y * w); return o;
 }
 // Las letras se dibujan una sola vez con la tipografía del sitio y se comparten entre procesos
-const PIDE = [[["IMAX"], {}], [["IM", "AX"], { entre: 0.13, ancho: 0.95 }], [["IMAX"], { ancho: 0.86 }]], moldes = path.join(raiz, "historia/.esferas-letras.tmp"), nombre = (l, o) => JSON.stringify([l, o]);
+const LADO = { d: { ancho: 1.2, espacio: 0.09, peso: 800 }, m: { ancho: 1.42, espacio: 0.11, peso: 720 } };   // letrero del tráiler: en celular va más ancho porque el costado se ve más de lado
+const PIDE = [[["IMAX"], {}], [["IM", "AX"], { entre: 0.13, ancho: 0.95 }], [["IMAX"], LADO.d], [["IMAX"], LADO.m]], moldes = path.join(raiz, "historia/.esferas-letras.tmp"), nombre = (l, o) => JSON.stringify([l, o]);
 async function dibujarLetras() {
   const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true }); let p = null;
   for (let i = 0; i < 4 && !p; i++) { const q = await b.newPage(); try { await q.goto("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap", { timeout: 8000 }); await q.setContent(`<style>${await q.evaluate(() => document.body.innerText)}</style><p style="font:900 40px Archivo">IMAX</p>`, { timeout: 8000 }); await q.waitForFunction(() => document.fonts.status === "loaded" && document.fonts.check("900 100px Archivo") && [...document.fonts].some((f) => f.status === "loaded"), null, { timeout: 9000 }); p = q; } catch (e) { console.log("la tipografía no bajó, otra vez…", String(e).slice(0, 90)); await q.close(); } }
   if (!p) throw new Error("no se pudo cargar la tipografía Archivo"); const o = {};
-  for (const [lineas, op] of PIDE) o[nombre(lineas, op)] = await p.evaluate(({ lineas, px, ancho, espacio, estira, entre }) => {
-    const c = document.createElement("canvas"), g = c.getContext("2d"), f = () => { g.fontStretch = estira; g.font = `900 ${px * 1.43}px Archivo`; g.letterSpacing = `${px * espacio}px`; g.textBaseline = "alphabetic"; g.textAlign = "left"; };
+  for (const [lineas, op] of PIDE) o[nombre(lineas, op)] = await p.evaluate(({ lineas, px, ancho, espacio, estira, entre, peso }) => {
+    const c = document.createElement("canvas"), g = c.getContext("2d"), f = () => { g.fontStretch = estira; g.font = `${peso} ${px * 1.43}px Archivo`; g.letterSpacing = `${px * espacio}px`; g.textBaseline = "alphabetic"; g.textAlign = "left"; };
     f(); const W = lineas.map((t) => (g.measureText(t).width - px * espacio) * ancho), m = 24, w = Math.ceil(Math.max(...W)) + m * 2, paso = Math.round(px * (1 + entre)), h = paso * (lineas.length - 1) + px + m * 2; c.width = w; c.height = h; f(); g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.fillStyle = "#fff";
     lineas.forEach((t, i) => { g.save(); g.translate((w - W[i]) / 2, m + px + paso * i); g.scale(ancho, 1); g.fillText(t, 0, -px * 0.012); g.restore(); }); const d = g.getImageData(0, 0, w, h).data; let s = ""; for (let i = 0; i < d.length; i += 4) s += String.fromCharCode(d[i]); return { w, h, m, px, s: btoa(s) };
-  }, { lineas, px: 220, ancho: 0.95, espacio: 0.05, estira: "ultra-expanded", entre: 0.12, ...op });
+  }, { lineas, px: 220, ancho: 0.95, espacio: 0.05, estira: "ultra-expanded", entre: 0.12, peso: 900, ...op });
   await b.close(); fs.writeFileSync(moldes, JSON.stringify(o));
 }
 let LETRAS = null;
@@ -78,21 +79,25 @@ const FIG = {
     const e = empacar({ sdf: (x, y, z) => extruir(L.d(x / A, y / A) * A, Math.abs(z) - T), lim3: [-W, 0, -T, W, H, T], n, sesgo: 1.5 }); console.log(`   ${(W * 2).toFixed(1)} × ${H.toFixed(1)} m`);
     return e.map(([x, y, z, r]) => { const t = y / H + (az() - 0.5) * 0.42, q = az(); return [x, y, z, r, q < 0.035 ? K.amarillo : q < 0.06 ? K.blanco : t < 0.30 ? K.tinta : t < 0.68 ? K.azul : K.logo]; });
   },
-  async trailer(n) {
-    const L = await letrero(["IMAX"], { ancho: 0.86 }), e = 1.24, zc = 9.4, chasis = 0.52, w = 1.32;
+  async trailer(n, m) {
+    const L = await letrero(["IMAX"], m ? LADO.m : LADO.d), AL = 2.12, yl = 1.67, zl = 7.1, e = 1.24, zc = 9.4, w = 1.32, enL = (y, z) => L.d((zl - z) / AL, (y - yl) / AL) * AL;
+    // letrero del costado que se ve: cuentas chicas en relieve, en una sola capa, para que IMAX se lea completo
+    let tinta = 0; for (let u = -L.ancho / 2; u < L.ancho / 2; u += 0.01) for (let v = 0; v < 1; v += 0.01) if (L.d(u, v) < 0) tinta += 1e-4 * AL * AL;
+    const nl = m ? 460 : 680, gl = Math.sqrt(0.80 * tinta / (nl * Math.PI)) * 1.12, W = L.ancho * AL / 2; console.log(`   letrero ${(W * 2).toFixed(1)} m de 14.2`);
+    const letras = empacar({ sdf: (x, y, z) => extruir(enL(y, z), Math.abs(x - w - gl) - gl), lim3: [w, yl, zl - W, w + 2 * gl, yl + AL, zl + W], n: nl, var_: [0.88, 1.08], sesgo: 1, dens: 0.476 });
     const cab = poligono([[14.35, 0.9], [14.35, 3.62], [14.7, 4.0], [15.45, 4.02], [16.1, 3.66], [16.62, 2.42], [16.7, 0.9]]), cof = poligono([[16.5, 0.72], [16.5, 2.34], [17.45, 2.2], [18.15, 1.92], [18.4, 1.55], [18.45, 0.72]]);
     const rueda = (x, y, z, cz, cx) => extruir(Math.hypot(y - 0.53, z - cz) - 0.55, Math.abs(Math.abs(x) - cx) - 0.33), EJES = [[1.65, 0.98], [3.0, 0.98], [12.35, 0.96], [13.7, 0.96], [17.25, 1.0]];
     const partes = (x, y, z) => { const c = cascara(caja(x, y, z, 0, 2.66, 7.1, w, 1.56, 7.1, 0.06), 0.40), t = Math.min(extruir(cab(z, y), Math.abs(x) - 1.22), extruir(cof(z, y), Math.abs(x) - 0.98)), t2 = cascara(t, 0.5), b = caja(x, y, z, 0, 0.62, 18.5, 1.22, 0.27, 0.22, 0.1), f = caja(x, y, z, 0, 0.86, 9.0, 0.42, 0.24, 8.4), s = caja(Math.abs(x), y, z, 1.16, 0.74, 7.5, 0.12, 0.34, 3.0, 0.05), k = caja(Math.abs(x), y, z, 1.06, 0.72, 15.3, 0.18, 0.34, 1.0, 0.08); let r = 1e9; for (const [cz, cx] of EJES) r = Math.min(r, rueda(x, y, z, cz, cx)); return [c, t2, b, f, s, r, k]; };
     const ex = []; for (const s of [-1, 1]) { hilera([s * 1.12, 1.2, 14.08], [s * 1.12, 4.35, 14.08], 0.09, K.acero, ex); hilera([s * 1.42, 2.55, 16.35], [s * 1.42, 3.2, 16.35], 0.11, K.tinta, ex); }
-    const q = empacar({ sdf: (x, y, z) => Math.min(...partes(x, y, z)), lim3: [-1.7, 0, -0.1, 1.7, 4.3, 18.8], n: n - ex.length, sesgo: 1.6, dens: 0.58 });
+    const q = empacar({ sdf: (x, y, z) => Math.min(...partes(x, y, z)), lim3: [-1.7, 0, -0.1, 1.7, 4.3, 18.8], n: n - ex.length - nl, sesgo: 1.6, dens: 0.58 });
     const out = q.map(([x, y, z, r]) => {
       const p = partes(x, y, z), i = p.indexOf(Math.min(...p)); let c = K.tinta;
-      if (i === 0) { const u = (z - 7.1) * (x > 0 ? -1 : 1) / 2.0, v = (y - 1.72) / 2.0, letra = Math.abs(x) > 0.9 && L.d(u, v) < 0.01; c = letra ? K.blanco : y < 1.52 && y > 1.2 ? K.amarillo : y > 3.95 ? K.logo : K.azul; if (!letra && c === K.azul && az() < 0.4) c = K.tinta; }
+      if (i === 0) { c = y < 1.52 && y > 1.2 ? K.amarillo : y > 3.95 ? K.logo : K.azul; if (c === K.azul && az() < 0.4) c = K.tinta; }
       else if (i === 1) { const vid = (z > 14.95 && z < 16.35 && y > 2.36 && y < 3.42 && Math.abs(x) > 0.95 && cab(z, y) < -0.16) || (y > 2.45 && y < 3.55 && z > 15.7 && cab(z, y) > -0.34 && Math.abs(x) < 1.02), par = z > 18.05 && y > 0.8 && y < 1.75 && Math.abs(x) < 0.62; c = vid ? K.goma : par ? K.acero : y < 1.14 ? K.tinta : az() < 0.16 ? K.ambar : K.amarillo; }
       else if (i === 2) c = Math.abs(x) > 0.72 && y > 0.6 ? K.blanco : K.acero; else if (i === 3) c = K.goma; else if (i === 4) c = az() < 0.75 ? K.tinta : K.azul; else if (i === 5) { const [cz] = EJES.reduce((a, b) => Math.abs(b[0] - z) < Math.abs(a[0] - z) ? b : a); c = Math.hypot(y - 0.53, z - cz) < 0.27 ? K.acero : K.goma; } else c = K.amarillo;
       if (i === 0 && z < 0.3 && y < 1.6 && Math.abs(x) > 0.9) c = K.rojo; return [x * e, y * e, (z - zc) * e, r * e, c];
     });
-    return out.concat(ex.map(([x, y, z, r, c]) => [x * e, y * e, (z - zc) * e, r * e, c]));
+    return out.concat(ex.concat(letras.map((q) => [...q, K.blanco])).map(([x, y, z, r, c]) => [x * e, y * e, (z - zc) * e, r * e, c]));
   },
   async llave(n) {
     const cx = -7.6, cy = 3.95, hex = (x, y, r) => Math.max(Math.abs(x) * 0.8660254 + Math.abs(y) * 0.5, Math.abs(y)) - r, cu = (x, y, a, b, c, d) => { const p = Math.abs(x - a) - c, q = Math.abs(y - b) - d; return Math.hypot(Math.max(p, 0), Math.max(q, 0)) + Math.min(Math.max(p, q), 0); };
@@ -100,11 +105,22 @@ const FIG = {
     const T = 0.72, sdf = (x, y, z) => { const d = d2(x, y), w = Math.abs(z) - T, r = 0.26; return extruir(d + r, w + r) - r; };
     return empacar({ sdf, lim3: [-12, 0, -T, 12, 8, T], n, sesgo: 1.5 }).map(([x, y, z, r]) => { const q = az(), t = (y - 0.2) / 7.4; return [x, y, z, r, q < 0.03 ? K.tinta : q < 0.05 ? K.blanco : az() < 0.62 - t * 0.5 ? K.ambar : K.amarillo]; });
   },
-  async obra(n) {
+  async obra(n, movil) {
     const x0 = -12.6, b = 5.3, nb = 4, yb = 4.35, yp = 6.7, zz = 2.5, T = 0.34, listo = 2, ex = [], X = (i) => x0 + b * i;
     // las primeras naves (dientes) van terminadas; las demás apenas tienen su estructura
-    const xl = X(listo), diente = Array.from({ length: listo }, (_, i) => poligono([[X(i), 0], [X(i + 1), 0], [X(i + 1), yb], [X(i), yp]])), cuerpo = (x, y) => Math.min(...diente.map((f) => f(x, y)));
-    const partes = (x, y, z) => { const m = cascara(extruir(cuerpo(x, y), Math.abs(z) - zz), T), f = caja(x, y, z, x0 + b * nb / 2, 0.13, 0, b * nb / 2 + 0.3, 0.13, zz + 0.3), a = caja(x, y, z, (x0 + xl) / 2, 3.02, zz + 0.16, (xl - x0) / 2, 0.15, 0.2); return [m, f, a]; };
+    const xl = X(listo), cuerpo = poligono([[x0, 0], [xl, 0], ...Array.from({ length: listo }, (_, i) => listo - 1 - i).flatMap((i) => [[X(i + 1), yb], [X(i), yp]])]);
+    // relleno oscuro detrás de la fachada y del costado: por los huequitos entre esferas se ve azul, no el fondo blanco
+    { const r = 0.38, p = 0.66, z = zz - T - r - 0.04, x1 = xl - T - r - 0.04; for (let y = 0.5, j = 0; y < yp; y += p * 0.866, j++) { for (let x = x0 + T + r + 0.04 + (j % 2) * p / 2; x < x1 + 0.1; x += p) if (cuerpo(x, y) < -r - 0.16) ex.push([x, y, z, r, K.tinta]); if (y < yb - r - 0.1) for (let w = z - p + (j % 2) * p / 2; w > -zz + r + 0.1; w -= p) ex.push([x1, y, w, r, K.tinta]); } }
+    // cortinas y franja: hileras parejas en relieve, para que se distingan de lejos; la pared no se repite detrás de ellas
+    const qp = movil ? 0.125 : 0.102, hueco = (x, y, z) => Math.max(Math.abs(x - x0 - 1.5 - 2.4 * lim(Math.round((x - x0 - 1.5) / 2.4), 0, 3)) - 0.80, y - 2.2, zz - T - 0.05 - z);
+    { const q = qp, zq = zz + q * 0.9, an = 1.76, al = 2.3; hilera([x0 + 0.1, 3.02, zz + 0.12], [xl - 0.25, 3.02, zz + 0.12], movil ? 0.17 : 0.15, K.amarillo, ex);
+      for (let k = 0; k < 4; k++) { const a = x0 + 0.62 + 2.4 * k; for (const x of [a, a + an]) hilera([x, 0.32, zq], [x, al, zq], q, K.amarillo, ex); hilera([a + q * 2, al, zq], [a + an - q * 2, al, zq], q, K.amarillo, ex); const m = Math.floor((an - q * 4) / (q * 1.93)), pq = (an - q * 4) / m; for (let j = 0, y = al - q * 1.9; y > 0.26; y -= q * 1.72, j++) for (let i = 0; i <= m - (j % 2); i++) ex.push([a + q * 2 + (i + (j % 2) / 2) * pq, y, zq - 0.03, q, K.blanco]); }
+      for (const [y, d, r] of [[0.26, 0.30, 0.26], [0.66, 0.42, 0.28]]) for (let x = x0 + 0.5; x < xl - 0.3; x += r * 1.75) ex.push([x, y, zz - d, r, K.tinta]); }
+    // en celular hay la mitad de esferas: solo van las caras que se ven
+    const pared = (x, y, z) => { const e = cascara(extruir(cuerpo(x, y), Math.abs(z) - zz), T); return Math.max(movil ? Math.min(extruir(cuerpo(x, y), Math.abs(z - zz + T / 2) - T / 2), caja(x, y, z, xl - T / 2, yb / 2, 0, T / 2, yb / 2, zz), Math.max(e, yb - 0.15 - y)) : e, -hueco(x, y, z)); };
+    // firme: esferas parejas, en tresbolillo y sin huecos; bajo la parte terminada solo se asoma la orilla
+    const rf = movil ? 0.205 : 0.165, pf = rf * 1.93, nz = Math.round((zz * 2 + 0.6 - rf * 2) / (pf * 0.866)), zf = (k) => -zz - 0.3 + rf + k * (zz * 2 + 0.6 - rf * 2) / nz, gr = () => (az() < 0.82 ? K.gris : K.acero);
+    for (let k = 0; k <= nz; k++) for (let x = xl + 0.1 + (k % 2) * pf / 2; x < x0 + b * nb + 0.3; x += pf) ex.push([x, 0.10 + az() * 0.03, zf(k), rf, gr()]); for (let x = x0 - 0.15; x < xl; x += pf) ex.push([x, 0.10, zz + 0.3 - rf, rf, gr()]); for (let z = zz - 0.2; z > -zz - 0.2; z -= pf) ex.push([x0 - 0.17, 0.10, z, rf, gr()]);
     const COL = K.blanco; for (let i = listo; i <= nb; i++) for (const z of [-zz, zz]) { hilera([X(i), 0.4, z], [X(i), i === listo ? yb : yb, z], 0.15, K.amarillo, ex); if (i < nb) { hilera([X(i), yb, z], [X(i + 1), yb, z], 0.12, COL, ex); hilera([X(i), yb, z], [X(i), yp, z], 0.12, COL, ex); hilera([X(i), yp, z], [X(i + 1), yb, z], 0.12, COL, ex); for (let k = 1; k < 4; k++) hilera([X(i) + b * k / 4, yb, z], [X(i) + b * k / 4, yp - (yp - yb) * k / 4, z], 0.08, K.gris, ex); } }
     for (let i = listo; i < nb; i++) for (let k = 0; k <= 3; k++) { const t = k / 4, x = X(i) + b * t, y = yp - (yp - yb) * t; hilera([x, y, -zz + 0.2], [x, y, zz - 0.2], 0.09, K.gris, ex); } hilera([X(nb), yb, -zz], [X(nb), yb, zz], 0.1, COL, ex);
     // grúa torre
@@ -113,16 +129,8 @@ const FIG = {
     hilera([gx, H + 0.2, 0], [gx, H + 1.75, 0], 0.12, K.amarillo, ex); hilera([gx, H + 1.7, 0], [gx - 8.6, H + 0.75, 0], 0.05, K.tinta, ex); hilera([gx, H + 1.7, 0], [gx + 2.9, H + 0.2, 0], 0.05, K.tinta, ex); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) ex.push([gx + 2.1 + i * 0.3, H - 0.25 - j * 0.3, -0.3 + k * 0.3, 0.16, K.tinta]);
     // hoja de lámina colgada del gancho
     const hx = X(2) + 2.7, hy = yp + 0.72; hilera([hx, H + 0.05, 0], [hx, hy + 0.55, 0], 0.045, K.tinta, ex); for (const s of [-1, 1]) hilera([hx, hy + 0.6, 0], [hx + s * 1.6, hy + 0.12, 0], 0.045, K.tinta, ex); for (let i = -9; i <= 9; i++) for (let k = -5; k <= 5; k++) ex.push([hx + i * 0.2, hy - i * 0.055, k * 0.2, 0.112, (i + 9) % 4 === 3 ? K.logo : K.azul]);
-    console.log("   hileras", ex.length); const q = empacar({ sdf: (x, y, z) => Math.min(...partes(x, y, z)), lim3: [x0 - 0.4, 0, -zz - 0.4, x0 + b * nb + 0.4, yp + 0.1, zz + 0.5], n: n - ex.length, sesgo: 1.5, dens: 0.60 });
-    return q.map(([x, y, z, r]) => {
-      const p = partes(x, y, z), i = p.indexOf(Math.min(...p)); let c = K.azul;
-      if (i === 1) c = K.gris; else if (i === 2) c = K.amarillo; else {
-        const f = z > zz - T - 0.05, u = ((x - x0 - 0.55) / 2.4) % 1, k = Math.floor((x - x0 - 0.55) / 2.4), pu = f && y < 2.45 && x > x0 + 0.5 && k < 4 && x < xl - 0.3;
-        if (pu) c = u < 0.10 || (u > 0.70 && u < 0.80) || (y > 2.22 && u < 0.8) ? K.amarillo : u < 0.75 ? K.blanco : K.tinta;
-        else { const te = cuerpo(x, y) > -T - 0.02 && y > 4.2; c = te && Math.abs(z) < zz - 0.25 ? (az() < 0.85 ? K.blanco : K.gris) : y > 4.35 ? (az() < 0.6 ? K.logo : K.azul) : az() < 0.55 ? K.tinta : K.azul; }
-      }
-      return [x, y, z, r, c];
-    }).concat(ex);
+    console.log("   hileras", ex.length); const q = empacar({ sdf: pared, lim3: [x0 - 0.4, 0, -zz - 0.4, xl + 0.4, yp + 0.1, zz + 0.5], n: n - ex.length, sesgo: 1.5, dens: 0.60 });
+    return q.map(([x, y, z, r]) => [x, y, z, r, cuerpo(x, y) > -T - 0.02 && y > 4.2 && Math.abs(z) < zz - 0.25 ? (az() < 0.85 ? K.blanco : K.gris) : y > 4.35 ? (az() < 0.6 ? K.logo : K.azul) : az() < 0.55 ? K.tinta : K.azul]).concat(ex);
   },
 };
 // Sin figura, arma todas a la vez (una por proceso) y junta el archivo. El orden de izquierda a derecha hace que el cambio de figura corra como ola.

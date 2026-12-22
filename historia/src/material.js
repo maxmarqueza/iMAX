@@ -1,6 +1,6 @@
 // Material único para naves, tráilers, caseta, grúa… Los detalles (lámina, juntas, cortinas, puntos) se dibujan en el sombreador.
 import { ShaderMaterial, Vector2, Vector3, Vector4, FrontSide, DoubleSide, RGBADepthPacking, DataTexture, RGBAFormat, FloatType, NearestFilter } from "three";
-import { COMUN, FONDO, con } from "./comun.js";
+import { COMUN, FONDO, con, VIVA } from "./comun.js";
 
 const VERT_PIEZAS = /* glsl */`
 #ifdef PIEZAS
@@ -100,7 +100,7 @@ void main(){
     float d = 1.0 - smoothstep(r - a * 0.6, r + a * 0.6, length(f));
     float lejos = smoothstep(0.16, 0.42, a / s), cob = 3.1416 * r * r / (s * s);
     d = mix(d, cob, lejos);
-    alb = mix(alb, mix(vec3(0.30, 0.42, 0.56), vec3(0.92, 0.95, 1.0), t), d * mix(0.55, 1.0, t));
+${VIVA ? "    t = mix(t, texture2D(uMascara, vU / vec2(42.0, 9.0)).r, lejos); d = mix(d, mix(0.12, 0.94, t), lejos);   // desde el aire los puntos ya no se distinguen: letra lisa y sin escalones\n" : ""}    alb = mix(alb, mix(vec3(0.30, 0.42, 0.56), vec3(0.92, 0.95, 1.0), t), d * mix(0.55, 1.0, t));
     alb *= 1.0 - 0.45 * linea(vU.x, 8.0, 0.06);
   } else if (p == 4) {                                                   // cortina seccional
     float h = 0.56, y = vU.y / h, ve = 1.0 - smoothstep(0.2, 0.6, fv / h);
