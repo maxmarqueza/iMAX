@@ -12,7 +12,7 @@ Hay cinco páginas de vista previa:
 
 # 00. Portada en puntos reticulados (vista previa, 2026-12-22)
 
-Página: `/opciones/portada-reticula/` (`?v=a` o `?v=b` sola; `?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?gris=eceff2` prueba otro fondo; `?nivel=.7` baja la resolución).
+Página: `/opciones/portada-reticula/` abre la elegida (A, fondo liso: clase `reticula--lisa`, que quita los puntos del fondo y pone el título en Hanken Grotesk fina). `?v=b` la B sola, `?v=todas` la comparación con puntos y selector de gris (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?gris=eceff2` prueba otro fondo; `?nivel=.7` baja la resolución).
 
 Un solo dibujo por cuadro, sin imágenes precocinadas. Toda la escena son caras (paralelogramos o triángulos), líneas finas y las copas de los árboles. Cada cara calcula en pantalla cuántos puntos enteros le caben, así no hay puntos cortados ni moiré; el tamaño del punto sale de la luz.
 

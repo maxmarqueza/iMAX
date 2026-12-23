@@ -394,3 +394,7 @@ Max preguntó qué tono de gris es y si le sugería otro igual de fino. Se le ma
 Revisadas en 1440×900, 402×678 y otros seis tamaños, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en Safari del simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.
 
 Max preguntó cómo se vería con el gris de primero.com (es el actual, `#f0f3f4`) y pidió «Ahora las quiero ver comparadas con los diferentes tonos que hay.» Se le mandó una imagen con A y B en los tres grises, y la vista previa tiene ahora un selector de gris (1 Primero, 2 Perla, 3 Cálido) que cambia el fondo de las dos al momento. Falta que elija letra y número.
+
+**Max eligió la A con el gris 1** («La nave en corte», `#f0f3f4`, el de primero.com) y la quiere sin retícula en el fondo: «si prefiero el color a1 y lo voy a querer mejor sin puntos reticulados». El fondo quedó gris liso, solo con la sombra suave de la base; la nave sigue dibujada en puntos azules. Después pidió: «Quiero que el título tenga una tipografía muy fina e institucional». Se compararon nueve letras y se puso Hanken Grotesk muy delgada (peso 220; 260 en celular para que se lea). Solo cambió el título; menú y texto siguen en Archivo.
+
+`/opciones/portada-reticula/` ahora abre directo la elegida, tal como quedaría. La comparación anterior (A y B con puntos y selector de gris) sigue en `?v=todas`, y la B sola en `?v=b`. Falta su visto bueno para pasarla al sitio.

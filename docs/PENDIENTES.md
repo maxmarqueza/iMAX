@@ -3,7 +3,7 @@
 ## Para retomar — 2026-12-22 (noche)
 
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
-- **Portada nueva: falta que Max elija letra y gris.** Dos opciones en `/opciones/portada-reticula/`: A «La nave en corte» y B «La fachada», en puntos azules sobre gris fino, con movimiento que corre solo y **sin interactividad**. No toca el sitio. Grises que se le mostraron: actual `#f0f3f4`, perla `#eceff2` (sugerido) y cálido `#f2f2f0`; se cambian con el selector de la vista previa (o `?gris=eceff2`). Espera letra + número (ej. «A2»). También se le ofreció bajar los puntos al nivel de primero.com, donde casi no se notan. Al elegir: pasarla a `index.html`, cambiar el gris en `historia/reticula.css` (`--pag`) y `motor.js`, rehacer las imágenes de respaldo y la de compartir, y actualizar las reglas 8 y 9 de `AGENTS.md`.
+- **Portada nueva: falta que Max diga «publica».** Eligió la A, «La nave en corte», con el gris de primero.com (`#f0f3f4`), fondo liso sin puntos y título en letra muy fina (Hanken Grotesk 220). Está en `/opciones/portada-reticula/`; no toca el sitio. Al publicar: pasarla a `index.html` (sección con `reticula reticula--a reticula--lisa`), agregar Hanken Grotesk a las fuentes, rehacer la imagen de compartir y actualizar la regla 9 de `AGENTS.md`.
 - **Siguiente sección, después de la portada:** «Qué hacemos» (renta, venta, a la medida y parques), propuesta a Max con el mismo patrón y dos opciones, A con fotos y B en puntos azules. Falta su visto bueno.
 
 ## Para retomar — 2026-12-22
