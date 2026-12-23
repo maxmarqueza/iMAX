@@ -365,3 +365,6 @@ Max eligió la **B** (obra a pantalla completa) pero el último segundo del vide
 Video de obra rehecho (autorizado, 192 créditos): Seedance 2.5 `859e330c…`, 12 s con tiempos por etapa, mucho más gradual. Web: `media/obra-m.mp4` a 2× (6 s); cortes de transición ajustados (A 4.95 s + 250 ms, B 4.8 s + 550 ms, C 4.95 s directo). Las opciones siguen en el mismo enlace.
 Max pidió acelerarlo a **4 s**: `media/obra-m.mp4` = el de 12 s a 3× (30 fps); cortes A 3.3 s, B 3.2 s, C 3.3 s.
 **Elegida y publicada (2026-10-19): B con transición B** — en celular, después de la M la obra se construye a pantalla completa (`fx/obra.js`, `media/obra-m.mp4` 4 s, cartel `img/obra-m-poster.webp`); se corta a los 3.2 s y se funde 550 ms con la foto 4K; el título cae palabra por palabra desde el segundo 2 y termina antes del 4. Computadora sin cambios (falta su video horizontal: las 4 etapas en horizontal + generar, pedir permiso por los créditos). Se borraron la página de opciones y su código.
+
+- [ ] «De polvo a nave»: Max elige A o B en `/opciones/de-polvo-a-nave/`; aplicarla en `#anatomia`.
+- [ ] Poner el gris con puntos ultra finos en las demás secciones, una por una (sigue «Qué hacemos»).

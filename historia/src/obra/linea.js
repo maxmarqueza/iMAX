@@ -4,7 +4,7 @@ const s = (t, a, b) => suave(lim((t - a) / (b - a))), PI = Math.PI, sua = (v) =>
 export const etapa = (E, L, k, x) => { const [a0, a1, q, d] = LLEGA[k], X = Math.min(L - .01, Math.max(.01, x)), xr = q > 0 ? (Math.floor((X + d) / q) + .5) * q - d : x; return lim((E.F + E.G * xr / L - a0) / (a1 - a0)); };
 const LEJOS = { [P.columnas]: [0, 0, 5], [P.armaduras]: [0, 0, 11.5], [P.largueros]: [0, 0, 16.5], [P.muros]: [0, -5, 1.5], [P.andenes]: [0, -16, 0], [P.oficinas]: [5, -19, 0], [P.cubierta]: [0, 0, 25], [P.costado]: [15, 0, 1.5], [P.pretil]: [0, 0, 20.5] };
 export function crearLinea(op) {
-  const { L, dx, n } = medidas(op), GA = 4.1, nuevo = () => ({ F: 7.4, G: GA, giro: 0, alto: 0, zoom: 1, nube: .1, lej: {}, mv: [], lab: 0, onda: 2 }), pon = (E, nm, m, v = 1, ve = 0) => { if (v > 0) E.mv.push([nm, m, v, ve]); };
+  const { L, dx, n } = medidas(op), GA = 4.1, nuevo = () => ({ F: 7.4, G: GA, giro: 0, alto: 0, zoom: 1, nube: .1, lej: {}, mv: [], lab: 0, onda: 2, viento: 0 }), pon = (E, nm, m, v = 1, ve = 0) => { if (v > 0) E.mv.push([nm, m, v, ve]); };
   const opera = (E, t, v) => { if (v <= 0) return; const o = E.lej[P.andenes] || [0, 0, 0]; mueve[0](DESDE[0] + Math.max(0, t), (nm, m, w = 1, ve = 0) => { const c = [...m]; c[3] += dx; if (nm === "cortina") { c[3] += o[0]; c[7] += o[1]; c[11] += o[2]; if (t < 0) { c[10] = 1; c[11] = o[2]; } } pon(E, nm, c, nm === "cortina" ? 1 : w * v, ve); }); }, cortinas = (E) => { const o = E.lej[P.andenes] || [0, 0, 0]; for (const j of [n - 6, n - 5]) { const x = 14 + 12 * j; if (etapa(E, L, P.andenes, x) >= .999) pon(E, "cortina", mat(x + o[0], -.36 + o[1], o[2])); } };
   if (op === "a") {
     // el frente de obra avanza de derecha a izquierda; en la pausa se ven las seis etapas a la vez
@@ -15,13 +15,13 @@ export function crearLinea(op) {
       const xa = (a) => (a - E.F) * L / GA; for (const [d, y0, f] of [[0, 6, 0], [-3.4, -12, 2.1], [2.8, 22, 4.2]]) { const w = t * .3 + f, y = y0 + 15 * Math.sin(w), x = xa(1.62) + d; if (x > -60) pon(E, "rodillo", mat(x, y, .02, Math.cos(w) > 0 ? 0 : PI), quieta, 3 * Math.abs(Math.cos(w))); }
       const xe = xa(.62), ze = relieve(xe, -14) * .98; if (quieta > 0) { pon(E, "oruga", mat(xe, -14, ze, .5), quieta); pon(E, "excava", mat(xe, -14, ze, .5 + 1.25 * Math.sin(t * .62)), quieta); }
       if (quieta > 0) { const u = etapa(E, L, P.armaduras, EJ), v = sua(lim((u - .3) / .7)), h = 7.5 * (1 - v), g = PI - al + 1.5 * (1 - s(t, 5.8, 7.6)) + 1.1 * s(t, 14, 16.4), x = GX - Math.sin(g) * RG, y = GY + Math.cos(g) * RG, con = u > .28 && t < 13.9, zg = con ? 11.6 + h + 5.1 : mez(24, 24, 0), zt = 19 * ES; pon(E, "grua", mat(GX, GY, 0, PI / 2, 0, ES), quieta); pon(E, "pluma", mat(GX, GY, 1.9 * ES, g, 0, ES), quieta); pon(E, "cable", [1.4, 0, 0, x, 0, 1.4, 0, y, 0, 0, Math.max(.2, zt - zg - 1), zg + 1], quieta); pon(E, "gancho", mat(x, y, zg, 0, 0, ES), quieta); if (con) pon(E, "estrobo", mat(EJ, 18, 11.6 + h, 0, 0, ES), quieta); }
-      if (lista > 0) opera(E, t - 20.6, lista); else cortinas(E); if (t > 21.4 && t < 26) E.onda = (t - 21.4) / 3.6; return E;
+      if (lista > 0) opera(E, t - 20.6, lista); else cortinas(E); E.nube *= 1 - lista; E.viento = (1 - .75 * s(t, 4, 7)) * (1 - s(t, 17, 20.6) * (1 - s(t, 28, 31.6))); return E;
     } };
   }
   const ORD = [[P.oficinas, 0], [P.andenes, .15], [P.costado, .3], [P.muros, .45], [P.pretil, .1], [P.cubierta, .1], [P.largueros, .5], [P.armaduras, .7], [P.columnas, .9]], CIE = [[P.columnas, 0], [P.armaduras, .5], [P.largueros, 1], [P.muros, 1.3], [P.costado, 1.6], [P.andenes, 1.9], [P.oficinas, 2.1], [P.cubierta, 2.4], [P.pretil, 2.9]];
   return { op, L, dur: 30, vuelta: 7, foto: 14, ORD, estado(t) {
     const E = nuevo(); E.G = 1.1; E.F = mez(-1.6, 6.2, lim((t - 1) / 5.6) * .35 + s(t, 1, 6.6) * .65); E.giro = -13 * Math.sin((t - 7) * 2 * PI / 23 + .2) - 4; E.nube = .06 + .3 * (1 - s(t, 2.6, 6)); const ab = s(t, 7.2, 9.8) * (1 - s(t, 20.6, 23.4)); E.zoom = 1.2 - .2 * ab; E.va = 4.2 * s(t, 7, 8.6) * (1 - s(t, 21.6, 23.2));
     for (const [k, d] of ORD) { const c = CIE.find((q) => q[0] === k)[1], e = s(t, 7.2 + d, 9.6 + d) * (1 - s(t, 18.4 + c, 19.9 + c + (k === P.cubierta ? .4 : 0))); E.lej[k] = LEJOS[k].map((v, i) => v * e + (i === 2 ? .28 * e * Math.sin(t * .9 + k) : 0)); }
-    E.lab = s(t, 10, 11.2) * (1 - s(t, 17.7, 18.4)); const li = s(t, 23, 24) * (1 - s(t, 29, 29.8)); if (li > 0) opera(E, t - 23.6, li); else if (t > 5) cortinas(E); if (t > 23.4) E.onda = (t - 23.4) / 3.4; return E;
+    E.lab = s(t, 10, 11.2) * (1 - s(t, 17.7, 18.4)); const li = s(t, 23, 24) * (1 - s(t, 29, 29.8)); if (li > 0) opera(E, t - 23.6, li); else if (t > 5) cortinas(E); E.nube *= 1 - s(t, 4.6, 7); E.viento = 1 - s(t, 3, 6.6); return E;
   } };
 }

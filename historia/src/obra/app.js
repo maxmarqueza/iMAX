@@ -22,7 +22,7 @@ const pinta = (s) => { const E = s.D.estado(s.t); s.X.dibuja(E, s.reloj + 30, s.
 const rect = (s, e) => { const a = s.lienzo.getBoundingClientRect(), b = e.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; }, cols = (s) => { s.col = s.etapas.map((e) => { const b = rect(s, e); return [b.x + .5, b.y, b.x + b.w - .5]; }); };
 // sin aceleración gráfica se ve la misma obra en video (tools/graba-obra.mjs)
 function enVideo(s) {
-  if (s.video) return; s.video = true; s.estado = "video"; s.raiz.classList.add("ob--sin3d"); const v = document.createElement("video"); Object.assign(v, { muted: true, playsInline: true, preload: "auto", src: `${s.raiz.dataset.base || ""}historia/obra/${s.op}${innerWidth <= 760 ? "-alto" : ""}.mp4?v=3` }); v.setAttribute("aria-hidden", "true"); s.caja.append(v); s.v = v; const quieto = () => { v.currentTime = s.D.foto; };
+  if (s.video) return; s.video = true; s.estado = "video"; s.raiz.classList.add("ob--sin3d"); const v = document.createElement("video"); Object.assign(v, { muted: true, playsInline: true, preload: "auto", src: `${s.raiz.dataset.base || ""}historia/obra/${s.op}${innerWidth <= 760 ? "-alto" : ""}.mp4?v=4` }); v.setAttribute("aria-hidden", "true"); s.caja.append(v); s.v = v; const quieto = () => { v.currentTime = s.D.foto; };
   if (poco) { v.addEventListener("loadedmetadata", quieto, { once: true }); return; } new IntersectionObserver((l) => { for (const x of l) x.isIntersecting ? v.play().catch(quieto) : v.pause(); }, { threshold: .12 }).observe(s.raiz); v.addEventListener("ended", () => { v.currentTime = s.D.vuelta; v.play().catch(quieto); });
 }
 async function armar(s) {

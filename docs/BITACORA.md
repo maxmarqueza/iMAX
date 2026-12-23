@@ -502,3 +502,10 @@ Max pidió cuatro cambios sobre esa portada:
 - **Qué tiene primero.com:** un azul pleno, nubes hechas de líneas finas onduladas, un paisaje con luz de verdad debajo y el título blanco encima.
 - **Respuesta: `/opciones/portada-azul/`**, tres fondos con la misma nave: **A «Azul institucional»**, **B «Marino profundo»** (con el interior encendido) y **C «Azul acero con luz dorada»**. La nave va lisa, a color, con lámina, paneles, sol y sombra; el grabado va solo en el cielo, en nubes con volumen que un buril va grabando de izquierda a derecha. Las partículas, ahora blancas, forman toda la nave.
 - La cámara bajó: la nave se recorta contra una sierra y una arboleda. El paisaje es genérico, no representa una ubicación de IMAX.
+
+## 2026-12-23 — «De polvo a nave»: opciones A y B
+
+- Max: «el fondo de las demas secciones quiero que sean con el gris que habiamos quedado con punto reticulados ultra finos»; «Necesito que ya me des las opciones con vista previa»; «quiero mejora sustancial».
+- Vista previa en `/opciones/de-polvo-a-nave/`. A: las seis etapas de obra en una sola nave. B: la nave se abre y cada pieza lleva su nombre.
+- Primero salió dibujada solo con partículas; la mejora la hizo sólida, con luz y sombras y techos curvos en módulos como los de IMAX. Las partículas solo construyen.
+- El sitio publicado no cambia hasta que elija una letra.
