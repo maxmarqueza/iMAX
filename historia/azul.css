@@ -1,0 +1,7 @@
+/* La nave a color sobre fondo de color, con el cielo grabado. Va encima de reticula.css y sobria.css */
+.azul { --tin: #fff; --gris: #fff; --pag: #2158ae; background: linear-gradient(var(--ci1), var(--ci2) 34%, var(--su) 60%); } .azul[data-op="a"] { --pag: #2158ae; --ci1: #123a80; --ci2: #2158ae; --su: #2b5ca3; } .azul[data-op="b"] { --pag: #0e2850; --ci1: #071833; --ci2: #0e2850; --su: #122c56; } .azul[data-op="c"] { --pag: #4d769f; --ci1: #24476f; --ci2: #4d769f; --su: #8b9db0; }
+.azul .pr__lienzo { opacity: 0; transition: opacity .5s; } .azul.pr--lista .pr__lienzo { opacity: 1; }
+.azul .pr__btn { background: #fff; color: #0c2249; } .azul .pr__btn:hover { background: #dfe9f7; } .azul a:focus-visible { outline-color: #fff; }
+.azul :is(h1, h2) { font-weight: 250 !important; } @media (max-width: 860px) { .azul :is(h1, h2) { font-weight: 290 !important; } } .azul .pr__texto p { font-weight: 400; }
+.pr--sin3d.azul[data-op="a"] { background: var(--pag) url(azul/a.webp) 50% 100% / cover no-repeat; } .pr--sin3d.azul[data-op="b"] { background: var(--pag) url(azul/b.webp) 50% 100% / cover no-repeat; } .pr--sin3d.azul[data-op="c"] { background: var(--pag) url(azul/c.webp) 50% 100% / cover no-repeat; }
+@media (max-aspect-ratio: 51/50) { .pr--sin3d.azul[data-op="a"] { background-image: url(azul/a-alto.webp); background-position: 50% 50%; } .pr--sin3d.azul[data-op="b"] { background-image: url(azul/b-alto.webp); background-position: 50% 50%; } .pr--sin3d.azul[data-op="c"] { background-image: url(azul/c-alto.webp); background-position: 50% 50%; } }

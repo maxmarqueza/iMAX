@@ -11,6 +11,16 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 0000000000. La nave sobre azul con cielo grabado (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-azul/` (`?solo=a|b|c`, `?fijo=1` con `__az.a(0, segundos)`, `?video`, `?nivel=0.5`; para probar encuadres: `?alto=`, `?an=`, `?ab=`, `?giro=`). Código en `historia/src/azul/`; se junta con `node tools/build-historia.mjs azul`. Usa la escena, las piezas de color y el reparto de puntos de `dibujo`, y el tráfico de `sobria`.
+
+- **Colores:** `color` en `opciones.js` (cielo, patio, suelo, nube, sierra, sol, sombra, partículas en vuelo, rayas). El CSS repite tres de ellos para el instante antes de que cargue: si cambian, cambiar los dos.
+- **Cielo:** `node tools/hornea-cielo.mjs [ancho | alto | sierra]` hornea nubes con volumen y sol de la derecha, y la sierra con su arboleda (`historia/azul/*.webp`, en gris: arriba la luz, abajo cuánto tapa). El grabado se dibuja en vivo en `FC` (`glsl.js`): líneas parejas que se levantan con el volumen de la nube y engruesan con su luz. `lib` despeja las letras del título.
+- **Movimiento:** el buril (`X.buril`) graba de izquierda a derecha en 4 s; las nubes avanzan con dos copias que se turnan, así repite sin salto; en los últimos 2.6 s las líneas adelgazan.
+- **Nave:** `alumbra()` mezcla sol y sombra; la lámina lleva nervaduras. Líneas macizas con `maciza: true` (`siembra.js`). La sombra de los vehículos es su silueta aplastada (`VS`, `FS`).
+- **Video de respaldo:** `node tools/graba-azul.mjs a|b|c [alto] [crf]`. Regrabar si cambia algo y subir `VER` en `app.js` y `motor.js`.
+
 # 000000000. El dibujo «Trazo fino» a color (vista previa, 2026-12-23)
 
 Páginas: `/opciones/portada-grabado/` (la elegida) y `/opciones/portada-dibujo/` (`?solo=a|b|c|d`, `?fijo=1` con `__di.a(0, segundos)`, `?video`, `?nivel=0.5`). Código en `historia/src/dibujo/`; se junta con `node tools/build-historia.mjs dibujo` (también arma `dibujo-obrero.js`). Usa la escena, la toma y el tráfico de la opción C de `sobria`, y su hoja de luz `historia/sobria/luz-c.webp`: si cambia esa escena, volver a correr `node tools/luz-reticula.mjs nc`.

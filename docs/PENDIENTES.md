@@ -2,7 +2,7 @@
 
 ## Para retomar — 2026-12-23
 
-- **Portada: Max eligió la D «Grabado con líneas»**, pero pidió que se notaran las partículas y el grabado. Corregida en `/opciones/portada-grabado/`; **falta su visto bueno para publicarla**. Al publicar: pasarla a `#inicio` en `index.html` (`data-op="d"`, motor `historia/dibujo.js`, `historia/dibujo.css`), imagen fija para sin JavaScript, renovar la de compartir.
+- **Portada: falta que Max elija el fondo en `/opciones/portada-azul/`** (A azul institucional, B marino profundo, C azul acero con luz dorada). Pidió la nave sin grabado, fondo de color y grabado solo en el cielo. Al publicar: pasarla a `#inicio` en `index.html` (`class="… azul"`, `data-op`, motor `historia/azul.js`, `historia/azul.css`), cuidar el paso del azul al gris de «Qué hacemos» y renovar la imagen de compartir.
 - Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
 - Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).

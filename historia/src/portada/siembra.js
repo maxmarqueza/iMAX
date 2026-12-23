@@ -11,11 +11,11 @@ class Saco {
   // reparte el orden: así se puede dibujar solo una parte y la imagen se aclara pareja
   revuelve() { const n = this.n, f = new Float32Array(n * 4); let p = Math.floor(n * .6180339) | 1; const mcd = (a, b) => (b ? mcd(b, a % b) : a); while (n > 1 && mcd(p, n) !== 1) p += 2; for (let i = 0, k = 0; i < n; i++, k = (k + p) % n) f.set(this.f.subarray(i * 4, i * 4 + 4), k * 4); return { n, f }; }
 }
-export function siembra({ caras, rect, hilos, luz, VP, ojo, W, H, area, fuerza = 1, aire = 1, radio, suelto = false, ojos = [ojo], margen = 60, tenue = 1, pinta = null }) {
+export function siembra({ caras, rect, hilos, luz, VP, ojo, W, H, area, fuerza = 1, aire = 1, radio, suelto = false, ojos = [ojo], margen = 60, tenue = 1, pinta = null, maciza = false }) {
   const S = new Saco(600000), M = margen, gw = Math.ceil((W + 2 * M) / CEL), gh = Math.ceil((H + 2 * M) / CEL), malla = new Int32Array(gw * gh), pc = (x, y, z, w) => [VP[0] * x + VP[4] * y + VP[8] * z + VP[12] * w, VP[1] * x + VP[5] * y + VP[9] * z + VP[13] * w, VP[3] * x + VP[7] * y + VP[11] * z + VP[15] * w]; let sem = 0, sz = 9137; const az = () => ((sz = (sz * 16807) % 2147483647) / 2147483647);
   const linea = (a, b, t, g, gr, eje = 4) => {
     const A = pc(...a, 1), B = pc(...b, 1); if (A[2] < 1 || B[2] < 1) return; const x0 = (A[0] / A[2] * .5 + .5) * W, y0 = (.5 - A[1] / A[2] * .5) * H, x1 = (B[0] / B[2] * .5 + .5) * W, y1 = (.5 - B[1] / B[2] * .5) * H; if (Math.max(x0, x1) < -M || Math.min(x0, x1) > W + M || Math.max(y0, y1) < -M || Math.min(y0, y1) > H + M) return;
-    const L = Math.hypot(x1 - x0, y1 - y0), n = L * t * Math.min(1.5, .6 + g * .45) * .62 / radio * fuerza, m = Math.floor(n + ((sem * A1) % 1)); sem++; for (let i = 0; i < m; i++) { const u = (i + .5 + .25 * (((i * 7 + sem) * A2) % 1 - .5)) / m; S.mete(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, eje, gr, 128, 1); }
+    const L = Math.hypot(x1 - x0, y1 - y0), n = L * (maciza ? 1.35 : t * Math.min(1.5, .6 + g * .45)) * .62 / radio * fuerza, peso = maciza ? Math.round(255 * Math.min(1, t * (.55 + g * .5))) : 128, m = Math.floor(n + ((sem * A1) % 1)); sem++; for (let i = 0; i < m; i++) { const u = (i + .5 + .25 * (((i * 7 + sem) * A2) % 1 - .5)) / m; S.mete(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, eje, gr, peso, 1); }
   };
   caras.forEach((c, l) => {
     const R = rect[l]; for (let k = 0; k < c.length; k += NC) {
