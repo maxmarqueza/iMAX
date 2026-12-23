@@ -598,3 +598,8 @@ Max pidió cuatro cambios sobre esa portada:
   - **B, seis franjas, un paisaje:** el mismo lugar cortado en seis momentos; cada franja se abre sola y las demás se recogen, siempre alineadas.
   - **C, del plano a la obra:** cada foto nace como trazo de plano azul marino y una línea la vuelve real; los cuadros crecen con la nave.
 - El sitio no cambia hasta que Max elija letra.
+
+## 2026-12-23 — Sin polvo ni nave hecha con código: solo las fotos
+
+- Max: «No quiero que hagas efectos de polvo ya, ni que construyas la bodega con código. Para eso son las fotos que se tomaron, que se generaron en Higgsfield para avanzar más rápido.»
+- En `/opciones/de-polvo-a-nave-6/`: **A** ahora funde una foto en la siguiente, siempre desde el mismo punto; **B** (franjas) queda igual; **C** pierde el trazo de plano y sus cuadros caen uno tras otro. El video del polvo y los trazos quedaron sin uso.

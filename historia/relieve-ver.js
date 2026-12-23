@@ -3,15 +3,14 @@ const poco = matchMedia("(prefers-reduced-motion: reduce)").matches, cel = match
 const E = [["Terreno", "Se mide y se traza el predio."], ["Terracerías", "Despalme, cortes y rellenos compactados por capas."], ["Cimentación", "Zapatas, trabes, rampas de andén y piso de concreto."], ["Estructura", "Columnas, marcos y armaduras de acero, montados con grúa."], ["Techo y muros", "Se cierra la nave: cubierta, fachadas y andenes."], ["Entrega", "Oficinas, patio y áreas verdes: lista para operar."]];
 const ficha = (c, i) => { c.querySelector("b").textContent = i + 1; c.querySelector("h3").textContent = E[i][0]; c.querySelector("p").textContent = E[i][1]; for (const e of c.querySelectorAll("b, h3, p")) { e.classList.remove("re__sale"); void e.offsetWidth; e.classList.add("re__sale"); } };
 const vista = (el, f, u = .2) => new IntersectionObserver((l) => f(l[l.length - 1].isIntersecting), { threshold: u }).observe(el);
-function polvo(raiz) { // el video dura 6 pasos: cada etapa se sostiene y luego se deshace en 2.1 s
-  const PASO = 2.1, P = 1.5, T = 24.5, base = raiz.dataset.base + "historia/polvo/", campo = raiz.querySelector(".re__campo"), B = [...raiz.querySelectorAll(".re__linea button")], G = raiz.querySelector(".re__grande"); let va = -1;
-  const pon = (i, u) => { if (i !== va) { va = i; ficha(G, i); B.forEach((b, k) => { b.classList.toggle("va", k === i); b.setAttribute("aria-pressed", k === i); }); } B.forEach((b, k) => b.style.setProperty("--v", k < i ? 1 : k === i ? u.toFixed(3) : 0)); };
-  const foto = (i) => { let m = campo.querySelector("img.fija"); if (!m) { m = new Image(); m.className = "fija"; m.alt = ""; campo.append(m); } m.src = base + `etapa-${i + 1}${cel.matches ? "-m" : ""}.webp`; pon(i, 1); };
-  if (poco) { B.forEach((b, i) => b.addEventListener("click", () => foto(i))); foto(5); return { de() {} }; }
-  const v = document.createElement("video"); v.muted = v.playsInline = v.loop = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true"); v.poster = base + `etapa-1${cel.matches ? "-m" : ""}.webp`; v.src = base + (cel.matches ? "polvo-alto.mp4" : "polvo.mp4"); campo.append(v); let dentro = false; const corre = () => dentro && v.play().catch(() => {});
-  vista(campo, (s) => { dentro = s; s ? corre() : v.pause(); }); B.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = i ? i * (P + PASO) - PASO * .97 : 0; corre(); })); pon(0, 0);
-  (function q() { if (dentro) { const t = v.currentTime, k = Math.floor((t + PASO * .5) / (P + PASO)), i = t > T - PASO * .5 ? 0 : Math.min(5, k), de = i ? i * (P + PASO) - PASO * .5 : 0, a = i === 5 ? T - PASO * .5 : (i + 1) * (P + PASO) - PASO * .5; pon(i, t > T - PASO * .5 ? 0 : cl((t - de) / (a - de))); } requestAnimationFrame(q); })();
-  return { de() { v.currentTime = 0; corre(); } };
+function fundido(raiz) { // las seis fotos son del mismo punto: una se funde en la otra y la nave avanza en su lugar
+  const campo = raiz.querySelector(".re__campo"), F = [...campo.querySelectorAll("img")], B = [...raiz.querySelectorAll(".re__linea button")], G = raiz.querySelector(".re__grande"); let i = -1, t1 = 0, dentro = false;
+  const barra = (u) => B.forEach((b, k) => b.style.setProperty("--v", k < i ? 1 : k === i ? u.toFixed(3) : 0));
+  const pon = (n) => { if (n !== i) { i = n; ficha(G, n); F.forEach((f, k) => f.classList.toggle("va", k === n)); B.forEach((b, k) => { b.classList.toggle("va", k === n); b.setAttribute("aria-pressed", k === n); }); } t1 = performance.now(); barra(poco ? 1 : 0); };
+  B.forEach((b, k) => b.addEventListener("click", () => pon(k))); pon(poco ? 5 : 0); if (poco) return { de() {} };
+  vista(campo, (s) => { if (s && !dentro) t1 = performance.now(); dentro = s; });
+  (function q() { if (dentro) { if (!F[(i + 1) % 6].complete) t1 = Math.max(t1, performance.now() - 2000); const u = (performance.now() - t1) / (i === 5 ? 5200 : 2900); if (u >= 1) pon((i + 1) % 6); else barra(cl(u)); } requestAnimationFrame(q); })();
+  return { de: () => pon(0) };
 }
 function franjas(raiz) { // un solo paisaje: la franja abierta enseña su etapa y las demás se recogen, siempre alineadas
   const C = raiz.querySelector(".re__franjas"), F = [...C.querySelectorAll(".re__franja")], K = [...C.querySelectorAll(".re__toca")], H = C.querySelector(".re__ficha"), W = 7.6, IN = 1.7; let i = -1, x = Array.from({ length: 7 }, (_, k) => k * 100 / 6), de = x.slice(), a = x.slice(), t0 = 0, t1 = 0, dentro = false, ya = false;
@@ -25,7 +24,7 @@ function franjas(raiz) { // un solo paisaje: la franja abierta enseña su etapa 
   H.style.opacity = 0; return { de: arranca, entra: arranca };
 }
 for (const raiz of document.querySelectorAll(".re")) {
-  const s = raiz.dataset.op === "a" ? polvo(raiz) : raiz.dataset.op === "b" ? franjas(raiz) : { de() {} }; lista.set(raiz, s); if (poco) { raiz.classList.add("et--ya"); continue; }
+  const s = raiz.dataset.op === "a" ? fundido(raiz) : raiz.dataset.op === "b" ? franjas(raiz) : { de() {} }; lista.set(raiz, s); if (poco) { raiz.classList.add("et--ya"); continue; }
   const o = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting && e.intersectionRect.height > Math.min(innerHeight * .3, 300)) { raiz.classList.add("et--ya"); s.entra?.(); o.disconnect(); } }, { threshold: [0, .1, .2, .3, .4] }); o.observe(raiz);
 }
 export const repetir = (raiz) => { raiz.classList.remove("et--ya"); void raiz.offsetWidth; lista.get(raiz)?.de(); setTimeout(() => raiz.classList.add("et--ya"), 80); };
