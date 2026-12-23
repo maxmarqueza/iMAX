@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IMAX — Logo: opciones A y B (vista previa)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f0f3f4">
+<link rel="icon" type="image/svg+xml" href="a-chico.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&family=Hanken+Grotesk:wght@200..600&display=swap" rel="stylesheet">
+<style>
+/* El símbolo de IMAX redibujado sobre un hexágono exacto, en Marino profundo. Cada opción tiene tres cortes: grande (a.svg), menú (a-menu.svg) y pequeño (a-chico.svg) */
+*{box-sizing:border-box}html{background:#f0f3f4}body{margin:0;color:#0c2249;font:400 15px/1.4 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rotulo{display:flex;align-items:center;gap:16px;padding:12px clamp(20px,4.6vw,84px);background:#fff;border-block:1px solid #dbe2ea;font:400 15px/1.4 Archivo,system-ui,sans-serif}
+.rotulo b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:3px;background:#0c2249;color:#fff;font-weight:500;font-size:18px}.rotulo strong{display:block;font-weight:600;font-size:16px}
+.grande{display:grid;place-items:center;min-height:min(78svh,760px);padding:48px 20px}.vivo{display:block;height:min(46svh,440px);width:auto;max-width:62vw}
+.sitio{display:block;margin:0 clamp(20px,4.6vw,84px);border:1px solid #cfd8e2}.sitio img{display:block;width:100%;height:auto}
+.usos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);padding:clamp(20px,2.4vw,36px) clamp(20px,4.6vw,84px) clamp(64px,8vw,120px)}
+figure{margin:0}figure>:first-child{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}figcaption{margin-top:12px}
+.marino,.chicos{display:flex!important;align-items:center;justify-content:center}.marino{background:#0c2249}.marino img{height:56%;width:auto}.chicos{gap:clamp(16px,2.4vw,38px);border:1px solid #cfd8e2}.chicos img{width:auto}
+@media (max-width:700px){.rotulo{font-size:14px;padding:11px 20px}.grande{min-height:62svh}.usos{grid-template-columns:1fr}}
+/* se dibuja solo al aparecer */
+.t{stroke-dasharray:1.002;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+.js .t{stroke-dashoffset:1.002;visibility:hidden}.js .p{opacity:0;transform:translateY(-46px)}.js .c{clip-path:inset(100% 0 0 0)}
+.ya .t{stroke-dashoffset:0;visibility:visible;transition:stroke-dashoffset 1.35s cubic-bezier(.6,0,.2,1)}
+.ya .c{clip-path:inset(0);transition:clip-path .8s .75s cubic-bezier(.2,.7,.2,1)}
+.ya .p{opacity:1;transform:none;transition:opacity .4s 1.15s,transform .6s 1.15s cubic-bezier(.2,.8,.2,1)}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<section class="op" data-opcion="a" aria-label="Opción A: Un solo trazo">
+  <div class="rotulo"><b>A</b><div><strong>Un solo trazo</strong><span>Una línea continua dibuja el hexágono y la «i».</span></div></div>
+  <div class="grande"><svg viewBox="-313.5 -350 627 700" class="vivo" role="img" aria-label="Símbolo de IMAX, opción A"><path class="t" pathLength="1" d="M26 -327.48L0 -342.49L-296.61 -171.25V171.25L-45 316.51V-64" fill="none" stroke="currentColor" stroke-width="13" stroke-miterlimit="10"/><path class="t" pathLength="1" d="M-26 -327.48L0 -342.49L296.61 -171.25V171.25L45 316.51V-64" fill="none" stroke="currentColor" stroke-width="13" stroke-miterlimit="10"/><circle class="p" cy="-152" r="44" fill="currentColor"/></svg></div>
+  <picture class="sitio"><source media="(max-width: 700px)" srcset="a-cel.webp" width="884" height="1672"><img src="a-pc.webp" width="2160" height="1350" alt="La portada del sitio con el símbolo A en el menú y en la nave"></picture>
+  <div class="usos">
+    <figure><img src="a-nave.webp" width="1170" height="780" loading="lazy" alt="El símbolo A en el muro de la nave"><figcaption>En la nave</figcaption></figure>
+    <figure><div class="marino"><img src="a-blanco.svg" width="627" height="700" alt="El símbolo A en blanco sobre azul marino"></div><figcaption>En blanco</figcaption></figure>
+    <figure><div class="chicos"><img src="a-menu.svg" style="height:72px" alt=""><img src="a-menu.svg" style="height:48px" alt=""><img src="a-chico.svg" style="height:30px" alt=""><img src="a-chico.svg" style="height:20px" alt=""></div><figcaption>En tamaño pequeño</figcaption></figure>
+  </div>
+</section>
+<section class="op" data-opcion="b" aria-label="Opción B: Columnas">
+  <div class="rotulo"><b>B</b><div><strong>Columnas</strong><span>Contorno muy delgado; la «i» son dos columnas firmes.</span></div></div>
+  <div class="grande"><svg viewBox="-313.5 -350 627 700" class="vivo" role="img" aria-label="Símbolo de IMAX, opción B"><path class="t" pathLength="1" d="M26 -329.79L0 -344.8L-298.61 -172.4V172.4L0 344.8L26 329.79" fill="none" stroke="currentColor" stroke-width="9" stroke-miterlimit="10"/><path class="t" pathLength="1" d="M-26 -329.79L0 -344.8L298.61 -172.4V172.4L0 344.8L-26 329.79" fill="none" stroke="currentColor" stroke-width="9" stroke-miterlimit="10"/><path class="c" d="M-12 -32.93L-48 -53.71V282.8L-12 303.58Z" fill="currentColor"/><path class="c" d="M12 -32.93L48 -53.71V282.8L12 303.58Z" fill="currentColor"/><circle class="p" cy="-142" r="46" fill="currentColor"/></svg></div>
+  <picture class="sitio"><source media="(max-width: 700px)" srcset="b-cel.webp" width="884" height="1672"><img src="b-pc.webp" width="2160" height="1350" alt="La portada del sitio con el símbolo B en el menú y en la nave"></picture>
+  <div class="usos">
+    <figure><img src="b-nave.webp" width="1170" height="780" loading="lazy" alt="El símbolo B en el muro de la nave"><figcaption>En la nave</figcaption></figure>
+    <figure><div class="marino"><img src="b-blanco.svg" width="627" height="700" alt="El símbolo B en blanco sobre azul marino"></div><figcaption>En blanco</figcaption></figure>
+    <figure><div class="chicos"><img src="b-menu.svg" style="height:72px" alt=""><img src="b-menu.svg" style="height:48px" alt=""><img src="b-chico.svg" style="height:30px" alt=""><img src="b-chico.svg" style="height:20px" alt=""></div><figcaption>En tamaño pequeño</figcaption></figure>
+  </div>
+</section>
+<script>
+var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ya");o.unobserve(e.target)}})},{threshold:.45});document.querySelectorAll(".vivo").forEach(function(s){o.observe(s)});
+</script>
+</body>
+</html>

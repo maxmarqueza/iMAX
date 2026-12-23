@@ -433,3 +433,10 @@ Max pidió cuatro cambios sobre esa portada:
   - Se midió que nada choque: entre tráileres, postes, autos y gente. Se movió a una persona que caminaba dentro de una rampa.
 - Revisada en 1440×900, 1920×1080, 1180×720, 777×900, 820×1180, 402×678 y 844×390, con «reducir movimiento» y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo durante un ciclo completo (medido en Chrome). Falta un iPhone físico. 
 - **Publicada como portada** ese mismo día (Max: «Publícala»). En `index.html`, `#inicio` usa `historia/portada.js`; imágenes fijas nuevas para quien no tenga 3D (`historia/reticula/portada*.webp`) y para compartir el enlace (`img/og-portada.jpg`), ya sin las letras. La «Monumental» en puntos reticulados se conserva en `/opciones/portada-acomodo/`.
+
+### Logo más fino: opciones A y B (22-dic, noche)
+
+- Max: «dame opciones de el logo con vista mucha mas fina/elegante con el azul marino profundo (#0C2249) . Que se vea mas institucional. Y quita las letras. SOlo el logo. Dame 2 opciones».
+- **Vista previa `/opciones/logo/`** (sin créditos, dibujado en líneas sobre un hexágono exacto; conserva el hexágono y la «i» del logo actual, en un solo color): **A «Un solo trazo»**, una línea continua dibuja el hexágono y la «i»; **B «Columnas»**, contorno muy delgado y la «i» como dos columnas firmes.
+- Cada una trae tres cortes (grande, menú y pequeño): al achicarse, el trazo engorda un poco para que se siga viendo parejo. Se muestran en la portada, en la nave, en blanco y en tamaño pequeño.
+- El logo del sitio no se ha cambiado; falta que Max elija letra.
