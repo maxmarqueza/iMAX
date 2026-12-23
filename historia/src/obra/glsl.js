@@ -3,7 +3,7 @@ import { COMUN, VIA, CAMPOS as C0, NT, FP, VM as V0, VC, FL } from "../servicios
 export const CAMPOS = [...C0, ["pz", "vec4", 16], ["pc", "vec4", 16], ["lj", "vec4", 16], ["av", "vec4"], ["ter", "vec4"]];
 // pz: desde dónde llega cada pieza · pc: etapa en que empieza y termina de llegar, cada cuántos metros se parte, corrimiento · lj: separación con la nave abierta · av: F, G, largo, lugar del símbolo del frente · ter: nube de polvo, segundos desde que apareció
 export const VM = V0.replace("p.x<11.||p.x>53.", "p.x<11.||p.x>av.z-19.").replace("||q.x<-4.||q.y<-38.||q.x>62.||q.y>26.", "");
-const LUGAR = `
+export const LUGAR = `
 float corte(vec3 p,int k){ vec4 c=pc[k]; if(c.z<=0.) return p.x; float x=clamp(p.x,.01,av.z-.01); if(k==5&&x>=av.w&&x<av.w+9.) return av.w+4.5; return (floor((x+c.w)/c.z)+.5)*c.z-c.w; }
 float etapa(vec3 p,int k){ float a=av.x+av.y*corte(p,k)/av.z; if(k==9){ float f=floor(p.y/3.); a-=.5*((f>4.5&&f<7.5)?6.:clamp(f,0.,11.))/12.; } return (a-pc[k].x)/(pc[k].y-pc[k].x); }
 vec3 lado(vec3 d,vec3 c,int k){ if(k!=5||c.y<.02) return d; return c.y>35.935?vec3(d.x,-d.y,d.z):vec3(d.y,0.,d.z); }
@@ -38,8 +38,8 @@ void main(){
 }`;
 const MOV = `float vi=1.; int k=int(aD.y/16.+.01); if(aD.z>=0.){ int i=int(aD.z+.5); vec4 a=mov[i*3],b=mov[i*3+1],c=mov[i*3+2]; O=vec3(dot(a,vec4(O,1.)),dot(b,vec4(O,1.)),dot(c,vec4(O,1.))); U=vec3(dot(a.xyz,U),dot(b.xyz,U),dot(c.xyz,U)); V=vec3(dot(a.xyz,V),dot(b.xyz,V),dot(c.xyz,V)); vi=vis[i>>2][i&3]; } else { float u=clamp(etapa(O+(U+V)*.5,k),0.,1.); vi=smoothstep(.16,.32,u); O=pone(O,O+(U+V)*.5,k,u); }`;
 // la nave sólida: cada cara con su tono, sus juntas, sus filos y la luz del sol y del cielo. Aparece grano por grano desde el polvo
-const RUIDO = `float grano(vec3 p){ uvec3 q=uvec3(ivec3(floor(p*9.))+4096); uint h=q.x*73856093u^q.y*19349663u^q.z*83492791u; h=(h^(h>>13u))*1274126177u; return float((h^(h>>16u))&65535u)/65535.; }`;
-const LUZ_ = `uniform highp sampler2DShadow som; uniform vec4 sp;
+export const RUIDO = `float grano(vec3 p){ uvec3 q=uvec3(ivec3(floor(p*9.))+4096); uint h=q.x*73856093u^q.y*19349663u^q.z*83492791u; h=(h^(h>>13u))*1274126177u; return float((h^(h>>16u))&65535u)/65535.; }`;
+export const LUZ_ = `uniform highp sampler2DShadow som; uniform vec4 sp;
 float sombra(vec3 w,vec3 n){ if(sp.x<=0.) return -1.; vec4 s=VPb*vec4(w+n*.10+sol.xyz*.05,1.); vec3 q=s.xyz*.5+.5; if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) return 1.; float o=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) o+=texture(som,vec3(q.xy+vec2(i,j)*sp.x*1.2,q.z-.0006)); return o/9.; }
 vec3 tono(float t,float l){ vec3 os=mix(tinta.rgb*.82,vec3(.22,.33,.52),l*.62),cl=mix(vec3(.45,.53,.66),vec3(1.),l); return mix(cl,os,t); }`;
 export const VB = LUGAR + `

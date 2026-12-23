@@ -517,3 +517,10 @@ Max pidió cuatro cambios sobre esa portada:
 - Vista previa en `/opciones/de-polvo-a-nave/`. A: las seis etapas de obra en una sola nave. B: la nave se abre y cada pieza lleva su nombre.
 - Primero salió dibujada solo con partículas; la mejora la hizo sólida, con luz y sombras y techos curvos en módulos como los de IMAX. Las partículas solo construyen.
 - El sitio publicado no cambia hasta que elija una letra.
+
+## 2026-12-23 — «De polvo a nave» en tarjetones a color: opciones A, B y C
+
+- Max, al ver la A y la B anteriores: «Aquí ya quiero que utilices un mejor diseño, mucho más institucional. Pues pueden estar sobre tarjetones, cada categoría. […] Pueden tener color. Las bodegas y lo que se haga. Se tiene que ver muy fino y muy institucional todo. Dame nuevas y mejores opciones para esta sección.»
+- Vista previa en `/opciones/de-polvo-a-nave-2/`. A: seis tarjetones, una maqueta por etapa. B: un tarjetón marino con una maqueta grande y la lista de etapas que avanza sola. C: una sola nave repartida en seis tarjetones, de terreno a nave.
+- Es la misma nave de antes, ahora como maqueta de arquitectura a color, con luz de estudio. Va en video grabado aquí (sin créditos) para que corra fluida en cualquier equipo.
+- El sitio publicado no cambia hasta que elija una letra.
