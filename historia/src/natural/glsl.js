@@ -17,7 +17,7 @@ vec2 enToma(float al){ vec2 px = vec2(gl_FragCoord.x, pant.y - gl_FragCoord.y) /
 `;
 // ---- cielo limpio y nubes grabadas: el cielo es un azul intenso y parejo; las nubes son solo trazos muy finos que siguen su volumen, blancos en la orilla donde pega el sol y cada vez más azules hasta perderse
 export const fsCielo = `
-uniform sampler2D nubes; uniform vec4 hor, lib, nav; uniform vec3 cie[3], nubS, nubT; uniform float vuelta, buril; out vec4 sale;
+uniform sampler2D nubes; uniform vec4 hor, lib, nav, lin[8]; uniform vec3 cie[3], nubS, nubT; uniform float vuelta, buril; out vec4 sale;
 vec3 cielo(float h){ h = clamp(h, 0.0, 1.0); return mix(mix(cie[2], cie[1], smoothstep(-.02, .20, h)), cie[0], smoothstep(.25, 1.0, h)); }
 vec2 lee(vec2 u, float l){ float ar = smoothstep(1.0, .93, u.y); u.x = clamp(u.x, .001, .999); float y = 1.0 - clamp(u.y, .002, .998); return vec2(textureLod(nubes, vec2(u.x, y * .5), l).r, textureLod(nubes, vec2(u.x, .5 + y * .5), l).r * ar); }
 // las nubes avanzan despacio: dos copias que se relevan sin que se note
@@ -30,7 +30,9 @@ float puntos(vec2 s, float cu, float g, float den, float luz, float p){
 }
 void main(){
   vec2 f = gl_FragCoord.xy, s = f / pant.z; float y = f.y - hor.x, H = y / (pant.y - hor.x), h = y / hor.y; vec3 c = cielo(H); vec2 u = vec2(f.x / pant.x, max(h, 0.0)), n = nube(u, 1.0), m = nube(u, 3.4), G = nube(u, 4.6), GG = nube(u, 6.0), q = (f / pant.xy - lib.xy) / lib.zw;
-  float x = f.x / pant.x, p = hor.w / pant.z, li = smoothstep(.84, 1.20, pow(dot(q * q, q * q), .25) + .34 * (ruido2(s * .010) - .5) + .12 * (ruido2(s * .04) - .5)), va = smoothstep(0.0, .34, buril * 1.5 - x * .9 - .16 * (1.0 - h)), vis = li * va * (1.0 - smoothstep(hor.z, hor.z + .10, H));          // hor.z: hasta dónde suben las nubes, para dejar limpio el menú
+  float x = f.x / pant.x, p = hor.w / pant.z, li = smoothstep(.84, 1.20, pow(dot(q * q, q * q), .25) + .34 * (ruido2(s * .010) - .5) + .12 * (ruido2(s * .04) - .5)), va = smoothstep(0.0, .34, buril * 1.5 - x * .9 - .16 * (1.0 - h)), vis;
+  // en celular el texto ocupa casi todo el ancho: las nubes rodean cada renglón (lin: centro y medio tamaño, px css desde abajo) y nunca pasan por encima de las letras
+  if (nav.y > .5) { li = 1.0; float az = ruido2(s * .035) - .5; for (int i = 0; i < 8; i++) if (lin[i].z > 0.0) { float dr = length(max(abs(s - lin[i].xy) - lin[i].zw, 0.0)); li = min(li, smoothstep(5.0, 30.0, dr + 14.0 * az * smoothstep(4.0, 16.0, dr))); } } vis = li * va * (1.0 - smoothstep(hor.z, hor.z + .10, H));          // hor.z: hasta dónde suben las nubes, para dejar limpio el menú
  
   float lu = mix(n.x / max(n.y, .02), m.x / max(m.y, .02), .30), borde = nube(u, 4.0).y - nube(u + vec2(.012, .10), 4.6).y;          // borde: positivo en la orilla alta, donde pega el sol; negativo en la panza
   float ori = smoothstep(.12, .92, G.y + .55 * max(borde, 0.0)), luz = clamp(smoothstep(.36, .98, lu) * .78 + .44 * borde, 0.0, 1.0) * smoothstep(.05, .7, m.y), pan = smoothstep(-.80, .22, borde), den = pow(clamp(mix(n.y, m.y, .6), 0.0, 1.0), 1.2) * mix(.06, 1.0, pan) * mix(.22, .96, smoothstep(.12, .82, lu)) * mix(.18, 1.0, ori) * mix(.62, 1.0, smoothstep(.10, .36, h)) * vis;
@@ -50,9 +52,11 @@ uniform vec4 espejo; uniform vec2 viento; uniform float listo, vuelta, deriva, v
 // la luz del campo: sombras de nube que cruzan las lomas y rachas de viento que peinan el pasto. Dos copias se relevan para que nunca se note el corte
 float nublado(vec2 p){ return ruido2(p * .0125) * .66 + ruido2(p * .031 + 7.0) * .34; }
 float racha(vec2 p){ vec2 q = vec2(dot(p, viento), dot(p, vec2(-viento.y, viento.x))); return ruido2(q * vec2(.105, .034)) * .62 + ruido2(q * vec2(.27, .085) + 5.0) * .38; }
-float campo(vec2 p, float pasto, float d){
+// a lo lejos el campo se mide en abanico, igual que en la escena: las sombras y las rachas se ven del mismo tamaño atrás de la nave que enfrente
+vec2 abanico(vec2 p){ vec2 v = p - cp.xy; float f = dot(v, cf.xy), l = dot(v, cr.xy); return cp.xy + cf.xy * (f < 70.0 ? f : 140.0 - 4900.0 / f) + cr.xy * (l * 70.0 / max(f, 70.0)); }
+float campo(vec2 p, float pasto){ p = abanico(p);
   float a = fract(vuelta), b = fract(vuelta + .5), w = 1.0 - abs(2.0 * a - 1.0); w = w * w * (3.0 - 2.0 * w); vec2 A = p - viento * (a - .5) * 470.0 * deriva, B = p - viento * (b - .5) * 470.0 * deriva; float s = smoothstep(.30, .70, mix(nublado(B), nublado(A), w));
-  A = p - viento * (a - .5) * 900.0 * deriva; B = p - viento * (b - .5) * 900.0 * deriva; float r = smoothstep(.34, .78, mix(racha(B), racha(A), w)); return mix(1.0, mix(.80, 1.12, s) * (1.0 + .22 * (r - .35) * smoothstep(260.0, 60.0, d)), pasto * smoothstep(900.0, 200.0, d));
+  A = p - viento * (a - .5) * 900.0 * deriva; B = p - viento * (b - .5) * 900.0 * deriva; float r = smoothstep(.34, .78, mix(racha(B), racha(A), w)); return mix(1.0, mix(.90, 1.16, s) * (1.0 + .24 * (r - .35)), pasto);
 }
 float ola(vec2 p, float t){ return sin(dot(p, vec2(3.1, 1.7)) + t * 1.3) * .5 + sin(dot(p, vec2(-2.2, 4.3)) - t * 1.7) * .32 + sin(dot(p, vec2(6.4, 3.3)) + t * 2.3) * .18; }
 void main(){
@@ -61,7 +65,7 @@ void main(){
   vec3 ry = mundo(vec2(q.x, q.y * lente.w), 1.0) - cp; float dd = ry.z < -.004 ? min(-cp.z / ry.z, 1500.0) : 1500.0;
   vec4 f = textureGrad(iF, q, gx, gy); if (av.y < 1.3) { vec2 e = etapa(q); f = mix(mix(textureGrad(iV, q, gx, gy), textureGrad(iE, q, gx, gy), e.x), f, e.y); } float hi = max(f.r, f.g), pasto = smoothstep(.20, .52, (hi - f.b) / max(hi, .02));          // solo lo verde y lo dorado: los muros y el piso se quedan como están
   f.rgb *= 1.0 + verde * pasto * (1.0 - smoothstep(.03, .40, dot(f.rgb, vec3(.3, .6, .1))));          // abre un poco los verdes hondos
-  c = vec4(min(f.rgb * campo(cp.xy + ry.xy * dd, pasto, dd), vec3(f.a)), f.a);
+  c = vec4(min(f.rgb * campo(cp.xy + ry.xy * dd, pasto), vec3(f.a)), f.a);
 }`;
 export const vsPolvoN = vsPolvo.replace("co = mix(acento, pz,", "co = mix(mix(acento, vec3(1.0), step(.80, h1)), pz,");
 export const vsPieza = `

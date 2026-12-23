@@ -510,6 +510,10 @@ Max pidió cuatro cambios sobre esa portada:
 - **Quedan dos opciones en la misma página, sin avenida.** Al frente solo hay lomas de pasto peinado, con la cresta dorada. **A «Vista en esquina»**: la sede de vidrio, el espejo de agua y la nave hacia el fondo. **B «Vista de frente, panorámica»**: toda la fachada de andenes, de la sede a la torre.
 - **Los tráileres siguen teniendo por dónde llegar:** entran y salen por atrás de la nave, rodean la torre, pasan despacio la caseta y se acomodan de reversa. Las llantas giran lo que avanzan.
 - Las partículas construyen la nave sobre el terreno vacío; ya construida, trabaja el patio, las sombras de las nubes cruzan el pasto y el viento lo mueve. Se repite cada 31 s.
+- **Max, al ver las dos (23-dic):** «Me gusta mucho la opción 1, solamente que la parte de atrás de la nave industrial el pasto no tiene el mismo efecto y detalle que el que está enfrente de la bodega, y quiero que sean iguales, que se vean finos. Y me gustaría que me des opciones arreglando esta observación, pero que también se vea un poco más de cerca la nave industrial, se ve muy retirada. Pero es importante que se siga viendo algo del pasto […] Dame opciones mejordando todo esto, quiero que sean magnificas las opciones».
+- **Respuesta: `/opciones/portada-cerca/`**, tres vistas de la misma esquina con la nave más grande: **A «Más cerca»**, **B «Más cerca, a ras del pasto»** (la nave se levanta contra el cielo) y **C «Más cerca, desde lo alto»** (el campo se ve completo detrás del techo).
+- **El pasto es uno solo.** Atrás había una arboleda en hileras y un pasto liso; ahora son los mismos renglones finos, el mismo verde hondo con crestas doradas y las mismas florecitas de adelante hasta el horizonte. El viento y las sombras de las nubes también pasan por atrás. Quedan unos cuantos árboles sueltos sobre la loma.
+- **Siempre con pasto enfrente:** la nave ocupa cerca de tres cuartos del ancho y, en cualquier tamaño de ventana, queda una franja de campo debajo. En celular cada opción tiene su propia toma.
 
 ## 2026-12-23 — «De polvo a nave»: opciones A y B
 

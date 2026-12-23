@@ -2,7 +2,7 @@
 
 ## Para retomar — 2026-12-23
 
-- **Portada: falta que Max elija A o B en `/opciones/portada-natural/`** (realista, sin avenida, cielo azul, nubes y pasto grabados con partículas finas; A en esquina, B de frente). Al publicar: pasarla a `#inicio` en `index.html` (`class="… sobria natural"`, `data-op` con la letra, motor `historia/natural.js`, `historia/natural.css`), cuidar el paso al gris de «Qué hacemos» y renovar la imagen de compartir. Las de `/opciones/portada-azul/` no fueron: no preguntarle por ellas.
+- **Portada: falta que Max elija A, B o C en `/opciones/portada-cerca/`** (salen de la A «Vista en esquina» de `/opciones/portada-natural/`, que le gustó mucho: la nave más cerca y el pasto de atrás igual al de enfrente). En el código la A es `c`, la B es `d` y la C es `e`. Al publicar: pasarla a `#inicio` en `index.html` (`class="… sobria natural"`, `data-op` con la letra, motor `historia/natural.js`, `historia/natural.css`), cuidar el paso al gris de «Qué hacemos» y renovar la imagen de compartir. Las de `/opciones/portada-azul/` no fueron: no preguntarle por ellas.
 - Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
 - Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).

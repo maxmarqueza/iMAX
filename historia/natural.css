@@ -1,7 +1,11 @@
-/* Portada natural (opciones A y B): cielo azul limpio, nubes grabadas con partículas finas, lomas de pasto en surcos y la nave con luz de verdad. Va encima de reticula.css y sobria.css */
+/* Portada natural (opciones a, b y las de más cerca: c, d y e): cielo azul limpio, nubes grabadas con partículas finas, lomas de pasto en surcos y la nave con luz de verdad. Va encima de reticula.css y sobria.css */
 .natural { --tin: #fff; --gris: #fff; --pag: #0264cb; background: linear-gradient(#005fc6, #0264cb 40%, #2678d4 52%, #4d6a2c 53%, #2c4418); }
 .natural .pr__lienzo { opacity: 0; transition: opacity .5s; } .natural.pr--lista .pr__lienzo { opacity: 1; }
 .natural .pr__btn { background: #fff; color: #0c2249; } .natural .pr__btn:hover { background: #dfe9f7; } .natural a:focus-visible { outline-color: #fff; }
 .natural :is(h1, h2) { font-weight: 250 !important; } @media (max-width: 860px) { .natural :is(h1, h2) { font-weight: 300 !important; } } .natural .pr__texto p { font-weight: 400; }
 .pr--sin3d.natural { background: var(--pag) url(natural/a-ancha.webp) 50% 100% / cover no-repeat; } .pr--sin3d.natural[data-op="b"] { background-image: url(natural/b-ancha.webp); } @media (max-aspect-ratio: 51/50) { .pr--sin3d.natural { background-image: url(natural/a-alta.webp); background-position: 50% 50%; } .pr--sin3d.natural[data-op="b"] { background-image: url(natural/b-alta.webp); } }
+.pr--sin3d.natural[data-op="c"] { background-image: url(natural/c-ancha.webp); } .pr--sin3d.natural[data-op="d"] { background-image: url(natural/d-ancha.webp); } .pr--sin3d.natural[data-op="e"] { background-image: url(natural/e-ancha.webp); }
+@media (max-aspect-ratio: 51/50) { .pr--sin3d.natural[data-op="c"] { background-image: url(natural/c-alta.webp); } .pr--sin3d.natural[data-op="d"] { background-image: url(natural/d-alta.webp); } .pr--sin3d.natural[data-op="e"] { background-image: url(natural/e-alta.webp); } }
 @media (max-height: 480px) and (min-aspect-ratio: 4/3) { .natural .pr__texto p { display: none; } }
+/* ventanas anchas y bajitas: el texto se compacta para que la nave y el pasto quepan completos */
+@media (min-aspect-ratio: 17/10) and (min-height: 481px) { .natural.acomodo--a .pr__texto { top: clamp(78px, 11vh, 170px); } .natural.acomodo--a :is(h1, h2) { font-size: clamp(34px, min(4.5vw, 7.2vh), 104px); } .natural.acomodo--a .pr__texto p { margin-top: clamp(8px, 1.6vh, 22px); } }

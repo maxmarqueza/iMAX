@@ -9,15 +9,28 @@ YD, HN, X1, Y1 = I.YD, I.HN, 96, 62
 # dos opciones en el mismo terreno: a, la nave en esquina detrás de una loma · b, la nave completa de frente. Sin avenida a la vista: los tráileres entran y salen por atrás de la nave
 OP = "a"; TOMA = "a-ancha"
 # cámaras: (lugar, rumbo, lente, alto/ancho, descentrar x, descentrar y)
-CAM = {"a-ancha": ((-70, -95, 16.5), 40.5, 33, .42, .02, -.095), "a-alta": ((-54, -68, 27), 38, 33, 1.2, .02, -.43), "b-ancha": ((100, -146, 16), -15.5, 29.5, .42, .0, -.095), "b-alta": ((134, -86, 22), -32, 34, 1.2, .0, -.43)}
+CAM = {"a-ancha": ((-70, -95, 16.5), 40.5, 33, .42, .02, -.095), "a-alta": ((-54, -68, 27), 38, 33, 1.2, .02, -.43), "b-ancha": ((100, -146, 16), -15.5, 29.5, .42, .0, -.095), "b-alta": ((134, -86, 22), -32, 34, 1.2, .0, -.43),
+       # la misma esquina, más cerca: c, a la altura de siempre · d, a ras del pasto · e, desde lo alto, con el campo completo
+       "c-ancha": ((-59, -82, 14.2), 39.5, 37.5, .42, .0, -.095), "d-ancha": ((-52, -72, 9.4), 38.8, 37.5, .42, .0, -.10), "e-ancha": ((-84, -116, 21), 41, 48, .42, .0, -.095),
+       "c-alta": ((-56, -60, 23), 42, 43.5, 1.2, .0, -.43), "d-alta": ((-52, -72, 12), 34.9, 45.5, 1.2, .0, -.43), "e-alta": ((-64, -76, 32), 41.2, 46, 1.2, .0, -.43)}
 # lomas del jardín, medidas desde la cámara de cada toma: (a la derecha, al fondo, medio ancho, medio fondo, giro, alto). Todas quedan por debajo de la vista al patio
 LOMAS = {"a-ancha": ((-24, 36, 34, 11, -.36, 8.2), (22, 21, 30, 9, -.36, 6.0), (-36, 73, 27, 13, -.12, 3.2), (10, 62, 24, 10, -.22, 2.6), (46, 74, 30, 13, -.12, 4.2)),
          "b-ancha": ((26, 37, 36, 11, .34, 8.0), (-22, 22, 30, 9, .34, 5.6), (-30, 82, 34, 15, .10, 4.6), (34, 72, 28, 12, .16, 3.2), (-4, 108, 40, 10, .1, 1.5)),
          "a-alta": ((-11, 27, 24, 8, -.42, 9.0), (17, 41, 24, 8, -.36, 6.4), (-26, 58, 16, 9, -.2, 3.6), (34, 70, 20, 10, -.2, 3.0)),
-         "b-alta": ((-11, 26, 24, 8, -.42, 7.6), (17, 38, 24, 8, -.36, 6.2), (-26, 58, 24, 10, -.26, 3.6), (30, 60, 24, 10, -.2, 1.6))}
+         "b-alta": ((-11, 26, 24, 8, -.42, 7.6), (17, 38, 24, 8, -.36, 6.2), (-26, 58, 24, 10, -.26, 3.6), (30, 60, 24, 10, -.2, 1.6)),
+         "c-ancha": ((-20, 30, 30, 9, -.34, 6.6), (20, 18, 27, 8, -.34, 5.2), (-52, 60, 15, 12, -.1, 3.6), (4, 52, 17, 8, -.2, 2.6), (44, 62, 24, 11, -.12, 3.4)),
+         "d-ancha": ((-16, 25, 25, 8, -.34, 4.1), (-25, 15, 10, 5, -.35, 2.4), (18, 14, 20, 6, -.34, 3.8), (-44, 50, 14, 10, -.1, 2.2), (8, 45, 16, 7, -.2, 1.5), (42, 54, 22, 10, -.12, 2.4)),
+         "e-ancha": ((-27, 56, 24, 9, -.30, 8.0), (21, 47, 22, 8, -.32, 7.4), (-42, 92, 13, 12, -.1, 3.0), (4, 88, 16, 9, -.2, 2.6), (42, 96, 24, 12, -.12, 4.2)),
+         "c-alta": ((-10, 25, 20, 7, -.42, 7.4), (15, 37, 18, 7, -.36, 5.4), (-25, 50, 11, 8, -.2, 2.6), (30, 62, 15, 9, -.2, 2.4)),
+         "d-alta": ((-8, 20, 17, 5.5, -.40, 3.7), (12, 32, 16, 6, -.35, 3.5), (-3, 9.5, 9, 3, -.42, 1.9), (-20, 47, 10, 7, -.2, 1.7), (25, 58, 14, 9, -.2, 1.8)),
+         "e-alta": ((-13, 36, 24, 9, -.42, 9.2), (20, 52, 22, 9, -.36, 6.6), (-30, 70, 13, 9, -.2, 3.2), (37, 84, 18, 11, -.2, 3.2))}
 def desde(x, y):
     """a la derecha y al fondo, vistos desde la cámara"""
     p, h = CAM[TOMA][0], math.radians(CAM[TOMA][1]); X, Y = x - p[0], y - p[1]; return X * math.cos(h) - Y * math.sin(h), X * math.sin(h) + Y * math.cos(h)
+D0 = 70.0
+def abanico(x, y):
+    """el terreno medido como se ve en la imagen: de D0 en adelante todo crece con la distancia, para que el campo de atrás tenga el mismo dibujo y el mismo grano que el de enfrente. Regresa lugar (a, b) y cuánto creció"""
+    l, f = desde(x, y); m = np.maximum(f, D0); return l * D0 / m, np.minimum(f, D0) + D0 - D0 * D0 / m, m / D0
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 # ---------------- plano del terreno: distancia con signo (positivo adentro)
 def rc(x, y, x0, y0, x1, y1, r=0):
@@ -34,18 +47,26 @@ bulto = lambda x, y, a, b, rx, ry, g=0: (lambda u, v: np.exp(-(u / rx) ** 2 - (v
 def altura(x, y):
     v = verde(x, y); d = np.hypot(np.maximum(np.maximum(-60 - x, x - 142), 0), np.maximum(np.maximum(-60 - y, y - 88), 0)); l, f = desde(x, y)
     # jardín: lomas largas que nacen en la orilla del patio y de la plaza
-    j = (.2 + 1.1 * ruido(x / 21 + 3.1, y / 17 + 7.7)) * np.exp(-d / 80) + sum(h * bulto(l, f, a, b, rx, ry, g) for a, b, rx, ry, g, h in LOMAS[TOMA]); z = sm(.15, 12, v) * j
-    # campo: casi plano, para que atrás de la nave solo haya cielo (Max: «demasiado relieve de terreno alzado detrás»)
-    k = sm(6, 260, d); c = 1.3 * ruido(x / 95 + 1.3, y / 95 + 5.2) + 2.6 * ruido(x / 330 + 8.2, y / 270 + 2.4) ** 1.6 + 4.5 * sm(260, 1100, d) * ruido(x / 560 + 4.4, y / 460 + 9.3); return z + k * c
-LUZ_LOMA = {"a": (.80, .16, .58), "b": (.34, .62, .66), "b-alta": (.80, .16, .58)}; UMBRAL = {"a": (.40, .86), "b": (.43, .90), "b-alta": (.42, .88)}
-def tono(x, y):
-    """0: hondonada en verde oscuro · 1: loma dorada. Como si un sol bajo entrara por la derecha y un poco de atrás"""
-    e = .9; g = math.radians(CAM[TOMA][1]); L = np.array(LUZ_LOMA.get(TOMA, LUZ_LOMA[OP])); L = L / np.linalg.norm(L); lx, ly = L[0] * math.cos(g) + L[1] * math.sin(g), -L[0] * math.sin(g) + L[1] * math.cos(g)
-    a, b = (altura(x + e, y) - altura(x - e, y)) / (2 * e) * 2.4, (altura(x, y + e) - altura(x, y - e)) / (2 * e) * 2.4; n = (L[2] - a * lx - b * ly) / np.sqrt(1 + a * a + b * b)
-    q = 4.0; cv = np.clip((4 * altura(x, y) - altura(x + q, y) - altura(x - q, y) - altura(x, y + q) - altura(x, y - q)) / q ** 2, -.12, .16)          # la cresta de la loma agarra más sol
-    return np.clip(sm(*UMBRAL.get(TOMA, UMBRAL[OP]), n + 1.1 * cv + .34 * (ruido(x / 26 + 11.3, y / 26 + 4.1) - .5) + .12 * (ruido(x / 7 + 1.3, y / 7 + 8.1) - .5)), 0, 1)
-def rejilla(cual, na=300, nd=420, r0=12, r1=2600, g=35):
-    """malla del terreno en abanico desde la cámara: renglones más juntos cerca. Regresa x, y, z"""
+    j = (.2 + 1.1 * ruido(x / 21 + 3.1, y / 17 + 7.7)) * np.exp(-d / 80) + sum(h * bulto(l, f, a, b, rx, ry, g) for a, b, rx, ry, g, h in LOMAS.get(TOMA, ())); z = sm(.15, 12, v) * j
+    # campo de atrás: lomas largas y bajas, peinadas igual que las de enfrente; siempre por debajo del horizonte, para que arriba solo haya cielo (Max: «demasiado relieve de terreno alzado detrás»)
+    a, b, m = abanico(x, y); r = ruido(a / 17 + 6.3, b / 7.5 + 2.2) * .62 + ruido(a / 7.5 + 1.7, b / 4.2 + 8.4) * .26; return z + sm(3, 75, d) * np.minimum(2.5 * m, .60 * CAM[TOMA][0][2]) * r
+LUZ_LOMA = {"b-ancha": (.34, .62, .66)}; UMBRAL = {"b-ancha": (.43, .90), "b-alta": (.42, .88), "d-alta": (.37, .84)}
+AM = 62.0
+def campo():
+    """altura y tono de todo el terreno en una sola imagen en abanico (lugar a y b de abanico()): mismo detalle cerca y lejos. Se calcula una vez por toma"""
+    if getattr(campo, "de", None) != TOMA:
+        w, h = 1800, 1400; a, b = (np.arange(w) + .5) / w * 2 * AM - AM, (np.arange(h) + .5) / h * 2 * D0; A, B = np.meshgrid(a, b); f = np.where(B < D0, B, D0 ** 2 / np.maximum(2 * D0 - B, .8)); m = np.maximum(f, D0) / D0; p, g = CAM[TOMA][0], math.radians(CAM[TOMA][1]); l = A * m; z = altura(p[0] + f * math.sin(g) + l * math.cos(g), p[1] + f * math.cos(g) - l * math.sin(g))
+        # tono: 0, hondonada en verde oscuro · 1, loma dorada. Como si un sol bajo entrara por la derecha y un poco de atrás; a lo lejos exagera el relieve, que ahí es muy bajo
+        za, zb = np.gradient(z, a, axis=1), np.gradient(z, b, axis=0); e = 2.4 * m ** .9; dl, df = za / m * e, np.where(f < D0, zb, zb / m ** 2 - za * A / f) * e; L = np.array(LUZ_LOMA.get(TOMA, (.80, .16, .58))); L = L / np.linalg.norm(L); n = (L[2] - dl * L[0] - df * L[1]) / np.sqrt(1 + dl * dl + df * df)
+        i, j = round(4 / (b[1] - b[0])), round(4 / (a[1] - a[0])); q = np.pad(z / m, ((i, i), (j, j)), "edge"); cv = np.clip((4 * q[i:-i, j:-j] - q[2 * i:, j:-j] - q[:-2 * i, j:-j] - q[i:-i, 2 * j:] - q[i:-i, :-2 * j]) / 16, -.12, .16)          # la cresta de la loma agarra más sol
+        campo.z, campo.t, campo.de = z, np.clip(sm(*UMBRAL.get(TOMA, (.40, .86)), n + 1.1 * cv + .34 * (ruido(A / 26 + 11.3, B / 26 + 4.1) - .5) + .12 * (ruido(A / 7 + 1.3, B / 7 + 8.1) - .5)), 0, 1), TOMA
+    return campo
+def _lee(M, x, y):
+    a, b, _ = abanico(x, y); h, w = M.shape; i, j = np.clip(b / (2 * D0) * h - .5, 0, h - 1.001), np.clip((a / (2 * AM) + .5) * w - .5, 0, w - 1.001); i0, j0 = i.astype(int), j.astype(int); u, v = i - i0, j - j0; return (M[i0, j0] * (1 - v) + M[i0, j0 + 1] * v) * (1 - u) + (M[i0 + 1, j0] * (1 - v) + M[i0 + 1, j0 + 1] * v) * u
+tono = lambda x, y: _lee(campo().t, x, y)
+suelo_z = lambda x, y: _lee(campo().z, x, y)          # la altura, leída de la imagen: para sembrar cientos de miles de matas
+def rejilla(cual, na=300, nd=420, r0=8, r1=1715, g=35):
+    """malla del terreno en abanico desde la cámara: renglones más juntos cerca. Termina donde terminan las matas (1700 m), para que el horizonte sea de pasto y no quede una raya clara. Regresa x, y, z"""
     p, h = CAM[cual][0], math.radians(CAM[cual][1]); a = h + np.radians(np.linspace(-g, g, na)); r = r0 * (r1 / r0) ** np.linspace(0, 1, nd); A, R = np.meshgrid(a, r); x, y = p[0] + np.sin(A) * R, p[1] + np.cos(A) * R; z = altura(x, y); return x, y, z
 HUECO = (9.5, -5.6, 101, 13.6)          # aquí el terreno baja y va el piso exacto, con los huecos de las rampas
 def cordones():
@@ -247,7 +268,19 @@ def farola(x, y, g=0, h=9.5):
     m = Malla(); z = zt(x, y); m.cil((0, 0, -.3), (0, 0, h), .10, "blanco", 12, r2=.055); m.cil((0, 0, 0), (0, 0, .5), .2, "losa", 14)
     for s in (-1, 1): m.viga((0, 0, h - .1), (s * 1.7, 0, h + .15), .07, .07, "blanco"); m.caja(s * 1.1, -.16, h + .10, s * 2.2, .16, h + .2, "marco"); m.caja(s * 1.2, -.13, h + .08, s * 2.1, .13, h + .10, "luz_b")
     pon(m, "farola", "astas", T(x, y, z, g))
-def arb(x, y, k, h=7.5, hoja="hoja_i", s=1.0, c="arboles"): r = random.Random(int(x * 13 + y * 7)); o = pon(REAL.arbol(k % 3 if c == "fondo" else k % 5, 7.5, hoja, n=9000 if c == "fondo" else 60000, tam=.42 if c == "fondo" else .15), "arbol", c, T(x, y, zt(x, y) - .05, r.uniform(0, 6.28), s=s * r.uniform(.92, 1.08) * (1 if c == "fondo" else h / 7.5))); return o
+def arb(x, y, k, h=7.5, hoja="hoja_i", s=1.0, c="arboles"): r = random.Random(int(x * 13 + y * 7)); o = pon(REAL.arbol(k % 4 if c == "fondo" else k % 5, 7.5, hoja, n=16000 if c == "fondo" else 150000, tam=.30 if c == "fondo" else .105), "arbol", c, T(x, y, zt(x, y) - .05, r.uniform(0, 6.28), s=s * r.uniform(.92, 1.08) * (1 if c == "fondo" else h / 7.5))); return o
+def en_vista(u, d):
+    """lugar del terreno que se ve en la columna u de la imagen (0 izquierda, 1 derecha), a d metros al fondo"""
+    (x, y, _), g, le, _, sx, _ = CAM[TOMA]; g = math.radians(g); l = (u - .5 + sx) * d * 36 / le; return x + d * math.sin(g) + l * math.cos(g), y + d * math.cos(g) - l * math.sin(g)
+def cresta(u, a, b): d = np.linspace(a, b, 240); x, y = en_vista(u, d); i = int(np.argmin((CAM[TOMA][0][2] - suelo_z(x, y)) / d)); return x[i], y[i]
+# (columna, metros o tramo, forma, alto, hoja)
+ARBOLES = {
+    "c-ancha": ((-.012, 66, 0, 9.4, "hoja_i"), (.052, 92, 3, 7.8, "hoja_2"), (.112, (250, 420), 1, 14, "hoja_i"), (.010, (380, 560), 2, 11, "hoja_i"), (.026, (400, 580), 0, 9.6, "hoja_i"), (.946, (380, 560), 1, 11.5, "hoja_i"), (.962, (380, 540), 3, 13, "hoja_i"), (.980, (400, 580), 0, 10.5, "hoja_i")),
+    "d-ancha": ((-.02, 60, 0, 9.4, "hoja_i"), (.052, (230, 420), 1, 13, "hoja_i"), (.016, (420, 600), 2, 10.5, "hoja_i"), (.944, (380, 560), 1, 10, "hoja_i"), (.958, (380, 560), 3, 12, "hoja_i"), (.975, (400, 580), 0, 9.6, "hoja_i")),
+    "e-ancha": ((.018, 121, 0, 9.6, "hoja_i"), (.078, (300, 520), 1, 15, "hoja_i"), (.205, (560, 900), 2, 12, "hoja_i"), (.217, (560, 900), 0, 14, "hoja_i"), (.231, (560, 900), 3, 11, "hoja_i"), (.485, (620, 950), 1, 12, "hoja_i"), (.496, (620, 950), 3, 10, "hoja_i"), (.915, (480, 800), 1, 12, "hoja_i"), (.928, (480, 800), 2, 14.5, "hoja_i"), (.944, (480, 800), 0, 11, "hoja_i")),
+    "c-alta": ((.045, 70, 0, 8.4, "hoja_i"), (.19, (260, 480), 1, 14, "hoja_i"), (.44, (420, 700), 2, 11, "hoja_i"), (.465, (420, 700), 0, 13, "hoja_i"), (.495, (420, 700), 3, 10, "hoja_i")),
+    "d-alta": ((.03, 97, 0, 10.4, "hoja_i"), (.077, (240, 420), 1, 12.5, "hoja_i"), (.925, (380, 600), 2, 10, "hoja_i"), (.95, (380, 600), 0, 12, "hoja_i")),
+    "e-alta": ((.045, 90, 0, 9.4, "hoja_i"), (.17, (280, 520), 1, 15, "hoja_i"), (.50, (480, 800), 2, 12, "hoja_i"), (.525, (480, 800), 0, 14, "hoja_i"), (.552, (480, 800), 3, 11, "hoja_i"))}
 def bola(x, y, h=4, sem=0):
     """laurel recortado en esfera, como en la entrada de un corporativo"""
     def hace():
@@ -257,19 +290,10 @@ def bola(x, y, h=4, sem=0):
         m.malla(V, F, "hoja_b", True); return m.datos(f"bola_{h}_{sem}")
     return pon(pz.una(("bola", h, sem), hace), "bola", "arboles", T(x, y, zt(x, y) - .03, x * 1.7 + y))
 def jardin():
-    r = random.Random(11); (cx0, cy0, _), ru = CAM[TOMA][:2]
-    # árboles del jardín: grupos a los lados, que dejan libre la vista de la sede, del patio y del paso de camiones
-    for x, y, k, h, hj in ((-41.5, -9.5, 0, 8.6, "hoja_i"), (-44, 1.5, 1, 9.2, "hoja_i"), (-34.5, 10, 2, 8.4, "hoja_2"), (-40.5, 15, 3, 8.8, "hoja_i"), (-29.5, 13.5, 0, 7.6, "hoja_i"), (-60, 8, 1, 9.5, "hoja_i"), (-66, 22, 0, 10, "hoja_i"), (-59.5, 26, 3, 9, "hoja_2"), (-72, 2, 2, 9.4, "hoja_i"), (-62, 44, 1, 10, "hoja_i"), (-74, 38, 3, 10, "hoja_i")): arb(x, y, k, h, hj)
-    for i in range(18): arb(-50 + 10.6 * i + r.uniform(-2, 2), 93 + 4 * (i % 2), i, r.uniform(8.5, 11), "hoja_i" if i % 4 else "hoja_2")
-    for x, y, k, h, hj in ((146, -13, 0, 9, "hoja_i"), (153, -4, 2, 10, "hoja_2"), (147, 40, 1, 10, "hoja_i"), (155, 50, 3, 9.6, "hoja_i"), (146, 60, 4, 10.4, "hoja_i"), (158, 30, 2, 9, "hoja_i"), (164, 8, 0, 9.6, "hoja_i"), (170, -8, 3, 10, "hoja_2")): arb(x, y, k, h, hj)
-    # campo: arboledas y árboles sueltos, bajos y lejos
-    n = 0
-    while n < 150:
-        a, d = math.radians(ru + r.uniform(-43, 43)), 230 * (6 ** r.random()); cx, cy = cx0 + math.sin(a) * d, cy0 + math.cos(a) * d
-        if -90 < cx < 175 and cy < 118: continue
-        for _ in range(r.choice((1, 1, 2, 5, 7))): x, y = cx + r.gauss(0, 11), cy + r.gauss(0, 7); arb(x, y, n, 9, "hoja_i" if n % 4 else "hoja_2", r.uniform(.8, 1.3), "fondo"); n += 1
-    # arboleda lejana: una franja baja y pareja en el horizonte
-    for i in range(1500): a, d = math.radians(ru + r.uniform(-54, 50)), 420 + 1300 * r.random() ** .8; x, y = cx0 + math.sin(a) * d, cy0 + math.cos(a) * d; float(ruido(np.array([x / 120 + 3.0]), np.array([y / 90 + 1.0]))[0]) > .44 + .3 * r.random() - .00018 * d and arb(x, y, i, 9, "hoja_i" if i % 3 else "hoja_2", r.uniform(.7, 1.6), "fondo")
+    r = random.Random(11)
+    # árboles: pocos y bien puestos, por su lugar en la imagen, para que el campo de atrás se vea completo. Los de lejos van sobre la cresta que más se asoma
+    for u, d, k, h, hj in ARBOLES.get(TOMA, ARBOLES["c-ancha"]):
+        x, y = cresta(u, *d) if isinstance(d, tuple) else en_vista(u, d); verde(x, y) > 1.2 and arb(float(x), float(y), k, h, hj, 1.0, "arboles" if h > 9.9 or not isinstance(d, tuple) else "fondo")
     # setos bajos, agaves y zacates en los arriates
     def fila(x0, y0, x1, y1, tipo, paso, s=1.0):
         L = math.hypot(x1 - x0, y1 - y0); k = int(L / paso); g = math.atan2(y1 - y0, x1 - x0)
@@ -303,8 +327,9 @@ def estacionamiento():
     r = random.Random(4); T_ = ("suv", "sedan", "pickup", "hatch"); C = ("auto_bla", "auto_neg", "auto_pla", "auto_azu", "auto_gri", "auto_bla")
     tipos = [t for t in T_ if t in pz.AUTO]
     for i in range(13): y = 27 + i * 2.75; (i not in (4, 9)) and pon(pz.auto(tipos[i % len(tipos)], C[(i * 5) % 6]), "auto", "quietos", T(-29.6, y, 0, PI / 2)); (i not in (1, 6, 7)) and pon(pz.auto(tipos[(i + 1) % len(tipos)], C[(i * 7 + 2) % 6]), "auto", "quietos", T(-40.6 + 0, y, 0, -PI / 2))
+TANQUE = {"b-ancha": (166, 21), "b-alta": (166, 21), "c-ancha": (149, 36), "d-ancha": (152, 44), "e-ancha": (155, 38), "c-alta": (149, 36), "d-alta": (149, 40), "e-alta": (149, 36)}
 def servicios():
-    m = Malla(); x, y, r = 166 if TOMA[0] == "b" else 152, 21, 5.2; m.cil((x, y, 0), (x, y, 9.6), r, "blanco", 64); m.cil((x, y, 9.6), (x, y, 10.9), r, "blanco", 64, r2=.5); m.cil((x, y, 6.9), (x, y, 8.3), r + .03, "marino", 64, tapas=False); m.caja(x - 4, y - 14, 0, x + 3.4, y - 7.4, 3.2, "panel"); m.caja(x - 4.2, y - 14.2, 3.2, x + 3.6, y - 7.2, 3.5, "blanco"); m.caja(x - 3, y - 14.06, 0, x - 1.4, y - 13.98, 2.4, "marino"); pon(m, "cisterna", "muros")
+    m = Malla(); (x, y), r = TANQUE.get(TOMA, (152, 21)), 5.2; m.cil((x, y, 0), (x, y, 9.6), r, "blanco", 64); m.cil((x, y, 9.6), (x, y, 10.9), r, "blanco", 64, r2=.5); m.cil((x, y, 6.9), (x, y, 8.3), r + .03, "marino", 64, tapas=False); m.caja(x - 4, y - 14, 0, x + 3.4, y - 7.4, 3.2, "panel"); m.caja(x - 4.2, y - 14.2, 3.2, x + 3.6, y - 7.2, 3.5, "blanco"); m.caja(x - 3, y - 14.06, 0, x - 1.4, y - 13.98, 2.4, "marino"); pon(m, "cisterna", "muros")
 def materiales():
     for n, t in tintas.TONO.items(): I.mat(n, t, .6, .2)
     for n in ("vidrio", "vidrio_claro", "vidrio_auto"): I.mat(n, .02, .1, .7)

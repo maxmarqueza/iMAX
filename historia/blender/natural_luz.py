@@ -3,8 +3,8 @@ import bpy, math, numpy as np
 import insti_color as ic, insti_luz as il, luz, natural as N, natural_real as RE
 N.REAL = RE
 from base import *
-SOLES = {"a": (156, 21), "b": (128, 23), "b-alta": (118, 24)}; SOL = SOLES["a"]; COLOR = {**ic.CLARO, **dict(panel="#e2e4e3", blanco="#e9e9e6", cubierta="#dadddd", losa="#e4e0d8", marino="#12305f", marino2="#0c2249", marco="#1a2a44", acero_b="#41618c", rack="#41618c", junta="#b9c0c8", cab_tinta="#12326a", gris="#aeb6bf", gris2="#d5d9dc", puerta="#e9edef", firme="#d0ccc3", interior="#e9e2d4",
-    cristal_n="#35597f", cristal_c="#6f97bb", solar_n="#142a50", plafon="#a97f58", madera="#95704c", madera2="#8a6443", piedra="#a99a86", piedra2="#b8aa96", piedra3="#8f8170", deck="#b9a78c", piso_i="#cfc5b4", azul1="#1a4182", azul2="#1e498b", azul3="#173c78", corteza="#6a5442", auto_bla="#eef0f1", auto_neg="#15181d", auto_pla="#b9bec4", auto_azu="#17356a", auto_gri="#5d646c", caja_t="#ebebe8",
+SOLES = {"b-ancha": (128, 23), "b-alta": (118, 24)}; SOL = (156, 21); COLOR = {**ic.CLARO, **dict(panel="#e2e4e3", blanco="#e9e9e6", cubierta="#dadddd", losa="#e4e0d8", marino="#12305f", marino2="#0c2249", marco="#1a2a44", acero_b="#41618c", rack="#41618c", junta="#b9c0c8", cab_tinta="#12326a", gris="#aeb6bf", gris2="#d5d9dc", puerta="#e9edef", firme="#d0ccc3", interior="#e9e2d4",
+    cristal_n="#35597f", cristal_c="#6f97bb", solar_n="#142a50", plafon="#a97f58", madera="#95704c", madera2="#8a6443", piedra="#a99a86", piedra2="#b8aa96", piedra3="#8f8170", deck="#b9a78c", piso_i="#cfc5b4", azul1="#1a4182", azul2="#1e498b", azul3="#173c78", corteza="#55463a", auto_bla="#eef0f1", auto_neg="#15181d", auto_pla="#b9bec4", auto_azu="#17356a", auto_gri="#5d646c", caja_t="#ebebe8",
     camisa_b="#eef1f4", camisa_a="#24467e", camisa_g="#4a5563", mezclilla="#22304a", piel1="#b88763", piel2="#8f6244", pelo="#1d1713", zapato="#17120f", bulto3="#2b4a78")}
 HOJA = dict(hoja_b="#4f7a2c", hoja_i="#5d7f33", hoja_2="#86963a", hoja1="#5f8238", hoja2="#7a9440", agave="#7f9a86", zacate="#c2ab62", seto="#46692c")
 def pinta():
@@ -26,7 +26,7 @@ def preparar(cual, w, n):
 def escena(cual):
     global SOL
     if cual[1:2] == "-": N.OP, N.TOMA = cual[0], cual
-    RE.CUAL = cual; SOL = SOLES.get(cual, SOLES[N.OP]); r = N.escena(cual); I = N.I; I.mat("rampa", .6); COLOR["rampa"] = "#c8c3b8"; pinta(); lamparas()
+    RE.CUAL = cual; SOL = SOLES.get(cual, (156, 21)); r = N.escena(cual); I = N.I; I.mat("rampa", .6); COLOR["rampa"] = "#c8c3b8"; pinta(); lamparas()
     for o in capa("estructura").objects:          # las rampas son concreto, no terreno
         for i, m in enumerate(o.data.materials):
             if m.name.startswith("suelo"): o.data.materials[i] = MAT["rampa"]
