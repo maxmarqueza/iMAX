@@ -38,6 +38,8 @@
 @media (max-aspect-ratio: 51/50) { .pr--sin3d.reticula--a { background-image: url(reticula/a-alto.webp?v=2); background-position: center top; } .pr--sin3d.reticula--b { background-image: url(reticula/b-alto.webp); } }
 /* la elegida, sin 3D */
 .pr--sin3d.acomodo--a { background: var(--pag) url(reticula/monumental.webp?v=2) 50% 100% / cover no-repeat; } @media (max-aspect-ratio: 51/50) { .pr--sin3d.acomodo--a { background: var(--pag) url(reticula/monumental-alto.webp?v=2) 50% max(0px, 100%) / 100% auto no-repeat; } }
+/* la portada actual, sin 3D */
+.pr--sin3d.acomodo--final { background-image: url(reticula/portada.webp?v=1); } @media (max-aspect-ratio: 51/50) { .pr--sin3d.acomodo--final { background-image: url(reticula/portada-alto.webp?v=1); } }
 /* pantalla vertical: el texto arriba y la nave debajo */
 @media (max-aspect-ratio: 51/50) { .pr__texto { top: calc(env(safe-area-inset-top) + 84px); transform: none; right: var(--mg); } .reticula :is(h1, h2) { font-size: clamp(30px, min(10.4vw, 5.8svh), 84px); } .pr__texto p { font-size: clamp(16px, 2.2vw, 20px); max-width: 23em; margin-top: 12px; } }
 @media (orientation: landscape) and (max-height: 480px) { .reticula { min-height: 320px; } .pr__top { padding-top: 10px; padding-bottom: 8px; } .reticula :is(h1, h2) { font-size: clamp(24px, 9.4vh, 36px); } .pr__texto { top: 62px; transform: none; } .pr__texto p { font-size: 13.5px; margin-top: 8px; max-width: 22em; } }
