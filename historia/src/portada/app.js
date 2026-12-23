@@ -11,8 +11,13 @@ async function armar(s) {
 for (const raiz of document.querySelectorAll(".reticula")) { const s = { raiz, lienzo: raiz.querySelector("canvas"), visto: false, ant: 0, media: 14, cuenta: -40 }; S.push(s); if (!gl) { raiz.classList.add("pr--sin3d"); continue; } new IntersectionObserver((l) => { for (const e of l) { if (e.isIntersecting) armar(s); if (e.intersectionRatio > .3) s.ya = true; s.visto = e.isIntersecting && s.ya; } }, { rootMargin: "80px", threshold: [0, .32] }).observe(raiz); s.lienzo.addEventListener("webglcontextlost", (e) => { e.preventDefault(); s.estado = "falla"; raiz.classList.add("pr--sin3d"); }); }
 function cuadro(ms) {
   requestAnimationFrame(cuadro); for (const s of S) { if (s.estado !== "lista" || s.fijo || !s.visto) { s.ant = 0; continue; } const d = s.ant ? ms - s.ant : 16; s.ant = ms; s.V.avanza(Math.min(.05, d / 1000)); s.V.pinta();
-    // si el equipo no alcanza la velocidad, dibuja menos partículas (un poco más grandes): el tono se conserva
-    if (d < 160 && ++s.cuenta > 0 && !q.has("nivel")) { s.media += (d - s.media) * .07; if (s.cuenta > 30 && s.media > 21 && s.X.E.nivel > .26) { s.X.E.nivel *= s.media > 34 ? .6 : .8; s.cuenta = -24; s.media = 15; } } }
+    if (d < 160 && !s.firme && !q.has("nivel") && ++s.cuenta > 0) { s.media += (d - s.media) * .07; if (s.cuenta >= 50) calidad(s, s.X.E); } }
+}
+// si el equipo no alcanza la velocidad, dibuja menos partículas (un poco más grandes): el tono se conserva. Si bajar no sirve de nada, lo lento es otra cosa y regresa a toda la calidad; si solo fue un momento, la recupera poco a poco
+function calidad(s, E) {
+  const piso = s.W < 700 ? .6 : .34, pon = (n) => { E.nivel = n; s.cuenta = -24; s.media = 15; };
+  if (s.media > 21) { if (s.subio) { pon(s.subio); s.firme = true; } else if (E.nivel > piso) { s.ini ??= s.media; pon(Math.max(piso, E.nivel * (s.media > 34 ? .6 : .72))); } else if (s.ini && s.media > s.ini * .86) { pon(1); s.firme = true; } }
+  else if (E.nivel < 1 && s.cuenta > 400) { s.subio = E.nivel; pon(Math.min(1, E.nivel * 1.35)); } else if (s.cuenta > 200) s.subio = null;
 }
 if (gl) requestAnimationFrame(cuadro);
 window.__ret = { S, avanzar(i, seg, h = 1 / 30) { const s = S[i]; s.fijo = true; for (let k = 0; k < Math.round(seg / h); k++) s.V.avanza(h); s.V.pinta(); }, info: (i) => ({ estado: S[i].estado, armar: S[i].armar, nivel: S[i].X?.E.nivel, dpr: S[i].X?.E.dpr, ms: +S[i].media.toFixed(1) }) };
