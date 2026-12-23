@@ -11,6 +11,17 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 000000000000. La entrada: lo que se ve mientras carga la portada (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-entrada/` (`?solo=A|B|C` una sola; `?una` no se repite; `?sinhilo` la corre en la página; `?video` enseña el respaldo). Es la misma portada `c`, con otra forma de cargar y una pantalla encima.
+
+- **`historia/src/entrada/pantalla.js`**: dibuja la entrada. Tres tipos: `azul` (A), `horizonte` (B) y `plano` (C); sus tiempos están en `TIEMPO`. Los puntos van cada 2.5 px (2.35 en celular), con turno ordenado; primero brotan con el color de la imagen mínima y, cuando la portada está lista, cada punto se vuelve una ventana a ella y se cierran los huecos. Mientras espera, una ola suave los recorre. Empieza en `#005fc6`, el azul de lo alto del cielo, que ya puso `historia/entrada.css`: **si cambia el cielo, cambiar los dos y `theme-color`**.
+- **`obrero.js` y `reloj.js`**: corre en un hilo aparte para no trabarse mientras se arma la portada; si el navegador no puede, corre en la página.
+- **`motor.js`**: el motor de la portada, cargado por pasos: primero terreno, estructura y orden de construcción en versión ligera; la nave terminada y los tráileres llegan después. B espera a la nave terminada (`en` en `TIEMPO`).
+- **`app.js`**: los momentos, las repeticiones y el paso de una sección a otra (una sola portada en vivo). **`historia/entrada.css`**: el menú y el título entran con `en--texto`.
+- **Imágenes ligeras:** `node tools/ligera-entrada.mjs` (después de hornear; `--minimas` solo las mínimas). **Líneas del plano:** `node tools/plano-entrada.mjs` (usa `historia/blender/plano.py`; un minuto). Todo sale a `historia/entrada/`. Juntar: `node tools/build-historia.mjs entrada`.
+- **Para ponerla en el sitio:** `#inicio` con `en` y `data-entrada`; `entrada.css` después de `natural.css`; pedir las imágenes desde el primer renglón (`window.__pide`, como en la vista previa); `theme-color` `#005fc6`; que el menú fijo (`.top.sobre-azul`) espere a `en--texto`; dejar el texto a la vista sin JavaScript; y en ventanas bajitas, el acomodo del video de `natural/app.js`.
+
 # 00000000000. Portada natural (la portada actual, 2026-12-23)
 
 **En `index.html` está la vista `c`** (la A «Más cerca» de `/opciones/portada-cerca/`): `#inicio` con `class="reticula reticula--lisa acomodo acomodo--a sobria natural" data-op="c"`. Sin JavaScript usa `historia/natural-fija.css`; el menú blanco sobre el cielo está en `fx/barra.css` (`.sobre-azul`) y el color de la barra del celular, en `script.js`. Al cambiar algo horneado, subir el `?v=` en `motor.js` (`V`), `app.js` (video), `natural.css`, `natural-fija.css`, `index.html` y las dos páginas de vista previa. **El logo** entra a la escena desde `img/simbolo.svg` al hornear: si cambia, `node tools/logo.mjs`, luego `node tools/hornea-insti.mjs moviles` (la caja de los tráileres en movimiento), `node tools/hornea-natural.mjs c-ancha c-alta moviles`, los dos videos, `node tools/graba-servicios.mjs a` y la imagen de compartir.

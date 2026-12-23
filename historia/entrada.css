@@ -1,0 +1,14 @@
+/* La entrada de la portada: el azul de lo alto del cielo desde el primer instante, antes de que corra nada, y encima la pantalla que lo vuelve paisaje (historia/src/entrada/). Va después de natural.css */
+.en:not(.pr--sin3d) { background: #005fc6 !important; }
+.en .pr__lienzo { opacity: 0; transition: none; } .en--viva .pr__lienzo, .en--fin .pr__lienzo { opacity: 1; } .en__lienzo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* el menú y el título entran en orden, cuando el paisaje ya salió */
+.en:not(.en--texto, .pr--sin3d) :is(.pr__texto :is(span, p), .pr__top) { opacity: 0; animation: none !important; } .en:not(.en--texto, .pr--sin3d) .pr__top { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .en--texto .pr__texto :is(span, p) { animation: en-sube 1s cubic-bezier(.2, .7, .2, 1) both; } .en--texto .pr__texto span:nth-child(2) { animation-delay: .10s; } .en--texto .pr__texto span:nth-child(3) { animation-delay: .20s; } .en--texto .pr__texto p { animation-delay: .42s; }
+  .en--texto .pr__top > * { animation: en-ve .7s .05s both; } .en--texto .pr__btn { animation: en-abre .6s .55s cubic-bezier(.3, .7, .2, 1) both; } .en--texto .pr__nav a { animation: en-ve .6s calc(.10s + var(--i, 0) * .06s) both; } .pr__nav a:nth-child(2) { --i: 1; } .pr__nav a:nth-child(3) { --i: 2; } .pr__nav a:nth-child(4) { --i: 3; }
+}
+@keyframes en-sube { from { opacity: 0; transform: translateY(16px); } } @keyframes en-ve { from { opacity: 0; } } @keyframes en-abre { from { clip-path: inset(46% 49% round 6px); } 60% { clip-path: inset(0 30% round 4px); } to { clip-path: inset(0 round 3px); } }
+.en :is(.pr__texto, .pr__top) { transition: opacity .32s; } .en--otra :is(.pr__texto, .pr__top) { opacity: 0; }
+/* sin aceleración gráfica: el mismo azul, que se desvanece cuando el video ya puede verse */
+.pr--video.en::after { content: ""; position: absolute; inset: 0; z-index: 1; background: inherit; pointer-events: none; transition: opacity .9s; } .pr--video.en--fin::after { opacity: 0; } .pr--video.en :is(.pr__texto, .pr__top) { z-index: 5; }
+@media (prefers-reduced-motion: reduce) { .en__lienzo { display: none !important; } .en .pr__lienzo { opacity: 0; transition: opacity .5s; } .en--fin .pr__lienzo { opacity: 1; } }

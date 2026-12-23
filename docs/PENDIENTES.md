@@ -3,6 +3,7 @@
 ## Para retomar — 2026-12-23
 
 - **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A») y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno de los dos ni por `/opciones/portada-azul/`. Falta verla en un iPhone físico.
+- **Falta que Max elija la entrada de la portada (A, B o C)** en `/opciones/portada-entrada/`: lo que se ve mientras carga. Al elegir: pasarla a `index.html` (guía en `docs/PORTADA-3D.md`, sección 000000000000, «Para ponerla en el sitio»).
 - Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.
 - Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.

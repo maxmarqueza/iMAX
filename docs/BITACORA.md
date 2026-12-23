@@ -568,3 +568,15 @@ Max pidió cuatro cambios sobre esa portada:
 - **Dibujos:** ya no imitan la portada, salen de ella: misma escena, mismos materiales, misma luz, mismo pasto, y su mismo motor para las nubes, el viento, los tráileres, la gente, las banderas y las partículas, que solo construyen. Las etapas ahora son Terreno, Terracerías, Cimentación, Estructura, Techo y muros, y Entrega.
 - **Sin costo de créditos:** todo se hizo en la Mac.
 - El sitio no cambia hasta que Max elija una letra.
+
+## 2026-12-23 — Lo que se ve mientras carga la portada: opciones A, B y C
+
+- Max, con una captura del azul y verde lisos que salen antes de la nave: «Quiero corregir esta pantalla dura como 1 o 2 segundos mientras termina de cargar toda la portada. Necesito que me des opciones con vista previa. De qué se puede hacer. Opciones impactantes». Y con una grabación de primero.com cargando: «Revisa esta opción algo así es lo que quiero que se vea genuinamente profesional. Dame opciones.»
+- **Lo que hace su referencia:** todo empieza en un solo azul, el del cielo; de ahí sale el paisaje en una retícula de puntos muy finos; al final entran en orden el menú, el título, el subtítulo y el botón. Unos 2.5 segundos.
+- **Vista previa `/opciones/portada-entrada/`**, las tres empiezan en el azul del cielo:
+  - **A «Del azul al campo»** (la más parecida a su referencia): el campo sale en puntos finos y luego se construye la nave, como hoy.
+  - **B «Amanece»:** una línea marca el horizonte y una ola de puntos descubre todo, ya con la nave terminada.
+  - **C «Del plano a la nave»:** el título entra de inmediato y la nave se traza en líneas finas; luego sale el campo y se construye encima.
+- **Por qué se veía lisa:** la portada esperaba a tener todas sus imágenes para enseñar algo. Ahora los puntos salen de una imagen mínima, la nave terminada llega mientras se construye y nada se detiene. En un celular con internet lento la portada tardaba 4.8 s en aparecer; con esto hay algo que ver al medio segundo y el paisaje completo sale entre 1.3 y 2.3 s.
+- La grabación de las 4:59 no se pudo abrir (la Mac no deja leer esa carpeta temporal); se usaron las dos que Max guardó en el Escritorio segundos antes, de la misma página.
+- El sitio no cambia hasta que Max elija una letra.
