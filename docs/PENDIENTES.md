@@ -2,7 +2,7 @@
 
 ## Para retomar — 2026-12-22
 
-**«El parque en partículas»** publicada como vista previa en `grupoimax.mx/opciones/portada-parque/`: el parque industrial completo, con caseta, en partículas azules sobre blanco; una sola toma, interactiva. **Espera el visto bueno de Max.** Si dice que sí: seguir «Al aprobarla» en `docs/PORTADA-3D.md`.
+**«El parque en partículas», opciones A y B,** publicadas como vista previa en `grupoimax.mx/opciones/portada-parque/`: una nave industrial grande en partículas azules sobre blanco, una sola toma, interactiva. **A «La nave en operación»** (patio, caseta, tráfico y techo que se abre por módulos) y **B «La nave por capas»** (terreno, nave, estructura y cubierta que se separan y se juntan). **Espera que Max elija letra.** Al elegir: seguir «Al elegir letra» en `docs/PORTADA-3D.md`.
 
 Anteriores (no volver a preguntarle por ellas; no borrar): **«Portada real»** (`/opciones/portada-real/`; no era lo que buscaba), **«Portada en puntos»** (`/opciones/portada-puntos/`; «se ve bastante genérico y cero profesional», pero de ahí le gustaron las partículas azules) y **«Portada viva»** (`/opciones/portada-viva/`, la pasó por alto).
 

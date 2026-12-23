@@ -1,7 +1,7 @@
 # Convierte las placas del parque (parque_placas.py) y sus cantos (parque_lineas.py) en partículas: lugar en metros, radio, estado y tipo de cada una.
 # <python de Blender> parque_puntos.py <carpeta, ruta completa> <separación en px de diseño> <salida.npz> [imagen]
-# Estados: 0 siempre está · 1 se quita al abrir la nave · 2 aparece al abrirla · 3 se quita al terminar la obra · 4 aparece al terminarla
-# Tipos:   0 superficie · 1 follaje · 2 línea · 3 retícula del terreno · 4 punteado (pasto, gente)
+# Estados: 0 siempre está · 1 se quita al abrir la nave · 2 aparece al abrirla · 3 se quita al terminar la obra · 4 aparece al terminarla (ahora: 3 y 4 son la nave en obra) · 5 se quita en los dos casos
+# Tipos:   0 superficie · 1 follaje · 2 línea · 3 retícula del terreno · 4 punteado (pasto, gente) · 5 letreros y franjas azules
 import numpy as np, OpenImageIO as oi, ctypes, gzip, json, os, sys, time, subprocess
 AQUI = os.path.dirname(os.path.abspath(__file__)); f32 = np.float32
 
@@ -43,7 +43,7 @@ def tonos(J):
     return tono, base
 
 # ------------------------------------------------------------------ de luz a tinta
-CIL = np.array([(144, 86), (-3.2, 53.5)], f32)                                  # tanques: la retícula va enrollada
+CIL = np.array([(1e5, 1e5)], f32)                                  # tanques: la retícula va enrollada
 def sombra(c, s, tono, N, sol):
     """Qué tan en sombra está: 0 = a pleno sol, 1 = lo más oscuro. Lo asoleado casi no lleva tinta; lo que está en sombra sí, y más donde el cielo no llega"""
     nl = N @ sol; asoleado = np.clip(s / (tono * np.maximum(nl, .12)), 0, 1) * suave(0, .12, nl); return asoleado * .15 * np.clip(1 - nl / .75, 0, 1) + (1 - asoleado) * (.28 + .62 * (1 - np.clip(c / tono, 0, 1)))
@@ -63,12 +63,14 @@ class Placa:
             n = np.round(N[q] * 4).astype(int); kk = n @ (100, 10, 1) + s.grupo[q] * 10000
             for u in np.unique(kk): z = kk == u; L = luz[q[0][z], q[1][z]]; T[q[0][z], q[1][z]] = .95 * (1 - suave(.10, .80, L / max(1e-3, np.percentile(L, 97))))
         q = (s.grupo == 3) & (s.clase == 8); T[q] = np.where(N[..., 2] > .6, .0, np.where(np.abs(N[..., 1]) > .6, .16, .42) + .34 * (tm > .5))[q]          # lo guardado en la nave: un tono por cara, para que se lean los racks
-        q = (P[..., 2] < .4) & (P[..., 0] > .3) & (P[..., 0] < 71.7) & (P[..., 1] > 14.2) & (P[..., 1] < 41.8) & (s.clase == 1); T[q] = np.maximum(T[q], .40)      # y el piso de los pasillos, más oscuro
+        q = (P[..., 2] < .4) & (P[..., 0] > .3) & (P[..., 0] < 71.7) & (P[..., 1] > 14.2) & (P[..., 1] < 59.6) & (s.clase == 1); T[q] = np.maximum(T[q], .40)      # y el piso de los pasillos, más oscuro
+        T[M == nm["muro_int"]] *= .42                                         # los muros por dentro, ligeros
+        T[M == nm["letra"]] = 0                                               # las letras del muro son papel blanco
         T[~hay] = 0; s.T = difumina(T.astype(f32), .30 * E) * lejania((P - V.C) @ V.F) * orilla_parque(P); s.w = np.where(hay, (P - V.C) @ V.F, 1e5).astype(f32)
         s.letrero = np.isin(M, [nm[q] for q in ("azul_i", "piedra", "logo", "logo_b")]) & hay; s.cesped = np.isin(M, [nm["pasto"], nm["tierra"]]) & hay; s.libre = M == nm["estudio"]
         # orillas visibles: cambio de plano, de dirección o de material
         hoja = np.isin(s.clase, (3, 7)); B = np.zeros((H, W), np.uint8)
-        for ax in (0, 1): P2, N2, h2, t2, hy = (np.roll(a, -1, ax) for a in (P, N, hoja, tm, hay)); B |= (((np.sum(N * N2, -1) < .90) | (np.abs(np.sum((P2 - P) * N, -1)) > .06) | (np.abs(t2 - tm) > .075)) & ~(hoja & h2) | (hay != hy)).astype(np.uint8)
+        for ax in (0, 1): P2, N2, h2, t2, hy, l2 = (np.roll(a, -1, ax) for a in (P, N, hoja, tm, hay, s.letrero)); B |= (((np.sum(N * N2, -1) < .90) | (np.abs(np.sum((P2 - P) * N, -1)) > .06) | (np.abs(t2 - tm) > .075)) & ~(hoja & h2) & ~(s.letrero & l2 & (np.sum(N * N2, -1) > .9)) | (hay != hy)).astype(np.uint8)
         s.B = B
 def cambio(a, b):
     """Lo que se ve distinto entre dos estados: otra pieza u otra sombra"""
@@ -81,7 +83,7 @@ def piezas(ruta=AQUI + "/../parque/moviles.bin"):
     return j["piezas"], p, a[:, 9].astype(f32) / 255, a[:, 10] & 3, a[:, 10] >> 2, a[:, 11] & 15, a[:, 11] >> 4, a[:, 12:16].copy().view("<u4")[:, 0]
 def quietos(Q, fz, todo):
     """Autos estacionados y tráileres en andén: mismas partículas y mismo acomodo que los que circulan (moviles.js), con la luz de la placa"""
-    V = Q.V; PZ, p, ink, cara, tipo, lu, lv, ve = piezas(); X, R, K = [], [], []; dd = 1.34 * fz; W, H = V.W, V.H; vec = [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]
+    V = Q.V; PZ, p, ink, cara, tipo, lu, lv, ve = piezas(); X, R, K = [np.zeros((0, 3), f32)], [np.zeros(0, f32)], [np.zeros(0, np.uint8)]; dd = 1.34 * fz; W, H = V.W, V.H; vec = [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]
     for k, *m in Q.J["quietos"]:
         M = np.array(m, f32).reshape(3, 4); o = M[:, 3]; x, y, w = V.proy(o[None])
         if not (-V.izq * 1440 - 90 < x[0] < 1440 * (1 + V.der) + 90 and -140 < y[0] < 1100 and w[0] > 20): continue
@@ -127,7 +129,7 @@ def particulas(Q, S, d, L, solo=None, quita=()):
     for cs, r0, ga in ((4, .27, 1.0), (7, .34, 1.1), (3, .44, 1.0), (1, .42, 1.0)):
         r0 *= fz; m = hay & todo & (clase == cs) & (Q.cesped if cs == 1 else True); t = np.clip(T * ga, 0, 1); rr = (r0 * (.88 + .5 * t)).astype(f32); Dm = np.where(m & (t > .03), np.clip(np.sqrt(.72 * np.pi * rr * rr / np.maximum(t, .02)), 1.9 * rr, 9) * E, 0).astype(f32); o = np.nonzero(Dm.ravel() > 0)[0].astype(np.int32); rn.shuffle(o); sale = np.zeros(len(o) + 1, np.int32); n = L.punteado(p_(Dm), p_(o), len(o), W, H, p_(oc), p_(sale)); q = sale[:n]; suma(P.reshape(-1, 3)[q], rr.ravel()[q], 1 if cs in (3, 7) else 4); n4.append(n)
     # ---- 4. letreros y franjas azules: relleno parejo y cerrado, para que el logo se lea
-    e_ = max(2, round(.86 * E)); jj, ii = np.nonzero(Q.letrero & todo & (clase != 9)); k = ii + (jj // e_ % 2) * (e_ // 2); q = (jj // e_ * e_ + e_ // 2 == jj) & (k // e_ * e_ + e_ // 2 == k); jj, ii = jj[q], ii[q]; t = T[jj, ii]; r = np.sqrt(np.clip(t, 0, 1)) * .60 * e_ / E; ok = (t > .12) & (dist[jj, ii] > .25) & (cerca[jj, ii] == 0); suma(P[jj[ok], ii[ok]], r[ok], 0); n5 = ok.sum(); n6 = 0
+    e_ = max(2, round(.86 * E)); jj, ii = np.nonzero(Q.letrero & todo & (clase != 9)); k = ii + (jj // e_ % 2) * (e_ // 2); q = (jj // e_ * e_ + e_ // 2 == jj) & (k // e_ * e_ + e_ // 2 == k); jj, ii = jj[q], ii[q]; t = T[jj, ii]; r = np.sqrt(np.clip(t, 0, 1)) * .60 * e_ / E; ok = (t > .12) & (dist[jj, ii] > .25) & (cerca[jj, ii] == 0); suma(P[jj[ok], ii[ok]], r[ok], 5); n5 = ok.sum(); n6 = 0
     # ---- 5. retícula del terreno: alrededor del parque y en los lotes libres
     if solo is None:
         for paso in (4.0, 8.0, 16.0, 32.0):
@@ -142,10 +144,10 @@ def carga(sal):
     """Las tres placas y lo que cambia entre ellas"""
     J = json.load(open(sal + "/parque.json")); V = Vista(J); L = lib(sal); S = dict(np.load(sal + "/lineas.npz")); a, b, c = (Placa(sal, q, J, V) for q in ("base", "abierta", "terminada")); return V, L, S, a, b, c, cambio(a, b), cambio(a, c)
 def todo(C, d):
-    V, L, S, a, b, c, ca, ct = C; X, R, K = particulas(a, S, d, L, None, (6,)); G = np.where(en(ca, X, V), 1, np.where(en(ct, X, V), 3, 0)); s = [(X, R, K, G)]
-    for p, m, q, g in ((b, ca, (6, 2), 2), (c, ct & ~ca, (5,), 4)): x, r, k = particulas(p, S, d, L, m, q); s.append((x, r, k, np.full(len(x), g)))
+    V, L, S, a, b, c, ca, ct = C; X, R, K = particulas(a, S, d, L, None, (6,)); A, F = en(ca, X, V), en(ct, X, V); G = np.where(A & F, 5, np.where(A, 1, np.where(F, 3, 0))); s = [(X, R, K, G)]
+    for p, m, q, g in ((b, ca, (6, 2), 2), (c, ct, (2, 3, 4), 4)): x, r, k = particulas(p, S, d, L, m, q); s.append((x, r, k, np.full(len(x), g)))
     X, R, K, G = (np.concatenate(z) for z in zip(*s)); return X, R, K.astype(np.uint8), G.astype(np.uint8)
 if __name__ == "__main__":
-    t0 = time.time(); sal, d, npz = sys.argv[1], float(sys.argv[2]), sys.argv[3]; C = carga(sal); V, L = C[:2]; X, R, K, G = todo(C, d); np.savez(npz, x=X, r=R, k=K, g=G); print("TOTAL", len(X), [int((G == q).sum()) for q in range(5)], round(time.time() - t0, 1), "s")
+    t0 = time.time(); sal, d, npz = sys.argv[1], float(sys.argv[2]), sys.argv[3]; C = carga(sal); V, L = C[:2]; X, R, K, G = todo(C, d); np.savez(npz, x=X, r=R, k=K, g=G); print("TOTAL", len(X), [int((G == q).sum()) for q in range(6)], round(time.time() - t0, 1), "s")
     if len(sys.argv) > 4:
-        for n, q in (("", (0, 1, 3)), ("_abierta", (0, 2, 3)), ("_terminada", (0, 1, 4))): z = np.isin(G, q); dibuja(X[z], R[z], V, L, sys.argv[4].replace(".png", n + ".png"))
+        for n, q in (("", (0, 1, 3, 5)), ("_abierta", (0, 2, 3)), ("_terminada", (0, 1, 4))): z = np.isin(G, q); dibuja(X[z], R[z], V, L, sys.argv[4].replace(".png", n + ".png"))

@@ -11,7 +11,7 @@ def hilbert(x, y, n=12):
     while s: rx = ((x & s) > 0).astype(np.int64); ry = ((y & s) > 0).astype(np.int64); d += s * s * ((3 * rx) ^ ry); f = (ry == 0) & (rx == 1); m = (1 << n) - 1; x[f], y[f] = m - x[f], m - y[f]; q = ry == 0; x[q], y[q] = y[q].copy(), x[q].copy(); s >>= 1
     return d
 def zig(a): d = np.diff(a.astype(np.int64), prepend=0); d = (d + 32768) % 65536 - 32768; z = np.where(d >= 0, 2 * d, -2 * d - 1).astype(np.uint16); return (z & 255).astype(np.uint8).tobytes() + (z >> 8).astype(np.uint8).tobytes()
-def empaca(X, R, K, G, V, ruta, x0=-1e9, x1=1e9):
+def empaca(X, R, K, G, V, ruta, x0=-1e9, x1=1e9, IW0=IW0, IW1=IW1):
     x, y, w = V.proy(X); q = (x > x0) & (x < x1); x, y, w, R, K, G = (a[q] for a in (x, y, w, R, K, G)); a, b = (np.clip(np.round((x - X0) * PX), 0, 65535).astype(np.uint16), np.clip(np.round((y - Y0) * PX), 0, 65535).astype(np.uint16)); c = np.clip(np.round((1 / w - IW0) / (IW1 - IW0) * 4095), 0, 4095).astype(np.uint16); r = np.clip(np.round(R * 128 / 2) * 2, 2, 255).astype(np.uint8); s = (G + K * 8).astype(np.uint8)
     o = np.argsort(hilbert(a >> 4, b >> 4), kind="stable"); a, b, c, r, s = (z[o] for z in (a, b, c, r, s)); n = len(a); crudo = np.array([n], np.uint32).tobytes() + zig(a) + zig(b) + zig(c) + r.tobytes() + s.tobytes(); d = gzip.compress(crudo, 9, mtime=0); open(ruta, "wb").write(d); print(ruta.rsplit("/", 1)[-1], n, "partículas", round(len(d) / 1024), "KB", flush=True); return n
 if __name__ == "__main__":

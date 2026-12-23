@@ -1,6 +1,6 @@
 // Abre los archivos de partículas (ver historia/blender/parque_web.py y parque_moviles.py)
 import { RANGO } from "./vista.js";
-export const IW0 = 1 / 1100, IW1 = 1 / 85, PX0 = -440, PY0 = -40;
+export const IW0 = __CAPAS__ ? 1 / 560 : 1 / 1100, IW1 = __CAPAS__ ? 1 / 280 : 1 / 85, PX0 = -440, PY0 = -40;
 export async function abre(ruta) { const r = await fetch(ruta); if (!r.ok) throw new Error(`${ruta}: ${r.status}`); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()); }
 export function particulas(b) {
   const n = new DataView(b.buffer, b.byteOffset).getUint32(0, true), d = new Uint16Array(n * 4); let o = 4;

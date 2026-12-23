@@ -3,20 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IMAX — Portada, el parque en partículas (vista previa)</title>
+<title>IMAX — Portada, la nave en partículas: opciones A y B (vista previa)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../historia/parque.css?v=1">
-<link rel="modulepreload" href="../../historia/parque.js?v=1">
-<style>html{background:#fff}body{margin:0;-webkit-font-smoothing:antialiased}</style>
-<script>window.sin3d=function(){document.querySelectorAll(".parque3d").forEach(function(s){s.classList.add("parque--sin3d")})}</script>
-<noscript><link rel="stylesheet" href="../../historia/parque-fija.css?v=1"></noscript>
+<link rel="stylesheet" href="../../historia/parque.css?v=3">
+<link rel="modulepreload" href="../../historia/parque.js?v=3"><link rel="modulepreload" href="../../historia/capas.js?v=3">
+<style>
+html{background:#fff}body{margin:0;-webkit-font-smoothing:antialiased}
+.rotulo{display:flex;align-items:center;gap:12px 16px;padding:12px clamp(20px,4.6vw,76px);background:#fff;border-bottom:1px solid #dfe5ee;color:#16397a;font:400 15px/1.4 Archivo,system-ui,sans-serif}
+.parque3d + .rotulo{border-top:1px solid #dfe5ee}
+.rotulo b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:3px;background:#16397a;color:#fff;font-weight:600;font-size:18px}
+.rotulo strong{display:block;font-weight:600;font-size:16px}.rotulo span{color:#4b5b74}
+.rotulo a{margin-left:auto;flex:none;color:#16397a;font-weight:600;text-underline-offset:5px}
+@media (max-width:860px){.rotulo{font-size:14px;padding:11px 20px}.rotulo a{display:none}}
+/* ?v=a o ?v=b: muestra solo esa opción, tal como quedaría en el sitio */
+html[data-v] .rotulo{display:none}html[data-v="a"] [data-opcion="b"],html[data-v="b"] [data-opcion="a"]{display:none}
+</style>
+<script>(function(){var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase();if(v==="a"||v==="b")document.documentElement.setAttribute("data-v",v)})();window.sin3d=function(){document.querySelectorAll(".parque3d").forEach(function(s){s.classList.add("parque--sin3d")})}</script>
+<noscript><link rel="stylesheet" href="../../historia/parque-fija.css?v=3"></noscript>
 </head>
 <body>
-<section class="parque3d" data-base="../../" aria-label="Portada">
+<div class="rotulo"><b>A</b><div><strong>La nave en operación</strong><span>El techo se abre por módulos y sigue tu cursor o tu dedo. Toca los verbos del título.</span></div><a href="?v=a">Ver sola</a></div>
+<section class="parque3d" data-opcion="a" data-base="../../" aria-label="Portada, opción A">
   <canvas class="pq__lienzo" aria-hidden="true"></canvas>
   <header class="pq__top">
     <a class="pq__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
@@ -28,7 +39,22 @@
     <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
   </div>
 </section>
-<script type="module" src="../../historia/parque.js?v=1" onerror="sin3d()"></script>
+<div class="rotulo"><b>B</b><div><strong>La nave por capas</strong><span>Señala una capa o toca la nave para juntarla. Toca los verbos del título.</span></div><a href="?v=b">Ver sola</a></div>
+<section class="parque3d capas3d" data-opcion="b" data-base="../../" aria-label="Portada, opción B">
+  <canvas class="pq__lienzo" aria-hidden="true"></canvas>
+  <header class="pq__top">
+    <a class="pq__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
+    <nav class="pq__nav" aria-label="Secciones"><a href="../../#servicios">Qué hacemos</a><a href="../../#anatomia">La nave</a><a href="../../#parque">Parques</a><a href="../../#proceso">Proceso</a></nav>
+    <a class="pq__btn" href="../../#contacto">Cotizar</a>
+  </header>
+  <div class="pq__texto">
+    <h2><span>Naves industriales</span> <span>para <button type="button" data-verbo="rentar">rentar</button>,</span> <span><button type="button" data-verbo="comprar">comprar</button> o <button type="button" data-verbo="construir">construir</button>.</span></h2>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script>(function(){var v=document.documentElement.getAttribute("data-v");if(v)document.querySelectorAll("[data-opcion]").forEach(function(e){if(e.dataset.opcion!==v)e.remove()})})()</script>
+<script type="module" src="../../historia/parque.js?v=3" onerror="sin3d()"></script>
+<script type="module" src="../../historia/capas.js?v=3" onerror="sin3d()"></script>
 <script nomodule>sin3d()</script>
 </body>
 </html>

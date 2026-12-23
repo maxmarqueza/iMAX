@@ -365,6 +365,7 @@ def suelo():
 
 # ------------------------------------------------------------------ sitio: estacionamiento, jardines, árboles, barda, caseta, postes
 EST = (-31.0, -14.0, -10.4, 46.0)
+BASURA = True  # contenedor junto al muro de la nave; la portada en partículas lo apaga
 def sitio():
     S = lambda d, n, M=None, **k: pon(d, n, "sitio", M, **k); r = random.Random(21)
     m = Malla(); x0, y0, x1, y1 = EST; m.caja(-33, -36, -.35, -9.5, y0 - 1.0, .06, "pasto", "b"); m.caja(x0, y0, -.35, x1, y1, -.02, "asfalto", "b"); m.caja(-33, y0 - 1, -.35, x0, 60, .06, "pasto", "b"); m.caja(x0, y0 - 1.0, -.35, x1 + .9, y0, .12, "guarnicion"); m.caja(x1, y0, -.35, x1 + .25, y1, .12, "guarnicion"); m.caja(x0 - .2, y0, -.35, x0, y1, .12, "guarnicion")
@@ -419,7 +420,7 @@ def sitio():
         x = MOD * i + 9.1; m.caja(x - .35, -.75, 0, x + .35, -.25, 1.0, "verde_m"); m.caja(x - .37, -.77, 1.0, x + .37, -.23, 1.08, "negro")
         for q in range(4): m.dentro(T(MOD * i + 11.1, -.95, .125 * q)); [m.caja(-.6, y, 0, .6, y + .08, .09, "madera") for y in (-.5, -.04, .42)]; [m.caja(-.6 + k * .18, -.5, .09, -.48 + k * .18, .5, .115, "madera") for k in range(7)]; m.fuera()
     for x in (-6.8, -5.2, -3.6, -2.0, -.4, 1.2, 2.8): m.cil((x, -8.7, .1), (x, -8.7, .95), .07, "aluminio", 14); m.cil((x, -8.7, .88), (x, -8.7, .92), .072, "led", 14)
-    m.caja(-3.4, 43.5, .06, -.8, 45.6, .3, "concreto"); m.caja(-3.2, 43.7, .3, -1.0, 45.4, 2.2, "verde_m"); [m.caja(-3.3, 43.9 + .2 * i, .5, -3.2, 43.98 + .2 * i, 1.9, "verde_m") for i in range(7)]
+    if BASURA: m.caja(-3.4, 43.5, .06, -.8, 45.6, .3, "concreto"); m.caja(-3.2, 43.7, .3, -1.0, 45.4, 2.2, "verde_m"); [m.caja(-3.3, 43.9 + .2 * i, .5, -3.2, 43.98 + .2 * i, 1.9, "verde_m") for i in range(7)]
     S(m, "mobiliario", tipo="mob")
     m = Malla(); m.cil((0, 0, .1), (0, 0, 6.4), 3.6, "lamina", 56); m.cil((0, 0, 6.4), (0, 0, 6.9), 3.62, "fascia", 56, r2=.6); [m.cil((0, 0, 1.55 * k), (0, 0, 1.55 * k + .05), 3.63, "galva", 56) for k in range(1, 5)]; m.cil((0, 0, 0), (0, 0, .12), 4.0, "concreto", 48); [m.viga((3.72, s * .22, 0), (3.72, s * .22, 7.2), .05, .05, "acero_ama") for s in (-1, 1)]; [m.viga((3.72, -.22, .3 * k), (3.72, .22, .3 * k), .03, .03, "acero_ama") for k in range(1, 24)]; S(m, "tanque", T(-3.2, 53.5, 0, 2.4), tipo="tanque")
     # gente afuera

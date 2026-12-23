@@ -1,5 +1,6 @@
 // Lo que comparten todos los programas: valores del cuadro, proyección de la toma y cómo se pinta una partícula
-export const CAMPOS = [["C", "vec4"], ["F", "vec4"], ["R", "vec4"], ["U", "vec4"], ["L", "vec4"], ["enc", "vec4"], ["pant", "vec4"], ["cur", "vec4"], ["est", "vec4"], ["est2", "vec4"], ["mar", "vec4"], ["som", "vec4"], ["dens", "vec4"], ["map", "vec4"]];
+export const CAMPOS = [["C", "vec4"], ["F", "vec4"], ["R", "vec4"], ["U", "vec4"], ["L", "vec4"], ["enc", "vec4"], ["pant", "vec4"], ["cur", "vec4"], ["est", "vec4"], ["est2", "vec4"], ["mar", "vec4"], ["som", "vec4"], ["dens", "vec4"], ["map", "vec4"], ["tap", "vec4"], ["alt", "vec4"], ["res", "vec4"], ["bar", "vec4"]];
+// tap: centro (m) y radio de los módulos abiertos del techo · alt, res, bar (nave por capas): altura de cada capa, cuál se señala y barrido de luz
 // C: cámara y foco · F, R, U: ejes (F.w y R.w: corrimientos) · L: sol y reloj · enc: esquina, escala y densidad de pantalla · pant: 2/W 2/H 1/W 1/H
 // cur: cursor en px de diseño, radio y fuerza · est: nave abierta, obra terminada, lote, reloj de entrada · est2: lente en la nave, lente en la obra, lento, —
 // mar, som: esquina y escala de la membrana y de las sombras · dens: radio en sombra, separación/2.1 · map: esquina del mapa de distancias

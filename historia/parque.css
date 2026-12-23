@@ -23,8 +23,8 @@
 .parque3d button[data-verbo]::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.012em; height: max(3px, .064em); background: var(--azul); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .5s cubic-bezier(.7, 0, .2, 1); z-index: 1; }
 .parque3d button[data-verbo].activo { color: var(--azul); } .parque3d button[data-verbo].activo::before { transform: scaleX(1); transform-origin: 0 50%; } @media (hover: hover) { .parque3d button[data-verbo]:hover::after { opacity: 1; } }
 
-.pq__lineas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--tin); } .pq__lineas g { opacity: 0; } .pq__lineas .halo { stroke: #fff; stroke-width: 7; stroke-opacity: .94; stroke-linejoin: round; } .pq__lineas .hilo { stroke-width: 1.5; stroke-linejoin: round; } .pq__lineas .fin { fill: var(--tin); stroke: #fff; stroke-width: 1.6; } .pq__lineas .aro { stroke: var(--azul); stroke-width: 1.3; }
-.pq__aviso { position: absolute; z-index: 4; left: 0; top: 0; display: grid; padding: 10px 16px 11px 15px; background: #fff; border: 1px solid var(--linea); border-radius: 3px; box-shadow: 0 14px 32px -14px rgba(22, 57, 122, .45); font-size: 15px; line-height: 1.34; white-space: nowrap; opacity: 0; pointer-events: none; will-change: transform, opacity; } .pq__aviso b { font-weight: 600; } .pq__aviso span { color: var(--gris); }
+.pq__lineas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--tin); } .pq__lineas g { opacity: 0; } .pq__lineas .halo { stroke: #fff; stroke-width: 5; stroke-opacity: .94; stroke-linejoin: round; } .pq__lineas .hilo { stroke-width: 1; stroke-linejoin: round; } .pq__lineas .fin { fill: var(--tin); stroke: #fff; stroke-width: 1.4; } .pq__lineas .aro { stroke: var(--azul); stroke-width: 1; }
+.pq__aviso { position: absolute; z-index: 4; left: 0; top: 0; display: grid; padding: 9px 15px 10px 14px; background: #fff; border: 1px solid var(--linea); border-radius: 3px; box-shadow: 0 10px 26px -16px rgba(22, 57, 122, .4); font-size: 14px; line-height: 1.34; white-space: nowrap; opacity: 0; pointer-events: none; will-change: transform, opacity; } .pq__aviso b { font-weight: 600; } .pq__aviso span { color: var(--gris); }
 .parque--fija *, .parque--fija *::before, .parque--fija *::after { transition: none !important; }
 
 @media (max-width: 860px) {
@@ -38,3 +38,8 @@
 /* sin 3D: una imagen fija de la misma toma */
 .parque--sin3d { background: #fff url("parque/fija-d.webp") 0 100% / cover no-repeat; } .parque--sin3d :is(.pq__lienzo, .pq__aviso, .pq__lineas) { display: none; } .parque--sin3d button[data-verbo] { pointer-events: none; } .parque--sin3d button[data-verbo]::after { display: none; }
 @media (max-aspect-ratio: 51/50) { .parque--sin3d { background: #fff; } .parque--sin3d::before { content: ""; position: absolute; inset: 255px 0 0; background: url("parque/fija-m.webp") 0 100% / cover no-repeat; } }
+/* opción B: la nave por capas */
+@media (min-aspect-ratio: 51/50) and (max-width: 1240px) { .capas3d .pq__texto p { max-width: 19em; } }
+.capas3d .pq__aviso { padding: 0 0 0 9px; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: 13.5px; line-height: 1.32; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff; } .capas3d .pq__lineas .halo { stroke-width: 3; }
+.capas3d.parque--sin3d { background: #fff url("capas/fija-d.webp") 100% 55% / contain no-repeat; }
+@media (max-aspect-ratio: 51/50) { .capas3d.parque--sin3d { background-image: none; } .capas3d.parque--sin3d::before { background: url("capas/fija-m.webp") 50% 45% / contain no-repeat; } }

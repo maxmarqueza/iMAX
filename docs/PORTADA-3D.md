@@ -3,7 +3,7 @@
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
 Hay cinco páginas de vista previa:
 
-- **El parque en partículas** (la vigente, 2026-12-22): `/opciones/portada-parque/`, el parque completo en azul y blanco, una sola toma. Sección 0.
+- **El parque en partículas** (la vigente, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
 - **Portada real** (2026-12-22, anterior; no era lo que Max buscaba): `/opciones/portada-real/`, una sola toma realista. Sección 0a.
 - **Portada en puntos** (2026-12-22; Max: «se ve bastante genérico y cero profesional»): `/opciones/portada-puntos/`, opciones A y B.
 - **Portada viva** (2026-12-22, anterior): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
@@ -15,7 +15,9 @@ Hay cinco páginas de vista previa:
 Página `opciones/portada-parque/index.html` · estilos `historia/parque.css` · código `historia/src/parque/` → `historia/parque.js`
 (`node tools/build-historia.mjs parque`; WebGL2 directo, sin three.js; comparte `gl.js` con la portada real) · partículas en `historia/parque/`.
 
-**Reglas de Max:** solo partículas azules, azul y blanco, sin amarillo · que el parque se vea real, con caseta y todo · misma toma, mismo enfoque ·
+Dos opciones en la misma página: **A «La nave en operación»** (lo que describe esta sección) y **B «La nave por capas»** (abajo). `?v=a` o `?v=b` muestra una sola.
+
+**Reglas de Max:** «claro, limpio, muy fino y muy institucional» · que se aprecie **una nave industrial grande** (no el parque completo de lejos) · solo partículas azules, azul y blanco, sin amarillo · que el parque se vea real, con caseta y todo · misma toma, mismo enfoque ·
 sin scroll y sin parecer video (nada de barra de avance, ni obra que corre sola, ni día y noche) · profesional e institucional.
 
 **Idea:** el parque está modelado en metros en Blender y se ilumina con sol. De esa luz sale el tamaño de cada partícula, y cada una guarda su lugar
@@ -23,11 +25,25 @@ en el espacio. Por eso el dibujo se ve real y las ondas, el viento, las sombras 
 
 | Quien visita hace… | Pasa |
 |---|---|
-| Entra | Las partículas salen de la retícula del terreno y forman el parque desde la caseta, en 2 s |
-| Nada | Autos y tráilers pasan por la caseta, suben las plumas, cruza gente, un tráiler entra y sale del andén, se mueven banderas, árboles y nubes |
-| Mueve el cursor | Deja una estela; sobre la nave, el techo se abre ahí; sobre la obra, se ve terminada |
-| Clic o toque | Onda azul por todo el parque; en la nave abre el techo, en la obra la termina, en el patio llama al tráiler |
-| rentar · comprar · construir (en el título) | Nave abierta con almacén y oficinas · el lote marcado y lo demás más claro · la nave en obra ya terminada |
+| Entra | Las partículas salen de la retícula del terreno y forman la nave desde la caseta, en 2 s, y el techo se abre por módulos |
+| Nada | La abertura del techo se mueve despacio y deja ver los racks; un tráiler se detiene en la caseta, suben las plumas, entra de reversa al andén y sale; pasan autos y gente; se mueven banderas, árboles y nubes |
+| Mueve el cursor | Deja una estela; sobre la nave, la abertura del techo lo sigue |
+| Clic o toque | Onda azul por todo el parque; en la nave abre todo el techo; en el patio, sale el tráiler |
+| rentar · comprar · construir (en el título) | Nave abierta con su almacén · el lote marcado y lo demás más claro · la misma nave en obra: marcos de acero, techo a medias y grúa |
+
+**Opción B, la nave por capas.** Código `historia/src/capas/` (`escena.js` estado y posiciones, `capas.js` dibujo) → `historia/capas.js` (`node tools/build-historia.mjs capas`); comparte
+`interfaz.js`, `vista.js`, `datos.js`, `mascara.js` y `app.js` con la A (`__CAPAS__` distingue una de otra). Partículas en `historia/capas/`. Cuatro capas: 0 terreno, 1 nave, 2 estructura, 3 cubierta.
+
+| Quien visita hace… | Pasa |
+|---|---|
+| Entra | La nave se forma con partículas y sus capas suben una tras otra |
+| Nada | Las capas flotan apenas y una luz recorre la nave |
+| Señala una capa | Se levanta un poco y se resalta; las demás y sus nombres se aclaran |
+| Clic o toque | La nave se junta (y se vuelve a separar con otro clic, o sola a los 7 s) |
+| rentar · comprar · construir | La nave asentada en su terreno, abierta · la nave completa · la estructura sobre su cimentación y la nave por llegar |
+
+Alturas de cada postura: `POSE` en `escena.js`. Avisos: `CAPAS` en `interfaz.js` (`al: 1` = el nombre sube y baja con su capa).
+Rehacerla: `CAPAS=1 historia/blender/parque-todo.sh <carpeta fuera del repo>` (usa `capas_placas.py` y `capas_web.py`; la cámara es otra, también en `vista.js`).
 
 **Dónde se cambia cada cosa** (`historia/src/parque/`): textos y lugar de los avisos `interfaz.js` (`AVISOS`; `pm` y `cm` son para celular) ·
 encuadre `vista.js` · tiempos, onda y cómo se deshace junto al título `escena.js` · color y tamaño de los puntos `comun.js` y `quietas.js` ·
@@ -35,19 +51,19 @@ rutas, turnos y reglas de paso `trafico.js` · plumas, banderas, grúa y lote `s
 Los renglones del título van fijos en el HTML: con el reparto automático, el iPhone los partía en cinco.
 
 **Rehacer el parque** (3 min, sin créditos): `historia/blender/parque-todo.sh <carpeta fuera del repo>`; si solo cambia cómo se reparten las partículas, agregar
-`historia/parque empaca` (medio minuto). El modelo está en `parque.py` (usa la nave de `escena.py`), los tonos en `tintas.py`, la cámara y el sol en
+`historia/parque empaca` (medio minuto). El modelo está en `parque_nave.py` (usa piezas de `parque.py` y `escena.py`; la versión del parque completo se guarda en `parque.py`, commit `586a906`), los tonos en `tintas.py`, la cámara y el sol en
 `parque_placas.py`, las orillas en `parque_lineas.py`, lo que se mueve en `parque_moviles.py` y las partículas en `parque_puntos.py`.
 Si se mueve la cámara o el sol, cambiarlos también en `vista.js`. Tres densidades: `fino` (pantallas nítidas), `medio` (pantallas normales) y `celular`.
 
-**Probar:** `node tools/parque-hoja.mjs <carpeta> <ancho> <alto> <dpr> '<pasos>' [celular]` (capturas; `NAV=webkit` para el motor de Safari) y
+**Probar:** `node tools/parque-hoja.mjs <carpeta> <ancho> <alto> <dpr> '<pasos>' [celular]` (capturas; `OP=b` para la opción B, `NAV=webkit` para el motor de Safari) y
 `URL_VIVA=http://localhost:4173/opciones/portada-parque/ node tools/viva-fluidez.mjs a 1440 900 2 12`. `?fijo` la deja quieta, `?juego=medio` fuerza una densidad.
-**Sin 3D o sin JavaScript:** imagen fija `historia/parque/fija-{d,m}.webp` (captura sin textos; la de celular empieza debajo del título). Rehacerlas si cambia el parque.
+**Sin 3D o sin JavaScript:** imagen fija `historia/parque/fija-{d,m}.webp` (A) y `historia/capas/fija-{d,m}.webp` (B) (captura sin textos; la de celular empieza debajo del título). Rehacerlas si cambia el parque.
 
 **Trampas ya pagadas:** el celular se prueba en su alto real de Safari (402×678, no 390×844): ahí salieron el título en cinco renglones y una franja vacía a la derecha ·
 el iPhone no suaviza texturas de 32 bits: la altura de la onda va en 16 · puntos negros en Safari: no usar `alpha: false` ·
 si la onda engorda de más los puntos, se vuelven mancha: el tope está en `quietas.js`.
 
-**Al aprobarla:** pasar la sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
+**Al elegir letra:** pasar esa sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
 `img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
 
 # 0a. Portada real (anterior)
