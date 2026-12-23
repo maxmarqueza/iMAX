@@ -55,7 +55,14 @@ triggers.forEach((t) => t.addEventListener("click", () => setMenu(mega.hidden)))
 mega.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
 document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 document.addEventListener("click", (e) => !topBar.contains(e.target) && setMenu(false));
-addEventListener("scroll", () => topBar.classList.toggle("is-solid", scrollY > 40), { passive: true });
+// Arriba, el menú va en blanco sobre el cielo de la portada y el navegador toma ese azul; al bajar, todo regresa al gris
+const tono = document.querySelector('meta[name="theme-color"]'), cielo = topBar.classList.contains("sobre-azul") && tono?.content;
+const alBajar = () => {
+  topBar.classList.toggle("is-solid", scrollY > 40);
+  if (cielo) tono.content = scrollY > 40 ? "#f0f3f4" : cielo;
+};
+addEventListener("scroll", alBajar, { passive: true });
+alBajar();
 
 // Los enlaces de cada servicio preseleccionan el interés en el formulario
 document.querySelectorAll("[data-interes]").forEach((link) =>

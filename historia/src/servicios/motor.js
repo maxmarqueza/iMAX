@@ -4,7 +4,7 @@ import { CAMPOS, NT, FP, VN, VM, VC, VB, FB, VL, FL } from "./glsl.js"; import {
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), lim = (v) => Math.min(1, Math.max(0, v)), VER = "1", PASOS = 128, VI = [.722, -.692, 0];
 async function imagen(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return createImageBitmap(await r.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }); }
 export async function crearMotor(lienzo, { ruta, par }) {
-  const G = crearGL(lienzo, { suave: false }), { gl } = G, B = G.bloque(CAMPOS), com = B.glsl, [iM, ...iL] = await Promise.all([imagen(ruta + "historia/reticula/simbolo.webp?v=2"), ...[0, 1, 2, 3].map((i) => imagen(`${ruta}historia/reticula/luz-s${i}.webp?v=${VER}`))]), marca = G.textura({ img: iM, filtro: "mip" });
+  const G = crearGL(lienzo, { suave: false }), { gl } = G, B = G.bloque(CAMPOS), com = B.glsl, [iM, ...iL] = await Promise.all([imagen(ruta + "historia/reticula/simbolo.webp?v=3"), ...[0, 1, 2, 3].map((i) => imagen(`${ruta}historia/reticula/luz-s${i}.webp?v=${VER}`))]), marca = G.textura({ img: iM, filtro: "mip" });
   const luz = iL.map((im) => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, im.width, im.height); return { data: d.data, width: d.width, height: d.height }; });
   const lotear = (d) => { const b = G.bufer(new Float32Array(d)); return { n: d.length / 13, v: G.vao([[0, b, 3, gl.FLOAT, false, 52, 0, 1], [1, b, 3, gl.FLOAT, false, 52, 12, 1], [2, b, 3, gl.FLOAT, false, 52, 24, 1], [3, b, 4, gl.FLOAT, false, 52, 36, 1]]) }; };
   const S = [0, 1, 2, 3].map((i) => {

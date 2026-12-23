@@ -24,3 +24,6 @@ Portada con recorrido en 3D (correr desde la raíz del repo, con el servidor loc
    - `node tools/historia-video.mjs <salida.mp4> [ancho] [alto] [dpr] [crf]` — graba el recorrido en video (`SOLO3D=1` sin textos).
    - `tools/safari.swift` — fotos en el motor de Safari de computadora (uso al principio del archivo).
    - `node tools/historia-fluidez.mjs <ancho> <alto> <dpr> [segundos] [celular]` — baja y sube con scroll y cuenta cuadros lentos.
+
+Logo (correr desde la raíz del repo):
+   - `node tools/logo.mjs` — rehace todos los archivos del logo a partir de sus medidas.

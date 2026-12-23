@@ -2,7 +2,8 @@
 
 ## Para retomar — 2026-12-23
 
-- **Portada: falta que Max elija A, B o C en `/opciones/portada-cerca/`** (salen de la A «Vista en esquina» de `/opciones/portada-natural/`, que le gustó mucho: la nave más cerca y el pasto de atrás igual al de enfrente). En el código la A es `c`, la B es `d` y la C es `e`. Al publicar: pasarla a `#inicio` en `index.html` (`class="… sobria natural"`, `data-op` con la letra, motor `historia/natural.js`, `historia/natural.css`), cuidar el paso al gris de «Qué hacemos» y renovar la imagen de compartir. Las de `/opciones/portada-azul/` no fueron: no preguntarle por ellas.
+- **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A») y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno de los dos ni por `/opciones/portada-azul/`. Falta verla en un iPhone físico.
+- Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.
 - Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
 - Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).

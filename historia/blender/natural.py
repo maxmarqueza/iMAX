@@ -140,7 +140,9 @@ def nave():
     for k in range(int((X1 - 8) / 1.5)): m.caja(8 + 1.5 * k, YD - 3.75, 5.40, 8.1 + 1.5 * k, YD, 5.50, "gris2")
     pon(m, "marquesina", "techo2"); m = Malla()
     for k in range(15):
-        x = 9 + 6.2 * k; m.prisma([(YD - 3.7, 5.42), (YD, 5.42), (YD, 5.02), (YD - .4, 5.06)][::-1], "x", x - .06, x + .06, "blanco"); m.cil((x, YD - 3.4, 5.7), (x, YD - .3, 8.2), .035, "acero_b", 8); m.caja(x - .12, YD - .42, 8.05, x + .12, YD - .1, 8.35, "acero_b")
+        x = 9 + 6.2 * k; m.prisma([(YD - 3.7, 5.42), (YD, 5.42), (YD, 5.02), (YD - .4, 5.06)][::-1], "x", x - .06, x + .06, "blanco")
+        if abs(x - 27) < 3: continue          # delante del símbolo del muro no va tirante
+        m.cil((x, YD - 3.4, 5.7), (x, YD - .3, 8.2), .035, "acero_b", 8); m.caja(x - .12, YD - .42, 8.05, x + .12, YD - .1, 8.35, "acero_b")
     pon(m, "mensulas", "techo2")
     # techo: dientes de sierra; de cara a la cámara el cristal, arriba paneles solares
     m = Malla(); mc = Malla(); g = Malla(); ya, yb, za, zb, L = YD + 2.4, Y1 - 2, HN - .15, HN + 3.35, 12; m.caja(.3, YD + .3, HN - .4, X1 - .3, Y1 - .3, HN - .25, "cubierta")

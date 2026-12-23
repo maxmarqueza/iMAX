@@ -1,7 +1,7 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-**La vigente es «Monumental»** (acomodo A, azul marino `#0c2249`; Max, 2026-12-22): portada en puntos reticulados, en `index.html`, sección 00. El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
+**La publicada es la natural, vista `c`** (Max, 2026-12-23), en `index.html`: sección 00000000000. Antes estuvieron la portada en partículas (sección 0000) y «Monumental», en puntos reticulados (sección 00). El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
 Páginas de vista previa:
 
 - **El parque en partículas** (anterior, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
@@ -11,9 +11,11 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 00000000000. Portada natural (vista previa, 2026-12-23)
+# 00000000000. Portada natural (la portada actual, 2026-12-23)
 
-**La vigente: `/opciones/portada-cerca/`, opciones A, B y C** (salen de la A de `/opciones/portada-natural/`, que a Max le gustó: la nave más cerca y el pasto igual de fino atrás que adelante). En el código son las letras `c` (A, más cerca), `d` (B, a ras del pasto) y `e` (C, desde lo alto); `?solo=a|b|c` deja una sola. Mismo motor, misma escena; todo lo de abajo aplica a las dos páginas.
+**En `index.html` está la vista `c`** (la A «Más cerca» de `/opciones/portada-cerca/`): `#inicio` con `class="reticula reticula--lisa acomodo acomodo--a sobria natural" data-op="c"`. Sin JavaScript usa `historia/natural-fija.css`; el menú blanco sobre el cielo está en `fx/barra.css` (`.sobre-azul`) y el color de la barra del celular, en `script.js`. Al cambiar algo horneado, subir el `?v=` en `motor.js` (`V`), `app.js` (video), `natural.css`, `natural-fija.css`, `index.html` y las dos páginas de vista previa. **El logo** entra a la escena desde `img/simbolo.svg` al hornear: si cambia, `node tools/logo.mjs`, luego `insti_moviles.py` (la caja de los tráileres en movimiento), `node tools/hornea-natural.mjs c-ancha c-alta moviles`, los dos videos, `node tools/graba-servicios.mjs a` y la imagen de compartir.
+
+**La vista previa: `/opciones/portada-cerca/`, opciones A, B y C** (salen de la A de `/opciones/portada-natural/`, que a Max le gustó: la nave más cerca y el pasto igual de fino atrás que adelante). En el código son las letras `c` (A, más cerca), `d` (B, a ras del pasto) y `e` (C, desde lo alto); `?solo=a|b|c` deja una sola. Mismo motor, misma escena; todo lo de abajo aplica a las dos páginas.
 
 Página: `/opciones/portada-natural/` (`?solo=a|b` una sola; `?fijo=1` la detiene para capturas con `__na.a(0, segundos)`; `?video` muestra el respaldo). Dos vistas de la misma nave, cada una con su encuadre de computadora y de celular: `a-ancha`, `a-alta`, `b-ancha`, `b-alta`. **Sin avenida: no volver a ponerla.**
 
@@ -85,9 +87,9 @@ Está en `index.html` (`#servicios`). Vista previa: `/opciones/que-hacemos/` (`?
 `lotes.js` (las cuatro maquetas), `vida.js` (lo que se mueve), `reparte.js` (partículas, lo tapado y el emparejado de la B), `glsl.js`, `motor.js`, `app.js` (los relojes) y `ajustes.js` (tiempos y tamaños).
 Se junta con `node tools/build-historia.mjs servicios`. Si cambia la forma de una maqueta, antes: `node tools/luz-reticula.mjs s0` (a `s3`).
 
-# 0000. Portada final en partículas (la portada actual, 2026-12-22)
+# 0000. Portada final en partículas (la portada anterior, 2026-12-22)
 
-Está en `index.html` (`#inicio.acomodo--final`). Vista previa: `/opciones/portada-final/` (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Sale de la opción B de la sección 000, con motor propio en `historia/src/portada/` para no cambiar las vistas previas anteriores. Usa la nave de `historia/src/reticula/nave.js` con `simbolo: true`.
+Estuvo en `index.html` (`#inicio.acomodo--final`) hasta el 2026-12-23. Vista previa: `/opciones/portada-final/` (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Sale de la opción B de la sección 000, con motor propio en `historia/src/portada/` para no cambiar las vistas previas anteriores. Usa la nave de `historia/src/reticula/nave.js` con `simbolo: true`.
 
 - `ajustes.js`: todo lo que se mueve con un número (tamaño de partícula, onda, ciclo, corrientes, encuadre y qué va fijo en la escena).
 - `maniobra.js`: el manejo de los tráileres. Se avanza con volante y velocidad, y la caja sigue a la quinta rueda; por eso no se desliza. `llegada(t)` y `salida(t)` dan la posición; `RUTAS` las líneas punteadas del piso.

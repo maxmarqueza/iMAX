@@ -10,3 +10,12 @@
 /* solo el símbolo, sin letras */
 .brand img { height: 50px; }
 @media (max-width: 980px) { .brand img { height: 44px; } }
+/* sobre el cielo azul de la portada: logo y menú en blanco; al bajar regresa al marino sobre gris */
+.top__bar, .top :is(.nav__link, .top__cta, .menu-btn) { transition: background-color .3s, color .3s, box-shadow .3s; }
+.top.sobre-azul:not(.is-solid, .is-open) .nav__link { color: #fff; } .top.sobre-azul:not(.is-solid, .is-open) .nav__link:hover { background: rgba(255, 255, 255, .14); }
+.top.sobre-azul:not(.is-solid, .is-open) .top__cta { background-color: #fff; color: #0c2249; } .top.sobre-azul:not(.is-solid, .is-open) .top__cta:hover { background-color: #dfe9f7; }
+.top.sobre-azul:not(.is-solid, .is-open) .menu-btn { background: #fff; } .top.sobre-azul:not(.is-solid, .is-open) .menu-btn span { background: #0c2249; }
+.top.sobre-azul:not(.is-solid, .is-open) .brand img:not(.brand__blanco) { display: none; } .top.sobre-azul:not(.is-solid, .is-open) .brand .brand__blanco { display: block; }
+.top.sobre-azul:not(.is-solid, .is-open) :is(a, button):focus-visible { outline-color: #fff; }
+/* celular acostado: el título empieza donde empieza el logo */
+@media (max-height: 480px) and (min-aspect-ratio: 4/3) { #inicio.natural .pr__texto { left: clamp(20px, 4.6vw, 76px); } }

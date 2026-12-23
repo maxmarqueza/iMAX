@@ -528,3 +528,12 @@ Max pidió cuatro cambios sobre esa portada:
 - Vista previa en `/opciones/de-polvo-a-nave-2/`. A: seis tarjetones, una maqueta por etapa. B: un tarjetón marino con una maqueta grande y la lista de etapas que avanza sola. C: una sola nave repartida en seis tarjetones, de terreno a nave.
 - Es la misma nave de antes, ahora como maqueta de arquitectura a color, con luz de estudio. Va en video grabado aquí (sin créditos) para que corra fluida en cualquier equipo.
 - El sitio publicado no cambia hasta que elija una letra.
+
+## 2026-12-23 — Portada realista publicada (A «Más cerca») y logo con las proporciones del original
+
+- **Max eligió la A** de `/opciones/portada-cerca/` y pidió ver el logo: «A ya nomas falta que ajustemos el logo, dame opciones del logo. Creo lo habiamos modificado un poco».
+- Al ver una hoja de trabajo con el logo original en un solo color junto al que estaba puesto, no hicieron falta opciones: «quiero este logo, no se porque lo cambiaste. Ajusta y publica».
+- **Qué había cambiado:** el 22-dic, al pedirlo «mucha mas fina/elegante», se adelgazaron el punto, las piernas y el hueco. Ya no se parecía lo suficiente al suyo. **Queda como regla: el logo no se adelgaza ni se rediseña.**
+- **Logo oficial:** el símbolo original (hexágono, «i» de dos piernas y punto grande), en Marino profundo o en blanco, sin letras. Puesto en el menú, el pie, los íconos, la imagen de compartir, el muro de la nave, el muro de piedra, las banderas, los tráileres, los dibujos de «Qué hacemos» y el paquete `logo-oficial/`. Todo sale de `tools/logo.mjs`.
+- **Portada:** es `#inicio` de `index.html`. El logo, el menú y «Cotizar» van en blanco sobre el cielo y regresan al marino al bajar. El campo llega entero hasta la orilla, sin velo gris, y ahí empieza «Qué hacemos». Se quitó un tirante de la marquesina que pasaba por encima del logo de la nave.
+- La portada anterior, en partículas, sigue en `/opciones/portada-final/`.

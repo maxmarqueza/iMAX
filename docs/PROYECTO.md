@@ -11,7 +11,7 @@ Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` 
 - **IMAX / i-MAX** — «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - Qué hace (dicho por Max): renta y venta de naves industriales y de parques industriales; construye naves a la
   medida (build-to-suit) y desarrolla parques industriales completos.
-- Dominio `grupoimax.mx` (registrado en GoDaddy). **Logo oficial (2026-12-22): solo el símbolo, el hexágono con la «i», en Marino profundo `#0c2249`, sin letras.** Archivos listos en `logo-oficial/` (SVG, PDF y PNG en azul y blanco, y fotos de perfil). El anterior (azul con naranja y texto «i-MAX») queda solo como archivo en `docs/fuentes/logo-original.png`.
+- Dominio `grupoimax.mx` (registrado en GoDaddy). **Logo oficial (2026-12-23): solo el símbolo, el hexágono con la «i», con las proporciones del logo original, en Marino profundo `#0c2249`, sin letras.** No adelgazarlo. Archivos listos en `logo-oficial/` (SVG, PDF y PNG en azul y blanco, y fotos de perfil). El anterior (azul con naranja y texto «i-MAX») queda solo como archivo en `docs/fuentes/logo-original.png`.
 - Lo que **no** sabemos (no inventarlo): ciudades donde opera, inventario de naves, cifras, clientes, teléfono,
   WhatsApp, correo, dirección. Max va a mandar **fotos y videos reales** de naves y parques que ha hecho IMAX
   (se guardarán en `material-real/`, ignorada por git).
@@ -25,13 +25,14 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 ### Barra superior
 - Logo `img/simbolo.svg`, menú: «Qué hacemos» (abre un mega menú con 4 opciones e imagen de vista previa),
   «La nave» (#anatomia), «Parques» (#parque), «Proceso» (#proceso) y botón azul marino «Cotizar» (#contacto).
-- En celular: «Cotizar» y botón de menú circular. Van en azul marino en todo el sitio.
+- En celular: «Cotizar» y botón de menú circular. Sobre el cielo de la portada todo va en blanco; al bajar, en azul marino sobre gris (`fx/barra.css`).
 
-### 1. Portada — `#inicio` (`.reticula.acomodo--a`)
-«Monumental» (2026-12-22): una nave en corte dibujada en puntos reticulados azul marino `#0c2249` sobre gris `#f0f3f4`. Una sola toma, sin interactividad:
-al entrar suben los muros y se cierra el techo; después entran y salen tráileres, suben las cortinas y corren pulsos de la calle a los andenes.
-- Código `historia/reticula.js` y `historia/reticula.css` (guía: `docs/PORTADA-3D.md`, sección 00). El menú: `fx/barra.css`. Sin 3D o sin JavaScript sale
-  una imagen fija (`historia/reticula/monumental*.webp`). Imagen al compartir: `img/og-monumental.jpg`.
+### 1. Portada — `#inicio` (`.natural`, `data-op="c"`)
+«Más cerca» (2026-12-23): la nave realista en esquina, con oficinas de vidrio, espejo de agua, patio con tráileres y campo de pasto; cielo azul con nubes grabadas. Una sola toma, sin interactividad:
+las partículas la construyen en 6 s, el patio trabaja y, cada medio minuto, se deshace y se vuelve a armar.
+- Código `historia/natural.js` y `historia/natural.css` (guía: `docs/PORTADA-3D.md`, sección 00000000000). Sin aceleración gráfica sale el mismo recorrido en video
+  (`historia/natural/c-ancha.mp4`, `c-alta.mp4`); sin JavaScript, una foto fija. Imagen al compartir: `img/og-portada.jpg`.
+- Las anteriores siguen en sus vistas previas: en partículas (`/opciones/portada-final/`) y «Monumental» (`/opciones/portada-acomodo/`).
 - **Colores y letra de todo el sitio:** `fx/marino.css` (se carga al final y manda sobre lo demás).
 - «La nave en operación» (`historia/parque.js`) fue la portada unas horas; sigue en `/opciones/portada-parque/`.
 - La portada anterior, «Cortina de andén» (`fx/portada.js`, `img/portada-*-real-5.webp`), quedó en el historial (`1e6d5aa`) y en `/opciones/landing/`. No borrar sus archivos.
@@ -103,7 +104,7 @@ al entrar suben los muros y se cierra el techo; después entran y salen tráiler
 | `img/andenes, oficinas, obra, interior .webp` | Fotos de las tarjetas de servicios | Generadas (IA) |
 | `img/tiempo-terreno/estructura.webp` | Comparador del proceso | Generadas (IA) |
 | `img/etapas/1-6.webp` | Cuadros de etapas (para opciones) | Del video |
-| `img/simbolo*.svg`, `img/simbolo-512.png`, `img/icono*`, `logo-oficial/` | Logo oficial y derivados | Dibujado en líneas; fuente: `img/simbolo.svg` |
+| `img/simbolo*.svg`, `img/simbolo-512.png`, `img/icono*`, `logo-oficial/` | Logo oficial y derivados | Dibujado en líneas; todos salen de `tools/logo.mjs` |
 | `img/logo*.webp`, `logo-icono.png`, `favicon-*`, `og.jpg` | Logo anterior; solo lo usan las vistas previas viejas | De `docs/fuentes/logo-original.png` |
 
 Tres tamaños de cada video: `-4k` (3840 px) solo si la ventana tiene ≥2600 px reales (`innerWidth × devicePixelRatio`,
@@ -130,7 +131,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
 `/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir),
-`/opciones/portada-particulas/` (la portada en partículas con flujo A/B; se eligió B), `/opciones/portada-final/` (la portada final a partir de la B, **publicada**), `/opciones/portada-cerca/` (**por elegir A, B o C**: la misma nave en esquina, más grande y con el pasto igual atrás que adelante), `/opciones/portada-natural/` (la A gustó y de ella salen las anteriores: la nave realista, sin avenida, con cielo azul, nubes y pasto grabados con partículas finas), `/opciones/portada-azul/` (la nave a color sobre fondo de color, con el cielo grabado, A/B/C; pidió algo real), `/opciones/portada-grabado/` (la D corregida: le gustó, pero la pidió sin grabado en la nave), `/opciones/portada-dibujo/` (eligió la D: el dibujo «Trazo fino» a color; A «Blanco y marino», B «Azul acero», C «Piedra y grafito», D «Grabado con líneas»), `/opciones/portada-color/` (fondos de color, solo en la Mac, sin publicar), `/opciones/portada-institucional-2/` (la portada institucional con luz real; las partículas solo la construyen; A «La sede» y B «La fachada»; base de la versión a color), `/opciones/portada-institucional/` (la portada sin flujo de partículas y más institucional, A/B/C, por elegir), `/opciones/logo/` (el logo más fino, solo el símbolo, A/B; no se eligieron), `/opciones/logo-2/` (C/D/E, con la construcción del logo original; se eligió la E con los dos lados sólidos, **publicada**), `/opciones/tipografia/` (tipografía A/B/C, por elegir), `/opciones/que-hacemos/` («Qué hacemos» en partículas A/B; se eligió A, **publicada**), `/opciones/portada-acomodo/` (acomodos y azul; se eligió A con azul 2), `/opciones/portada-parque/` (el parque en partículas A/B; se eligió A), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
+`/opciones/portada-particulas/` (la portada en partículas con flujo A/B; se eligió B), `/opciones/portada-final/` (la portada final a partir de la B; estuvo publicada hasta el 23-dic), `/opciones/portada-cerca/` (la nave en esquina, más grande y con el pasto igual atrás que adelante; **la A es la portada publicada**), `/opciones/portada-natural/` (la A gustó y de ella salen las anteriores: la nave realista, sin avenida, con cielo azul, nubes y pasto grabados con partículas finas), `/opciones/portada-azul/` (la nave a color sobre fondo de color, con el cielo grabado, A/B/C; pidió algo real), `/opciones/portada-grabado/` (la D corregida: le gustó, pero la pidió sin grabado en la nave), `/opciones/portada-dibujo/` (eligió la D: el dibujo «Trazo fino» a color; A «Blanco y marino», B «Azul acero», C «Piedra y grafito», D «Grabado con líneas»), `/opciones/portada-color/` (fondos de color, solo en la Mac, sin publicar), `/opciones/portada-institucional-2/` (la portada institucional con luz real; las partículas solo la construyen; A «La sede» y B «La fachada»; base de la versión a color), `/opciones/portada-institucional/` (la portada sin flujo de partículas y más institucional, A/B/C, por elegir), `/opciones/logo/` (el logo más fino, solo el símbolo, A/B; no se eligieron), `/opciones/logo-2/` (C/D/E, con la construcción del logo original; se eligió la E con los dos lados sólidos, **publicada**), `/opciones/tipografia/` (tipografía A/B/C, por elegir), `/opciones/que-hacemos/` («Qué hacemos» en partículas A/B; se eligió A, **publicada**), `/opciones/portada-acomodo/` (acomodos y azul; se eligió A con azul 2), `/opciones/portada-parque/` (el parque en partículas A/B; se eligió A), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
 por sus encuadres). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max
