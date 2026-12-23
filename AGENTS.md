@@ -2,8 +2,9 @@
 
 Instrucciones para cualquier agente de código (Codex, Claude, etc.) que continúe este proyecto.
 Léelo completo antes de tocar nada. El detalle está en `docs/PROYECTO.md` (estado y estructura),
-`docs/BITACORA.md` (qué se decidió y por qué, en orden), `docs/PENDIENTES.md` (lo que falta)
-y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
+`docs/BITACORA.md` (qué se decidió y por qué, en orden), `docs/PENDIENTES.md` (lo que falta),
+`docs/VIDEO.md` (cómo se hicieron y se rehacen los videos)
+y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de las secciones, iguales a los de la portada).
 
 ## Quién es el cliente y cómo trabajar con él
 
@@ -134,6 +135,7 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 - `historia/src/sobria/` y `historia/sobria*` — la portada sin flujo de partículas y más institucional (vista previa `opciones/portada-institucional/`, A/B/C, no gustaron). Respaldo en video: `tools/graba-sobria.mjs`. Guía: `docs/PORTADA-3D.md`, sección 000000.
 - `historia/src/servicios/` y `historia/servicios*` — **«Qué hacemos» (`#servicios`)** en partículas, cuatro maquetas (opción A, publicada; vista previa `opciones/que-hacemos/`). Respaldo en video: `tools/graba-servicios.mjs`. Guía: `docs/PORTADA-3D.md`, sección 00000.
 - `historia/src/obra/` y `historia/obra*` — **«De polvo a nave» (`#anatomia`), por aprobar** (vista previa `opciones/de-polvo-a-nave/`, A/B): nave sólida en tiempo real, con sol y sombras, que se forma del polvo. Luz: `node tools/luz-reticula.mjs oa` y `ob`; respaldo en video: `node tools/graba-obra.mjs a|b [alto]`.
-- `historia/src/tarjetas/`, `historia/tarjetas*` — **la maqueta de «De polvo a nave»** (estudio de luz, `node tools/build-historia.mjs tarjetas`), con el pasto y las nubes grabadas de la portada. Se graba en video con `node tools/graba-tarjetas.mjs todo` (~6 min; `fotos` = solo las fotos) y sale a `historia/laminas/`. Páginas: **`opciones/de-polvo-a-nave-3/`, A/B/C, por elegir** (`historia/laminas.css`, `historia/laminas-ver.js`) y la anterior `opciones/de-polvo-a-nave-2/`, que no gustó (`historia/tarjetas.css`, `historia/tarjetas-ver.js`, videos en `historia/tarjetas/`).
+- `historia/src/tarjetas/`, `historia/tarjetas*` — **la maqueta de «De polvo a nave»** (estudio de luz, `node tools/build-historia.mjs tarjetas`), con el pasto y las nubes grabadas de la portada. Se graba en video con `node tools/graba-tarjetas.mjs todo` (~6 min; `fotos` = solo las fotos) y sale a `historia/laminas/`. Páginas: `opciones/de-polvo-a-nave-3/`, que no gustó (`historia/laminas.css`, `historia/laminas-ver.js`) y la anterior `opciones/de-polvo-a-nave-2/`, que no gustó (`historia/tarjetas.css`, `historia/tarjetas-ver.js`, videos en `historia/tarjetas/`).
+- `historia/src/lamina/` y `historia/etapas*` — **«De polvo a nave» con la escena y el motor de la portada**, por elegir en **`opciones/de-polvo-a-nave-4/`, A/B/C**. Escena por etapas: `historia/blender/lamina.py` (importa la de la portada sin tocarla); nubes: `tools/hornea-nubes-lamina.mjs`; video: `node tools/graba-lamina.mjs <carpeta del horneado> <toma>` (`CIELO=azul` o `gris`). Página: `historia/etapas.css`, `historia/etapas-ver.js`; videos en `historia/etapas/`.
 - `tools/logo.mjs` — **el logo**: de sus medidas salen todos los archivos (`img/simbolo*`, `img/icono*`, `historia/reticula/simbolo.*`, `logo-oficial/`).
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.

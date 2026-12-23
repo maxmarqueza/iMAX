@@ -549,3 +549,22 @@ Max pidió cuatro cambios sobre esa portada:
 - **Logo oficial:** el símbolo original (hexágono, «i» de dos piernas y punto grande), en Marino profundo o en blanco, sin letras. Puesto en el menú, el pie, los íconos, la imagen de compartir, el muro de la nave, el muro de piedra, las banderas, los tráileres, los dibujos de «Qué hacemos» y el paquete `logo-oficial/`. Todo sale de `tools/logo.mjs`.
 - **Portada:** es `#inicio` de `index.html`. El logo, el menú y «Cotizar» van en blanco sobre el cielo y regresan al marino al bajar. El campo llega entero hasta la orilla, sin velo gris, y ahí empieza «Qué hacemos». Se quitó un tirante de la marquesina que pasaba por encima del logo de la nave.
 - La portada anterior, en partículas, sigue en `/opciones/portada-final/`.
+
+## 2026-12-23 — Los dibujos de las secciones llevan las texturas y los efectos de la portada
+
+- Max, después de ver las láminas de «De polvo a nave»: «dale las instrucciones al chat de abajo en fork de las texturas y los efectos que debe de llevar los dibujos para que siga el mismo patrón de la portada.»
+- La receta quedó en `docs/PATRON-DIBUJOS.md`, con medidas y colores tomados de la portada publicada. Vale para todas las secciones que lleven dibujo, no solo esta.
+- **Qué no coincidía en las láminas:** el pasto salía en renglones diagonales y parejos, como tela, con dorado sin sombra; las nubes, con puntos más gruesos y la panza oscura; los materiales, lisos; el terreno, como bloque cortado; y quedaban puntos flotando sobre la nave ya terminada.
+- **Cómo se corrige:** usar la misma escena y el mismo motor de la portada, con encuadre propio, en lugar de imitarlos. Se probó con una imagen fija de cada una de las seis etapas y el pasto, la luz y los materiales salen como en la portada; falta probar el movimiento.
+- **Sin decidir por Max:** si dentro del dibujo va el cielo azul de la portada o se queda el gris. Mientras no lo diga, gris.
+
+## 2026-12-23 — «De polvo a nave» con la escena real de la portada: opciones A, B y C
+
+- Max: «Quiero que lo hagas más rápido, quiero que sean muy buenas las opciones. Quiero que en la sección lo organices bien, que puedan aparecer tarjetones u otros recursos que quieras usar para que se vea muy estético la sección, y además recuerda que el fondo debe de ser gris con el tono que te pasé. dame buenas opciones.»
+- **Vista previa `/opciones/de-polvo-a-nave-4/`**, las tres sobre el gris `#f0f3f4` con puntos finos y con tarjetones blancos que caen uno tras otro:
+  - **A, seis tarjetones:** cada etapa vista de cerca, con el cielo azul y las nubes grabadas de la portada.
+  - **B, la nave completa:** una sola nave grande, sin marco (su cielo es el mismo gris de la sección), recorre las seis etapas; los tarjetones se apoyan en el campo y avanzan con ella.
+  - **C, de terreno a nave:** una sola vista repartida en seis tarjetones altos; a la izquierda es campo y a la derecha ya es nave.
+- **Dibujos:** ya no imitan la portada, salen de ella: misma escena, mismos materiales, misma luz, mismo pasto, y su mismo motor para las nubes, el viento, los tráileres, la gente, las banderas y las partículas, que solo construyen. Las etapas ahora son Terreno, Terracerías, Cimentación, Estructura, Techo y muros, y Entrega.
+- **Sin costo de créditos:** todo se hizo en la Mac.
+- El sitio no cambia hasta que Max elija una letra.
