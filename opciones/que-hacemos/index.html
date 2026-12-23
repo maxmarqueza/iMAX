@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icono-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../historia/reticula.css?v=10"><link rel="stylesheet" href="../../historia/servicios.css?v=4">
-<link rel="modulepreload" href="../../historia/servicios.js?v=4">
+<link rel="stylesheet" href="../../historia/reticula.css?v=10"><link rel="stylesheet" href="../../historia/servicios.css?v=5">
+<link rel="modulepreload" href="../../historia/servicios.js?v=5">
 <style>
 html{background:#f0f3f4;scroll-behavior:smooth}body{margin:0;font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:350;color:#0c2249;-webkit-font-smoothing:antialiased}
 .pr__texto p{font-weight:350}.reticula{font-family:inherit}.reticula--lisa :is(h1,h2){font-weight:180;word-spacing:-.02em}.reticula :is(.pr__nav a,.pr__btn){font-family:inherit;font-weight:450}@media (max-width:860px){.reticula--lisa :is(h1,h2){font-weight:220}}
@@ -81,7 +81,7 @@ html{background:#f0f3f4;scroll-behavior:smooth}body{margin:0;font-family:"Hanken
 <a class="volver" href="./">Volver a las opciones</a>
 <script type="module">
 const s=document.documentElement.dataset.sitio;if(s){document.getElementById("portada").append(document.getElementById("t-portada").content.cloneNode(true));document.getElementById(s==="a"?"op-b":"op-a").remove();import("../../historia/portada.js?v=3")}
-const m=await import("../../historia/servicios.js?v=4").catch(()=>(sin3d(),null));document.querySelectorAll("[data-otra]").forEach((b)=>b.addEventListener("click",()=>{const e=document.getElementById(b.dataset.otra);e.scrollIntoView();m?.repetir(e)}));
+const m=await import("../../historia/servicios.js?v=5").catch(()=>(sin3d(),null));document.querySelectorAll("[data-otra]").forEach((b)=>b.addEventListener("click",()=>{const e=document.getElementById(b.dataset.otra);e.scrollIntoView();m?.repetir(e)}));
 </script>
 <script nomodule>sin3d()</script>
 </body>
