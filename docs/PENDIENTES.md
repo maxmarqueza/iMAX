@@ -2,9 +2,9 @@
 
 ## Para retomar — 2026-12-22
 
-**«Portada real»** publicada como vista previa en `grupoimax.mx/opciones/portada-real/`: una sola toma realista de la nave, interactiva. **Espera el visto bueno de Max.** Si dice que sí: seguir «Al aprobarla» en `docs/PORTADA-3D.md`.
+**«El parque en partículas»** publicada como vista previa en `grupoimax.mx/opciones/portada-parque/`: el parque industrial completo, con caseta, en partículas azules sobre blanco; una sola toma, interactiva. **Espera el visto bueno de Max.** Si dice que sí: seguir «Al aprobarla» en `docs/PORTADA-3D.md`.
 
-Anteriores (no volver a pedirle letra; no borrar): **«Portada en puntos»** (`/opciones/portada-puntos/`; «se ve bastante genérico y cero profesional») y **«Portada viva»** (`/opciones/portada-viva/`, la pasó por alto).
+Anteriores (no volver a preguntarle por ellas; no borrar): **«Portada real»** (`/opciones/portada-real/`; no era lo que buscaba), **«Portada en puntos»** (`/opciones/portada-puntos/`; «se ve bastante genérico y cero profesional», pero de ahí le gustaron las partículas azules) y **«Portada viva»** (`/opciones/portada-viva/`, la pasó por alto).
 
 Después: usar los otros encuadres de la prueba con recorrido (`/opciones/portada-historia/`, no borrarla) en las demás secciones, una por una y cuando él lo pida.
 

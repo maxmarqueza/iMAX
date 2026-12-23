@@ -53,11 +53,14 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
    una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
    arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-   **Propuesta vigente (2026-12-22, en vista previa, espera su visto bueno): «Portada real»**, en `/opciones/portada-real/`: **una sola
-   toma** realista de una nave de IMAX sobre blanco, modelada pieza por pieza y con luz real (sin créditos), **interactiva**: se construye
-   sola, el techo se abre con el cursor o el dedo, los verbos del título y la línea de obra son los controles, día y noche. Max pidió
-   «compleja, avanzado, profesional y real», «con razón de ser»: cada efecto debe explicar algo del negocio.
-   Propuesta anterior (la rechazó: «bastante genérico y cero profesional»; no borrar): «Portada en puntos», en `/opciones/portada-puntos/`.
+   **Propuesta vigente (2026-12-22, en vista previa, espera su visto bueno): «El parque en partículas»**, en `/opciones/portada-parque/`:
+   el parque industrial completo dibujado **solo con partículas azules, azul y blanco (sin amarillo)**. Palabras de Max: «quiero que se vea
+   real el parque industrial con caseta y todo», «mucho más avanzado y elaborado», «no quiero que sea una historia con scroll. Ni que sea
+   tipo video. Simplemente que se mantenga la misma toma, el mismo enfoque», «increíble, profesional e institucional». Interactiva: el cursor
+   abre el techo, el clic manda una onda, los verbos del título son los controles y hay tráfico en la caseta. Sin créditos.
+   Propuesta anterior (la rechazó, no era lo que buscaba; no borrar): «Portada real», en `/opciones/portada-real/`, una nave en foto. De ahí
+   sigue en pie lo que pidió: «compleja, avanzado, profesional y real», «con razón de ser», cada efecto debe explicar algo del negocio.
+   Propuesta anterior (la rechazó: «bastante genérico y cero profesional», aunque de ahí le gustó el estilo de partículas azules; no borrar): «Portada en puntos», en `/opciones/portada-puntos/`.
    Propuesta anterior (la pasó por alto, no borrar): **«Portada viva»**, en `/opciones/portada-viva/`:
    una sola toma en 3D sobre **fondo blanco con retícula de puntos**, sin scroll. **A «Parque vivo»** (maqueta con I, M, A, X
    en los techos, que se abren) y **B «Letras vivas»** (IMAX hecho de esferas que se deshacen y se rearman). Los verbos del
@@ -92,7 +95,8 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   - `?solo=<id>` en la URL muestra **solo esa sección** (ej. `/?solo=parque`); `?v=<seccion>-<letra>` activa una
     variante de vista previa (ver `fx/variantes.js`).
 - Portada viva: `node tools/viva-hoja.mjs` (capturas paso a paso de A o B) y `node tools/viva-fluidez.mjs` (mueve el cursor,
-  hace clics y cuenta cuadros lentos). Uso en `docs/PORTADA-3D.md`.
+  hace clics y cuenta cuadros lentos). Uso en `docs/PORTADA-3D.md`. Parque en partículas: `node tools/parque-hoja.mjs` (capturas).
+  En celular, probar también 402×678 (el alto real de Safari en iPhone).
 - Revisar siempre en computadora (1440×900) **y** celular (390×844) antes de publicar.
 
 ## Mapa rápido del código
@@ -108,6 +112,7 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 - `fx/variantes.js/.css` — solo para las páginas de opciones (vista previa); sin `?v=` no cambian nada.
 - `script.js` — `CONFIG` de contacto (vacío), menú, formulario → WhatsApp.
 - `historia/` — portada 3D: el código va en `historia/src/` (lo de la portada viva en `historia/src/viva/`) y se junta en
-  `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `viva.js`, `toma.js` ni `historia.js` a mano**). La portada real:
+  `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `parque.js`, `viva.js`, `toma.js` ni `historia.js` a mano**). El parque en partículas: `historia/src/parque/`,
+  `historia/blender/parque*.py` y `historia/parque/`. La portada real:
   `historia/src/toma/` (página), `historia/blender/` (modelo y luz) y `historia/toma/` (imágenes). Guía: `docs/PORTADA-3D.md`.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.

@@ -41,9 +41,9 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
   La posición del sol en cada imagen está en `SOL` dentro de `fx/portada.js`.
 - Bajo IMAX: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - La escena flota un poco con el cursor. Con «reducir movimiento» se ve directo el parque con el título.
-- **Propuesta vigente para sustituirla (vista previa desde 2026-12-22):** «Portada real», una sola toma realista e interactiva, en
-  `/opciones/portada-real/`; ver `docs/PORTADA-3D.md`.
-- Propuestas anteriores: «Portada en puntos» (`/opciones/portada-puntos/`; a Max le pareció genérica) y «Portada viva», una sola toma en 3D sobre blanco con
+- **Propuesta vigente para sustituirla (vista previa desde 2026-12-22):** «El parque en partículas», el parque industrial
+  completo con caseta en partículas azules sobre blanco, una sola toma interactiva, en `/opciones/portada-parque/`; ver `docs/PORTADA-3D.md`.
+- Propuestas anteriores: «Portada real» (`/opciones/portada-real/`; una nave en foto, no era lo que Max buscaba), «Portada en puntos» (`/opciones/portada-puntos/`; a Max le pareció genérica) y «Portada viva», una sola toma en 3D sobre blanco con
   retícula de puntos, interactiva y sin scroll, opciones A y B. Está en `/opciones/portada-viva/`; ver `docs/PORTADA-3D.md`.
 
 ### 2. Servicios — `#servicios` (`.svc`)
@@ -137,7 +137,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
 `/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir),
-`/opciones/portada-real/` (portada real, espera su visto bueno), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
+`/opciones/portada-parque/` (el parque en partículas, espera su visto bueno), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
 por sus encuadres). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max

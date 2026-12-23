@@ -1,15 +1,56 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-Hay cuatro páginas de vista previa:
+Hay cinco páginas de vista previa:
 
-- **Portada real** (la vigente, 2026-12-22): `/opciones/portada-real/`, una sola toma realista e interactiva. Sección 0.
+- **El parque en partículas** (la vigente, 2026-12-22): `/opciones/portada-parque/`, el parque completo en azul y blanco, una sola toma. Sección 0.
+- **Portada real** (2026-12-22, anterior; no era lo que Max buscaba): `/opciones/portada-real/`, una sola toma realista. Sección 0a.
 - **Portada en puntos** (2026-12-22; Max: «se ve bastante genérico y cero profesional»): `/opciones/portada-puntos/`, opciones A y B.
 - **Portada viva** (2026-12-22, anterior): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 0. Portada real (vigente)
+# 0. El parque en partículas (vigente)
+
+Página `opciones/portada-parque/index.html` · estilos `historia/parque.css` · código `historia/src/parque/` → `historia/parque.js`
+(`node tools/build-historia.mjs parque`; WebGL2 directo, sin three.js; comparte `gl.js` con la portada real) · partículas en `historia/parque/`.
+
+**Reglas de Max:** solo partículas azules, azul y blanco, sin amarillo · que el parque se vea real, con caseta y todo · misma toma, mismo enfoque ·
+sin scroll y sin parecer video (nada de barra de avance, ni obra que corre sola, ni día y noche) · profesional e institucional.
+
+**Idea:** el parque está modelado en metros en Blender y se ilumina con sol. De esa luz sale el tamaño de cada partícula, y cada una guarda su lugar
+en el espacio. Por eso el dibujo se ve real y las ondas, el viento, las sombras y el techo que se abre pasan en el parque y no en la pantalla.
+
+| Quien visita hace… | Pasa |
+|---|---|
+| Entra | Las partículas salen de la retícula del terreno y forman el parque desde la caseta, en 2 s |
+| Nada | Autos y tráilers pasan por la caseta, suben las plumas, cruza gente, un tráiler entra y sale del andén, se mueven banderas, árboles y nubes |
+| Mueve el cursor | Deja una estela; sobre la nave, el techo se abre ahí; sobre la obra, se ve terminada |
+| Clic o toque | Onda azul por todo el parque; en la nave abre el techo, en la obra la termina, en el patio llama al tráiler |
+| rentar · comprar · construir (en el título) | Nave abierta con almacén y oficinas · el lote marcado y lo demás más claro · la nave en obra ya terminada |
+
+**Dónde se cambia cada cosa** (`historia/src/parque/`): textos y lugar de los avisos `interfaz.js` (`AVISOS`; `pm` y `cm` son para celular) ·
+encuadre `vista.js` · tiempos, onda y cómo se deshace junto al título `escena.js` · color y tamaño de los puntos `comun.js` y `quietas.js` ·
+rutas, turnos y reglas de paso `trafico.js` · plumas, banderas, grúa y lote `sueltas.js` · arranque y nitidez automática `app.js`.
+Los renglones del título van fijos en el HTML: con el reparto automático, el iPhone los partía en cinco.
+
+**Rehacer el parque** (3 min, sin créditos): `historia/blender/parque-todo.sh <carpeta fuera del repo>`; si solo cambia cómo se reparten las partículas, agregar
+`historia/parque empaca` (medio minuto). El modelo está en `parque.py` (usa la nave de `escena.py`), los tonos en `tintas.py`, la cámara y el sol en
+`parque_placas.py`, las orillas en `parque_lineas.py`, lo que se mueve en `parque_moviles.py` y las partículas en `parque_puntos.py`.
+Si se mueve la cámara o el sol, cambiarlos también en `vista.js`. Tres densidades: `fino` (pantallas nítidas), `medio` (pantallas normales) y `celular`.
+
+**Probar:** `node tools/parque-hoja.mjs <carpeta> <ancho> <alto> <dpr> '<pasos>' [celular]` (capturas; `NAV=webkit` para el motor de Safari) y
+`URL_VIVA=http://localhost:4173/opciones/portada-parque/ node tools/viva-fluidez.mjs a 1440 900 2 12`. `?fijo` la deja quieta, `?juego=medio` fuerza una densidad.
+**Sin 3D o sin JavaScript:** imagen fija `historia/parque/fija-{d,m}.webp` (captura sin textos; la de celular empieza debajo del título). Rehacerlas si cambia el parque.
+
+**Trampas ya pagadas:** el celular se prueba en su alto real de Safari (402×678, no 390×844): ahí salieron el título en cinco renglones y una franja vacía a la derecha ·
+el iPhone no suaviza texturas de 32 bits: la altura de la onda va en 16 · puntos negros en Safari: no usar `alpha: false` ·
+si la onda engorda de más los puntos, se vuelven mancha: el tope está en `quietas.js`.
+
+**Al aprobarla:** pasar la sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
+`img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
+
+# 0a. Portada real (anterior)
 
 Página `opciones/portada-real/index.html` · estilos `historia/toma.css` · código `historia/src/toma/` → `historia/toma.js`
 (`node tools/build-historia.mjs toma`; WebGL2 directo, sin three.js) · imágenes y datos en `historia/toma/`.
@@ -52,7 +93,7 @@ puntos negros en Safari: no usar `alpha: false` · AVIF pide medidas pares · el
 al mover la cámara, lo que queda al descubierto detrás de una orilla se rellena con el fondo (`resuelve` en `fondo.js`): si sale un «peine» junto a postes o armaduras, es ahí.
 
 **Al aprobarla:** pasar la sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
-`img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
+`img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar. (Ya no aplica: la sustituye la sección 0.)
 
 # 0b. Portada en puntos (anterior)
 

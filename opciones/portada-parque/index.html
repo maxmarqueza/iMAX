@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IMAX — Portada, el parque en partículas (vista previa)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../historia/parque.css?v=1">
+<link rel="modulepreload" href="../../historia/parque.js?v=1">
+<style>html{background:#fff}body{margin:0;-webkit-font-smoothing:antialiased}</style>
+<script>window.sin3d=function(){document.querySelectorAll(".parque3d").forEach(function(s){s.classList.add("parque--sin3d")})}</script>
+<noscript><link rel="stylesheet" href="../../historia/parque-fija.css?v=1"></noscript>
+</head>
+<body>
+<section class="parque3d" data-base="../../" aria-label="Portada">
+  <canvas class="pq__lienzo" aria-hidden="true"></canvas>
+  <header class="pq__top">
+    <a class="pq__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
+    <nav class="pq__nav" aria-label="Secciones"><a href="../../#servicios">Qué hacemos</a><a href="../../#anatomia">La nave</a><a href="../../#parque">Parques</a><a href="../../#proceso">Proceso</a></nav>
+    <a class="pq__btn" href="../../#contacto">Cotizar</a>
+  </header>
+  <div class="pq__texto">
+    <h1><span>Naves industriales</span> <span>para <button type="button" data-verbo="rentar">rentar</button>,</span> <span><button type="button" data-verbo="comprar">comprar</button> o <button type="button" data-verbo="construir">construir</button>.</span></h1>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script type="module" src="../../historia/parque.js?v=1" onerror="sin3d()"></script>
+<script nomodule>sin3d()</script>
+</body>
+</html>

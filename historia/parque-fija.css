@@ -1,0 +1,4 @@
+/* Sin JavaScript: la imagen fija del parque en partículas */
+.parque3d { background: #fff url("parque/fija-d.webp") 0 100% / cover no-repeat; } .parque3d .pq__lienzo { display: none; }
+.parque3d button[data-verbo] { cursor: default; pointer-events: none; } .parque3d button[data-verbo]::after { display: none; }
+@media (max-aspect-ratio: 51/50) { .parque3d { background: #fff; } .parque3d::before { content: ""; position: absolute; inset: 255px 0 0; background: url("parque/fija-m.webp") 0 100% / cover no-repeat; } }
