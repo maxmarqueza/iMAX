@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#005fc6">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icono-32.png?v=2">
-<script>(function(){var b=new URL("../../historia/",location.href).href,v="c-"+(innerWidth/innerHeight<1.02?"alta":"ancha"),q=window.__pide={};["entrada/"+v+"-p.webp?v=1","entrada/"+v+"-v.webp?v=1","entrada/"+v+"-e.webp?v=1","entrada/"+v+"-m.webp?v=1","natural/"+v+"-n.webp?v=4","natural/"+v+".json?v=4"].forEach(function(u){q[b+u]=fetch(b+u)})})()</script>
-<link rel="modulepreload" href="../../historia/entrada.js?v=1">
+<link rel="modulepreload" href="../../historia/entrada.js?v=1" fetchpriority="high">
+<script>(function(){var b=new URL("../../historia/",location.href).href,v="c-"+(innerWidth/innerHeight<1.02?"alta":"ancha"),q=window.__pide={};["entrada/"+v+"-p.webp?v=1","entrada/"+v+"-v.webp?v=1","entrada/"+v+"-e.webp?v=1","entrada/"+v+"-m.webp?v=1","natural/"+v+"-n.webp?v=4","natural/"+v+".json?v=4"].forEach(function(u,i){q[b+u]=fetch(b+u,{priority:i?"low":"high"})})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@100..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../historia/reticula.css?v=10">
