@@ -580,3 +580,12 @@ Max pidió cuatro cambios sobre esa portada:
 - **Por qué se veía lisa:** la portada esperaba a tener todas sus imágenes para enseñar algo. Ahora los puntos salen de una imagen mínima, la nave terminada llega mientras se construye y nada se detiene. En un celular con internet lento la portada tardaba 4.8 s en aparecer; con esto hay algo que ver al medio segundo y el paisaje completo sale entre 1.3 y 2.3 s.
 - La grabación de las 4:59 no se pudo abrir (la Mac no deja leer esa carpeta temporal); se usaron las dos que Max guardó en el Escritorio segundos antes, de la misma página.
 - El sitio no cambia hasta que Max elija una letra.
+
+## 2026-12-23 — Gris sin puntos y fotos en lugar de dibujos: «De polvo a nave», opciones A y B
+
+- Max: «Para esta y las demás secciones quiero que utilicemos el fondo gris que estamos utilizando, pero sin los puntos reticulados. […] que ya no sean con dibujos, que mejor generemos imágenes, que lo hagamos con Hexfield para no estar tardando tanto […] Así que quiero que uses Nano Banana 3, 8K, máxima calidad».
+- **Fondo:** se quitaron los puntos de todas las secciones; queda el gris `#f0f3f4` liso. La portada no cambia.
+- **Vista previa `/opciones/de-polvo-a-nave-5/`:** **A, seis tarjetones** (una foto de cerca por etapa) y **B, la nave completa** (una foto grande, siempre desde el mismo punto, pasa sola por las seis etapas; tocar un tarjetón la lleva a esa etapa).
+- **Fotos:** las seis salen de la misma toma, así que el paisaje, el cielo y la nave coinciden entre etapas. El logo de la fachada y del muro es el oficial, puesto encima.
+- **Créditos:** unos 41 (seis fotos en 8K y siete pruebas).
+- El sitio conserva la sección anterior hasta que Max elija letra.

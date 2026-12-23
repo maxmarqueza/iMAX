@@ -1,5 +1,5 @@
-/* Regla del sitio (Max, 2026-12-23): todas las secciones menos la portada van sobre gris #f0f3f4 con puntos ultra finos. Los videos y fotos ya no tapan la pantalla: van dentro de un marco y el título queda arriba, sobre el gris. Se carga después de marino.css */
-main > section:not(#inicio), .foot { --g: var(--sc-gutter); background: #f0f3f4 radial-gradient(circle, rgba(12, 34, 73, .34) .6px, transparent .95px) 50% 0 / 18px 18px; }
+/* Regla del sitio (Max, 2026-12-23): todas las secciones menos la portada van sobre gris #f0f3f4 liso, sin puntos (los quitó el mismo día). Los videos y fotos ya no tapan la pantalla: van dentro de un marco y el título queda arriba, sobre el gris. Se carga después de marino.css */
+main > section:not(#inicio), .foot { --g: var(--sc-gutter); background: #f0f3f4; }
 .tour__grid, .contact__band, .foot__stage { background: none; }
 main > section > [data-sc-stage] { --sc-gutter: clamp(14px, 2vw, 28px); width: calc(100% - 2 * var(--g)); max-width: 1400px; height: min(76svh, 52vw); min-height: 0; margin-inline: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(12, 34, 73, .2); }
 .cab { display: grid; grid-template-columns: 1fr minmax(0, 27em); align-items: end; gap: 18px 60px; width: calc(100% - 2 * var(--g)); max-width: 1400px; margin: 0 auto; padding: clamp(64px, 6.4vw, 112px) 0 clamp(28px, 3vw, 48px); } .cab :is(h2, p) { margin: 0; color: var(--marino); } .cab h2 { max-width: 13em; } .cab p { padding-bottom: .4em; }

@@ -1,5 +1,7 @@
 # Patrón de los dibujos: las texturas y los efectos de la portada
 
+> **Ya no se usa en las secciones nuevas (Max, 2026-12-23, lo último):** ahora van con fotos generadas, no con dibujos. Ver `docs/FOTOS-SECCIONES.md`. Esto queda para la portada y para lo ya hecho.
+
 Para cualquier dibujo de las demás secciones (naves, terreno, cielo). Max, 2026-12-23: «quiero que en los dibujos que hagas sigan los mismos patrones y efectos que en la portada para que se vea increible» y, el mismo día, pidió pasar «las texturas y los efectos que debe de llevar los dibujos para que siga el mismo patrón de la portada».
 
 **Regla de trabajo: usar la escena y el motor de la portada, no imitarlos.** Imitar el pasto con un shader lo dejó como tela de pana. Los archivos de la portada (`historia/blender/natural*.py`, `historia/src/natural/*`, `historia/natural*`) están publicados: se importan desde archivos propios, **no se editan**.

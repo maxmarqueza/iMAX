@@ -1,0 +1,13 @@
+/* «De polvo a nave» con fotografías (Higgsfield, Nano Banana 3, 8K). Fondo: gris #f0f3f4 liso, sin puntos. a: seis tarjetones · b: una foto grande que pasa por las seis etapas, con los tarjetones encima. La base (letra, tarjetón, caída) es historia/etapas.css */
+.et { background: #f0f3f4; } .et__cab > * { background: none; box-shadow: none; }
+.et img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.et__nota { position: absolute; z-index: 99999; right: 12px; top: 12px; padding: 5px 9px; border-radius: 3px; background: rgba(240, 243, 244, .88); color: #0c2249; font-size: .78rem; font-weight: 450; line-height: 1.2; } .et .et__pie { margin-top: 20px; font-size: .86rem; }
+/* a: cada foto se acerca a lo que pasa en su etapa */
+.et--a .et__cuadro { aspect-ratio: 3 / 2; } .et--a .et__cuadro img { transition: transform 2.2s var(--cur) calc(var(--d, 0s) + .25s); } .et--a:not(.et--ya) .et__cuadro img { transform: scale(1.12); }
+/* b: isolation deja las fotos (cuyo orden sube en cada cambio) siempre debajo de los tarjetones */
+.et--b .et__gran { margin: clamp(26px, 3vw, 46px) 0 0; aspect-ratio: 2 / 1; isolation: isolate; border-radius: 6px; -webkit-mask: none; mask: none; background: #dfe5e8; box-shadow: var(--som); } .et--b .et__hoja { max-width: 1560px; }
+.et--b .et__foto img { object-position: 50% 40%; } .et__foto { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); } .et__foto.ya { clip-path: inset(0); } .et__foto.entra { clip-path: inset(0); transition: clip-path 1.5s cubic-bezier(.65, 0, .2, 1); }
+.et--b .et__fila { padding-inline: clamp(12px, 1.6vw, 26px); } .et--b .et__hoja .et__fila { margin-top: clamp(-92px, -5vw, -44px); }
+.et--b .et__carta { width: 100%; padding: 0; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } .et--b .et__carta:focus-visible { outline: 2px solid var(--tin); outline-offset: 3px; }
+@media (max-width: 760px) { .et__nota { right: auto; left: 16px; } .et--a .et__cuadro { aspect-ratio: 1 / 1; } .et--b .et__gran { margin-inline: calc(var(--lado) * -1); border-radius: 0; aspect-ratio: 5 / 4; } .et--b .et__hoja .et__fila { padding-inline: 0; margin-top: -26px; } }
+@media (prefers-reduced-motion: reduce) { .et :is(img, .et__foto) { transition: none !important; transform: none !important; } }
