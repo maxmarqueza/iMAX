@@ -1,33 +1,33 @@
-/* Regla del sitio (Max, 2026-12-22): fondo gris #f0f3f4 en todas las secciones y azul marino #0b254f como único color de textos y diseño.
+/* Regla del sitio (Max, 2026-12-22): fondo gris #f0f3f4 en todas las secciones y azul «Marino profundo» #0c2249 como único color de textos y diseño.
    Se carga al final: aquí se cambian los colores y la letra de todo el sitio. */
 :root {
-  --marino: #0b254f; --fondo: #f0f3f4; --letra: "Hanken Grotesk", Archivo, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 220; --junta-titulo: -.034em; --peso-texto: 350;
-  --sc-canvas: var(--fondo); --sc-surface: #fff; --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --sc-accent: var(--marino); --sc-accent-ink: #fff; --sc-font-display: var(--letra-titulo); --sc-font-text: var(--letra); --sc-shadow-color: 217 76% 18%;
-  --paper: #fff; --concrete: var(--fondo); --line: rgba(11, 37, 79, .14); --line-strong: rgba(11, 37, 79, .3);
+  --marino: #0c2249; --fondo: #f0f3f4; --letra: "Hanken Grotesk", Archivo, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 220; --junta-titulo: -.034em; --peso-texto: 350;
+  --sc-canvas: var(--fondo); --sc-surface: #fff; --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --sc-accent: var(--marino); --sc-accent-ink: #fff; --sc-font-display: var(--letra-titulo); --sc-font-text: var(--letra); --sc-shadow-color: 218 72% 17%;
+  --paper: #fff; --concrete: var(--fondo); --line: rgba(12, 34, 73, .14); --line-strong: rgba(12, 34, 73, .3);
 }
 html, body { background: var(--fondo); } body { color: var(--marino); font-family: var(--letra); font-weight: var(--peso-texto); }
 h1, h2, h3 { font-weight: var(--peso-titulo); font-stretch: 100%; letter-spacing: var(--junta-titulo); line-height: 1.06; } h3 { font-weight: calc(var(--peso-titulo) + 80); letter-spacing: -.02em; }
 .hd-lg { font-size: clamp(2.2rem, 1.3rem + 2.7vw, 4.3rem); }
 .btn, .top__cta { border-radius: 3px; font-weight: 500; font-stretch: 100%; } .btn--accent { background: var(--marino); color: #fff; } .btn--ink { background: var(--marino); } .nav__link { font-weight: 450; }
 .go { border-bottom-width: 1px; font-weight: 500; } .lede strong { font-weight: 500; }
-@media (hover: hover) and (pointer: fine) { .btn--accent:hover, .btn--ink:hover, .btn--line:hover, .btn--glass:hover { background: #23407a; } .nav__link:hover, .nav__trigger[aria-expanded="true"] { background: rgba(11, 37, 79, .07); } }
-.mega { border-radius: 6px; box-shadow: 0 30px 70px -30px rgba(11, 37, 79, .4); } .mega__item, .mega__preview { border-radius: 4px; } .mega__item strong { font-weight: 400; font-stretch: 100%; font-size: 1.3rem; } .mega__item--mobile { color: #fff; } .mega__item--mobile span { color: #fff; }
+@media (hover: hover) and (pointer: fine) { .btn--accent:hover, .btn--ink:hover, .btn--line:hover, .btn--glass:hover { background: #2a426f; } .nav__link:hover, .nav__trigger[aria-expanded="true"] { background: rgba(12, 34, 73, .07); } }
+.mega { border-radius: 6px; box-shadow: 0 30px 70px -30px rgba(12, 34, 73, .4); } .mega__item, .mega__preview { border-radius: 4px; } .mega__item strong { font-weight: 400; font-stretch: 100%; font-size: 1.3rem; } .mega__item--mobile { color: #fff; } .mega__item--mobile span { color: #fff; }
 /* Tarjetas: hoja blanca con línea fina; al pasar el cursor suben con marco azul marino */
 .svc__item a, .tour__card, .build__card, .faq details, .form, .anat__copy, .anat__lbl { border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
 .svc__badge, .anat__note, .tour__note { border-radius: 2px; } .svc__badge { font-weight: 500; }
-@media (hover: hover) and (pointer: fine) { :is(.svc__item a, .tour__card, .build__card, .faq details):hover { box-shadow: 0 28px 44px -26px rgba(11, 37, 79, .45); } :is(.svc__item a, .tour__card, .build__card):hover::after, .svc__item a:focus-visible::after { box-shadow: inset 0 0 0 1.5px var(--marino); } }
+@media (hover: hover) and (pointer: fine) { :is(.svc__item a, .tour__card, .build__card, .faq details):hover { box-shadow: 0 28px 44px -26px rgba(12, 34, 73, .45); } :is(.svc__item a, .tour__card, .build__card):hover::after, .svc__item a:focus-visible::after { box-shadow: inset 0 0 0 1.5px var(--marino); } }
 .anat__note, .tour__note { background: rgba(240, 243, 244, .92); color: var(--marino); font-weight: 450; } .anat__stage, .tour__stage { background: var(--fondo); }
-.anat__tag::before { border-color: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .35); } .anat__lbl b { font-weight: 500; } .anat__rail { border-radius: 4px; background: rgba(11, 37, 79, .72); } .anat__rail li::before { background: #fff; }
+.anat__tag::before { border-color: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .35); } .anat__lbl b { font-weight: 500; } .anat__rail { border-radius: 4px; background: rgba(12, 34, 73, .72); } .anat__rail li::before { background: #fff; }
 .anat__trazo { --sc-accent: #fff; } .anat__trazo .huella { filter: none; } .anat__trazo .estaca { fill: #fff; } .anat__trazo :is(.zap, .rot rect) { stroke: var(--marino); } .anat__trazo .rot text { fill: var(--marino); }
 :is(.tour__num, .build__num) { background: none; color: var(--marino); border: 1px solid var(--marino); font-weight: 450; }
 /* Proceso: ya no es oscura */
-.build { --sc-canvas: var(--fondo); --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --line: rgba(11, 37, 79, .14); background: var(--fondo); color: var(--marino); } .build .lede, .build .note, .build__card p { color: var(--marino); } .build__card { background: #fff; }
+.build { --sc-canvas: var(--fondo); --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --line: rgba(12, 34, 73, .14); background: var(--fondo); color: var(--marino); } .build .lede, .build .note, .build__card p { color: var(--marino); } .build__card { background: #fff; }
 .build__stage { --sc-canvas: var(--marino); --sc-ink: #fff; --sc-ink-soft: #fff; --sc-accent: #fff; --sc-accent-ink: var(--marino); color: #fff; } .build__stage :is(.lede, .note) { color: #fff; }
-.tt__shade { background: linear-gradient(180deg, rgba(11, 37, 79, .55) 0%, rgba(11, 37, 79, 0) 26%), linear-gradient(0deg, rgba(11, 37, 79, .85) 0%, rgba(11, 37, 79, 0) 42%); } .tt__line { box-shadow: none; } .tt__grip { background: rgba(11, 37, 79, .72); box-shadow: 0 0 0 6px rgba(255, 255, 255, .16); animation: none; } .tt__zone, .tt__modes button { border-radius: 3px; background: rgba(11, 37, 79, .62); font-weight: 400; } .tt__modes button[aria-pressed="true"] { background: #fff; color: var(--marino); } .tt__hint { border-radius: 3px; font-weight: 500; }
+.tt__shade { background: linear-gradient(180deg, rgba(12, 34, 73, .55) 0%, rgba(12, 34, 73, 0) 26%), linear-gradient(0deg, rgba(12, 34, 73, .85) 0%, rgba(12, 34, 73, 0) 42%); } .tt__line { box-shadow: none; } .tt__grip { background: rgba(12, 34, 73, .72); box-shadow: 0 0 0 6px rgba(255, 255, 255, .16); animation: none; } .tt__zone, .tt__modes button { border-radius: 3px; background: rgba(12, 34, 73, .62); font-weight: 400; } .tt__modes button[aria-pressed="true"] { background: #fff; color: var(--marino); } .tt__hint { border-radius: 3px; font-weight: 500; }
 /* Preguntas y contacto */
 .faq details[open] { box-shadow: inset 0 0 0 1px var(--marino); } .faq summary { font-weight: 400; } .faq summary::after { border: 1px solid var(--marino); background: none; color: var(--marino); font-weight: 300; } .faq details[open] summary::after { background: var(--marino); color: #fff; } .faq details p a { font-weight: 500; text-decoration-thickness: 1px; }
 .contact__band { background: var(--fondo); } .contact__intro .lede, .contact__data dt { color: var(--marino); } .contact__marquee { display: none; }
-.field input, .field select, .field textarea { border: 1px solid var(--line-strong); border-radius: 3px; } .field :is(input, select, textarea):focus { box-shadow: 0 0 0 3px rgba(11, 37, 79, .16); }
+.field input, .field select, .field textarea { border: 1px solid var(--line-strong); border-radius: 3px; } .field :is(input, select, textarea):focus { box-shadow: 0 0 0 3px rgba(12, 34, 73, .16); }
 .escala { border: 1px solid var(--line-strong); border-radius: 4px; } .escala figcaption, .escala text.soft { color: var(--marino); fill: var(--marino); } .escala text { font-weight: 500; }
 /* Pie claro */
 .foot { --placa: #f0f3f4; background: var(--fondo); color: var(--marino); border-top: 1px solid var(--line); } .foot__claim { color: var(--marino); font-weight: 300; font-stretch: 100%; } .foot__stage { background: var(--fondo); } .foot__line path { stroke: var(--marino); stroke-width: 1.1; } .foot__truck { background: linear-gradient(90deg, var(--marino) 0 70%, transparent 70% 74%, var(--marino) 74% 100%); } .foot__end { color: var(--marino); }

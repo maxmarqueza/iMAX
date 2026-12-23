@@ -3,10 +3,10 @@
 ## Para retomar — 2026-12-22 (noche)
 
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
-- **Portada publicada: A «Monumental» en azul marino `#0b254f`** (Max: «Monumental con azul 2»). No volver a preguntarle. Falta verla en un iPhone físico.
-- **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul marino `#0b254f` en diseños y textos. Ya aplicada con `fx/marino.css`.
+- **Falta que Max elija la portada en partículas (A o B)** en `/opciones/portada-particulas/`. Al elegir: en `index.html`, cambiar `historia/reticula.js` por `historia/particulas.js`, poner `data-particulas="a|b"` en `#inicio` y rehacer las imágenes fijas y la de compartir. Mientras tanto sigue publicada «Monumental» en puntos reticulados. Falta verlas en un iPhone físico.
+- **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul «Marino profundo» `#0c2249` en diseños y textos. Ya aplicada con `fx/marino.css`.
 - **Falta que Max elija tipografía (A, B o C)** en `/opciones/tipografia/`. Al elegir: cambiar `--letra`, `--peso-titulo` y `--junta-titulo` en `fx/marino.css`, el título en `historia/reticula.css` y las fuentes en `index.html`.
-- **Siguiente sección: «Qué hacemos»** (renta, venta, a la medida y parques), con dos opciones dibujadas en puntos azul marino como la portada, y con una **transición coordinada e impactante** desde la portada (Max: «entre seccion y seccion»), que corre sola, no con el scroll. Las secciones con foto o video se rehacen una por una.
+- **Siguiente sección: «Qué hacemos»** (renta, venta, a la medida y parques), con dos opciones dibujadas en partículas azul marino como la portada, y con una **transición coordinada e impactante** desde la portada (Max: «entre seccion y seccion»), que corre sola, no con el scroll. Las secciones con foto o video se rehacen una por una.
 
 ## Para retomar — 2026-12-22
 

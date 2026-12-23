@@ -1,0 +1,45 @@
+// Dibuja la nave con cientos de miles de partículas. Cada una calcula su lugar en la tarjeta gráfica: no hay simulación que se atrase
+import { crearGL } from "../toma/gl.js"; import { NC, CL, GR } from "../reticula/modelo.js"; import { LUZ } from "../reticula/nave.js";
+import { CAMPOS, FP, VN, VM, VC, VB, FB, VL, FL } from "./glsl.js"; import { reparte, caminos } from "./reparte.js"; import { PASOS, VIENTO } from "./corriente.js"; import { MODOS } from "./modos.js";
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+async function imagen(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return createImageBitmap(await r.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }); }
+export async function crearMotor(lienzo, { ruta, escena, piezas, vista, letra = "m", modo = "a", tonos = {} }) {
+  const Q = MODOS[modo], G = crearGL(lienzo, { suave: false }), { gl } = G, B = G.bloque(CAMPOS), com = B.glsl, [iL, iM] = await Promise.all([imagen(ruta + "historia/reticula/luz-" + letra + ".webp?v=1"), imagen(ruta + "historia/reticula/logo.webp?v=1")]), marca = G.textura({ img: iM, filtro: "mip" });
+  const li = document.createElement("canvas"); li.width = iL.width; li.height = iL.height; const cx = li.getContext("2d", { willReadFrequently: true }); cx.drawImage(iL, 0, 0); const luz = cx.getImageData(0, 0, iL.width, iL.height); li.width = li.height = 1;
+  const { M, gotas } = escena, cu = [], lo = [], sitios = {}, mv = []; let nm = 0, vez = 0;
+  const caras = (c, m) => { for (let k = 0; k < c.length; k += NC) { const cl = c[k + 13]; if (cl === CL.logo) lo.push(...c.slice(k, k + 9), c[k + 12], 0, m, 0); else if (cl !== CL.vidrio && cl !== CL.malla && c[k + 18] !== GR.mesa) cu.push(...c.slice(k, k + 9), cl, c[k + 18], m, c[k + 12]); } };
+  caras(M.c[0], -1); caras(M.c[2], -1); for (const [n, p, v] of piezas) { sitios[n] = []; mv.push([p.c[0], nm, v]); for (let i = 0; i < v; i++) { caras(p.c[0], nm); sitios[n].push(nm++); } } if (nm > 36) throw new Error("demasiados móviles");
+  const lote = (d) => { const b = G.bufer(new Float32Array(d)); return { n: d.length / 13, v: G.vao([[0, b, 3, gl.FLOAT, false, 52, 0, 1], [1, b, 3, gl.FLOAT, false, 52, 12, 1], [2, b, 3, gl.FLOAT, false, 52, 24, 1], [3, b, 4, gl.FLOAT, false, 52, 36, 1]]) }; }, cuerpo = lote(cu), logos = lote(lo);
+  const P = { n: G.programa("nave", VN, FP, {}, com), m: G.programa("moviles", VM, FP, {}, com), c: G.programa("corriente", VC, FP, {}, com), b: G.programa("cuerpo", VB, FB, {}, com), l: G.programa("logo", VL, FL, {}, com) };
+  // corrientes
+  const vias = caminos(Q), tv = new Float32Array(vias.length * PASOS * 4); vias.forEach((l, i) => l.p.forEach((q, j) => tv.set([...q, l.clase], (i * PASOS + j) * 4))); const tx = G.textura({ w: PASOS, h: vias.length, int: gl.RGBA32F, fmt: gl.RGBA, tipo: gl.FLOAT, datos: tv, filtro: "cerca" });
+  const E = { W: 1, H: 1, dpr: 1, dprMax: 2, nivel: 1, sitios, radio: 1 }, bN = gl.createBuffer(), bM = gl.createBuffer(), bC = gl.createBuffer(), D = { n: 0, m: 0, c: 0 };
+  const vN = G.vao([[0, bN, 3, gl.FLOAT, false, 16, 0], [1, bN, 4, gl.UNSIGNED_BYTE, false, 16, 12]]), vM = G.vao([[0, bM, 3, gl.FLOAT, false, 36, 0], [1, bM, 3, gl.FLOAT, false, 36, 12], [2, bM, 3, gl.FLOAT, false, 36, 24]]), vC = G.vao([[0, bC, 4, gl.FLOAT, false, 32, 0], [1, bC, 4, gl.FLOAT, false, 32, 16]]);
+  B.pon("tinta", [...rgb(tonos.tinta || "#0c2249"), 1]); B.pon("pag", [...rgb(tonos.pag || "#f0f3f4"), 1]); B.pon("hoja", [...rgb("#fcfdfe"), 1]); B.pon("sol", [...LUZ, 0]); B.pon("vien", [...VIENTO, Q.viento]); let ultima = null, espera = 0;
+  const radioDe = (W) => (W < 700 ? .43 : Q.radio) * Math.max(1, Math.min(1.25, W / 1800)); let obrero = null, espero = {}; try { obrero = new Worker(ruta + "historia/particulas-obrero.js?v=1"); obrero.postMessage({ luz: { data: luz.data, width: luz.width, height: luz.height }, modo, op: escena.op }); obrero.onmessage = ({ data }) => { espero[data.turno]?.(data.R); delete espero[data.turno]; }; obrero.onerror = () => { obrero = null; for (const k in espero) espero[k](null); espero = {}; }; } catch { obrero = null; }
+  const prepara = async (p) => { let R = null; if (obrero) R = await new Promise((ok) => { espero[vez] = ok; obrero.postMessage({ turno: vez, p }); }); return R || reparte({ M, gotas, mv, vias, luz, Q }, p); };
+  // la esfera de entrada cabe en el hueco que deja el texto
+  const bola = (W, H, t) => { const y0 = Math.max(t[3] + 26, H * .3), r = Math.min((H - y0) * .43, W * .36), yc = y0 + (H - y0) * .5, V = vista.VP, c = [35, 32, 17]; for (let i = 0; i < 40; i++) { const w = V[3] * c[0] + V[7] * c[1] + V[11] * c[2] + V[15], x = ((V[0] * c[0] + V[4] * c[1] + V[8] * c[2] + V[12]) / w * .5 + .5) * W, y = (.5 - (V[1] * c[0] + V[5] * c[1] + V[9] * c[2] + V[13]) / w * .5) * H, k = vista.k / w; c[2] += (y - yc) / k * .8; const o = vista.ojo, d = [c[1] - o[1], -(c[0] - o[0])], l = Math.hypot(...d); c[0] += d[0] / l * (W / 2 - x) / k * .8; c[1] += d[1] / l * (W / 2 - x) / k * .8; } const w = V[3] * c[0] + V[7] * c[1] + V[11] * c[2] + V[15]; E.bola = r; return [...c, r * w / vista.k]; };
+  const usa = {}, X = { gl, E, D, vista, azul: (h) => B.pon("tinta", [...rgb(h), 1]), tono: (h) => B.pon("pag", [...rgb(h), 1]), listo: () => G.progs.every((p) => p.listo()),
+    // reparte las partículas para este tamaño de pantalla: lo calcula un proceso aparte para no detener la página
+    async siembra() {
+      ultima = [E.W, E.H]; const pide = { W: E.W, H: E.H, VP: Array.from(vista.VP), ojo: [...vista.ojo], ppm: vista.k / vista.lejos, ra: radioDe(E.W) }, turno = ++vez, R = await prepara(pide); if (turno !== vez) return;
+      E.radio = pide.ra; for (const [b, k] of [[bN, "f"], [bM, "d"], [bC, "c"]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, R[k], gl.STATIC_DRAW); } D.n = R.f.length / 4; D.m = R.d.length / 9; D.c = R.c.length / 8; D.ms = R.ms; D.donde = R.donde; X.sembrada = true; X.alSembrar?.();
+    },
+    mide(textos) {
+      const W = lienzo.clientWidth || 1, H = lienzo.clientHeight || 1, d0 = window.devicePixelRatio || 1, dpr = Math.max(1, Math.min(W < 700 ? 2.6 : E.dprMax, Math.max(d0, W > 700 ? 2 : d0))); E.W = W; E.H = H; E.dpr = dpr; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; } vista.encuadra(W, H, textos); B.pon("VP", vista.VP); B.pon("ojo", [...vista.ojo, 1]);
+      const t = textos || [0, 0, 0, 0]; B.pon("txt", [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2, (t[2] - t[0]) / 2, (t[3] - t[1]) / 2]); B.pon("bola", bola(W, H, t)); E.radio = radioDe(W); if (!ultima) X.primera = X.siembra(); else if (Math.abs(ultima[0] - W) > 2 || Math.abs(ultima[1] - H) > 8) { clearTimeout(espera); espera = setTimeout(X.siembra, 180); } return X.primera;
+    },
+    empieza() { for (const k in sitios) usa[k] = 0; },
+    pon(n, m, vis = 1) { const s = sitios[n]; if (!s || usa[n] >= s.length) return; const i = s[usa[n]++]; B.d.set(m, X.mov0 + i * 12); B.d[X.vis0 + i] = vis; },
+    dibuja({ t, vent = [0, 0], brillo = [-999, 1, 0, 0] }) {
+      for (const k in sitios) for (let j = usa[k] || 0; j < sitios[k].length; j++) B.d[X.vis0 + sitios[k][j]] = 0; const ni = E.nivel, q = Math.min(1, Math.max(0, (t - 1.7) / 1.1)), cierra = Math.min(1, Math.max(0, (t - 2.4) / 1.6));
+      B.pon("px", [lienzo.width, lienzo.height, E.dpr, E.radio * E.dpr / Math.sqrt(ni)]); B.pon("tie", [t, q * q * (3 - 2 * q), Q.entrada, 1]); B.pon("vent", [vent[0], vent[1], 0, 0]); const of = t - Q.desde, ob = of < 0 ? 2 : (of % Q.cada) / 4.6, vu = Math.min(.5, Q.entrada ? .15 : Math.PI * E.bola * E.bola * 1.5 / (Math.PI * E.radio * E.radio) / Math.max(1, D.n)); B.pon("brillo", [ob < 1 ? -52 + 116 * ob : -999, vu, 0, 0]); B.pon("aj", [Q.orilla * cierra, ob < 1 ? Q.onda * Math.min(1, Math.sin(Math.PI * ob) * 2) : 0, Q.cuerpo, 1]); B.sube();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, lienzo.width, lienzo.height); gl.depthMask(true); gl.colorMask(true, true, true, true); gl.clearColor(...B.d.slice(X.pag0, X.pag0 + 3), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+      P.b.usa(); gl.bindVertexArray(cuerpo.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, cuerpo.n); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      P.n.usa(); gl.bindVertexArray(vN); gl.drawArrays(gl.POINTS, 0, Math.round(D.n * ni)); P.m.usa(); gl.bindVertexArray(vM); P.m.pon({ sombra: 1 }); gl.drawArrays(gl.POINTS, 0, D.m); P.m.pon({ sombra: 0 }); gl.drawArrays(gl.POINTS, 0, D.m);
+      P.l.usa({ marca }); gl.bindVertexArray(logos.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, logos.n); P.c.usa({ vias: tx }); gl.bindVertexArray(vC); gl.drawArrays(gl.POINTS, 0, Math.round(D.c * ni)); gl.bindVertexArray(null); gl.depthMask(true);
+    },
+  };
+  let n = 0; for (const [k, tipo, c] of CAMPOS) { if (k === "mov") X.mov0 = n; if (k === "vis") X.vis0 = n; if (k === "pag") X.pag0 = n; n += (tipo === "mat4" ? 16 : 4) * (c || 1); } return X;
+}

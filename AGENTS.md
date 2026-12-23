@@ -43,14 +43,14 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    ubicaciones, ni inventario. Todas las imágenes/videos actuales son generados por IA y llevan la etiqueta
    «Imagen ilustrativa» / «Imágenes ilustrativas». Cuando lleguen fotos reales de IMAX (carpeta `material-real/`),
    esas sí van sin etiqueta. Excepción: Max pidió quitar la etiqueta de la portada (2026-10-18); ahí no va.
-8. **Colores del sitio (Max, 2026-12-22):** «utilizar fondo color gris #f0f3f4 en todas las secciones, utilizar unicamente color azul marino
+8. **Colores del sitio (Max, 2026-12-22): fondo gris `#f0f3f4` y un solo azul, «Marino profundo» `#0c2249`** (Max: «prefier con Marino profundo (#0C2249) regla»; sustituye al `#0b254f` de la cita y al `#0E1F66`, que pidió antes ese mismo día). La regla, en sus palabras: «utilizar fondo color gris #f0f3f4 en todas las secciones, utilizar unicamente color azul marino
    #0b254f para los diseños y textos. Crear secciones impactantes y sobre todo muy finas e institucionales en cuanto a su diseño . Cada seccion
    tiene que ser muy relevante coherente y razon de ser.» Sin amarillo ni secciones oscuras (sustituye el tema «Concreto»; donde otra regla diga
    «amarillo», ahora es azul marino). Vive en `fx/marino.css`, que se carga al final. Entre sección y sección quiere «una transicion coordinada e
    impactante»: corre sola al aparecer, nunca ligada al scroll. Tipografía «ultra fina e institucional»: por elegir en `/opciones/tipografia/`.
 9. **Portada publicada (desde 2026-12-22, noche): «Monumental»** (Max: «Monumental con azul 2»): una nave en corte en puntos reticulados azul marino,
    título centrado y muy fino, solo el logo en la bodega, movimiento propio **sin interactividad**. Está en `index.html` (`#inicio.reticula`); código en
-   `historia/src/reticula/`. No volver a preguntar por ella.
+   `historia/src/reticula/`. En revisión: Max pidió «mucho más efecto de partículas […] flujo de particulas»; hay dos opciones en `/opciones/portada-particulas/` (A «De partículas a nave», B «La corriente»). Falta que elija letra; al elegir, sustituye el dibujo actual con el mismo encuadre y texto.
    Portada anterior (se publicó unas horas; no borrar): **«La nave en operación»**, la opción A de «El parque en partículas» (Max: «Publica la opción A»). Estaba en
    `index.html` (`#inicio.parque3d`); el patio, la caseta, el tráfico y el techo que se abre por módulos son interactivos. Sin etiqueta. La B «La nave por capas» no se eligió;
    las dos siguen en `/opciones/portada-parque/`. Pidió «mas avanzadas, mas complejas, claro, limpio, muy fino y muy institucional»:
@@ -118,4 +118,5 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   `historia/blender/parque*.py` y `historia/parque/`; su opción B, «por capas»: `historia/src/capas/`, `historia/blender/capas_*.py` y `historia/capas/`. La portada real:
   `historia/src/toma/` (página), `historia/blender/` (modelo y luz) y `historia/toma/` (imágenes). Guía: `docs/PORTADA-3D.md`.
 - `historia/src/reticula/` y `historia/reticula*` — portada en puntos reticulados (**la portada actual**, acomodo A; vista previa `opciones/portada-reticula/`, sin interactividad; Max eligió la A con fondo gris `#f0f3f4` liso, sin puntos, y título en letra muy fina). Tres acomodos con selector de azul, solo el logo en la bodega (Max no quiere las letras IMAX) y movimiento sin interacción: `opciones/portada-acomodo/`. Guía: `docs/PORTADA-3D.md`, sección 00.
+- `historia/src/particulas/` y `historia/particulas*.js` — la misma nave en cientos de miles de partículas con flujo (vista previa `opciones/portada-particulas/`). Usa el modelo, la luz, el encuadre y el tráfico de `reticula`. Guía: `docs/PORTADA-3D.md`, sección 000.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.

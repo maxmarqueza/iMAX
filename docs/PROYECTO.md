@@ -28,7 +28,7 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 - En celular: «Cotizar» y botón de menú circular. Van en azul marino en todo el sitio.
 
 ### 1. Portada — `#inicio` (`.reticula.acomodo--a`)
-«Monumental» (2026-12-22): una nave en corte dibujada en puntos reticulados azul marino `#0b254f` sobre gris `#f0f3f4`. Una sola toma, sin interactividad:
+«Monumental» (2026-12-22): una nave en corte dibujada en puntos reticulados azul marino `#0c2249` sobre gris `#f0f3f4`. Una sola toma, sin interactividad:
 al entrar suben los muros y se cierra el techo; después entran y salen tráileres, suben las cortinas y corren pulsos de la calle a los andenes.
 - Código `historia/reticula.js` y `historia/reticula.css` (guía: `docs/PORTADA-3D.md`, sección 00). El menú: `fx/barra.css`. Sin 3D o sin JavaScript sale
   una imagen fija (`historia/reticula/monumental*.webp`). Imagen al compartir: `img/og-monumental.jpg`.
@@ -129,7 +129,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
 `/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir),
-`/opciones/tipografia/` (tipografía A/B/C, por elegir), `/opciones/portada-acomodo/` (acomodos y azul; se eligió A con azul 2), `/opciones/portada-parque/` (el parque en partículas A/B; se eligió A), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
+`/opciones/portada-particulas/` (la portada en partículas con flujo A/B, por elegir), `/opciones/tipografia/` (tipografía A/B/C, por elegir), `/opciones/portada-acomodo/` (acomodos y azul; se eligió A con azul 2), `/opciones/portada-parque/` (el parque en partículas A/B; se eligió A), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
 por sus encuadres). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max

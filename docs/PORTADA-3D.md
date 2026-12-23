@@ -1,7 +1,7 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-**La vigente es «Monumental»** (acomodo A, azul marino `#0b254f`; Max, 2026-12-22): portada en puntos reticulados, en `index.html`, sección 00. El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
+**La vigente es «Monumental»** (acomodo A, azul marino `#0c2249`; Max, 2026-12-22): portada en puntos reticulados, en `index.html`, sección 00. El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
 Páginas de vista previa:
 
 - **El parque en partículas** (anterior, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
@@ -11,7 +11,16 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 00. Portada en puntos reticulados (vista previa, 2026-12-22)
+# 000. Portada en partículas con flujo (vista previa, 2026-12-22)
+
+Página: `/opciones/portada-particulas/` (`?v=a|b` sola; `?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Es la misma nave, encuadre, luz y tráfico de la sección 00; solo cambia el dibujo.
+
+- `historia/src/particulas/siembra.js` reparte las partículas al azar sobre cada cara y cada línea: más donde hay más tinta o más sombra, medido en pantalla (unas 850 mil en computadora y 220 mil en celular). `reparte.js` junta los tres lotes y corre en un proceso aparte (`obrero.js` → `historia/particulas-obrero.js`), para no detener la página.
+- `corriente.js` los caminos por donde corren las corrientes: la carga (calle → caseta → andenes) y los hilos que rodean la nave. `modos.js` los ajustes de cada opción (tamaño, polvo de las orillas, onda, corrientes).
+- `glsl.js` y `motor.js` el dibujo. No hay simulación: cada partícula calcula su lugar con el tiempo, así nunca se atrasa. Un cuerpo invisible tapa lo que queda atrás.
+- Si cambian `nave.js`, `piezas.js` o `atlas.js`, primero la luz (sección 00). Después: `node tools/build-historia.mjs particulas`, y subir el `?v=` en la página (y el del obrero en `motor.js`).
+
+# 00. Portada en puntos reticulados (publicada, 2026-12-22)
 
 Página: `/opciones/portada-reticula/` abre la elegida (A, fondo liso: clase `reticula--lisa`, que quita los puntos del fondo y pone el título en Hanken Grotesk fina). `?v=b` la B sola, `?v=todas` la comparación con puntos y selector de gris (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?gris=eceff2` prueba otro fondo; `?nivel=.7` baja la resolución).
 

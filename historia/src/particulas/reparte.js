@@ -1,0 +1,10 @@
+// Prepara los tres lotes de partículas (nave, vehículos y corrientes) para un tamaño de pantalla. Corre en el obrero y, si no se puede, en la página
+import { acomoda } from "../reticula/atlas.js"; import { siembra, copas, siembraPieza } from "./siembra.js"; import { carga, corriente } from "./corriente.js";
+export const caminos = (Q) => [...(Q.carga ? carga() : []), ...corriente(Q.hojas)];
+export function reparte({ M, gotas, mv, vias, luz, Q }, { W, H, VP, ojo, ppm, ra }) {
+  const t0 = performance.now(), chica = W < 700, area = Math.PI * ra * ra * 1.04, { r: rect } = acomoda([M.c[0], M.c[2]]), S = siembra({ caras: [M.c[0], M.c[2]], rect, hilos: [M.h[0], M.h[2]], luz, VP, ojo, W, H, area, fuerza: Q.fuerza, aire: Q.aire }); copas(S, gotas, VP, W, H, area); const { f } = S.revuelve();
+  const l = mv.map(([c, i, v]) => siembraPieza(c, i, v, ppm * 1.05, area)), d = new Float32Array(l.reduce((a, q) => a + q.length, 0)); let o = 0; for (const q of l) { d.set(q, o); o += q.length; }
+  const lista = [], esc = Math.min(1, W * H / 1.1e6) * .85 + .15; let s = 5; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647), gs = () => (r() + r() + r() - 1.5) * 1.1;
+  vias.forEach((v, i) => { const h = v.clase ? Q.hojas[v.clase - 1] : Q.carga, n = Math.round(h.por * (chica ? .72 : esc * .5 + .5)), ve = h.vel / v.L; for (let k = 0; k < n; k++) { const pul = r() < h.pulso, fa = pul ? (Math.floor(r() * h.trenes) + .37 * i - Math.pow(r(), 1.45) * h.cola) / h.trenes : r(), hebra = (Math.floor(r() * h.hebras) - (h.hebras - 1) / 2) * h.lado0; lista.push([i, ((fa % 1) + 1) % 1, ve * (pul ? 1 : .8 + .4 * r()), 0, hebra + gs() * h.fino, gs() * h.fino + Math.sin(hebra * 3) * h.alto0, h.tinta * (v.env ?? 1) * (pul ? 1 : h.fondo ?? 1), h.tam * (.7 + .3 * (v.env ?? 1))]); } });
+  for (let i = lista.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), q = lista[i]; lista[i] = lista[j]; lista[j] = q; } const c = new Float32Array(lista.length * 8); lista.forEach((q, i) => c.set(q, i * 8)); return { f, d, c, ms: Math.round(performance.now() - t0), donde: "página" };
+}
