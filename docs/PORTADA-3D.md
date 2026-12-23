@@ -16,7 +16,7 @@ Páginas de vista previa:
 Página: `/opciones/portada-particulas/` (`?v=a|b` sola; `?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Es la misma nave, encuadre, luz y tráfico de la sección 00; solo cambia el dibujo.
 
 - `historia/src/particulas/siembra.js` reparte las partículas al azar sobre cada cara y cada línea: más donde hay más tinta o más sombra, medido en pantalla (unas 850 mil en computadora y 220 mil en celular). `reparte.js` junta los tres lotes y corre en un proceso aparte (`obrero.js` → `historia/particulas-obrero.js`), para no detener la página.
-- `corriente.js` los caminos por donde corren las corrientes: la carga (calle → caseta → andenes) y los hilos que rodean la nave. `modos.js` los ajustes de cada opción (tamaño, polvo de las orillas, onda, corrientes).
+- `corriente.js` los caminos por donde corren las corrientes: la carga (calle → caseta → andenes) y los hilos que rodean la nave. `modos.js` los ajustes de cada opción (tamaño, polvo de las orillas, onda, corrientes y `ciclo`: segundos armada, deshaciéndose y en partículas). El ciclo lo lleva `fase` en `motor.js`.
 - `glsl.js` y `motor.js` el dibujo. No hay simulación: cada partícula calcula su lugar con el tiempo, así nunca se atrasa. Un cuerpo invisible tapa lo que queda atrás.
 - Si cambian `nave.js`, `piezas.js` o `atlas.js`, primero la luz (sección 00). Después: `node tools/build-historia.mjs particulas`, y subir el `?v=` en la página (y el del obrero en `motor.js`).
 
