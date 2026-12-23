@@ -3,7 +3,7 @@
 ## Para retomar — 2026-12-23
 
 - **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A») y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno de los dos ni por `/opciones/portada-azul/`. Falta verla en un iPhone físico.
-- **Falta que Max elija «De polvo a nave» con fotos (A o B)** en `/opciones/de-polvo-a-nave-5/`. Al elegir: pasarla a `#anatomia` en `index.html`. Ya no preguntar por las de dibujos (`de-polvo-a-nave` a `-4`).
+- **Falta que Max elija «De polvo a nave» (A, B o C)** en `/opciones/de-polvo-a-nave-6/` (la `-5` le gustó, pero pidió otro acomodo y más efectos). Al elegir: pasarla a `#anatomia` en `index.html`. Ya no preguntar por las de dibujos (`de-polvo-a-nave` a `-4`).
 - **Después, las demás secciones igual:** gris liso sin puntos y fotos de Higgsfield (Nano Banana 3, 8K). Receta en `docs/FOTOS-SECCIONES.md`.
 - **Falta que Max elija la entrada de la portada (A, B o C)** en `/opciones/portada-entrada/`: lo que se ve mientras carga. Al elegir: pasarla a `index.html` (guía en `docs/PORTADA-3D.md`, sección 000000000000, «Para ponerla en el sitio»).
 - Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.

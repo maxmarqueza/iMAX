@@ -589,3 +589,12 @@ Max pidió cuatro cambios sobre esa portada:
 - **Fotos:** las seis salen de la misma toma, así que el paisaje, el cielo y la nave coinciden entre etapas. El logo de la fachada y del muro es el oficial, puesto encima.
 - **Créditos:** unos 41 (seis fotos en 8K y siete pruebas).
 - El sitio conserva la sección anterior hasta que Max elija letra.
+
+## 2026-12-23 — «De polvo a nave»: tres acomodos con efectos, opciones A, B y C
+
+- Max, sobre las dos con fotos: «Me gusta cualquiera, solamente quisiera que me rediseñes el acomodo, que hagas mucho más atractivo la sección de alguna forma, que añadas efectos o recursos. Dame opciones con vista previa.»
+- **Vista previa `/opciones/de-polvo-a-nave-6/`**, con las mismas seis fotos (sin gastar créditos):
+  - **A, el polvo se vuelve nave:** la foto va de orilla a orilla y se funde con el gris; cada etapa se deshace en polvo fino y ese polvo forma la siguiente.
+  - **B, seis franjas, un paisaje:** el mismo lugar cortado en seis momentos; cada franja se abre sola y las demás se recogen, siempre alineadas.
+  - **C, del plano a la obra:** cada foto nace como trazo de plano azul marino y una línea la vuelve real; los cuadros crecen con la nave.
+- El sitio no cambia hasta que Max elija letra.
