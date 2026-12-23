@@ -11,6 +11,21 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 00000000000. Portada natural, opciones A y B (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-natural/` (`?solo=a|b` una sola; `?fijo=1` la detiene para capturas con `__na.a(0, segundos)`; `?video` muestra el respaldo). Dos vistas de la misma nave, cada una con su encuadre de computadora y de celular: `a-ancha`, `a-alta`, `b-ancha`, `b-alta`. **Sin avenida: no volver a ponerla.**
+
+- **Escena (Blender, `historia/blender/`):** `natural.py` (planta, edificios, jardín; cámaras en `CAM`, lomas del frente en `LOMAS`, dónde el pasto es dorado en `UMBRAL` y `LUZ_LOMA`), `natural_real.py` (materiales, pasto, árboles, cielo), `natural_luz.py` (sol de cada vista en `SOLES`, exposición, blancos). Usa piezas de `insti*.py`.
+- **Pasto:** los surcos salen de `fase()` / `surco()`: se ven del mismo ancho de cerca a lejos. `PASO` es la separación, `VER` los colores. `motas()` siembra las partículas sobre cada cresta. Hasta `CERCA` metros de la cámara son hojas y flores sueltas; ese primer plano se ve terminado siempre, no cambia con la obra.
+- **Piso del patio:** el terreno baja en `HUECO` y encima va una losa exacta con las rampas. El hueco tiene que quedar siempre debajo de la losa o de la nave; si asoma, se ve una raya oscura o un hoyo negro.
+- **Hornear:** `node tools/hornea-natural.mjs a-ancha b-ancha a-alta b-alta` (de 1 a 3 minutos cada una con la Mac desocupada; `moviles` si cambian andenes, caseta o rampas; `--solo-mapa` si solo cambió el orden en que aparecen las piezas). Deja en `historia/natural/` cada vista en tres momentos (`-v` terreno vacío, `-e` estructura, `-f` terminada), el orden en que aparece cada punto (`-m`) y la cámara (`.json`). Prueba rápida: `--ancho 1440 --muestras 8` (un minuto), o un recorte con `DETALLE` en `natural_ver.py`.
+- **Tráileres:** las costillas de la caja las dibuja la página (`raya()` en `glsl.js`), porque como malla se veían quebradas. Rutas en `historia/src/natural/rutas.js` (llegan y se van por atrás de la nave, carriles en `ACCESO`, horario en `HORA`, ciclo de 92 s que se enseña en tres vueltas). Si cambia una ruta: `node tools/huellas-natural.mjs` y volver a hornear, porque las huellas de llanta van pintadas en el piso.
+- **Nubes:** `node tools/hornea-cielo.mjs real-a-ancha real-a-alta real-b-ancha real-b-alta` hornea volumen y luz (`-n`); los puntitos se dibujan en la página (`fsCielo` en `glsl.js`; separación en `li`, `motor.js`). Se apartan solas del título y del menú.
+- **Luz del campo:** `campo()` en `glsl.js` pasa sombras de nube y rachas de viento solo sobre lo verde y lo dorado; `verde` (en `motor.js`) abre los verdes hondos.
+- **Colores del cielo y encuadre:** `historia/src/natural/opciones.js`. **Gente, banderas y tiempos:** `vida.js`.
+- **Después de cualquier cambio:** `node tools/build-historia.mjs natural`, subir el `?v=` de la página y `V` en `motor.js`, y volver a grabar el respaldo: `node tools/graba-natural.mjs a-ancha` (y las otras tres).
+- Al fotografiarla, esperar casi un segundo: la portada aparece con un fundido y antes los blancos salen apagados.
+
 # 0000000000. La nave sobre azul con cielo grabado (vista previa, 2026-12-23)
 
 Página: `/opciones/portada-azul/` (`?solo=a|b|c`, `?fijo=1` con `__az.a(0, segundos)`, `?video`, `?nivel=0.5`; para probar encuadres: `?alto=`, `?an=`, `?ab=`, `?giro=`). Código en `historia/src/azul/`; se junta con `node tools/build-historia.mjs azul`. Usa la escena, las piezas de color y el reparto de puntos de `dibujo`, y el tráfico de `sobria`.

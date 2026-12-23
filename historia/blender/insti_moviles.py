@@ -28,7 +28,7 @@ def malla(nombre, d, ruedas=(), piso=0):
                     for i in l: parte[i] = k + 1
     mapa = {}; vs = []; ii = []; ao = {}
     for t in d.loop_triangles:
-        tn, mt = tono_de(d.materials[t.material_index]); cl = 1 if mt.startswith("vidrio") else 2 if mt in ("cromo", "aluminio") else 3 if mt.startswith("cab_") else 0
+        tn, mt = tono_de(d.materials[t.material_index]); cl = 1 if mt.startswith("vidrio") else 2 if mt in ("cromo", "aluminio") else 3 if mt.startswith("cab_") else 4 if mt == "faro" else 5 if mt == "calavera" else 6 if mt == "ambar" else 7 if mt.startswith("piel") else 0
         for li in t.loops:
             vi = d.loops[li].vertex_index; n = cn[li].vector; kn = (round(n.x * 30), round(n.y * 30), round(n.z * 30)); key = (vi, kn, mt)
             if key not in mapa:
