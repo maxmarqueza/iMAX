@@ -13,7 +13,7 @@ vec2 pant(vec4 c){ return vec2(c.x/c.w*.5+.5,.5-c.y/c.w*.5)*px.xy/px.z; }
 void punto(vec2 q,float z,float r,float a,out float vR,out float vA){ if(r<=.02||a<=.01){ gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=1.; vR=0.; vA=0.; return; } if(r<.5){ a*=r/.5; r=.5; } vec2 n=q*px.z/px.xy; gl_Position=vec4(n.x*2.-1.,1.-n.y*2.,z,1.); gl_PointSize=ceil(r*2.+1.5); vR=r; vA=a; }
 `;
 export { COMUN }; export const FP = `flat in float vR; flat in float vA; out vec4 sale; void main(){ float s=ceil(vR*2.+1.5), d=length(gl_PointCoord-.5)*s; float a=clamp(vR-d+.5,0.,1.)*vA; if(a<.01) discard; sale=vec4(tinta.rgb*a,a); }`;
-const VIA = `uniform sampler2D vias; vec2 via(int l,float u){ float n=float(textureSize(vias,0).x-1),s=clamp(u,0.,1.)*n,i=floor(s); return mix(texelFetch(vias,ivec2(int(i),l),0).xy,texelFetch(vias,ivec2(min(int(i)+1,int(n)),l),0).xy,s-i); }`;
+export const VIA = `uniform sampler2D vias; vec2 via(int l,float u){ float n=float(textureSize(vias,0).x-1),s=clamp(u,0.,1.)*n,i=floor(s); return mix(texelFetch(vias,ivec2(int(i),l),0).xy,texelFetch(vias,ivec2(min(int(i)+1,int(n)),l),0).xy,s-i); }`;
 export const VN = COMUN + VIA + `
 layout(location=0) in vec3 aP; layout(location=1) in vec4 aK; layout(location=2) in vec3 bP; layout(location=3) in vec4 bK; flat out float vR; flat out float vA;
 float tam(vec4 k,vec4 z){ return px.w*(.88+.24*z.w)*k.z/128.*(k.w>.5&&k.w<1.5?.92:1.); }

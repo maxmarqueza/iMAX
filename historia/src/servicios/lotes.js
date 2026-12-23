@@ -26,6 +26,7 @@ const gente = (M, l) => M.con({ gr: GR.movil }, () => { for (const [x, y, z, g] 
 // tráiler quieto en su andén
 const enAnden = (M, x, tinta, logo) => M.con({ gr: GR.movil }, () => { const zk = rz(KP), ze = rz(KP + SEP), m = mat(x, KP + SEP, ze, PI, Math.asin((zk - ze) / SEP)); for (let f = 0; f < 3; f++) m[f * 4 + 3] -= m[f * 4 + 1] * EJE; M.mete(caja(logo), m); M.mete(tractor(tinta, true), mat(x, KP, zk, PI, Math.asin((rz(KP - 4.75) - zk) / 4.75))); });
 
+export { muroX, muroF, techo, oficina, placa, gente, enAnden, grua };
 function renta(M, A) {
   const [a, b, c, d] = PLACA, P = { t: .03, j: .7, jt: .2 }; M.con({ gr: GR.piso }, () => {
     M.piso(a, b, c, -31, .02, { t: .12 }); for (let x = a + 2; x < c - 3; x += 6) M.piso(x, -34.6, x + 3, -34.4, .04, { cl: W }); M.piso(a, -31, c, -17, .02, { ...P, d: [11, 2] }); M.piso(a, -17, MUELLES[0] - 2.9, 0, .02, { ...P, d: [3, 3] }); M.piso(MUELLES[3] + 2.9, -17, c, 0, .02, { ...P, d: [2, 3] }); M.piso(a, 0, 2, d, .02, { ...P, d: [1, 4] }); M.piso(58, 0, c, d, .02, { ...P, d: [1, 4] }); M.piso(2, 24, 58, d, .02, { t: .05 });
