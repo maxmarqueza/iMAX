@@ -603,3 +603,11 @@ Max pidió cuatro cambios sobre esa portada:
 
 - Max: «No quiero que hagas efectos de polvo ya, ni que construyas la bodega con código. Para eso son las fotos que se tomaron, que se generaron en Higgsfield para avanzar más rápido.»
 - En `/opciones/de-polvo-a-nave-6/`: **A** ahora funde una foto en la siguiente, siempre desde el mismo punto; **B** (franjas) queda igual; **C** pierde el trazo de plano y sus cuadros caen uno tras otro. El video del polvo y los trazos quedaron sin uso.
+
+## 2026-12-23 — La portada al cargar, igual a su video
+
+- Max, sobre las A/B/C de la entrada: «No, ninguna opción me gustó. Te pasé la referencia del video. Chécala, lo quiero así tal cual. Tiene que ser impresionante, avanzado. Tiene que ser muy breve, es nomás en lo que carga la pantalla.»
+- **Qué fallaba:** cada opción le agregaba algo que el video no tiene (la obra después, una línea con una ola, el trazo de plano) y duraban más.
+- **Vista previa `/opciones/portada-entrada-2/`, una sola:** se midió el video cuadro por cuadro y se copió el efecto: azul parejo, en medio segundo sale la portada completa en cuadritos finísimos, luego menú y título, la frase y el botón que crece desde un punto. La nave ya sale terminada.
+- También carga más rápido: en computadora hay que esperar menos de medio segundo de azul.
+- El sitio no cambia hasta que Max la apruebe.

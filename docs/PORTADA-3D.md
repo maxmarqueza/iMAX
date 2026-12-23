@@ -11,7 +11,18 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 000000000000. La entrada: lo que se ve mientras carga la portada (vista previa, 2026-12-23)
+# 0000000000000. La portada al cargar, igual al video de Max (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-entrada-2/` (se repite cada 4 s; `?una` corre una vez, como en el sitio; `?video` enseña el respaldo; `__cg.fijo(cuadritos de 64, conTexto)` la detiene para capturas).
+
+- **Medidas del video (primero.com), cuadro por cuadro:** azul parejo; en 0.5 s sale el paisaje completo, toda la pantalla a la vez, en cuadritos de 2 px (4 en pantalla doble) que se prenden en el orden de una matriz de 8×8 y frenan al final (`1 - (1 - u)²`); cada cuadrito enseña la imagen final, sin difuminar. Luego menú y título juntos, la frase, y el botón que crece desde un punto. Aquí todo termina 1.5 s después del primer punto.
+- **`historia/src/carga/trama.js`**: la trama; un lienzo aparte con un punto por cuadrito, encima de la portada. En celular los cuadritos son de 1.34 px. **`app.js`**: los momentos (`SALE`, `TEXTO`, `EN`). **`historia/carga.css`**: el azul desde el primer instante y el orden del texto. `AZUL` (`app.js`), `carga.css` y `theme-color` van iguales a lo alto del cielo (`#005fc6`).
+- **Carga:** `historia/src/entrada/motor.js` con `terminada`: baja primero la nave ya terminada en ligero (`historia/entrada/c-*-f.webp`, de `node tools/ligera-entrada.mjs --minimas`) y con ella sola se abre. La imagen grande, los tráileres y lo de construirla llegan después; mientras sale la trama no se carga ni se dibuja nada más, para que corra pareja. Si en 1 s no llegó, empieza con la imagen mínima y se afina sola.
+- **Tiempos medidos sin nada guardado:** el efecto empieza a los 0.43 s en computadora (50 Mbps) y a los 0.92 s en celular (9 Mbps), sin cuadros perdidos.
+- Juntar: `node tools/build-historia.mjs carga`.
+- **Para ponerla en el sitio:** en `#inicio`, `data-carga` (sin `data-repite`); `carga.css` después de `natural.css` y `carga.js` en lugar de `natural.js`; en el `<head>`, `window.__pide` y la letra sin detener la página (`data-letra`), como en la vista previa; que el menú fijo (`.top.sobre-azul`) espere a `cg--texto` (también se pone en `<html>`), con el «Cotizar» en un `<span>`; y dejar el texto a la vista sin JavaScript.
+
+# 000000000000. La entrada: lo que se ve mientras carga la portada (A/B/C, no gustaron, 2026-12-23)
 
 Página: `/opciones/portada-entrada/` (`?solo=A|B|C` una sola; `?una` no se repite; `?sinhilo` la corre en la página; `?video` enseña el respaldo). Es la misma portada `c`, con otra forma de cargar y una pantalla encima.
 

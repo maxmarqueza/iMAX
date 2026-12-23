@@ -1,0 +1,16 @@
+/* La portada al cargar (historia/src/carga/): el azul de lo alto del cielo desde el primer instante, antes de que corra nada; de ahí sale el paisaje completo en puntos muy finos y al final entran el menú y el título. Va después de natural.css */
+.natural[data-carga]:not(.pr--sin3d) { background: #005fc6; }
+.natural[data-carga] :is(.pr__lienzo, .pr__video) { opacity: 0; transition: none; } .cg--viva.natural[data-carga] :is(.pr__lienzo, .pr__video) { opacity: 1; }
+.cg__trama { position: absolute; left: 0; top: 0; z-index: 1; display: block; pointer-events: none; image-rendering: pixelated; } .cg__trama[hidden] { display: none; }
+/* el orden del video: menú y título juntos, la frase, y al final el botón, que crece desde un punto */
+.natural[data-carga]:not(.cg--texto, .pr--sin3d) :is(.pr__texto :is(h1, h2, p), .pr__top) { opacity: 0; } .natural[data-carga]:not(.cg--texto, .pr--sin3d) .pr__top { visibility: hidden; }
+.natural[data-carga] .pr__texto :is(h1, h2, p, span) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cg--texto.natural[data-carga] .pr__texto :is(h1, h2) { animation: cg-sube .5s cubic-bezier(.22, .7, .25, 1) both; } .cg--texto.natural[data-carga] .pr__texto p { animation: cg-sube .45s .22s cubic-bezier(.22, .7, .25, 1) both; }
+  .cg--texto.natural[data-carga] :is(.pr__logo, .pr__nav) { animation: cg-ve .45s both; } .cg--texto.natural[data-carga] .pr__btn { animation: cg-abre .55s .45s cubic-bezier(.45, .05, .2, 1) both; } .cg--texto.natural[data-carga] .pr__btn > span { animation: cg-nitida .26s .78s both; }
+}
+@keyframes cg-sube { from { opacity: 0; transform: translateY(12px); } } @keyframes cg-ve { from { opacity: 0; } } @keyframes cg-nitida { from { opacity: 0; filter: blur(4px); } }
+@keyframes cg-abre { from { opacity: 0; clip-path: inset(calc(50% - 4px) calc(50% - 4px) round 8px); } 18% { opacity: 1; clip-path: inset(calc(50% - 5px) calc(50% - 5px) round 8px); } 60% { clip-path: inset(calc(50% - 11px) calc(50% - 26px) round 11px); } to { clip-path: inset(0 0 round 3px); } }
+/* vista previa: el texto se va antes de volver a empezar */
+.cg--sale.natural[data-carga] :is(.pr__texto, .pr__top) { opacity: 0; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .natural[data-carga] .pr__lienzo { transition: opacity .5s; } }
