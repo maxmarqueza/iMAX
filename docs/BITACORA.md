@@ -474,4 +474,25 @@ Max pidió cuatro cambios sobre esa portada:
 - Se dejó el acabado de puntos: ahora es imagen lisa con luz y sombras reales en una sola tinta (azul marino, gris de la página y blanco).
 - **Secuencia:** en unos 5 segundos las partículas llegan en hilos ordenados, levantan primero la estructura (columnas, armaduras, racks) y luego muros, techo, cristal y árboles. Después trabaja el patio: tráileres con maniobra real, gente caminando, banderas y agua. A los 76 segundos se funde y vuelve a construirse.
 - El edificio (oficinas, pórtico, plaza, árboles) es propuesta de diseño, no una nave real de IMAX.
-- Revisada en 1440×900, 1920×1080, 820×1180, 402×678 y 390×844, con «reducir movimiento», sin aceleración gráfica (se ve en video) y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo, también mientras se construye. Falta un iPhone físico. **Falta que Max elija letra.**
+- Revisada en 1440×900, 1920×1080, 820×1180, 402×678 y 390×844, con «reducir movimiento», sin aceleración gráfica (se ve en video) y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo, también mientras se construye. Falta un iPhone físico.
+
+### Portada a color: opciones A, B y C (23-dic)
+
+- Antes de enseñarle las dos naves en una sola tinta, Max pidió: «quisiera ahora que me des opciones en donde el fondo es con color o colores, donde se vea súper institucional todo. Que tenga un fondo con colores finos, que se vea elegante, y también donde la nave industrial sea con colores». Y enseguida: «Quiero que los colores se vean más masculinos, más profesionales y súper institucional».
+- **Regla de color para la portada (Max, 2026-12-23):** colores masculinos, profesionales e institucionales. Se descartaron las primeras paletas (cielo, rosa cantera, salvia y atardecer rosado): nada rosado ni pastel.
+- **Vista previa `/opciones/portada-color/`** (sin créditos, sin interactividad, mismos textos; partículas solo para construir):
+  - **A «Acero»**: fondo azul acero que aclara hacia abajo; nave blanca con azul marino (la sede).
+  - **B «Grafito»**: fondo grafito a gris piedra, título blanco; nave grafito y azul marino con pórtico blanco (la fachada).
+  - **C «Marino»**: fondo azul marino profundo a azul acero, título blanco; nave blanca con la luz interior encendida (la sede al anochecer).
+- La vista previa en una sola tinta (`/opciones/portada-institucional-2/`) queda como base; no se le ha enseñado.
+- **Grabado (Max, 2026-12-23):** «Puede ser incluso añadiendo efecto de grabado que se vea sumamente profesional, institucional. Tiene que ser increíble y llamativo y muy elegante». Se sumó a las tres opciones: líneas finas, como de billete, que siguen cada superficie de la nave, los tráileres y las sombras, y engruesan donde hay sombra; atrás, un tejido de líneas onduladas (guilloché) que se mueve muy lento, y cada tanto un brillo recorre las líneas.
+- La primera prueba del grabado salió gruesa y dentada; quedó con línea más fina, sin cambiar el tono de la imagen y con el logo limpio.
+- El color aplica solo a la portada en vista previa. La regla del sitio (gris `#f0f3f4` y marino) sigue igual en las demás secciones hasta que Max elija.
+
+### Portada: el dibujo «Trazo fino» a color, opciones A, B, C y D (23-dic)
+
+- Antes de enseñarle las de fondo de color (quedaron sin publicar), Max mandó una captura de la **opción C «Trazo fino»** de `/opciones/portada-institucional/`: «quiero esta opción, pero con el dibujo a color, el fondo del mismo color que se ve. Y que las particulas vayan formando todo el dibujo. Todo muy institucional y tambien quiero que tanga efecto de grabado (en inglés engraving o line halftone, semitono de líneas). Dame buenas opciones. Y que solamente una de las opciones tenga este efecto de grabado. nomás para comparar.»
+- **Vista previa `/opciones/portada-dibujo/`** (sin créditos, sin interactividad). Misma nave, misma toma, fondo `#f0f3f4`:
+  - **A «Blanco y marino»** · **B «Azul acero»** (franja marino con el símbolo en blanco) · **C «Piedra y grafito»** · **D «Grabado con líneas»** (los colores de la A en semitono de líneas; es la única grabada).
+- Las partículas llegan en renglones finos y forman todo: piso, muros, vidrio, techo, autos y tráileres. Ya formado, nada flota. Cada 36 s el dibujo se deshace y se vuelve a formar.
+- En celular la nave baja un poco para llenar mejor la pantalla.

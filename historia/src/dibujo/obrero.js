@@ -1,0 +1,3 @@
+// El obrero: arma su propia copia de la escena y reparte los puntos fuera de la página
+import { OPS } from "./opciones.js"; import { piezas } from "../sobria/piezas.js"; import { reparte, hojas, entinta } from "./reparte.js";
+let C = null; onmessage = ({ data }) => { if (data.luz) { const O = OPS[data.op], e = O.escena(), mv = []; e.rect = hojas(e.M); entinta(e); let nm = 0; for (const [, p, v] of piezas(O)) { mv.push([p.c[0], nm, v]); nm += v; } C = { e, mv, O, luz: data.luz }; return; } const R = reparte(C, data.p); R.donde = "aparte"; postMessage({ turno: data.turno, R }, [R.f.buffer, R.d.buffer]); };

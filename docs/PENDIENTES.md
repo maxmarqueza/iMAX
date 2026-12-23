@@ -2,7 +2,8 @@
 
 ## Para retomar — 2026-12-23
 
-- **Falta que Max elija la portada (A «La sede» o B «La fachada»)** en `/opciones/portada-institucional-2/`. Al elegir: pasarla a `#inicio` en `index.html` (motor `historia/insti.js`, `historia/insti.css`), poner imagen fija para sin JavaScript, renovar la de compartir, publicar. Las A/B/C de `/opciones/portada-institucional/` no gustaron; no volver a preguntar por ellas.
+- **Falta que Max elija el dibujo a color: A «Blanco y marino», B «Azul acero», C «Piedra y grafito» o D «Grabado con líneas»** en `/opciones/portada-dibujo/`. Al elegir: pasarla a `#inicio` en `index.html` (motor `historia/dibujo.js`, `historia/dibujo.css`), imagen fija para sin JavaScript, renovar la de compartir, publicar. Si le gusta el grabado con otros colores, basta poner `grabado: 1` en esa opción (`historia/src/dibujo/opciones.js`).
+- Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
 - Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).
 

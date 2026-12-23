@@ -11,6 +11,25 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 000000000. El dibujo «Trazo fino» a color (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-dibujo/` (`?solo=a|b|c|d`, `?fijo=1` con `__di.a(0, segundos)`, `?video`, `?nivel=0.5`). Código en `historia/src/dibujo/`; se junta con `node tools/build-historia.mjs dibujo` (también arma `dibujo-obrero.js`). Usa la escena, la toma y el tráfico de la opción C de `sobria`, y su hoja de luz `historia/sobria/luz-c.webp`: si cambia esa escena, volver a correr `node tools/luz-reticula.mjs nc`.
+
+- **Color:** `colores.js` decide qué pieza es cada cara (muro, franja, vidrio, cabina…) y `opciones.js` le pone su color por opción (`pal`), y qué tan cerrados van los puntos encima (`T`).
+- **Formación:** cada punto tiene su turno (`turno()` en `glsl.js`): piso, nave de izquierda a derecha y de abajo hacia arriba, y al final el patio. Viaja 1.35 s en renglones a lo largo del terreno (`viaje()`); cuando llega, atrás aparece la superficie con su color. A los 5.6 s está completo. Cada vuelta dura medio ciclo del patio (35.7 s) y en los últimos 1.5 s se deshace; los tráileres cambian de lugar cuando no se ven.
+- **Grabado (D):** `grabado: 1`. Los puntos se retiran al llegar y quedan líneas que siguen cada cara, más gruesas en la sombra (`buril()`); separación en `motor.js` (`sep`), en px de pantalla.
+- **Video de respaldo:** `node tools/graba-dibujo.mjs a|b|c|d [alto]` (una vuelta, 24 fps). Regrabar si cambia algo; subir `VER` en `app.js`.
+
+# 00000000. Portada con fondo de color (sin publicar, 2026-12-23)
+
+Página: `/opciones/portada-color/` (`?solo=a|b|c`, `?fijo=1` con `__in.a(0, segundos)`, `?video`). Usa las dos naves, el orden de construcción y las partículas de la sección 0000000; cambia la luz y el dibujo.
+
+- **Paletas y luz:** `historia/blender/insti_color.py` (`PAL`: fondo de arriba a abajo, color de cada material, sol, cielo y lámparas). El piso sale transparente, solo con su sombra, para que se vea el fondo que pinta la página. Prueba rápida: `insti_color_ver.py`; final: `insti_color_hornea.py`.
+- **Página:** `historia/src/color/` (`glsl.js`, `motor.js`, `app.js`); tiempos y encuadres son los de `historia/src/insti/`. Estilos: `historia/color.css` (los mismos colores del fondo, para antes de que cargue).
+- **Grabado:** `BURIL` y `ROSETA` en `historia/src/color/glsl.js`. La dirección de las líneas sale del canal azul de `historia/insti/*-m.webp` (qué cara es cada punto: `caras()` en `insti_hornea.py`; alrededor del logo no hay líneas). Separación de líneas: `trazo` en `motor.js`; tejido del fondo: `rosa` y `rosaF`.
+- **Hornear de uno en uno.** El 2026-12-23, con cuatro Blender a la vez, la Mac se trabó y hubo que reiniciarla.
+- **Si cambia una paleta:** `node tools/hornea-color.mjs [acero|grafito|marino] [ancha|alta]`, `node tools/build-historia.mjs color`, `node tools/graba-color.mjs <paleta> [alto]`, igualar el fondo en `historia/color.css` y subir el `?v=`.
+
 # 0000000. Portada institucional con luz real (vista previa, 2026-12-23)
 
 Página: `/opciones/portada-institucional-2/` (`?solo=a|b` una sola; `?fijo=1` la detiene para capturas con `__in.a(0, segundos)`; `?video` muestra el respaldo en video). Las partículas solo construyen la nave.
