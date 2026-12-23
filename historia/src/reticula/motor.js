@@ -17,7 +17,7 @@ export async function crearMotor(lienzo, { ruta, escena, piezas, vista, letra = 
   const P = { fondo: G.programa("fondo", VF, FF, {}, com), cara: G.programa("cara", VC, FC, {}, com), hilo: G.programa("hilo", VH, FH, {}, com), gota: G.programa("gota", VG, FG, {}, com) };
   const E = { W: 1, H: 1, dpr: 1, dprMax: 2, nivel: 1, paso: 2.6, retic: 20, grueso: 1, sitios };
   B.pon("tinta", [...rgb(tonos.tinta || "#0a316c"), 1]); B.pon("hoja", [...rgb(tonos.hoja || "#fbfcfd"), 1]); B.pon("pag", [...rgb(tonos.pag || "#f0f3f4"), 1]); B.pon("sol", [...LUZ, 0]);
-  const usa = {}, X = { gl, E, vista, listo: () => G.progs.every((p) => p.listo()),
+  const usa = {}, X = { gl, E, vista, tono: (h) => B.pon("pag", [...rgb(h), 1]), listo: () => G.progs.every((p) => p.listo()),
     mide(textos) {
       const W = lienzo.clientWidth || 1, Hh = lienzo.clientHeight || 1, d0 = window.devicePixelRatio || 1, dpr = Math.max(1, Math.min(E.dprMax, Math.max(d0, W > 700 ? 2 : d0)) * E.nivel); E.W = W; E.H = Hh; E.dpr = dpr; const w = Math.round(W * dpr), h = Math.round(Hh * dpr); if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; } vista.encuadra(W, Hh, textos);
       B.pon("VP", vista.VP); X.ex = [vista.k, E.retic, 0, vista.cy]; B.pon("ex", X.ex); const [x0, y0, x1, y1] = MESA; [[x0, y1], [x1, y1], [x1, y0], [x0, y0]].forEach(([x, y], i) => { const q = vista.ver([x, y, -1.2]); B.pon("mesa", [q[0], q[1], 0, 0], i); }); const t = textos || [0, 0, 0, 0]; B.pon("txt", [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2, (t[2] - t[0]) / 2, (t[3] - t[1]) / 2]);

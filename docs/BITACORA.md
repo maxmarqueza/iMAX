@@ -392,3 +392,5 @@ Max pidió seguir con la sección que va después de la portada: «Quiero que ma
 Max preguntó qué tono de gris es y si le sugería otro igual de fino. Se le mandó la comparación de tres sobre la opción A: el actual `#f0f3f4`, gris perla `#eceff2` (la sugerencia: la nave resalta más) y gris cálido `#f2f2f0`. Mientras no elija otro, se queda el actual.
 
 Revisadas en 1440×900, 402×678 y otros seis tamaños, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en Safari del simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.
+
+Max preguntó cómo se vería con el gris de primero.com (es el actual, `#f0f3f4`) y pidió «Ahora las quiero ver comparadas con los diferentes tonos que hay.» Se le mandó una imagen con A y B en los tres grises, y la vista previa tiene ahora un selector de gris (1 Primero, 2 Perla, 3 Cálido) que cambia el fondo de las dos al momento. Falta que elija letra y número.
