@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Calcula la luz fija de la portada reticulada (sol y cielo de cada cara) y la guarda en historia/reticula/luz-a.webp y luz-b.webp. Uso: node tools/luz-reticula.mjs [a | b]
+// Calcula la luz fija de la portada reticulada (sol y cielo de cada cara) y la guarda en historia/reticula/luz-<letra>.webp (a y b: opciones con letras; m: los acomodos, solo con logo). Uso: node tools/luz-reticula.mjs [a | b | m]
 // Hay que volver a correrlo cada vez que cambie historia/src/reticula/nave.js, piezas.js o atlas.js
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { escena, LUZ } from "../historia/src/reticula/nave.js"; import { TOMAS } from "../historia/src/reticula/tomas.js"; import { acomoda, AN } from "../historia/src/reticula/atlas.js"; import { NC, CL, GR } from "../historia/src/reticula/modelo.js";
 const yo = fileURLToPath(import.meta.url), raiz = path.resolve(path.dirname(yo), ".."), letra = isMainThread ? process.argv[2] : workerData.letra;
-if (isMainThread && !letra) { for (const l of Object.keys(TOMAS)) execFileSync(process.execPath, [yo, l], { stdio: "inherit" }); process.exit(0); }
-const { M, gotas } = escena(TOMAS[letra].escena), { r, alto } = acomoda([M.c[0], M.c[2]]);
+if (isMainThread && !letra) { for (const l of new Set(Object.keys(TOMAS).map((k) => TOMAS[k].luz || k))) execFileSync(process.execPath, [yo, l], { stdio: "inherit" }); process.exit(0); }
+const { M, gotas } = escena((TOMAS[letra] || Object.values(TOMAS).find((t) => t.luz === letra)).escena), { r, alto } = acomoda([M.c[0], M.c[2]]);
 
 function arma(caras, esferas) {                                                  // árbol de cajas para lanzar rayos rápido
   const P = []; for (const q of caras) P.push({ q, t: q[13] === CL.libre ? 1 : 0 }); for (const e of esferas) P.push({ e }); const cj = (p) => { if (p.e) return [0, 1, 2].map((i) => p.e[i] - p.e[3]).concat([0, 1, 2].map((i) => p.e[i] + p.e[3])); const q = p.q, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const [u, v] of p.t ? [[0, 0], [1, 0], [0, 1]] : [[0, 0], [1, 0], [0, 1], [1, 1]]) for (let i = 0; i < 3; i++) { const x = q[i] + q[3 + i] * u + q[6 + i] * v; b[i] = Math.min(b[i], x - 1e-4); b[3 + i] = Math.max(b[3 + i], x + 1e-4); } return b; };

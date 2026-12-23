@@ -5,10 +5,11 @@ export const X1 = 72, Y0 = 13.8, Y1 = 60, H = 12.2, PR = 13.3, PUERTAS = [1, 2, 
 export const MESA = [-15, -55, 90, 63.6];                                          // la base sobre la que descansa todo
 const T = FILO.todo, W = CL.blanco, PI = Math.PI, AZ = .8;
 const LETRAS = { I: [.25, [[0, .25, 0, .25, 0, 1]]], M: [1.1, [[0, .24, 0, .24, 0, 1], [.86, 1.1, .86, 1.1, 0, 1], [.405, .695, 0, .29, 0, 1], [.405, .695, .81, 1.1, 0, 1]]], A: [1.12, [[0, .27, .4, .67, 0, 1], [.85, 1.12, .45, .72, 0, 1], [.2, .92, .2, .92, .2, .385]]], X: [1.1, [[0, .31, .79, 1.1, 0, 1], [.79, 1.1, 0, .31, 0, 1]]] };
+export const LIBRES = [1, 4];                                                      // andenes sin tráiler fijo (2 y 5): sus cortinas suben y bajan
 export const rampaZ = (y) => { const t = Math.min(1, Math.max(0, (y + 3.2) / 11.8)); return -1.2 * t * t * (3 - 2 * t); };
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
-export function escena({ gente = true, autos = true, trailers = [1, 3, 4], verde = true, cerco = true, bordo = .62 } = {}) {
+export function escena({ gente = true, autos = true, trailers = [1, 3, 4], verde = true, cerco = true, bordo = .62, letras = true, flujo = false } = {}) {
   const M = modelo(), gotas = [];
   // ---- base, calle y lote
   const [bx, by, bX, bY] = MESA; M.con({ gr: GR.mesa }, () => { M.caja(bx, by, -1.5, bX, bY, -.14, { t: .02, f: 0, F: { t: .3 }, I: { t: .45 } }, "fi"); });
@@ -30,11 +31,13 @@ export function escena({ gente = true, autos = true, trailers = [1, 3, 4], verde
     M.cara([0, Y1, 0], [0, -(Y1 - Y0), 0], [0, 0, H + .35], { t: AZ, d: [16, 1], j: 1 }); M.cara([X1, Y1, 0], [-X1, 0, 0], [0, 0, H + .35], { t: AZ, d: [24, 1], j: 1 }); M.cara([X1, Y0, -1.2], [0, Y1 - Y0, 0], [0, 0, H + 1.55], { t: AZ, d: [16, 1], j: 1 });
     M.cara([0, Y0, 5.3], [X1, 0, 0], [0, 0, H - 4.95], { t: AZ, d: [24, 1], j: 1 }); M.cara([12, Y0 + .02, -1.2], [X1 - 12, 0, 0], [0, 0, 6.5], { t: .05, d: [60, 1], j: .6, jt: .3 }); M.caja(-.1, Y0 - .1, 0, 0, Y1 + .1, .8, { t: .05, f: 4, g: .8 }, "ti");
     for (const [a, b, c, d, q] of [[-.25, Y0 - .25, X1 + .25, Y0 + .45, "tfdia"], [-.25, Y1 - .45, X1 + .25, Y1 + .25, "tfdia"], [-.25, Y0 + .45, .45, Y1 - .45, "tid"], [X1 - .45, Y0 + .45, X1 + .25, Y1 - .45, "tid"]]) M.caja(a, b, H + .35, c, d, PR, { cl: W, F: { f: 5, g: .9 }, I: { f: 5, g: .9 }, T: { f: 5, g: .8 }, D: { cl: 0, t: .06 }, A: { cl: 0, t: .06 } }, q);
-    // IMAX de lado a lado, en letras blancas
-    const h = 7.5, g = .15; let s = 0; const an = [..."IMAX"].reduce((a, c) => a + LETRAS[c][0], 0) + 3 * g, y0 = (Y0 + 4 + Y1) / 2 + an * h / 2; for (const c of "IMAX") { const [w, l] = LETRAS[c]; for (const [a, b, A, B, z0, z1] of l) M.cara([-.3, y0 - (s + a) * h, 2.6 + z0 * h], [0, -(b - a) * h, 0], [0, -(A - a) * h, (z1 - z0) * h], { cl: W, x: 1 }); s += w + g; }
-    { const w = 15, q = w * 132 / 372; M.cara([39.5, Y0 - .08, 6.3], [w, 0, 0], [0, 0, q], { cl: CL.logo, t: 0 }); }
+    // IMAX de lado a lado, en letras blancas (versión anterior)
+    if (letras) { const h = 7.5, g = .15; let s = 0; const an = [..."IMAX"].reduce((a, c) => a + LETRAS[c][0], 0) + 3 * g, y0 = (Y0 + 4 + Y1) / 2 + an * h / 2; for (const c of "IMAX") { const [w, l] = LETRAS[c]; for (const [a, b, A, B, z0, z1] of l) M.cara([-.3, y0 - (s + a) * h, 2.6 + z0 * h], [0, -(b - a) * h, 0], [0, -(A - a) * h, (z1 - z0) * h], { cl: W, x: 1 }); s += w + g; } }
+    // sin letras: solo el logo, fino, uno por fachada
+    if (letras) { const w = 15, q = w * 132 / 372; M.cara([39.5, Y0 - .08, 6.3], [w, 0, 0], [0, 0, q], { cl: CL.logo, t: 0 }); } else { const w = 14, q = w * 132 / 372, u = 11.4, e = u * 132 / 372, m = (Y1 - Y0) / 16, y1 = Y1 - 4 * m, n = X1 / 24, x0 = 12 * n;   // cada logo va sobre un paño liso que mide paneles completos, sin puntos ni juntas que lo ensucien
+      M.cara([-.04, y1, .8], [0, -7 * m, 0], [0, 0, H - .45], { cl: CL.solido, t: .95 }); M.cara([-.08, y1 - 3.5 * m + w / 2, 6.2 - q / 2], [0, -w, 0], [0, 0, q], { cl: CL.logo, t: 0 }); M.cara([x0, Y0 - .04, 5.3], [6 * n, 0, 0], [0, 0, H - 4.95], { cl: CL.solido, t: .95 }); M.cara([x0 + 3 * n - u / 2, Y0 - .08, 8.9 - e / 2], [u, 0, 0], [0, 0, e], { cl: CL.logo, t: 0 }); }
     // andenes: sello, cortina, topes, puerta de personal y marquesina
-    PUERTAS.forEach((x) => { M.caja(x - 1.95, Y0 - .32, -.3, x + 1.95, Y0, 4.35, { t: .9, f: T }); M.cara([x - 1.4, Y0 - .36, 0], [2.8, 0, 0], [0, 0, 3.7], { t: .04, d: [1, 7], j: .7, jt: .5, f: T }); for (const k of [-1, 1]) M.caja(x + k * 1.6 - .2, Y0 - .5, -1.15, x + k * 1.6 + .2, Y0, -.35, { t: .95 }); const u = x + 5.9; M.cara([u - .55, Y0 - .02, .02], [1.1, 0, 0], [0, 0, 2.3], { t: .85, f: T }); });
+    PUERTAS.forEach((x, i) => { M.caja(x - 1.95, Y0 - .32, -.3, x + 1.95, Y0, 4.35, { t: .9, f: T }); if (!flujo || !LIBRES.includes(i)) M.cara([x - 1.4, Y0 - .36, 0], [2.8, 0, 0], [0, 0, 3.7], { t: .04, d: [1, 7], j: .7, jt: .5, f: T }); for (const k of [-1, 1]) M.caja(x + k * 1.6 - .2, Y0 - .5, -1.15, x + k * 1.6 + .2, Y0, -.35, { t: .95 }); const u = x + 5.9; M.cara([u - .55, Y0 - .02, .02], [1.1, 0, 0], [0, 0, 2.3], { t: .85, f: T }); });
     M.caja(12.2, Y0 - 2.4, 4.85, X1 + .1, Y0, 5.2, { t: 0, f: T, g: .8, T: { t: .02, d: [20, 1], j: .7, jt: .25 } }, "tfdb");
   });
   // ---- techo: módulos, tragaluces corridos y equipos de aire
@@ -74,6 +77,12 @@ export function escena({ gente = true, autos = true, trailers = [1, 3, 4], verde
     if (gente) for (const [x, y, z, g] of [[5.4, -7, .1, .4], [6.3, -6.7, .1, 2.6], [1.2, 1.5, 4.5, 1], [9.2, 1.4, .4, 2], [33.2, -5, .02, 1], [46, -6.2, .02, 3], [58.3, -7, .02, .4], [-10.6, 30, .03, 0]]) M.mete(pz.persona(i_t(x)), mat(x, y, z, g));
   });
   M.con({ gr: GR.dentro, e: 2 }, () => { for (const [x, y, g] of [[20, 22, .3], [36.4, 21, 2], [52, 23, 1]]) M.mete(pz.persona(.9), mat(x, y, .04, g)); });
+  // ---- recorrido de la carga: de la calle, por la caseta, a cada andén. b = tramo × 1000 + metros recorridos
+  if (flujo) M.con({ gr: GR.piso }, () => {
+    const raya = (p, r, s = .01) => { for (let i = 1; i < p.length; i++) { M.hilo(p[i - 1], p[i], { g: 3.2, t: 1, b: r * 1000 + s }); s += Math.hypot(...p[i].map((v, k) => v - p[i - 1][k])); } return s; }, curva = (a, b, c, d, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]); });
+    const z = (l, h = .07) => l.map(([x, y]) => [x, y, y < -39.5 ? -.06 : h]), s = raya(z([[89, -44], [70, -44], [52, -44], [38, -44], ...curva([33, -44], [23, -44], [21.5, -42], [21.5, -35], 12), [21.5, -31]]), 0);
+    PUERTAS.forEach((x, i) => { const y = LIBRES.includes(i) ? 6 : -7.4, l = curva([21.5, -31], [21.5, -20], [x, -26], [x, -12], 18); for (let k = 1; k <= 6; k++) l.push([x, -12 + (y + 12) * k / 6]); raya(l.map(([X, Y]) => [X, Y, .07 + rampaZ(Y)]), i + 1, s); });
+  });
   // ---- árboles: pocos y ordenados
   const T1 = (x, y, h, s, z = .1) => { const a = pz.arbol(x, y, z, h, s); gotas.push(...a.gotas); M.hilo(...a.tronco, { g: 1.6, gr: GR.sitio }); };
   if (verde) { [[-11, -32], [-3.6, -32.6], [-11, -20], [-3.8, -21.4]].forEach(([x, y], i) => T1(x, y, 5.4, i + 11)); for (let i = 0; i < 4; i++) T1(37 + 14 * i, -37.8, 4.8, i + 21); }

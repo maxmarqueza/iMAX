@@ -3,7 +3,7 @@
 ## Para retomar — 2026-12-22 (noche)
 
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
-- **Portada nueva: falta que Max diga «publica».** Eligió la A, «La nave en corte», con el gris de primero.com (`#f0f3f4`), fondo liso sin puntos y título en letra muy fina (Hanken Grotesk 220). Está en `/opciones/portada-reticula/`; no toca el sitio. Al publicar: pasarla a `index.html` (sección con `reticula reticula--a reticula--lisa`), agregar Hanken Grotesk a las fuentes, rehacer la imagen de compartir y actualizar la regla 9 de `AGENTS.md`.
+- **Portada nueva: falta que Max elija acomodo (A, B o C) y azul (actual, 1, 2 o 3)** en `/opciones/portada-acomodo/`; no toca el sitio. Ya fijo: la nave en corte, fondo gris liso `#f0f3f4`, título en Hanken Grotesk muy fina, solo el logo en la bodega (sin letras) y movimiento sin interacción. Al publicar: pasarla a `index.html` (sección con `reticula reticula--a reticula--lisa acomodo acomodo--X` y `data-toma="mX"`), poner el azul elegido en `--tin` y en `tinta` de `motor.js`, agregar Hanken Grotesk a las fuentes, hacer las imágenes de respaldo sin 3D de la elegida (hoy sale la toma vieja, con letras), rehacer la imagen de compartir y actualizar la regla 9 de `AGENTS.md`.
 - **Siguiente sección, después de la portada:** «Qué hacemos» (renta, venta, a la medida y parques), propuesta a Max con el mismo patrón y dos opciones, A con fotos y B en puntos azules. Falta su visto bueno.
 
 ## Para retomar — 2026-12-22

@@ -1,10 +1,11 @@
 // Programas de dibujo. Todo sale de caras con puntos reticulados: cada cara calcula en pantalla cuántos puntos enteros le caben
 export const CAMPOS = [["VP", "mat4"], ["px", "vec4"], ["cfg", "vec4"], ["tinta", "vec4"], ["hoja", "vec4"], ["pag", "vec4"], ["vent", "vec4"], ["ent", "vec4"], ["brillo", "vec4"], ["sol", "vec4"], ["mesa", "vec4", 4], ["txt", "vec4"], ["ex", "vec4"], ["mov", "vec4", 108], ["vis", "vec4", 9], ["bul", "vec4", 24]];
-// px: ancho y alto en px reales, dpr, paso · cfg: tiempo, puntos por metro en móviles, opción, grueso de línea · ent: avance de la entrada
+// px: ancho y alto en px reales, dpr, paso · cfg: tiempo, puntos por metro en móviles, opción, grueso de línea · ent: avance de la entrada, avance de la obra (los muros suben)
 export const COMUN = `
 float azar(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 vec2 pant(vec3 p){ vec4 c=VP*vec4(p,1.); return (c.xy/max(c.w,.5)*.5+.5)*px.xy; }
 float llega(vec3 p,float a){ float k=clamp((p.x+40.)/130.,0.,1.)*.42+clamp((p.y+55.)/122.,0.,1.)*.2+clamp(p.z/14.,0.,1.)*.26+a*.12; return clamp((ent.x*1.25-k)*4.5,0.,1.); }
+float arma(vec3 p,float g){ if(ent.y>=1.||p.z<=0.||(g>2.5&&g<5.5)||(g>7.5&&g<9.5)) return p.z; float d=clamp(p.x/72.,0.,1.)*.32+clamp((p.y-13.)/47.,0.,1.)*.12+((g>5.5&&g<6.5)||g>9.5?.28:g>6.5?.1:0.), k=1.-clamp(ent.y*1.72-d,0.,1.); return p.z*(1.-k*k*k); }
 `;
 export const VC = `
 layout(location=0) in vec3 aO; layout(location=1) in vec3 aU; layout(location=2) in vec3 aV; layout(location=3) in vec4 aA; layout(location=4) in vec4 aB; layout(location=5) in vec4 aC; layout(location=6) in vec4 aL; layout(location=7) in float aM;
@@ -12,7 +13,7 @@ flat out vec3 fO,fU,fV; flat out vec4 fA,fB,fC,fL; flat out vec4 fM; flat out ve
 void main(){
   vec3 O=aO,U=aU,V=aV; float vi=1.; if(aM>=0.){ int i=int(aM+.5); vec4 a=mov[i*3],b=mov[i*3+1],c=mov[i*3+2]; O=vec3(dot(a,vec4(O,1.)),dot(b,vec4(O,1.)),dot(c,vec4(O,1.))); U=vec3(dot(a.xyz,U),dot(b.xyz,U),dot(c.xyz,U)); V=vec3(dot(a.xyz,V),dot(b.xyz,V),dot(c.xyz,V)); vi=vis[i>>2][i&3]; }
   int k=gl_VertexID; vec2 q=vec2(k&1,k>>1); if(aA.y>3.5&&aA.y<4.5&&k==3) q=vec2(1.,0.);
-  fO=O; fU=U; fV=V; fA=aA; fB=aB; fC=aC; fL=aL; fM=vec4(aM,vi,length(aU),length(aV)); fN=normalize(cross(U,V)); vUV=q; vP=O+U*q.x+V*q.y; gl_Position=vi<=0.?vec4(2.,2.,2.,1.):VP*vec4(vP,1.);
+  fO=O; fU=U; fV=V; fA=aA; fB=aB; fC=aC; fL=aL; fM=vec4(aM,vi,length(aU),length(aV)); fN=normalize(cross(U,V)); vUV=q; vP=O+U*q.x+V*q.y; gl_Position=vi<=0.?vec4(2.,2.,2.,1.):VP*vec4(vP.xy,aM<0.?arma(vP,aB.z):vP.z,1.);
 }`;
 export const ONDA = `float onda(){ float y=(px.y-gl_FragCoord.y)/px.z-ex.w; return .34+.07*sin(y*.55-cfg.x*1.1+sin(gl_FragCoord.x/px.z*.012+cfg.x*.5)*1.6); }
 `;
@@ -29,9 +30,9 @@ void main(){
   vec3 P=fO+fU*uc.x+fV*uc.y; float az=azar(id+pn*37.+floor(fO.xy*3.)), en=llega(P,az); if(mueve) en*=step(az*.98+.01,fM.y); if(en<=0.) discard;
   // luz fija (sol y cielo) leída en el centro de cada punto; los que se mueven la calculan al vuelo
   float nl=max(dot(fN,sol.xyz),0.), s=1., k=.62+.38*fN.z; if(fL.z>0.){ vec2 t=fL.xy+.5+clamp(uc,0.,1.)*(fL.zw-1.); vec3 l=texture(luz,t/vec2(textureSize(luz,0))).rgb; s=l.r; k=l.g; if(!mueve&&fN.z>.6&&gr>2.5&&gr<5.5&&P.z<.3) s*=bulto(P); }
-  float E=min(1.,.94*s*nl/.616*.72+.42*k), sb=(1.-E)*(fC.w>.4&&fC.w<.6?.42:gr>6.5&&gr<7.5?.72:gr>5.5&&gr<6.5?.6:gr>7.5&&gr<8.5?.5:gr>9.5?.7:1.), w=((gr>2.5&&gr<5.5)?.47:.60)*pow(sb,1.2), t=fA.x, tono=1.-(1.-t)*(1.-w);
+  float E=min(1.,.94*s*nl/.616*.72+.42*k), sb=(1.-E)*(gr>2.5&&gr<5.5?smoothstep(0.,.9,ent.y):1.)*(fC.w>.4&&fC.w<.6?.42:gr>6.5&&gr<7.5?.72:gr>5.5&&gr<6.5?.6:gr>7.5&&gr<8.5?.5:gr>9.5?.7:1.), w=((gr>2.5&&gr<5.5)?.47:.60)*pow(sb,1.2), t=fA.x, tono=1.-(1.-t)*(1.-w);
   // una franja de luz recorre la fachada
-  float fr=smoothstep(brillo.y,0.,abs(P.x*.62-P.y*.5+P.z*.5-brillo.x)); if(t>.5&&cl<.5) tono-=fr*brillo.z;
+  float fr=smoothstep(brillo.y,0.,abs(P.x*.62-P.y*.5+P.z*.5-brillo.x)); if(t>.5&&cl<.5) tono-=fr*brillo.z; else if(!mueve&&cl<.5&&gr>1.5&&gr<5.5) tono+=fr*brillo.w;
   float r=radio(clamp(tono,0.,1.))*sqrt(area)*en, g=cfg.w*px.z, tin=clamp(r-length(dp)+.5,0.,1.)*smoothstep(.0,.03,tono); bool suelo=(gr>2.5&&gr<5.5)||(gr>8.5&&gr<9.5); vec3 pa=suelo?pag.rgb:hoja.rgb, hj=mix(pa,vec3(.852,.887,.932),clamp(sb*1.05-.12,0.,1.)*.75); float al=1.; float cer=cl;
   if((cl<.5&&min(n.x,n.y)<3.&&!(gr>1.5&&gr<2.5&&t>.4))||tri) tin=tono*en;                                      // lo muy chico va en tinta pareja: se lee más fino
   if(tono>.93) tin=1.;
@@ -49,11 +50,12 @@ void main(){
   if(al<.02) discard; vec3 co=mix(hj,tinta.rgb,tin); if(ex.z>.5) co=mix(pag.rgb,co,onda()*exp(-vP.z*.10)); sale=vec4(co,al);
 }`;
 export const VH = `
-layout(location=0) in vec3 aa; layout(location=1) in vec3 ab; layout(location=2) in vec4 ac; out float vD; flat out float vG; flat out vec4 vX; out vec3 vP;
-void main(){ vec4 a=VP*vec4(aa,1.),b=VP*vec4(ab,1.); float m=1.; if(a.w<m) a=mix(b,a,(b.w-m)/(b.w-a.w)); if(b.w<m) b=mix(a,b,(a.w-m)/(a.w-b.w)); vec2 p=a.xy/a.w*px.xy*.5,q=b.xy/b.w*px.xy*.5,d=q-p; float l=length(d); d=l>1e-4?d/l:vec2(1.,0.); int k=gl_VertexID; float s=float(k&1)*2.-1.,g=max(ac.x*cfg.w*px.z,.75),h=g*.5+1.; vec4 c=(k>>1)==1?b:a; vec2 o=vec2(-d.y,d.x)*s*h; gl_Position=vec4(c.xy+o/px.xy*2.*c.w,c.z-.00035*c.w,c.w); vD=s*h; vG=g; vX=ac; vP=(k>>1)==1?ab:aa; if(a.w<m&&b.w<m) gl_Position=vec4(2.,2.,2.,1.); }`;
+layout(location=0) in vec3 aa; layout(location=1) in vec3 ab; layout(location=2) in vec4 ac; out float vD; out float vS; flat out float vG; flat out vec4 vX; out vec3 vP;
+void main(){ vec4 a=VP*vec4(aa.xy,arma(aa,ac.z),1.),b=VP*vec4(ab.xy,arma(ab,ac.z),1.); float m=1.; vS=ac.w>0.?mod(ac.w,1000.)+((gl_VertexID>>1)==1?distance(aa,ab):0.):0.; if(a.w<m) a=mix(b,a,(b.w-m)/(b.w-a.w)); if(b.w<m) b=mix(a,b,(a.w-m)/(a.w-b.w)); vec2 p=a.xy/a.w*px.xy*.5,q=b.xy/b.w*px.xy*.5,d=q-p; float l=length(d); d=l>1e-4?d/l:vec2(1.,0.); int k=gl_VertexID; float s=float(k&1)*2.-1.,g=max(ac.x*cfg.w*px.z,.75),h=g*.5+1.; vec4 c=(k>>1)==1?b:a; vec2 o=vec2(-d.y,d.x)*s*h; gl_Position=vec4(c.xy+o/px.xy*2.*c.w,c.z-.00035*c.w,c.w); vD=s*h; vG=g; vX=ac; vP=(k>>1)==1?ab:aa; if(a.w<m&&b.w<m) gl_Position=vec4(2.,2.,2.,1.); }`;
 export const FH = ONDA + `
-in float vD; flat in float vG; flat in vec4 vX; in vec3 vP; out vec4 sale;
-void main(){ if(vX.z>6.5&&vX.z<7.5&&(vP.x<vent.x-.4||vP.x>vent.y+.4)) discard; if(cfg.z>.5&&vP.z<-.02) discard; float a=clamp(vG*.5-abs(vD)+.5,0.,1.)*smoothstep(.55,1.,llega(vP,.5)); if(a<.01) discard; if(ex.z>.5){ if(vP.z<.03) discard; a*=onda()*exp(-vP.z*.10); } sale=vec4(mix(hoja.rgb,tinta.rgb,vX.y)*a,a); }`;
+in float vD; in float vS; flat in float vG; flat in vec4 vX; in vec3 vP; out vec4 sale;
+void main(){ if(vX.z>6.5&&vX.z<7.5&&(vP.x<vent.x-.4||vP.x>vent.y+.4)) discard; if(cfg.z>.5&&vP.z<-.02) discard; float a=clamp(vG*.5-abs(vD)+.5,0.,1.)*smoothstep(.55,1.,llega(vP,.5)); if(vX.w>0.){ float u=cfg.x*15.-vS, i=floor(u/42.), d=u-i*42., r=floor(vX.w/1000.); float pu=(r<.5||abs(mod(i,5.)-r+1.)<.5?exp(-d*.13)*smoothstep(0.,.5,d):0.); a=clamp(vG*mix(.17,.5,pu)-abs(vD)+.5,0.,1.)*(.2+.8*pu)*smoothstep(0.,9.,vS)*smoothstep(.6,1.,ent.y); }   // recorrido de la carga: un pulso va de la calle a cada andén
+  if(a<.01) discard; if(ex.z>.5){ if(vP.z<.03) discard; a*=onda()*exp(-vP.z*.10); } sale=vec4(mix(hoja.rgb,tinta.rgb,vX.y)*a,a); }`;
 export const VG = `
 layout(location=0) in vec3 aP; layout(location=1) in vec2 aR; out vec2 vQ; flat out vec2 vR;
 void main(){ vec3 p=aP; float me=sin(cfg.x*.9+p.x*.35+p.y*.21)*.05*smoothstep(1.5,5.,p.z); p.xy+=vec2(me,me*.6); vec4 c=VP*vec4(p,1.); float r=aR.x*ex.x/max(c.w,.5)*px.z; if(aR.y>.5) r=max(r,.55*px.z); r*=smoothstep(.1,.9,llega(p,.4)); vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; vQ=q*(r+1.); vR=vec2(r,aR.y); gl_Position=vec4(c.xy+vQ/px.xy*2.*c.w,c.z-(aR.y>.5?.0009:0.)*c.w,c.w); }`;

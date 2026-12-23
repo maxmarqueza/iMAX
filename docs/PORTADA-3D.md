@@ -23,6 +23,10 @@ Un solo dibujo por cuadro, sin imágenes precocinadas. Toda la escena son caras 
 - Respaldo sin 3D o sin JavaScript: `historia/reticula/{a,b}{,-alto}.webp`.
 - **Trampas:** lo muy chico (menos de tres puntos de ancho) y los triángulos van en tinta pareja, porque con puntos se ven sucios. El vidrio es un velo parejo: dos retículas encimadas hacen moiré. En B, lo que baja por la rampa se esconde porque el patio no se dibuja sólido.
 
+**Acomodos (`/opciones/portada-acomodo/`, `?v=a|b|c`, `?azul=0b254f`).** Tomas `ma`, `mb` y `mc` en `tomas.js`: cada una arma su cámara por ángulos con `toma(giro, alto, distancia, …)` (giro 0 = de frente a los andenes, 90 = de frente a la fachada corta), una para pantalla ancha, otra para celular (`esb` la sube en los más altos) y `lado` para el celular acostado. La cámara se puede mover sin recalcular la luz mientras vea las mismas dos fachadas. Comparten la luz `luz-m.webp` (`node tools/luz-reticula.mjs m`) y las opciones de escena `letras: false` (solo logo) y `flujo: true` (recorridos y cortinas).
+
+**Movimiento de los acomodos (`nueva` en `vida.js`):** `obra` levanta los muros (`arma` en `glsl.js` solo cambia la altura al dibujar; la luz y los puntos no se recalculan), `vent` cierra el techo, `brillo` es la onda, y los recorridos son hilos con `b` = tramo × 1000 + metros recorridos.
+
 # 0. El parque en partículas (vigente)
 
 Página `opciones/portada-parque/index.html` · estilos `historia/parque.css` · código `historia/src/parque/` → `historia/parque.js`

@@ -111,5 +111,5 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `parque.js`, `capas.js`, `viva.js`, `toma.js` ni `historia.js` a mano**). El parque en partículas: `historia/src/parque/`,
   `historia/blender/parque*.py` y `historia/parque/`; su opción B, «por capas»: `historia/src/capas/`, `historia/blender/capas_*.py` y `historia/capas/`. La portada real:
   `historia/src/toma/` (página), `historia/blender/` (modelo y luz) y `historia/toma/` (imágenes). Guía: `docs/PORTADA-3D.md`.
-- `historia/src/reticula/` y `historia/reticula*` — portada en puntos reticulados (vista previa `opciones/portada-reticula/`, sin interactividad; Max eligió la A con fondo gris `#f0f3f4` liso, sin puntos, y título en letra muy fina). Guía: `docs/PORTADA-3D.md`, sección 00.
+- `historia/src/reticula/` y `historia/reticula*` — portada en puntos reticulados (vista previa `opciones/portada-reticula/`, sin interactividad; Max eligió la A con fondo gris `#f0f3f4` liso, sin puntos, y título en letra muy fina). Tres acomodos con selector de azul, solo el logo en la bodega (Max no quiere las letras IMAX) y movimiento sin interacción: `opciones/portada-acomodo/`. Guía: `docs/PORTADA-3D.md`, sección 00.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.
