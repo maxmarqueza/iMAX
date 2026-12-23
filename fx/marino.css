@@ -34,3 +34,4 @@ h1, h2, h3 { font-weight: var(--peso-titulo); font-stretch: 100%; letter-spacing
 @media (hover: hover) { .foot__nav a:hover { color: var(--marino); } }
 .contact__intro h2, .contact__intro h2 * { font-weight: var(--peso-titulo) !important; font-variation-settings: normal !important; font-stretch: 100% !important; } .field label, .field > span { font-weight: 450; } .contact__data dd a { font-weight: 450; text-decoration-thickness: 1px; }
 .reticula { font-family: var(--letra); } .pr__texto p { font-weight: var(--peso-texto); }
+.foot__logo { height: 92px; }

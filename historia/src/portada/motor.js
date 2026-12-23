@@ -4,7 +4,7 @@ import { CAMPOS, FP, VN, VM, VC, VB, FB, VL, FL } from "./glsl.js"; import { arb
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), lim = (v) => Math.min(1, Math.max(0, v)), TOPE = 40, VER = "1";
 async function imagen(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return createImageBitmap(await r.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }); }
 export async function crearMotor(lienzo, { ruta, escena, piezas, vista, tonos = {} }) {
-  const G = crearGL(lienzo, { suave: false }), { gl } = G, B = G.bloque(CAMPOS), com = B.glsl, [iL, iM] = await Promise.all([imagen(ruta + "historia/reticula/luz-p.webp?v=" + VER), imagen(ruta + "historia/reticula/simbolo.webp?v=1")]), marca = G.textura({ img: iM, filtro: "mip" });
+  const G = crearGL(lienzo, { suave: false }), { gl } = G, B = G.bloque(CAMPOS), com = B.glsl, [iL, iM] = await Promise.all([imagen(ruta + "historia/reticula/luz-p.webp?v=" + VER), imagen(ruta + "historia/reticula/simbolo.webp?v=2")]), marca = G.textura({ img: iM, filtro: "mip" });
   const li = document.createElement("canvas"); li.width = iL.width; li.height = iL.height; const cx = li.getContext("2d", { willReadFrequently: true }); cx.drawImage(iL, 0, 0); const luz = cx.getImageData(0, 0, iL.width, iL.height); li.width = li.height = 1;
   const { M, gotas } = escena, cu = [], lo = [], sitios = {}, mv = []; let nm = 0, vez = 0;
   const caras = (c, m) => { for (let k = 0; k < c.length; k += NC) { const cl = c[k + 13]; if (cl === CL.logo) lo.push(...c.slice(k, k + 9), c[k + 12], 0, m, 0); else if (cl !== CL.vidrio && cl !== CL.malla && c[k + 18] !== GR.mesa) cu.push(...c.slice(k, k + 9), cl, c[k + 18], m, c[k + 12]); } };

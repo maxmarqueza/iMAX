@@ -3,7 +3,6 @@
 ## Para retomar — 2026-12-22 (noche)
 
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
-- **Falta que Max elija el logo (C, D o E)** en `/opciones/logo-2/` (A y B, en `/opciones/logo/`, no le convencieron: pidió mantener la esencia del original). Al elegir: menú y pie de `index.html` (`img/logo.webp`, `img/logo-blanco.webp`), ícono de la pestaña y del celular (`img/favicon-*.png`, `img/apple-touch-icon.png`, `img/logo-icono.png`), el símbolo de la nave y los tráileres (`historia/reticula/simbolo.svg` y `.webp`, con el corte `-menu`; subir su `?v=` en `historia/src/portada/motor.js` y volver a armar), las imágenes fijas de la portada y la de compartir.
 - **Portada final publicada** (2026-12-22, Max: «Publícala»). Falta verla en un iPhone físico.
 - **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul «Marino profundo» `#0c2249` en diseños y textos. Ya aplicada con `fx/marino.css`.
 - **Falta que Max elija tipografía (A, B o C)** en `/opciones/tipografia/`. Al elegir: cambiar `--letra`, `--peso-titulo` y `--junta-titulo` en `fx/marino.css`, el título en `historia/reticula.css` y las fuentes en `index.html`.
