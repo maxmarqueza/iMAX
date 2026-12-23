@@ -1,4 +1,9 @@
-# Pendientes — IMAX (al 2026-12-22)
+# Pendientes — IMAX (al 2026-12-23)
+
+## Para retomar — 2026-12-23
+
+- **Falta que Max elija la portada (A, B o C)** en `/opciones/portada-institucional/`. Al elegir: pasar esa opción a `#inicio` en `index.html` (motor `historia/sobria.js`), renovar las imágenes fijas y la de compartir, publicar.
+- Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).
 
 ## Para retomar — 2026-12-22 (noche)
 

@@ -1,0 +1,4 @@
+/* Portadas sobrias: sin corriente de partículas. Van encima de reticula.css */
+.sobria .pr__lienzo { opacity: 1; transition: none; }
+.sobria .pr__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; } .pr--video .pr__lienzo { display: none; }
+@media (max-aspect-ratio: 51/50) { .sobria .pr__video { object-position: 50% 50%; } }

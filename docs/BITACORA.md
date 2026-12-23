@@ -452,3 +452,14 @@ Max pidió cuatro cambios sobre esa portada:
 - Revisada en 1440×900, 390×844 y 402×678, con «reducir movimiento», sin 3D y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo (en dos de las mediciones con la portada arriba hubo tirones sueltos; al repetirlas, no). Falta un iPhone físico. **Falta que elija letra.**
 - Max: «no se ve nada». Su Chrome corre con la aceleración gráfica apagada (`--use-gl=disabled`), así que nada en 3D se dibuja ahí (probable causa también de otros «no puedo ver»). Ahora, sin aceleración, se ven **las mismas maquetas en video** (`historia/servicios/*.mp4`, grabadas con `tools/graba-servicios.mjs`). La portada en ese caso muestra su imagen fija.
 - **Elegida y publicada la A «Los cuatro a la vez»** (Max: «A»). En `index.html`, `#servicios`; sustituye las tarjetas con foto que caían. Sin JavaScript se ven imágenes fijas (`historia/servicios/a*.webp`).
+
+### Portada sin flujo de partículas y más institucional: opciones A, B y C (23-dic)
+
+- Max, con «La corriente» ya publicada: «prefieor sin el flujo de particulas, y la quiero mas institucional aun. Dame oppciones con estos upgrades». La portada publicada no se toca hasta que elija.
+- **Vista previa `/opciones/portada-institucional/`** (sin créditos, sin interactividad, mismos textos):
+  - **A «La nave en su patio»**: la misma nave azul marino, sola y en limpio; el techo se abre por módulos y deja ver el interior.
+  - **B «De frente»**: fachada simétrica con pórtico de columnas blancas, el símbolo al centro, plaza y dos casetas; el techo se abre desde el centro.
+  - **C «Trazo fino»**: la nave blanca dibujada en línea, casi sin tinta.
+- Ya no hay corriente, polvo ni partículas sueltas: la nave se levanta desde su planta en unos 3 segundos y después todo lo que se mueve es la operación (tráileres que llegan y salen con maniobra real, cortinas, techo, gente, autos). El piso y los muros claros quedan lisos, sin puntos. Se quitaron los árboles.
+- En B cambia el edificio (pórtico, plaza y casetas son propuesta de diseño, no una nave real de IMAX).
+- Revisada en 1440×900, 1920×1080, 820×1180, 402×678 y 390×844, con «reducir movimiento», sin aceleración gráfica (se ve en video) y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo. Falta un iPhone físico. **Falta que Max elija letra.**

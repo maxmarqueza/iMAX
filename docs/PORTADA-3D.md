@@ -11,6 +11,15 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 000000. Portada institucional, sin flujo (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-institucional/` (`?solo=a|b|c` una sola; `?fijo=1` la detiene para capturas con `__so.a(0, segundos)`; `?video` muestra el respaldo en video). Código en `historia/src/sobria/`:
+
+- `opciones.js`: las tres opciones (escena, cámara de computadora y de celular, tamaño del punto, techo, barrido de luz). `limpio()` deja lisos el piso y los muros claros. `fachada.js`: el edificio de la B.
+- `maniobras.js`: el ciclo del patio (unos 71 segundos, cuatro viajes) con el manejo real de `portada/maniobra.js`. `vida.js`: el armado y todo lo que se mueve. `piezas.js`: tráileres, autos, gente.
+- `reparte.js`, `glsl.js`, `motor.js`, `app.js`: puntos, dibujo y página. Usa la siembra de `portada/siembra.js`.
+- Si cambia una escena: `node tools/luz-reticula.mjs na` (`nb`, `nc`). Después: `node tools/build-historia.mjs sobria` y `node tools/graba-sobria.mjs a|b|c [alto]` (el video para navegadores sin aceleración gráfica), y subir el `?v=` en la página.
+
 # 00000. «Qué hacemos» en partículas (publicada la A, 2026-12-22)
 
 Está en `index.html` (`#servicios`). Vista previa: `/opciones/que-hacemos/` (`?sitio=a|b` la muestra después de la portada; `?fijo` la detiene para capturas con `__sv.avanzar(0, segundos)`). Código en `historia/src/servicios/`:
