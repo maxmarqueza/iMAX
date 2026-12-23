@@ -1,5 +1,11 @@
 # Pendientes — IMAX (al 2026-12-22)
 
+## Para retomar — 2026-12-22 (noche)
+
+- **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
+- **Portada nueva: falta que Max elija letra y gris.** Dos opciones en `/opciones/portada-reticula/`: A «La nave en corte» y B «La fachada», en puntos azules sobre gris fino, con movimiento que corre solo y **sin interactividad**. No toca el sitio. Grises que se le mostraron: actual `#f0f3f4`, perla `#eceff2` (sugerido) y cálido `#f2f2f0`; se prueban con `?gris=eceff2`. Al elegir: pasarla a `index.html`, cambiar el gris en `historia/reticula.css` (`--pag`) y `motor.js`, rehacer las imágenes de respaldo y la de compartir, y actualizar las reglas 8 y 9 de `AGENTS.md`.
+- **Siguiente sección, después de la portada:** «Qué hacemos» (renta, venta, a la medida y parques), propuesta a Max con el mismo patrón y dos opciones, A con fotos y B en puntos azules. Falta su visto bueno.
+
 ## Para retomar — 2026-12-22
 
 **Portada publicada en `grupoimax.mx`: «La nave en operación»** (opción A; Max la eligió el 2026-12-22). La B «La nave por capas» no se eligió; ambas siguen en `/opciones/portada-parque/`. No volver a preguntarle por la letra.

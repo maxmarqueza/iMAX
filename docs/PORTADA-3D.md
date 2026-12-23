@@ -10,6 +10,19 @@ Hay cinco páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 00. Portada en puntos reticulados (vista previa, 2026-12-22)
+
+Página: `/opciones/portada-reticula/` (`?v=a` o `?v=b` sola; `?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?gris=eceff2` prueba otro fondo; `?nivel=.7` baja la resolución).
+
+Un solo dibujo por cuadro, sin imágenes precocinadas. Toda la escena son caras (paralelogramos o triángulos), líneas finas y las copas de los árboles. Cada cara calcula en pantalla cuántos puntos enteros le caben, así no hay puntos cortados ni moiré; el tamaño del punto sale de la luz.
+
+- `historia/src/reticula/nave.js` la escena en metros · `piezas.js` tráiler, autos, gente, árboles · `modelo.js` cómo se arma.
+- `tomas.js` el encuadre de cada opción por forma de pantalla · `vida.js` lo que se mueve (usa el tráfico de `parque/trafico.js`) · `glsl.js` y `motor.js` el dibujo · `app.js` el arranque.
+- **Luz:** `node tools/luz-reticula.mjs` (3 s por opción) la calcula y la guarda en `historia/reticula/luz-a.webp` y `luz-b.webp`. Hay que correrla cada vez que cambie `nave.js`, `piezas.js` o `atlas.js`; si no, las sombras salen revueltas.
+- Después: `node tools/build-historia.mjs reticula` → `historia/reticula.js`, y subir el `?v=` en la página.
+- Respaldo sin 3D o sin JavaScript: `historia/reticula/{a,b}{,-alto}.webp`.
+- **Trampas:** lo muy chico (menos de tres puntos de ancho) y los triángulos van en tinta pareja, porque con puntos se ven sucios. El vidrio es un velo parejo: dos retículas encimadas hacen moiré. En B, lo que baja por la rampa se esconde porque el patio no se dibuja sólido.
+
 # 0. El parque en partículas (vigente)
 
 Página `opciones/portada-parque/index.html` · estilos `historia/parque.css` · código `historia/src/parque/` → `historia/parque.js`

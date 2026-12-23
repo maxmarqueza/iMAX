@@ -374,3 +374,21 @@ Se dejaron **dos opciones** en la misma página (`/opciones/portada-parque/`, un
 Revisadas en 1440×900, 402×678 y otros tamaños (B también en tabletas y pantalla ancha), sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en Safari del simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.
 
 Max: «Publica la opción A. Guarda y actualiza todo.» **«La nave en operación» quedó como portada de `grupoimax.mx`**, en lugar de la «Cortina de andén». El menú del sitio (con su submenú) va ahora al centro y en azul sobre la portada; en celular se ven «Cotizar» y el botón de menú. También se cambió la imagen que sale al compartir el enlace. Las demás secciones no cambiaron. Revisado el sitio completo en computadora y celular: sin errores y a 60 cuadros por segundo. Falta un iPhone físico.
+
+Max, después de publicar esa portada: «mejorame sustancialmente la portada . Quiero que se vea sumamente fina, institucional , avanzada y profesional. Dame 2 opciones con vista previa». Y precisó: «Utiliza puntos reticulados para el fondo. Y quiero que tenga motion effects, pero no quiero que tenga ya interactividad con el usuario», «quiero que se vea con un fondo tipo como tipo gris Fino, para que no se vea completamente blanco. con sus respectivas puntos reticulados finos» (mandó de muestra la página de primero.com; su gris es `#f0f3f4`).
+
+Sobre las demás secciones: «quiero que le delegues a más agentes el trabajar en cada sección de forma simultánea para terminar lo antes posible todo el sitio web», «lo que no quiero es que sea sección por sección», y «antes de lanzarlos nomás hay que replantear las reglas». **No se lanza ningún agente hasta que Max apruebe las reglas nuevas.**
+
+Max pidió ver y revisar el prompt completo de los agentes antes de lanzarlos. Quedó en `docs/prompts/agentes-secciones.md`, con las reglas nuevas propuestas (sin aprobar): gris fino con puntos reticulados, azul marino y blanco, sin amarillo ni secciones oscuras; en cada sección, A con las fotos y videos actuales y B en puntos azules como la portada.
+
+Después de leer el prompt completo, Max cambió de idea: «Mejor vamos sección por sección.» No se lanzan agentes. Primero se terminan las dos opciones de la portada; el prompt se guarda en `docs/prompts/agentes-secciones.md` como guía de estilo propuesta (sin aprobar).
+
+Max pidió seguir con la sección que va después de la portada: «Quiero que mantenemos el mismo patrón y reglas. ¿Qué debe de ir en la siguiente sección que sugieres?» Se le propuso «Qué hacemos» (renta, venta, a la medida y parques) con dos opciones, A con fotos y B en puntos azules. Falta su visto bueno para hacer la vista previa.
+
+**Portada en puntos reticulados: dos opciones listas** en `/opciones/portada-reticula/` (solo vista previa; no toca el sitio), sin gastar créditos. Las dos con fondo gris fino `#f0f3f4` y puntos reticulados parejos que se mueven despacio, solo azul marino y blanco, una sola toma y **sin interactividad**: todo corre solo y los verbos del título son texto normal. El piso y el patio van en el mismo gris; solo la nave queda casi blanca, porque Max insistió: «Las opciones deben de ser sobre un fondo gris muy fino. […] No quiero que sea completamente blanco.»
+- **A «La nave en corte»:** la nave grande vista en diagonal desde arriba, a la derecha del título. El techo se abre solo por módulos y va recorriendo la nave; un tráiler sale del andén, pasa la caseta con plumas y otro entra; hay gente, autos y montacargas.
+- **B «La fachada»:** la nave de frente, a la altura de la calle, a todo lo ancho, con oficinas de vidrio, tráileres y su reflejo en el patio; el cielo son nubes de puntos que pasan despacio. El texto va arriba.
+
+Max preguntó qué tono de gris es y si le sugería otro igual de fino. Se le mandó la comparación de tres sobre la opción A: el actual `#f0f3f4`, gris perla `#eceff2` (la sugerencia: la nave resalta más) y gris cálido `#f2f2f0`. Mientras no elija otro, se queda el actual.
+
+Revisadas en 1440×900, 402×678 y otros seis tamaños, sin 3D, sin JavaScript, con «reducir movimiento», en el motor de Safari de computadora y en Safari del simulador de iPhone 16 Pro: sin errores y a 60 cuadros por segundo (medido en Chrome). Falta un iPhone físico.
