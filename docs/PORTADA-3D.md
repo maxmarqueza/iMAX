@@ -11,6 +11,12 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 00000. «Qué hacemos» en partículas (vista previa, 2026-12-22)
+
+Página: `/opciones/que-hacemos/` (`?sitio=a|b` la muestra después de la portada; `?fijo` la detiene para capturas con `__sv.avanzar(0, segundos)`). Código en `historia/src/servicios/`:
+`lotes.js` (las cuatro maquetas), `vida.js` (lo que se mueve), `reparte.js` (partículas, lo tapado y el emparejado de la B), `glsl.js`, `motor.js`, `app.js` (los relojes) y `ajustes.js` (tiempos y tamaños).
+Se junta con `node tools/build-historia.mjs servicios`. Si cambia la forma de una maqueta, antes: `node tools/luz-reticula.mjs s0` (a `s3`).
+
 # 0000. Portada final en partículas (la portada actual, 2026-12-22)
 
 Está en `index.html` (`#inicio.acomodo--final`). Vista previa: `/opciones/portada-final/` (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Sale de la opción B de la sección 000, con motor propio en `historia/src/portada/` para no cambiar las vistas previas anteriores. Usa la nave de `historia/src/reticula/nave.js` con `simbolo: true`.

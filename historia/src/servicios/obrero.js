@@ -1,0 +1,4 @@
+// El obrero de «Qué hacemos»: arma los lotes y reparte sus partículas fuera de la página, para no detenerla
+import { lote } from "./lotes.js"; import { piezas, ESCALA } from "./vida.js"; import { reparteLote, empareja } from "./reparte.js";
+const C = []; let luz = []; export const prepara = (i) => { if (C[i]) return C[i]; const mv = []; let nm = 0; for (const [, p, v] of piezas(i)) { mv.push([p.c[0], nm, v]); nm += v; } return (C[i] = { lote: lote(i), mv, luz: luz[i] }); };
+onmessage = ({ data }) => { if (data.luz) { luz = data.luz; return; } const R = [], { p, turno, par } = data; for (let i = 0; i < 4; i++) { const r = reparteLote(prepara(i), { ...p, esc: ESCALA[i] }); if (par) R.push(r); else postMessage({ turno, i, R: r }, [r.f.buffer, r.d.buffer]); } if (par) { const F = empareja(R.map((r) => r.f), p); F.forEach((f, i) => postMessage({ turno, i, R: { f, d: R[i].d } }, [f.buffer, R[i].d.buffer])); } };

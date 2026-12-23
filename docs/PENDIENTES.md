@@ -6,7 +6,7 @@
 - **Portada final publicada** (2026-12-22, Max: «Publícala»). Falta verla en un iPhone físico.
 - **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul «Marino profundo» `#0c2249` en diseños y textos. Ya aplicada con `fx/marino.css`.
 - **Falta que Max elija tipografía (A, B o C)** en `/opciones/tipografia/`. Al elegir: cambiar `--letra`, `--peso-titulo` y `--junta-titulo` en `fx/marino.css`, el título en `historia/reticula.css` y las fuentes en `index.html`.
-- **Siguiente sección: «Qué hacemos»** (renta, venta, a la medida y parques), con dos opciones dibujadas en partículas azul marino como la portada, y con una **transición coordinada e impactante** desde la portada (Max: «entre seccion y seccion»), que corre sola, no con el scroll. Las secciones con foto o video se rehacen una por una.
+- **Falta que Max elija letra para «Qué hacemos» (A o B)** en `/opciones/que-hacemos/`. Al elegir: pasar el HTML de la opción a `#servicios` en `index.html`, cargar `historia/servicios.css` y `historia/servicios.js`, quitar la caída de tarjetas de esa sección en `fx/auto.js`, poner el desvanecido al pie de la portada (como `#portada::after` en la vista previa) e imágenes fijas para quien no tenga 3D. Después, la siguiente sección.
 
 ## Para retomar — 2026-12-22
 

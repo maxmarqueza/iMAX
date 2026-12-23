@@ -1,14 +1,15 @@
 #!/usr/bin/env node
-// Calcula la luz fija de la portada reticulada (sol y cielo de cada cara) y la guarda en historia/reticula/luz-<letra>.webp (a y b: opciones con letras; m: los acomodos, solo con logo; p: la portada final, solo con el símbolo). Uso: node tools/luz-reticula.mjs [a | b | m | p]
-// Hay que volver a correrlo cada vez que cambie historia/src/reticula/nave.js, piezas.js o atlas.js
+// Calcula la luz fija de la portada reticulada (sol y cielo de cada cara) y la guarda en historia/reticula/luz-<letra>.webp (a y b: opciones con letras; m: los acomodos, solo con logo; p: la portada final, solo con el símbolo; s0 a s3: los cuatro lotes de «Qué hacemos»). Uso: node tools/luz-reticula.mjs [a | b | m | p | s0 | s1 | s2 | s3]
+// Hay que volver a correrlo cada vez que cambie historia/src/reticula/nave.js, piezas.js o atlas.js (s0 a s3: historia/src/servicios/lotes.js)
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { escena, LUZ } from "../historia/src/reticula/nave.js"; import { TOMAS } from "../historia/src/reticula/tomas.js"; import { acomoda, AN } from "../historia/src/reticula/atlas.js"; import { NC, CL, GR } from "../historia/src/reticula/modelo.js";
 import { ESCENA } from "../historia/src/portada/ajustes.js"; import { FIJOS } from "../historia/src/portada/vida.js"; import { caja, tractor } from "../historia/src/portada/piezas.js"; import { modelo, mat } from "../historia/src/reticula/modelo.js"; import { rampaZ } from "../historia/src/reticula/nave.js"; import { MUELLE, EJE, SEP } from "../historia/src/portada/maniobra.js";
+import { lote } from "../historia/src/servicios/lotes.js";
 const yo = fileURLToPath(import.meta.url), raiz = path.resolve(path.dirname(yo), ".."), letra = isMainThread ? process.argv[2] : workerData.letra;
 if (isMainThread && !letra) { for (const l of new Set(Object.keys(TOMAS).map((k) => TOMAS[k].luz || k))) execFileSync(process.execPath, [yo, l], { stdio: "inherit" }); execFileSync(process.execPath, [yo, "p"], { stdio: "inherit" }); process.exit(0); }
-const { M, gotas } = letra === "p" ? escena(ESCENA) : escena((TOMAS[letra] || Object.values(TOMAS).find((t) => t.luz === letra)).escena), { r, alto } = acomoda([M.c[0], M.c[2]]);
+const { M, gotas } = letra[0] === "s" ? lote(+letra[1]) : letra === "p" ? escena(ESCENA) : escena((TOMAS[letra] || Object.values(TOMAS).find((t) => t.luz === letra)).escena), { r, alto } = acomoda([M.c[0], M.c[2]]);
 const quietos = modelo(); if (letra === "p") for (const [x] of FIJOS) { const zk = rampaZ(MUELLE), ze = rampaZ(MUELLE + SEP), m = mat(x, MUELLE + SEP, ze, Math.PI, Math.asin((zk - ze) / SEP)); for (let f = 0; f < 3; f++) m[f * 4 + 3] -= m[f * 4 + 1] * EJE; quietos.mete(caja(false), m); quietos.mete(tractor(.8, true), mat(x, MUELLE, zk, Math.PI, Math.asin((rampaZ(MUELLE - 4.75) - zk) / 4.75))); }   // los tráileres que se quedan en su andén solo dan sombra
 
 function arma(caras, esferas) {                                                  // árbol de cajas para lanzar rayos rápido
