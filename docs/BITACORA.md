@@ -529,6 +529,18 @@ Max pidió cuatro cambios sobre esa portada:
 - Es la misma nave de antes, ahora como maqueta de arquitectura a color, con luz de estudio. Va en video grabado aquí (sin créditos) para que corra fluida en cualquier equipo.
 - El sitio publicado no cambia hasta que elija una letra.
 
+## 2026-12-23 — Gris en todas las secciones y «De polvo a nave» en láminas: opciones A, B y C
+
+- Max, al ver los tarjetones: «mejora sustancialmente las opciones, ademas todas las seccion deben usar el gris que te habia dicho #f0f3f4, todas menos la portada . Se debe ver muy serio y de instituto. Dame las opciones». Y mientras se hacían: «puedes usar tarjetones y otros recursos para mejorar la seccion. Se tiene que ver muy seria e institucional»; «quiero que en los dibujos que hagas sigan los mismos patrones y efectos que en la portada para que se vea increible».
+- **Gris en el sitio publicado:** todas las secciones menos la portada van sobre `#f0f3f4` con puntos ultra finos (`fx/gris.css`). «De polvo a nave», «Parques» y «Proceso» tapaban la pantalla con su foto o video: ahora van dentro de un marco, con el título arriba, en azul marino sobre el gris.
+- **Vista previa `/opciones/de-polvo-a-nave-3/`**, todo sobre el gris, con líneas finas azul marino:
+  - **A «Expediente de obra»**: seis tarjetones unidos; cada uno dibuja su etapa de cerca y dice qué se hace y cómo queda.
+  - **B «Lámina mayor»**: una nave grande recorre las seis etapas; al abrirse, cada pieza lleva su nombre; abajo avanza la etapa.
+  - **C «Alzado general»**: la obra de orilla a orilla, de terreno a nave, repartida en seis tarjetones.
+- **Lo que se tomó de la portada realista:** el pasto en renglones finos, verde hondo y crestas doradas con florecitas y viento; las nubes grabadas con puntitos (aquí en tinta azul, porque el fondo es gris); la nave que se forma con partículas; muros blancos, zoclo azul marino y oficinas de vidrio con madera. El techo sigue siendo el curvo de IMAX.
+- El ladrillo rosa de la nave pasó a azul marino para que combine con la portada.
+- «De polvo a nave» no cambia en el sitio hasta que elija una letra.
+
 ## 2026-12-23 — Portada realista publicada (A «Más cerca») y logo con las proporciones del original
 
 - **Max eligió la A** de `/opciones/portada-cerca/` y pidió ver el logo: «A ya nomas falta que ajustemos el logo, dame opciones del logo. Creo lo habiamos modificado un poco».

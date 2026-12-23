@@ -367,5 +367,6 @@ Video de obra rehecho (autorizado, 192 créditos): Seedance 2.5 `859e330c…`, 1
 Max pidió acelerarlo a **4 s**: `media/obra-m.mp4` = el de 12 s a 3× (30 fps); cortes A 3.3 s, B 3.2 s, C 3.3 s.
 **Elegida y publicada (2026-10-19): B con transición B** — en celular, después de la M la obra se construye a pantalla completa (`fx/obra.js`, `media/obra-m.mp4` 4 s, cartel `img/obra-m-poster.webp`); se corta a los 3.2 s y se funde 550 ms con la foto 4K; el título cae palabra por palabra desde el segundo 2 y termina antes del 4. Computadora sin cambios (falta su video horizontal: las 4 etapas en horizontal + generar, pedir permiso por los créditos). Se borraron la página de opciones y su código.
 
-- [ ] «De polvo a nave»: Max elige A, B o C en `/opciones/de-polvo-a-nave-2/` (tarjetones a color; las de `/opciones/de-polvo-a-nave/` no fueron); aplicarla en `#anatomia`.
-- [ ] Poner el gris con puntos ultra finos en las demás secciones, una por una (sigue «Qué hacemos»).
+- [ ] «De polvo a nave»: Max elige A, B o C en `/opciones/de-polvo-a-nave-3/` (láminas con los efectos de la portada; las de `/opciones/de-polvo-a-nave/` y `-2/` no fueron); aplicarla en `#anatomia`.
+- [x] Gris con puntos ultra finos en todas las secciones menos la portada (`fx/gris.css`).
+- [ ] Llevar los patrones y efectos de la portada a los dibujos de las demás secciones, una por una (sigue «Qué hacemos»).
