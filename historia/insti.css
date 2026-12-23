@@ -1,0 +1,7 @@
+/* Portada institucional: imagen con luz real; las partículas solo la construyen. Va encima de reticula.css */
+.insti .pr__lienzo { opacity: 1; transition: none; }
+.insti .pr__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 14%, #000 94%, transparent); mask: linear-gradient(transparent, #000 14%, #000 94%, transparent); } .pr--video .pr__lienzo { display: none; }
+@media (max-aspect-ratio: 51/50) { .insti .pr__video { object-position: 50% 50%; } }
+/* Sin JavaScript de módulos o sin video: la imagen fija de cada opción */
+.pr--sin3d.insti[data-op="a"] { background: var(--pag) url(insti/a.webp) 50% 100% / cover no-repeat; } .pr--sin3d.insti[data-op="b"] { background: var(--pag) url(insti/b.webp) 50% 100% / cover no-repeat; }
+@media (max-aspect-ratio: 51/50) { .pr--sin3d.insti[data-op="a"] { background: var(--pag) url(insti/a-alto.webp) 50% 50% / cover no-repeat; } .pr--sin3d.insti[data-op="b"] { background: var(--pag) url(insti/b-alto.webp) 50% 50% / cover no-repeat; } }

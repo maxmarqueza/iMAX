@@ -11,7 +11,16 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 000000. Portada institucional, sin flujo (vista previa, 2026-12-23)
+# 0000000. Portada institucional con luz real (vista previa, 2026-12-23)
+
+Página: `/opciones/portada-institucional-2/` (`?solo=a|b` una sola; `?fijo=1` la detiene para capturas con `__in.a(0, segundos)`; `?video` muestra el respaldo en video). Las partículas solo construyen la nave.
+
+- **Escena (Blender, `historia/blender/`):** `insti.py` (la nave, la sede de la A, el pórtico de la B, andenes, árboles), `insti_luz.py` (cámaras de computadora y celular, sol y el revelado a una sola tinta: t = .94 es el gris de la página), `insti_ver.py` (prueba rápida), `insti_hornea.py` (imágenes finales, orden de construcción y destino de cada partícula), `insti_moviles.py` (tráiler, gente y lo que los tapa).
+- **Página (`historia/src/insti/`):** `opciones.js` (encuadre, banderas, agua, recorridos de la gente), `vida.js` (tiempos: construcción, patio y cierre), `glsl.js` (dibujo), `motor.js`, `app.js`. El patio usa las maniobras de `historia/src/sobria/maniobras.js`.
+- **Archivos (`historia/insti/`):** por cada vista, `-f.webp` (terminada), `-e.webp` (estructura), `-m.webp` (orden), `.bin` (partículas), `.json` (cámara); `.mp4` y `.webp` son el respaldo sin aceleración gráfica.
+- Si cambia la escena: `node tools/hornea-insti.mjs` (unos 90 segundos; `moviles` si cambian los tráileres o los andenes). Después: `node tools/build-historia.mjs insti`, `node tools/graba-insti.mjs a|b [alto]` y subir el `?v=`.
+
+# 000000. Portada institucional, sin flujo (vista previa, 2026-12-23; no gustó)
 
 Página: `/opciones/portada-institucional/` (`?solo=a|b|c` una sola; `?fijo=1` la detiene para capturas con `__so.a(0, segundos)`; `?video` muestra el respaldo en video). Código en `historia/src/sobria/`:
 

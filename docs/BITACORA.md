@@ -463,3 +463,15 @@ Max pidió cuatro cambios sobre esa portada:
 - Ya no hay corriente, polvo ni partículas sueltas: la nave se levanta desde su planta en unos 3 segundos y después todo lo que se mueve es la operación (tráileres que llegan y salen con maniobra real, cortinas, techo, gente, autos). El piso y los muros claros quedan lisos, sin puntos. Se quitaron los árboles.
 - En B cambia el edificio (pórtico, plaza y casetas son propuesta de diseño, no una nave real de IMAX).
 - Revisada en 1440×900, 1920×1080, 820×1180, 402×678 y 390×844, con «reducir movimiento», sin aceleración gráfica (se ve en video) y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo. Falta un iPhone físico. **Falta que Max elija letra.**
+- Max no eligió ninguna: «se tiene que ver mucho mas institucional el diseño! se puede mejorar bastante, que el flujo de las particulas se nomas para "construir"».
+
+### Portada institucional con luz real: opciones A y B (23-dic)
+
+- **Regla nueva (Max, 2026-12-23):** las partículas fluyen **solo para construir la nave**; ya construida, no queda ninguna.
+- **Vista previa `/opciones/portada-institucional-2/`** (sin créditos: modelada e iluminada en Blender en la Mac; sin interactividad; mismos textos):
+  - **A «La sede»**: nave blanca grande en perspectiva, con oficinas de cristal, losa sobre columnas delgadas y espejo de agua.
+  - **B «La fachada»**: de frente y simétrica, pórtico de columnas con el símbolo al centro, eje con espejo de agua y árboles.
+- Se dejó el acabado de puntos: ahora es imagen lisa con luz y sombras reales en una sola tinta (azul marino, gris de la página y blanco).
+- **Secuencia:** en unos 5 segundos las partículas llegan en hilos ordenados, levantan primero la estructura (columnas, armaduras, racks) y luego muros, techo, cristal y árboles. Después trabaja el patio: tráileres con maniobra real, gente caminando, banderas y agua. A los 76 segundos se funde y vuelve a construirse.
+- El edificio (oficinas, pórtico, plaza, árboles) es propuesta de diseño, no una nave real de IMAX.
+- Revisada en 1440×900, 1920×1080, 820×1180, 402×678 y 390×844, con «reducir movimiento», sin aceleración gráfica (se ve en video) y en el motor de Safari de computadora: sin errores y a 60 cuadros por segundo, también mientras se construye. Falta un iPhone físico. **Falta que Max elija letra.**

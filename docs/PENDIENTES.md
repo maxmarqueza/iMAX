@@ -2,7 +2,8 @@
 
 ## Para retomar — 2026-12-23
 
-- **Falta que Max elija la portada (A, B o C)** en `/opciones/portada-institucional/`. Al elegir: pasar esa opción a `#inicio` en `index.html` (motor `historia/sobria.js`), renovar las imágenes fijas y la de compartir, publicar.
+- **Falta que Max elija la portada (A «La sede» o B «La fachada»)** en `/opciones/portada-institucional-2/`. Al elegir: pasarla a `#inicio` en `index.html` (motor `historia/insti.js`, `historia/insti.css`), poner imagen fija para sin JavaScript, renovar la de compartir, publicar. Las A/B/C de `/opciones/portada-institucional/` no gustaron; no volver a preguntar por ellas.
+- **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
 - Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).
 
 ## Para retomar — 2026-12-22 (noche)
