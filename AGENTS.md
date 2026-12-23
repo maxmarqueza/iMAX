@@ -48,7 +48,7 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    tiene que ser muy relevante coherente y razon de ser.» Sin amarillo ni secciones oscuras (sustituye el tema «Concreto»; donde otra regla diga
    «amarillo», ahora es azul marino). Vive en `fx/marino.css`, que se carga al final. Entre sección y sección quiere «una transicion coordinada e
    impactante»: corre sola al aparecer, nunca ligada al scroll. Tipografía «ultra fina e institucional»: por elegir en `/opciones/tipografia/`.
-   **Logo (Max, 2026-12-22): solo el símbolo, sin las letras i-MAX, en Marino profundo:** `img/simbolo.svg` (en blanco, `img/simbolo-blanco.svg`; íconos, `img/icono*`). No volver a poner el logo azul con naranja (`img/logo.webp`).
+   **Logo oficial (Max, 2026-12-22: «quiero que sea el logo oficial»): solo el símbolo, sin las letras i-MAX, en Marino profundo.** Archivos para entregar: `logo-oficial/`. En el sitio: `img/simbolo.svg` (en blanco, `img/simbolo-blanco.svg`; íconos, `img/icono*`). No volver a poner el logo azul con naranja (`img/logo.webp`).
 9. **Portada publicada (desde 2026-12-22, noche): la «portada final» en partículas** (Max: «Publícala»; sale de la B «La corriente»): una corriente de partículas azul marino arma una nave grande y los tráileres maniobran en el patio;
    título centrado y muy fino, solo el logo en la bodega, movimiento propio **sin interactividad**. Está en `index.html` (`#inicio.acomodo--final`); código en
    `historia/src/portada/` (usa la nave y la luz de `historia/src/reticula/`). Pidió: solo el símbolo (sin las letras i-MAX), «movimiento real del trailer», todo «real y coherente» y «mucho mas fino/elegante». La anterior, «Monumental» en puntos reticulados, sigue en `/opciones/portada-acomodo/`.

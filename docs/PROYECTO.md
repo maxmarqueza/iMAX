@@ -11,7 +11,7 @@ Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` 
 - **IMAX / i-MAX** — «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - Qué hace (dicho por Max): renta y venta de naves industriales y de parques industriales; construye naves a la
   medida (build-to-suit) y desarrolla parques industriales completos.
-- Dominio `grupoimax.mx` (registrado en GoDaddy). Logo: hexágono azul con una «i» y punto naranja, texto «i-MAX».
+- Dominio `grupoimax.mx` (registrado en GoDaddy). **Logo oficial (2026-12-22): solo el símbolo, el hexágono con la «i», en Marino profundo `#0c2249`, sin letras.** Archivos listos en `logo-oficial/` (SVG, PDF y PNG en azul y blanco, y fotos de perfil). El anterior (azul con naranja y texto «i-MAX») queda solo como archivo en `docs/fuentes/logo-original.png`.
 - Lo que **no** sabemos (no inventarlo): ciudades donde opera, inventario de naves, cifras, clientes, teléfono,
   WhatsApp, correo, dirección. Max va a mandar **fotos y videos reales** de naves y parques que ha hecho IMAX
   (se guardarán en `material-real/`, ignorada por git).
@@ -23,7 +23,7 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 (`fx/sin-scroll.css`). Hay un botón «Repetir» en las escenas con animación larga.
 
 ### Barra superior
-- Logo `img/logo.webp`, menú: «Qué hacemos» (abre un mega menú con 4 opciones e imagen de vista previa),
+- Logo `img/simbolo.svg`, menú: «Qué hacemos» (abre un mega menú con 4 opciones e imagen de vista previa),
   «La nave» (#anatomia), «Parques» (#parque), «Proceso» (#proceso) y botón azul marino «Cotizar» (#contacto).
 - En celular: «Cotizar» y botón de menú circular. Van en azul marino en todo el sitio.
 
@@ -103,7 +103,8 @@ al entrar suben los muros y se cierra el techo; después entran y salen tráiler
 | `img/andenes, oficinas, obra, interior .webp` | Fotos de las tarjetas de servicios | Generadas (IA) |
 | `img/tiempo-terreno/estructura.webp` | Comparador del proceso | Generadas (IA) |
 | `img/etapas/1-6.webp` | Cuadros de etapas (para opciones) | Del video |
-| `img/logo*.webp`, `logo-icono.png`, favicons, `og.jpg` | Logo de i-MAX y derivados | De `docs/fuentes/logo-original.png` |
+| `img/simbolo*.svg`, `img/simbolo-512.png`, `img/icono*`, `logo-oficial/` | Logo oficial y derivados | Dibujado en líneas; fuente: `img/simbolo.svg` |
+| `img/logo*.webp`, `logo-icono.png`, `favicon-*`, `og.jpg` | Logo anterior; solo lo usan las vistas previas viejas | De `docs/fuentes/logo-original.png` |
 
 Tres tamaños de cada video: `-4k` (3840 px) solo si la ventana tiene ≥2600 px reales (`innerWidth × devicePixelRatio`,
 p. ej. laptop retina a pantalla completa), normal (2560 px) en computadora y `-m` (~1280 px) en celular
