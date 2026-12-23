@@ -50,7 +50,7 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
    impactante»: corre sola al aparecer, nunca ligada al scroll. Tipografía «ultra fina e institucional»: por elegir en `/opciones/tipografia/`.
 9. **Portada publicada (desde 2026-12-22, noche): «Monumental»** (Max: «Monumental con azul 2»): una nave en corte en puntos reticulados azul marino,
    título centrado y muy fino, solo el logo en la bodega, movimiento propio **sin interactividad**. Está en `index.html` (`#inicio.reticula`); código en
-   `historia/src/reticula/`. En revisión: Max pidió «mucho más efecto de partículas […] flujo de particulas»; hay dos opciones en `/opciones/portada-particulas/` (A «De partículas a nave», B «La corriente»). Falta que elija letra; al elegir, sustituye el dibujo actual con el mismo encuadre y texto.
+   `historia/src/reticula/`. En revisión: Max eligió la B «La corriente» de `/opciones/portada-particulas/` y pidió «una ultima opcion»: solo el símbolo (sin las letras i-MAX), «movimiento real del trailer», todo «real y coherente» y «mucho mas fino/elegante». Está en `/opciones/portada-final/`; falta su sí para ponerla en `index.html`.
    Portada anterior (se publicó unas horas; no borrar): **«La nave en operación»**, la opción A de «El parque en partículas» (Max: «Publica la opción A»). Estaba en
    `index.html` (`#inicio.parque3d`); el patio, la caseta, el tráfico y el techo que se abre por módulos son interactivos. Sin etiqueta. La B «La nave por capas» no se eligió;
    las dos siguen en `/opciones/portada-parque/`. Pidió «mas avanzadas, mas complejas, claro, limpio, muy fino y muy institucional»:
@@ -119,4 +119,5 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   `historia/src/toma/` (página), `historia/blender/` (modelo y luz) y `historia/toma/` (imágenes). Guía: `docs/PORTADA-3D.md`.
 - `historia/src/reticula/` y `historia/reticula*` — portada en puntos reticulados (**la portada actual**, acomodo A; vista previa `opciones/portada-reticula/`, sin interactividad; Max eligió la A con fondo gris `#f0f3f4` liso, sin puntos, y título en letra muy fina). Tres acomodos con selector de azul, solo el logo en la bodega (Max no quiere las letras IMAX) y movimiento sin interacción: `opciones/portada-acomodo/`. Guía: `docs/PORTADA-3D.md`, sección 00.
 - `historia/src/particulas/` y `historia/particulas*.js` — la misma nave en cientos de miles de partículas con flujo (vista previa `opciones/portada-particulas/`). Usa el modelo, la luz, el encuadre y el tráfico de `reticula`. Guía: `docs/PORTADA-3D.md`, sección 000.
+- `historia/src/portada/` y `historia/portada*.js` — **la portada final** en partículas (vista previa `opciones/portada-final/`), con la maniobra real de los tráileres. Guía: `docs/PORTADA-3D.md`, sección 0000.
 - `media/` videos (3 tamaños cada uno), `img/` imágenes y logos, `opciones/` páginas de vista previa para Max.

@@ -1,0 +1,3 @@
+// El obrero: arma su propia copia de la escena y reparte las partículas fuera de la página
+import { escena } from "../reticula/nave.js"; import { piezas } from "./piezas.js"; import { reparteNave, reparteCorriente, caminos } from "./reparte.js"; import { ESCENA } from "./ajustes.js";
+let C = null; onmessage = ({ data }) => { if (data.luz) { const { M, gotas } = escena(ESCENA), mv = []; let nm = 0; for (const [, p, v] of piezas()) { mv.push([p.c[0], nm, v]); nm += v; } C = { M, gotas, mv, vias: caminos(), luz: data.luz }; return; } const c = reparteCorriente(C, data.p).c; postMessage({ turno: data.turno, R: { c } }, [c.buffer]); const R = reparteNave(C, data.p); R.donde = "aparte"; postMessage({ turno: data.turno, R }, [R.f.buffer, R.d.buffer]); };

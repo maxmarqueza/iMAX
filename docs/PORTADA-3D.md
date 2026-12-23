@@ -11,6 +11,17 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
+# 0000. Portada final en partículas (vista previa, 2026-12-22)
+
+Página: `/opciones/portada-final/` (`?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Sale de la opción B de la sección 000, con motor propio en `historia/src/portada/` para no cambiar las vistas previas anteriores. Usa la nave de `historia/src/reticula/nave.js` con `simbolo: true`.
+
+- `ajustes.js`: todo lo que se mueve con un número (tamaño de partícula, onda, ciclo, corrientes, encuadre y qué va fijo en la escena).
+- `maniobra.js`: el manejo de los tráileres. Se avanza con volante y velocidad, y la caja sigue a la quinta rueda; por eso no se desliza. `llegada(t)` y `salida(t)` dan la posición; `RUTAS` las líneas punteadas del piso.
+- `vida.js`: el reloj de todo (tráileres, cortinas, plumas, gente, montacargas, autos y el techo que se abre). `piezas.js`: las piezas que se mueven.
+- `siembra.js` y `reparte.js`: reparten las partículas parejas, guardando distancia entre ellas; corren aparte (`obrero.js` → `historia/portada-obrero.js`). Primero llegan las corrientes, para que la página arranque al instante, y luego la nave.
+- `glsl.js` y `motor.js`: el dibujo. `corriente.js`: los hilos que rodean la nave.
+- Si cambia la escena o un tráiler fijo: `node tools/luz-reticula.mjs p`. Después: `node tools/build-historia.mjs portada`, y subir el `?v=` en la página (y `VER` en `motor.js`).
+
 # 000. Portada en partículas con flujo (vista previa, 2026-12-22)
 
 Página: `/opciones/portada-particulas/` (`?v=a|b` sola; `?fijo` la detiene para capturas con `__ret.avanzar(0, segundos)`; `?nivel=.6` dibuja menos partículas). Es la misma nave, encuadre, luz y tráfico de la sección 00; solo cambia el dibujo.

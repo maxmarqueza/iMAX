@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IMAX — Portada final (vista previa)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f0f3f4">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@100..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../historia/reticula.css?v=8">
+<link rel="modulepreload" href="../../historia/portada.js?v=1">
+<style>
+html{background:#f0f3f4}body{margin:0;-webkit-font-smoothing:antialiased}
+.reticula{font-family:"Hanken Grotesk",system-ui,sans-serif}.pr__texto p{font-weight:350}.reticula--lisa :is(h1,h2){font-weight:180;word-spacing:-.02em}.reticula :is(.pr__nav a,.pr__btn){font-family:inherit;font-weight:450}
+@media (max-width:860px){.reticula--lisa :is(h1,h2){font-weight:220}}
+</style>
+<noscript><style>.reticula .pr__lienzo{display:none}</style></noscript>
+<script>window.sin3d=function(){document.querySelectorAll(".reticula").forEach(function(s){s.classList.add("pr--sin3d")})}</script>
+</head>
+<body>
+<section class="reticula reticula--a reticula--lisa acomodo acomodo--a" data-base="../../" aria-label="Portada">
+  <canvas class="pr__lienzo" aria-hidden="true"></canvas>
+  <header class="pr__top">
+    <a class="pr__logo" href="../../"><img src="../../img/logo.webp" width="372" height="132" alt="i-MAX, inicio"></a>
+    <nav class="pr__nav" aria-label="Secciones"><a href="../../#servicios">Qué hacemos</a><a href="../../#anatomia">La nave</a><a href="../../#parque">Parques</a><a href="../../#proceso">Proceso</a></nav>
+    <a class="pr__btn" href="../../#contacto">Cotizar</a>
+  </header>
+  <div class="pr__texto">
+    <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script type="module" src="../../historia/portada.js?v=1" onerror="sin3d()"></script>
+<script nomodule>sin3d()</script>
+</body>
+</html>
