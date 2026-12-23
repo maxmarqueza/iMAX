@@ -109,7 +109,7 @@
     if (poster) poster.src = "img/" + name + "-poster.webp";
     if (!FX.reduce) { v.src = src; v.load(); }
   }
-  const hero = document.getElementById("inicio");
+  const hero = document.querySelector("#inicio.hero"); // la portada anterior; la actual no tiene variantes
   if (hero && V("hero") === "b") {
     root.classList.add("v-hero-b");
     real(hero.querySelector(".hero__video"), hero.querySelector(".hero__scene img"), "real-nave");

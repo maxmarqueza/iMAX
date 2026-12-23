@@ -46,15 +46,9 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
 8. **Tema claro «Concreto»**: fondo concreto `#e9ebe8`, papel `#f7f8f6`, tinta `#111416`, acento amarillo de
    seguridad `#ffc20e`, tipografía Archivo (Google Fonts, ancho variable). La sección Proceso es la única oscura
    (`#0b1218`). Max no quiere el sitio todo oscuro.
-9. Portada (desde 2026-11-30): la palabra **IMAX** grande como protagonista, con un **parque industrial clase A moderno
-   al atardecer** dentro de las letras (imagen fija `img/portada-*-real-5.webp`; Max pidió que fuera distinto a sus
-   naves). Debajo de IMAX dice «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.» Entrada
-   **«Cortina de andén»** (la eligió Max): las letras se abren, la placa sube como cortina metálica y queda el parque a
-   pantalla completa; el título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra con
-   una raya amarilla; queda polvo dorado en la luz. En computadora el título va **centrado en el cielo**; en celular,
-   arriba a la derecha. Sin botones ni etiqueta en la portada. Imágenes de portada en 4K completo.
-   **Propuesta vigente (2026-12-22, en vista previa, espera que elija letra): «El parque en partículas»**, en `/opciones/portada-parque/`, dos opciones con la misma nave:
-   **A «La nave en operación»** (patio, caseta, tráfico y techo que se abre por módulos) y **B «La nave por capas»** (terreno, nave, estructura y cubierta que se separan y se juntan). Pidió «2 opciones mucho mejores, mas avanzadas, mas complejas, claro, limpio, muy fino y muy institucional»:
+9. **Portada publicada (desde 2026-12-22): «La nave en operación»**, la opción A de «El parque en partículas» (Max: «Publica la opción A»). Está en
+   `index.html` (`#inicio.parque3d`); el patio, la caseta, el tráfico y el techo que se abre por módulos son interactivos. Sin etiqueta. La B «La nave por capas» no se eligió;
+   las dos siguen en `/opciones/portada-parque/`. Pidió «mas avanzadas, mas complejas, claro, limpio, muy fino y muy institucional»:
    **una sola nave industrial grande** como protagonista («Prefiero que se aprecie una nave industrial grande», con la referencia de su «Portada en puntos» A;
    el parque completo visto de lejos no), dibujada **solo con partículas azules, azul y blanco (sin amarillo)**. Palabras de Max: «quiero que se vea
    real el parque industrial con caseta y todo», «mucho más avanzado y elaborado», «no quiero que sea una historia con scroll. Ni que sea
@@ -109,7 +103,7 @@ y `docs/VIDEO.md` (cómo se hicieron y se rehacen los videos).
   y los videos `data-sc-scrub`). **No editar**; los efectos propios van en `fx/`.
 - `fx/core.js` — utilidades compartidas (`window.FX`), placa de letras IMAX, elección de video 4K/1440p/celular.
 - `fx/auto.js` — **corazón del sitio actual**: reproduce cada sección sola al aparecer (portada, videos, tarjetas que caen, pie).
-- `fx/portada.js`, `fx/replanteo.js`, `fx/cielo.js`, `fx/tiempos.js`, `fx/escala.js`, `fx/kinetic.js`, `fx/salida.js` — efectos por sección.
+- `fx/barra.css` (menú sobre la portada), `fx/portada.js` (portada anterior; solo la usan las páginas de `opciones/landing/`), `fx/replanteo.js`, `fx/cielo.js`, `fx/tiempos.js`, `fx/escala.js`, `fx/kinetic.js`, `fx/salida.js` — efectos por sección.
 - `fx/sin-scroll.css` — deja cada escena de una pantalla y quita lo ligado al scroll.
 - `fx/variantes.js/.css` — solo para las páginas de opciones (vista previa); sin `?v=` no cambian nada.
 - `script.js` — `CONFIG` de contacto (vacío), menú, formulario → WhatsApp.

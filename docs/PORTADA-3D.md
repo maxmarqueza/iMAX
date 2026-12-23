@@ -63,8 +63,8 @@ Si se mueve la cámara o el sol, cambiarlos también en `vista.js`. Tres densida
 el iPhone no suaviza texturas de 32 bits: la altura de la onda va en 16 · puntos negros en Safari: no usar `alpha: false` ·
 si la onda engorda de más los puntos, se vuelven mancha: el tope está en `quietas.js`.
 
-**Al elegir letra:** pasar esa sección a `index.html` en lugar de `#inicio`, juntar su barra con el menú del sitio, quitar `fx/portada.js` y los preloads de
-`img/portada-*-real-5.webp`, revisar 1440×900 y 390×844 y publicar.
+**Publicada (2026-12-22):** la A es la portada de `index.html`. Si cambia `parque.js` o `parque.css`, subir su `?v=` en `index.html` y en la vista previa.
+`parque.css` fija `font-stretch: 100%` en el título: el sitio ensancha los `h1` y sin eso se corta. Probar la del sitio: `URL_VIVA=http://localhost:4173/ node tools/parque-hoja.mjs …`.
 
 # 0a. Portada real (anterior)
 

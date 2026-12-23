@@ -25,24 +25,14 @@ Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rá
 ### Barra superior
 - Logo `img/logo.webp`, menú: «Qué hacemos» (abre un mega menú con 4 opciones e imagen de vista previa),
   «La nave» (#anatomia), «Parques» (#parque), «Proceso» (#proceso) y botón amarillo/negro «Cotizar» (#contacto).
-- En celular: botón de menú circular.
+- En celular: «Cotizar» y botón de menú circular. Sobre la portada van en azul; al bajar toman los colores del sitio.
 
-### 1. Portada — `#inicio` (`.hero`)
-- La palabra **IMAX** gigante es una «placa» de concreto con las letras recortadas; dentro de las letras se ve
-  **un parque industrial clase A al atardecer** (imagen fija desde 2026-11-30): `img/portada-pc-real-5.webp`
-  (computadora, 3:2) e `img/portada-celular-real-5.webp` (celular, vertical), con `<picture>`. Hechas con GPT Image 2.6
-  Sunburst 4K en Higgsfield, solo con texto, y corregidas para que los tráilers queden de reversa en los andenes
-  (originales en `material-real/portada/clasea-*-2.png`). Sin etiqueta (Max la quitó de la portada).
-- Entrada «Cortina de andén» (`fx/portada.js`, todo en ~3 s, sin scroll): las letras se abren de abajo hacia arriba;
-  la placa toma acanalado de cortina metálica y franja amarilla y negra abajo; a los ~1.5 s se destraba (baja un
-  poco) y sube de golpe, llevándose el texto de abajo; la foto se asienta (zoom 1.12 → 1.04) y el menú pasa a blanco.
-  El título «Naves industriales para rentar, comprar o construir.» sube palabra por palabra desde su máscara y se
-  abre una raya amarilla debajo. Después queda el brillo del sol respirando y polvo dorado (canvas `.hero__luz`).
-  La posición del sol en cada imagen está en `SOL` dentro de `fx/portada.js`.
-- Bajo IMAX: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
-- La escena flota un poco con el cursor. Con «reducir movimiento» se ve directo el parque con el título.
-- **Propuesta vigente para sustituirla (vista previa desde 2026-12-22):** «El parque en partículas», una nave industrial
-  grande en partículas azules sobre blanco, una sola toma interactiva, en dos opciones: A «La nave en operación» y B «La nave por capas», en `/opciones/portada-parque/`; ver `docs/PORTADA-3D.md`.
+### 1. Portada — `#inicio` (`.parque3d`)
+- **«La nave en operación»** (desde 2026-12-22; Max eligió la opción A): una nave industrial grande con patio, caseta y tráfico, en partículas azules
+  sobre blanco, una sola toma interactiva. El techo se abre por módulos y sigue al cursor o al dedo; «rentar», «comprar» y «construir» del título son los controles.
+- Código `historia/parque.js` y `historia/parque.css` (guía: `docs/PORTADA-3D.md`, sección 0). El menú sobre la portada: `fx/barra.css`. Sin 3D o sin JavaScript sale una imagen fija.
+- Imagen al compartir el enlace: `img/og-nave.jpg`.
+- La portada anterior, «Cortina de andén» (`fx/portada.js`, `img/portada-*-real-5.webp`), quedó en el historial (`1e6d5aa`) y en `/opciones/landing/`. No borrar sus archivos.
 - Propuestas anteriores: «Portada real» (`/opciones/portada-real/`; una nave en foto, no era lo que Max buscaba), «Portada en puntos» (`/opciones/portada-puntos/`; a Max le pareció genérica) y «Portada viva», una sola toma en 3D sobre blanco con
   retícula de puntos, interactiva y sin scroll, opciones A y B. Está en `/opciones/portada-viva/`; ver `docs/PORTADA-3D.md`.
 
@@ -137,7 +127,7 @@ Todo lo visual actual es **generado por IA** y va rotulado «Imagen ilustrativa�
 Páginas de opciones que siguen en línea: `/opciones/` (las 3 direcciones de diseño iniciales: Concreto, Plano, Hora
 dorada), `/opciones/servicios/` (entradas A/B/C), `/opciones/servicios/hover/` y `/resalte/` (efectos de cursor),
 `/opciones/secciones/polvo/` (De polvo a nave A/B/C; se eligió A), `/opciones/landing/` (tres páginas completas A/B/C, sin elegir),
-`/opciones/portada-parque/` (el parque en partículas A/B, espera que elija letra), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
+`/opciones/portada-parque/` (el parque en partículas A/B; se eligió A), `/opciones/portada-real/` (portada real, la rechazó), `/opciones/portada-puntos/` (portada en puntos A/B, la rechazó), `/opciones/portada-viva/` (portada viva A/B, la pasó por alto) y `/opciones/portada-historia/` (prueba con recorrido; se guarda
 por sus encuadres). `/vista/` redirige al sitio.
 
 ## 5. Herramientas en la Mac de Max
