@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="fx/variantes.css">
   <link rel="stylesheet" href="fx/marino.css?v=3">
   <link rel="stylesheet" href="historia/servicios.css?v=6">
+  <link rel="stylesheet" href="fx/gris.css?v=1">
   <noscript><style>.sv :is(h2 span,.sv__cab p),.sv .sv__item .sv__txt{opacity:1!important;transform:none!important}[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="historia/reticula-fija.css?v=4"></noscript>
   <script>window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); };
   window.sinMaquetas = function () { document.getElementById("servicios").classList.add("sv--sin3d"); };</script>
@@ -196,14 +197,14 @@
 
     <!-- 4. Parque industrial: video que corre solo al aparecer y las cinco partes en tarjetas -->
     <section class="tour" id="parque" data-sc-drift="#f0f3f4">
+      <div class="cab">
+        <h2 class="hd-lg">Así se arma un parque industrial</h2>
+        <p class="lede">Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
+      </div>
       <div data-sc-stage class="tour__stage">
         <img class="tour__poster" src="img/parque-poster.webp" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central y caseta de acceso">
         <video class="tour__video" muted playsinline preload="none" data-src="media/parque.mp4" data-src-mobile="media/parque-m.mp4" data-src-4k="media/parque-4k.mp4" aria-hidden="true"></video>
         <div class="tour__shade" aria-hidden="true"></div>
-        <div class="tour__copy">
-          <h2 class="hd-lg">Así se arma un parque industrial</h2>
-          <p class="lede">Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
-        </div>
         <p class="note tour__note">Imagen ilustrativa</p>
       </div>
       <div class="tour__grid">
@@ -217,6 +218,10 @@
 
     <!-- 5. Proceso: del terreno a la llave, con el plano que se dibuja y, al final, tres tiempos del mismo predio -->
     <section class="build" id="proceso" data-sc-drift="#f0f3f4">
+      <div class="cab">
+        <h2 class="hd-lg">De un terreno vacío a una nave operando</h2>
+        <p class="lede">Cinco pasos, una sola empresa responsable de todos.</p>
+      </div>
       <div data-sc-stage class="build__stage">
         <img class="sc-stage__poster" src="img/build-poster.webp" alt="">
         <video data-sc-scrub data-sc-src="media/obra.mp4" data-sc-src-mobile="media/obra-m.mp4" data-sc-src-4k="media/obra-4k.mp4" muted playsinline></video>
@@ -263,10 +268,6 @@
         </svg>
 
         <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
-        <div class="build__titulo">
-          <h2 class="hd-lg">De un terreno vacío a una nave operando</h2>
-          <p class="lede">Cinco pasos, una sola empresa responsable de todos.</p>
-        </div>
 
         <!-- Tres tiempos: dos cortes que se arrastran sobre el mismo encuadre -->
         <div class="tt" role="group" aria-label="Comparador: el mismo predio como terreno, estructura y nave terminada">
