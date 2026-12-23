@@ -6,7 +6,7 @@
   const stage = scene.querySelector(".foot__stage");
   const canvas = scene.querySelector(".foot__plate");
   const ctx = canvas.getContext("2d");
-  const COLOR = "#111416";
+  const COLOR = getComputedStyle(scene).getPropertyValue("--placa").trim() || "#111416";
   let w = 0, h = 0, dpr = 1, size = 0, left = 0, baseline = 0, ox = 0, oy = 0, dive = 1, cover = 1, metrics = null, lastKey = "";
 
   function layout() {

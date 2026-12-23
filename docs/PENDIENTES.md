@@ -3,12 +3,14 @@
 ## Para retomar — 2026-12-22 (noche)
 
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
-- **Portada nueva: falta que Max elija acomodo (A, B o C) y azul (actual, 1, 2 o 3)** en `/opciones/portada-acomodo/`; no toca el sitio. Ya fijo: la nave en corte, fondo gris liso `#f0f3f4`, título en Hanken Grotesk muy fina, solo el logo en la bodega (sin letras) y movimiento sin interacción. Al publicar: pasarla a `index.html` (sección con `reticula reticula--a reticula--lisa acomodo acomodo--X` y `data-toma="mX"`), poner el azul elegido en `--tin` y en `tinta` de `motor.js`, agregar Hanken Grotesk a las fuentes, hacer las imágenes de respaldo sin 3D de la elegida (hoy sale la toma vieja, con letras), rehacer la imagen de compartir y actualizar la regla 9 de `AGENTS.md`.
-- **Siguiente sección, después de la portada:** «Qué hacemos» (renta, venta, a la medida y parques), propuesta a Max con el mismo patrón y dos opciones, A con fotos y B en puntos azules. Falta su visto bueno.
+- **Portada publicada: A «Monumental» en azul marino `#0b254f`** (Max: «Monumental con azul 2»). No volver a preguntarle. Falta verla en un iPhone físico.
+- **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul marino `#0b254f` en diseños y textos. Ya aplicada con `fx/marino.css`.
+- **Falta que Max elija tipografía (A, B o C)** en `/opciones/tipografia/`. Al elegir: cambiar `--letra`, `--peso-titulo` y `--junta-titulo` en `fx/marino.css`, el título en `historia/reticula.css` y las fuentes en `index.html`.
+- **Siguiente sección: «Qué hacemos»** (renta, venta, a la medida y parques), con dos opciones dibujadas en puntos azul marino como la portada, y con una **transición coordinada e impactante** desde la portada (Max: «entre seccion y seccion»), que corre sola, no con el scroll. Las secciones con foto o video se rehacen una por una.
 
 ## Para retomar — 2026-12-22
 
-**Portada publicada en `grupoimax.mx`: «La nave en operación»** (opción A; Max la eligió el 2026-12-22). La B «La nave por capas» no se eligió; ambas siguen en `/opciones/portada-parque/`. No volver a preguntarle por la letra.
+Portada publicada unas horas el 2026-12-22, ya sustituida: «La nave en operación» (opción A). La B «La nave por capas» no se eligió; ambas siguen en `/opciones/portada-parque/`. No volver a preguntarle por la letra.
 
 Anteriores (no volver a preguntarle por ellas; no borrar): **«Portada real»** (`/opciones/portada-real/`; no era lo que buscaba), **«Portada en puntos»** (`/opciones/portada-puntos/`; «se ve bastante genérico y cero profesional», pero de ahí le gustaron las partículas azules) y **«Portada viva»** (`/opciones/portada-viva/`, la pasó por alto).
 

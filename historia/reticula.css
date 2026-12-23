@@ -22,7 +22,7 @@
 @media (prefers-reduced-motion: no-preference) { .reticula :is(h1, h2) > span, .pr__texto p { animation: pr-sube .9s cubic-bezier(.2, .7, .2, 1) both; } .reticula :is(h1, h2) > span:nth-child(2) { animation-delay: .09s; } .reticula :is(h1, h2) > span:nth-child(3) { animation-delay: .18s; } .pr__texto p { animation-delay: .3s; } }
 @media (max-width: 860px) { .reticula { --mg: 20px; } .pr__top { grid-template-columns: 1fr auto; padding: 14px var(--mg); } .pr__nav { display: none; } .pr__logo img { height: 32px; } .pr__btn { min-height: 42px; padding: 0 17px; font-size: 14.5px; } }
 /* acomodos de la portada: A monumental, B diagonal, C panorámica */
-.acomodo :is(h1, h2) > span { width: auto; }
+.acomodo { --tin: #0b254f; --gris: #0b254f; } .acomodo :is(h1, h2) > span { width: auto; }
 @media (min-aspect-ratio: 51/50) and (min-height: 481px) {
   .acomodo--a .pr__texto { left: var(--mg); right: var(--mg); top: clamp(92px, 12.6vh, 170px); transform: none; text-align: center; } .acomodo--a :is(h1, h2) { font-size: clamp(36px, min(4.5vw, 8vh), 104px); } .acomodo--a .pr__texto p { max-width: none; margin-top: clamp(12px, 2vh, 22px); }
   .acomodo--b .pr__texto { top: auto; bottom: clamp(28px, 6vh, 76px); transform: none; } .acomodo--b :is(h1, h2) { font-size: clamp(36px, min(4.6vw, 8.2vh), 104px); }
@@ -36,6 +36,8 @@
 /* sin 3D (equipos muy viejos o sin JavaScript): la misma toma, quieta */
 .pr--sin3d .pr__lienzo { display: none; } .pr--sin3d.reticula--a { background: var(--pag) url(reticula/a.webp?v=2) right center / cover no-repeat; } .pr--sin3d.reticula--b { background: var(--pag) url(reticula/b.webp) center bottom / cover no-repeat; }
 @media (max-aspect-ratio: 51/50) { .pr--sin3d.reticula--a { background-image: url(reticula/a-alto.webp?v=2); background-position: center top; } .pr--sin3d.reticula--b { background-image: url(reticula/b-alto.webp); } }
+/* la elegida, sin 3D */
+.pr--sin3d.acomodo--a { background: var(--pag) url(reticula/monumental.webp) 50% 100% / cover no-repeat; } @media (max-aspect-ratio: 51/50) { .pr--sin3d.acomodo--a { background: var(--pag) url(reticula/monumental-alto.webp) 50% max(0px, 100%) / 100% auto no-repeat; } }
 /* pantalla vertical: el texto arriba y la nave debajo */
 @media (max-aspect-ratio: 51/50) { .pr__texto { top: calc(env(safe-area-inset-top) + 84px); transform: none; right: var(--mg); } .reticula :is(h1, h2) { font-size: clamp(30px, min(10.4vw, 5.8svh), 84px); } .pr__texto p { font-size: clamp(16px, 2.2vw, 20px); max-width: 23em; margin-top: 12px; } }
 @media (orientation: landscape) and (max-height: 480px) { .reticula { min-height: 320px; } .pr__top { padding-top: 10px; padding-bottom: 8px; } .reticula :is(h1, h2) { font-size: clamp(24px, 9.4vh, 36px); } .pr__texto { top: 62px; transform: none; } .pr__texto p { font-size: 13.5px; margin-top: 8px; max-width: 22em; } }

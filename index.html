@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>IMAX | Naves y parques industriales en renta, venta y construcción</title>
   <meta name="description" content="IMAX desarrolla, construye, renta y vende naves y parques industriales. Cotiza una nave disponible o un proyecto a la medida.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f0f3f4">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="IMAX">
   <meta property="og:title" content="IMAX | Naves y parques industriales en renta, venta y construcción">
   <meta property="og:description" content="Inmobiliaria, desarrolladora y constructora de naves y parques industriales. Cotiza una nave disponible o un proyecto a la medida.">
   <meta property="og:url" content="https://grupoimax.mx/">
-  <meta property="og:image" content="https://grupoimax.mx/img/og-nave.jpg">
+  <meta property="og:image" content="https://grupoimax.mx/img/og-monumental.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,14 +23,14 @@
   <script>if (location.protocol === "http:" && location.hostname.endsWith("grupoimax.mx")) location.replace("https://grupoimax.mx" + location.pathname + location.hash);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="modulepreload" href="historia/parque.js?v=4">
+  <link rel="modulepreload" href="historia/reticula.js?v=7">
   <link rel="stylesheet" href="scrollcraft.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="historia/parque.css?v=4">
+  <link rel="stylesheet" href="historia/reticula.css?v=7">
   <link rel="stylesheet" href="fx/barra.css">
   <link rel="stylesheet" href="fx/replanteo.css">
   <link rel="stylesheet" href="fx/cielo.css">
@@ -39,8 +39,9 @@
   <link rel="stylesheet" href="fx/salida.css">
   <link rel="stylesheet" href="fx/sin-scroll.css">
   <link rel="stylesheet" href="fx/variantes.css">
-  <noscript><style>[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="historia/parque-fija.css?v=4"></noscript>
-  <script>window.sin3d = function () { document.getElementById("inicio").classList.add("parque--sin3d"); };</script>
+  <link rel="stylesheet" href="fx/marino.css?v=1">
+  <noscript><style>[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="historia/reticula-fija.css?v=1"></noscript>
+  <script>window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); };</script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -86,18 +87,18 @@
 
   <main id="contenido">
 
-    <!-- 1. Portada «La nave en operación»: una nave industrial en partículas azules, una sola toma interactiva.
-         El techo se abre y sigue al cursor o al dedo; los verbos del título son los controles (historia/src/parque/). -->
-    <section class="parque3d" id="inicio" data-sc-drift="#ffffff">
-      <canvas class="pq__lienzo" aria-hidden="true"></canvas>
-      <div class="pq__texto">
-        <h1><span>Naves industriales</span> <span>para <button type="button" data-verbo="rentar">rentar</button>,</span> <span><button type="button" data-verbo="comprar">comprar</button> o <button type="button" data-verbo="construir">construir</button>.</span></h1>
+    <!-- 1. Portada «Monumental»: una nave grande en puntos reticulados azul marino, una sola toma. Se levanta al entrar y todo
+         corre solo, sin interactividad (historia/src/reticula/, toma «ma»). -->
+    <section class="reticula reticula--a reticula--lisa acomodo acomodo--a" id="inicio" data-toma="ma" data-sc-drift="#f0f3f4">
+      <canvas class="pr__lienzo" aria-hidden="true"></canvas>
+      <div class="pr__texto">
+        <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
         <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
       </div>
     </section>
 
     <!-- 2. Cuatro formas de trabajar: las cuatro tarjetas caen al aparecer -->
-    <section class="svc" id="servicios" data-sc-drift="#e9ebe8">
+    <section class="svc" id="servicios" data-sc-drift="#f0f3f4">
       <div class="svc__wrap">
         <div class="svc__lead">
           <h2 class="hd-lg">Cuatro formas de trabajar con IMAX</h2>
@@ -154,7 +155,7 @@
     </section>
 
     <!-- 3. De polvo a nave: terreno vacío, tormenta de polvo, la nave entera en piezas y la nave armada (video real) -->
-    <section class="anat" id="anatomia" data-sc-drift="#e9ebe8">
+    <section class="anat" id="anatomia" data-sc-drift="#f0f3f4">
       <div data-sc-stage class="anat__stage">
         <img class="sc-stage__poster" src="img/despiece-poster.webp" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
         <video data-sc-scrub data-sc-src="media/despiece.mp4" data-sc-src-mobile="media/despiece-m.mp4" data-sc-src-4k="media/despiece-4k.mp4" muted playsinline></video>
@@ -227,7 +228,7 @@
     </section>
 
     <!-- 4. Parque industrial: video que corre solo al aparecer y las cinco partes en tarjetas -->
-    <section class="tour" id="parque" data-sc-drift="#e9ebe8">
+    <section class="tour" id="parque" data-sc-drift="#f0f3f4">
       <div data-sc-stage class="tour__stage">
         <img class="tour__poster" src="img/parque-poster.webp" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central y caseta de acceso">
         <video class="tour__video" muted playsinline preload="none" data-src="media/parque.mp4" data-src-mobile="media/parque-m.mp4" data-src-4k="media/parque-4k.mp4" aria-hidden="true"></video>
@@ -248,7 +249,7 @@
     </section>
 
     <!-- 5. Proceso: del terreno a la llave, con el plano que se dibuja y, al final, tres tiempos del mismo predio -->
-    <section class="build" id="proceso" data-sc-drift="#e9ebe8">
+    <section class="build" id="proceso" data-sc-drift="#f0f3f4">
       <div data-sc-stage class="build__stage">
         <img class="sc-stage__poster" src="img/build-poster.webp" alt="">
         <video data-sc-scrub data-sc-src="media/obra.mp4" data-sc-src-mobile="media/obra-m.mp4" data-sc-src-4k="media/obra-4k.mp4" muted playsinline></video>
@@ -338,7 +339,7 @@
     </section>
 
     <!-- 6. Contacto -->
-    <section class="contact" id="contacto" data-sc-act="flow" data-sc-drift="#e9ebe8">
+    <section class="contact" id="contacto" data-sc-act="flow" data-sc-drift="#f0f3f4">
       <div class="sc-wrap faq">
         <div class="faq__head">
           <h2 class="hd-lg">Preguntas que nos hacen antes de cotizar</h2>
@@ -460,7 +461,7 @@
       <footer class="foot">
         <div class="sc-wrap foot__top">
           <div class="foot__brand">
-            <img class="foot__logo" src="img/logo-blanco.webp" width="372" height="132" alt="i-MAX" loading="lazy">
+            <img class="foot__logo" src="img/logo.webp" width="372" height="132" alt="i-MAX" loading="lazy">
             <p class="foot__claim">Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
           </div>
           <nav class="foot__nav" aria-label="Pie de página">
@@ -509,7 +510,7 @@
   <script src="fx/salida.js"></script>
   <script src="fx/auto.js"></script>
   <script src="fx/variantes.js"></script>
-  <script type="module" src="historia/parque.js?v=4" onerror="sin3d()"></script>
+  <script type="module" src="historia/reticula.js?v=7" onerror="sin3d()"></script>
   <script nomodule>sin3d()</script>
 </body>
 </html>

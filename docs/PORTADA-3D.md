@@ -1,9 +1,10 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-Hay cinco páginas de vista previa:
+**La vigente es «Monumental»** (acomodo A, azul marino `#0b254f`; Max, 2026-12-22): portada en puntos reticulados, en `index.html`, sección 00. El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
+Páginas de vista previa:
 
-- **El parque en partículas** (la vigente, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
+- **El parque en partículas** (anterior, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
 - **Portada real** (2026-12-22, anterior; no era lo que Max buscaba): `/opciones/portada-real/`, una sola toma realista. Sección 0a.
 - **Portada en puntos** (2026-12-22; Max: «se ve bastante genérico y cero profesional»): `/opciones/portada-puntos/`, opciones A y B.
 - **Portada viva** (2026-12-22, anterior): `/opciones/portada-viva/`, un solo encuadre, opciones A y B.

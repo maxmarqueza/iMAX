@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../historia/reticula.css?v=6">
-<link rel="modulepreload" href="../../historia/reticula.js?v=6">
+<link rel="stylesheet" href="../../historia/reticula.css?v=7">
+<link rel="modulepreload" href="../../historia/reticula.js?v=7">
 <style>
 html{background:#f0f3f4}body{margin:0;-webkit-font-smoothing:antialiased}
 .rotulo{display:flex;align-items:center;gap:12px 16px;padding:12px clamp(20px,4.6vw,84px);background:#fff;border-bottom:1px solid #dbe2ea;color:#0a316c;font:400 15px/1.4 Archivo,system-ui,sans-serif}
@@ -71,7 +71,7 @@ html[data-v] .rotulo{display:none}
 <script>(function(){var v=document.documentElement.getAttribute("data-v");if(v)document.querySelectorAll("[data-opcion]").forEach(function(e){if(e.dataset.opcion!==v)e.remove()})})()</script>
 <div class="tonos" role="group" aria-label="Tono de azul"><button type="button" data-a="0a316c"><i style="background:#0a316c"></i>Actual</button><button type="button" data-a="0a2b5e"><i style="background:#0a2b5e"></i>1</button><button type="button" data-a="0b254f"><i style="background:#0b254f"></i>2</button><button type="button" data-a="0c1f42"><i style="background:#0c1f42"></i>3</button></div>
 <script>(function(){var c=document.querySelector(".tonos"),b=[].slice.call(c.querySelectorAll("button")),u=new URLSearchParams(location.search);if(u.has("fijo"))c.style.display="none";function marca(h){b.forEach(function(e){e.setAttribute("aria-pressed",e.dataset.a===h)})}marca((u.get("azul")||"0b254f").toLowerCase());b.forEach(function(e){e.addEventListener("click",function(){var h=e.dataset.a;marca(h);if(window.__ret)__ret.azul("#"+h);var q=new URLSearchParams(location.search);q.set("azul",h);history.replaceState(null,"","?"+q)})})})()</script>
-<script type="module" src="../../historia/reticula.js?v=6" onerror="sin3d()"></script>
+<script type="module" src="../../historia/reticula.js?v=7" onerror="sin3d()"></script>
 <script nomodule>sin3d()</script>
 </body>
 </html>

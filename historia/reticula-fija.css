@@ -1,0 +1,3 @@
+/* Sin JavaScript: la misma toma, quieta */
+.reticula .pr__lienzo { display: none; } .acomodo--a { background: #f0f3f4 url("reticula/monumental.webp") 50% 100% / cover no-repeat; }
+@media (max-aspect-ratio: 51/50) { .acomodo--a { background: #f0f3f4 url("reticula/monumental-alto.webp") 50% max(0px, 100%) / 100% auto no-repeat; } }
