@@ -13,11 +13,11 @@ Páginas de vista previa:
 
 # 000000000. El dibujo «Trazo fino» a color (vista previa, 2026-12-23)
 
-Página: `/opciones/portada-dibujo/` (`?solo=a|b|c|d`, `?fijo=1` con `__di.a(0, segundos)`, `?video`, `?nivel=0.5`). Código en `historia/src/dibujo/`; se junta con `node tools/build-historia.mjs dibujo` (también arma `dibujo-obrero.js`). Usa la escena, la toma y el tráfico de la opción C de `sobria`, y su hoja de luz `historia/sobria/luz-c.webp`: si cambia esa escena, volver a correr `node tools/luz-reticula.mjs nc`.
+Páginas: `/opciones/portada-grabado/` (la elegida) y `/opciones/portada-dibujo/` (`?solo=a|b|c|d`, `?fijo=1` con `__di.a(0, segundos)`, `?video`, `?nivel=0.5`). Código en `historia/src/dibujo/`; se junta con `node tools/build-historia.mjs dibujo` (también arma `dibujo-obrero.js`). Usa la escena, la toma y el tráfico de la opción C de `sobria`, y su hoja de luz `historia/sobria/luz-c.webp`: si cambia esa escena, volver a correr `node tools/luz-reticula.mjs nc`.
 
 - **Color:** `colores.js` decide qué pieza es cada cara (muro, franja, vidrio, cabina…) y `opciones.js` le pone su color por opción (`pal`), y qué tan cerrados van los puntos encima (`T`).
-- **Formación:** cada punto tiene su turno (`turno()` en `glsl.js`): piso, nave de izquierda a derecha y de abajo hacia arriba, y al final el patio. Viaja 1.35 s en renglones a lo largo del terreno (`viaje()`); cuando llega, atrás aparece la superficie con su color. A los 5.6 s está completo. Cada vuelta dura medio ciclo del patio (35.7 s) y en los últimos 1.5 s se deshace; los tráileres cambian de lugar cuando no se ven.
-- **Grabado (D):** `grabado: 1`. Los puntos se retiran al llegar y quedan líneas que siguen cada cara, más gruesas en la sombra (`buril()`); separación en `motor.js` (`sep`), en px de pantalla.
+- **Formación:** `turno()` en `glsl.js` dice a qué segundo **llega** cada punto: piso, nave de izquierda a derecha y de abajo hacia arriba, y al final el patio (`PATIO`). El viaje dura entre 1.7 y 5.2 s (`viaja()`), así desde el primer instante se ve la nube completa. Al llegar, atrás aparece la superficie. A los 8 s está completo; cada vuelta dura 23.8 s (`VUELTA`, un tercio del ciclo del patio) y en los últimos 2.2 s se deshace. Los tráileres cambian de lugar cuando no se ven.
+- **Grabado (D):** `grabado: 1`. Todo el tono lo hacen las líneas: `surco()` da su dirección en cada cara, `buril()` su grueso según la sombra, y `D` (en `FB`) el tono de cada pieza. `alineado()` hace que cada partícula caiga sobre su línea. Separación en `motor.js` (`sep`, px de pantalla). El brillo que las adelgaza: `brillo()` en `app.js`. Se probaron líneas onduladas (la nave se veía torcida) y horizontales (parecían lámina).
 - **Video de respaldo:** `node tools/graba-dibujo.mjs a|b|c|d [alto]` (una vuelta, 24 fps). Regrabar si cambia algo; subir `VER` en `app.js`.
 
 # 00000000. Portada con fondo de color (sin publicar, 2026-12-23)

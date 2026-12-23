@@ -496,3 +496,5 @@ Max pidió cuatro cambios sobre esa portada:
   - **A «Blanco y marino»** · **B «Azul acero»** (franja marino con el símbolo en blanco) · **C «Piedra y grafito»** · **D «Grabado con líneas»** (los colores de la A en semitono de líneas; es la única grabada).
 - Las partículas llegan en renglones finos y forman todo: piso, muros, vidrio, techo, autos y tráileres. Ya formado, nada flota. Cada 36 s el dibujo se deshace y se vuelve a formar.
 - En celular la nave baja un poco para llenar mejor la pantalla.
+- **Max eligió la D «Grabado con líneas», con reparo (23-dic):** «esta pero no veo que se forme con particulas ni el efecto de grabado». La formación duraba 4 s y ocurría una vez, mientras bajaba a la cuarta opción; las líneas, finas, horizontales y parejas, parecían lámina.
+- **Corregida en `/opciones/portada-grabado/`** (sola, en la primera pantalla): líneas en diagonal, más separadas, que engruesan en la sombra, se cruzan en lo más oscuro y dejan limpio el tablero del logo; un brillo recorre la nave y las adelgaza a su paso. Las partículas llenan la pantalla desde el primer instante, forman el dibujo en 7 s y caen justo sobre las líneas; se repite cada 24 s.

@@ -1,14 +1,16 @@
 // Portada a color: una sola toma. Las partículas forman todo el dibujo, luego el patio trabaja solo, y a media vuelta el dibujo se deshace y se vuelve a formar. Nada depende del scroll ni del cursor
 import { hayGL } from "../toma/gl.js"; import { crearVista } from "../reticula/vista.js"; import { crearMotor } from "./motor.js"; import { piezas } from "../sobria/piezas.js"; import { crearVida, ARMA as SA, CICLO } from "../sobria/vida.js"; import { OPS } from "./opciones.js";
-const q = new URLSearchParams(location.search), poco = matchMedia("(prefers-reduced-motion: reduce)").matches && !q.has("fijo"), gl = hayGL() && !q.has("video"), S = [], espera = (ms) => new Promise((ok) => setTimeout(ok, ms)), VER = "1";
-export const VUELTA = CICLO / 2, HECHO = 5.6, SE_VA = 1.5;
+const q = new URLSearchParams(location.search), poco = matchMedia("(prefers-reduced-motion: reduce)").matches && !q.has("fijo"), gl = hayGL() && !q.has("video"), S = [], espera = (ms) => new Promise((ok) => setTimeout(ok, ms)), VER = "2";
+export const VUELTA = CICLO / 3, HECHO = 8, SE_VA = 2.2;
 const reloj = (t) => { const f = ((t % VUELTA) + VUELTA) % VUELTA, u = (f - (VUELTA - SE_VA)) / SE_VA; return u > 0 ? HECHO * (1 - u) ** 1.25 : Math.min(f, HECHO) + (f > HECHO ? .1 : 0); };
 // sin aceleración gráfica se ve la misma portada en video (tools/graba-dibujo.mjs)
 function enVideo(s) {
-  if (s.video) return; s.estado = "video"; const { raiz, op } = s, alto = raiz.clientWidth / raiz.clientHeight < 1.02, b = (raiz.dataset.base || "") + "historia/dibujo/" + op + (alto ? "-alto" : ""), v = s.video = document.createElement("video"); raiz.classList.add("pr--video"); Object.assign(v, { muted: true, playsInline: true, loop: true, preload: "auto", poster: b + ".webp?v=" + VER }); if (!poco) v.src = b + ".mp4?v=" + VER; v.className = "pr__video"; v.setAttribute("aria-hidden", "true"); s.lienzo.after(v);
-  if (!poco) new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .15 }).observe(raiz);
+  if (s.video) return; s.estado = "video"; const { raiz, op } = s, alto = raiz.clientWidth / raiz.clientHeight < 1.02, b = (raiz.dataset.base || "") + "historia/dibujo/" + op + (alto ? "-alto" : ""), v = s.video = document.createElement("video"); raiz.classList.add("pr--video"); Object.assign(v, { muted: true, playsInline: true, loop: true, preload: "auto" }); const foto = () => { v.poster = b + ".webp?v=" + VER; }; if (poco) foto(); v.addEventListener("error", foto); if (!poco) v.src = b + ".mp4?v=" + VER; v.className = "pr__video"; v.setAttribute("aria-hidden", "true"); s.lienzo.after(v);
+  if (!poco) new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? v.play().catch(foto) : v.pause(); }, { threshold: .35 }).observe(raiz);
 }
-const pinta = (s) => { s.X.arma = reloj(s.t); s.V.r = s.V.t = SA + s.t; s.V.pinta(); };
+// grabado: ya formado, un brillo recorre la nave y las líneas adelgazan y engruesan a su paso
+const brillo = (t) => { const f = ((t % VUELTA) + VUELTA) % VUELTA - HECHO + .6, u = (f % 6.6) / 4.8; return f > 0 && u < 1 && f < 13 ? 1.5 * u - .22 : undefined; };
+const pinta = (s) => { s.X.arma = reloj(s.t); if (!s.prueba) s.X.brillo = brillo(s.t); s.V.r = s.V.t = SA + s.t; s.V.pinta(); };
 async function armar(s) {
   if (s.estado) return; s.estado = "armando"; const { raiz, lienzo, op } = s, t0 = performance.now(); try {
     const O = OPS[op], X = s.X = await crearMotor(lienzo, { ruta: raiz.dataset.base || "", op, O, escena: O.escena(), piezas: piezas(O), vista: crearVista(O.toma), tinta: getComputedStyle(raiz).getPropertyValue("--tin").trim() }); s.V = crearVida(X, O); const caja = () => { const r = raiz.getBoundingClientRect(), t = raiz.querySelector(".pr__texto").getBoundingClientRect(); return [t.left - r.left, t.top - r.top, t.right - r.left, t.bottom - r.top]; };
