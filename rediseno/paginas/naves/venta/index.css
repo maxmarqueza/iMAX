@@ -31,8 +31,8 @@
 /* al entrar directo a #papeles o #pregunta, el título queda a la vista y la escena completa */
 #papeles { scroll-margin-top: 8svh; } #pregunta { scroll-margin-top: 32svh; }
 @media (max-width: 900px) { #papeles, #pregunta { scroll-margin-top: calc(42svh - var(--sv-raya) + 24px); } }
-@media (min-width: 641px) and (max-width: 900px) { #papeles, #pregunta { scroll-margin-top: calc(43.5rem * (var(--z1) - var(--z0)) + 38px - var(--sv-raya)); } }
+@media (min-width: 641px) and (max-width: 900px) { #papeles, #pregunta { scroll-margin-top: calc(var(--tablero-tab) * (var(--z1) - var(--z0)) + 38px - var(--sv-raya)); } }
 @media (max-width: 900px) and (max-height: 480px) { #papeles, #pregunta { scroll-margin-top: 0; } }
-/* tableta: el tablero mide 43.5rem y la escena abierta queda completa debajo de la orilla */
-@media (min-width: 641px) and (max-width: 900px) and (min-height: 481px) { .sv-vista { height: calc(43.5rem * (var(--z1) - var(--z0)) + 70px); } .sv-escena { inset: 60px 2% 10px; } }
+/* tableta: con 14 px menos de orilla el panel mide 688 px, la escena 696 y la ficha que se abre arriba queda completa */
+@media (min-width: 641px) and (max-width: 900px) and (min-height: 481px) { .sv-vista { height: calc(var(--tablero-tab) * (var(--z1) - var(--z0)) + 70px); } .sv-escena { inset: 60px 2% 10px; } }
 @media (max-width: 640px) { .vt-modo { display: grid; } .vt-modo label span { padding: 0 8px; line-height: 44px; } }
