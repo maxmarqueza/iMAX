@@ -34,13 +34,13 @@
 .contacto-campo textarea[name] { display: block; min-height: clamp(4.2rem, 11vh, 6.5rem); line-height: 1.45; resize: none; }
 .contacto-campo ::placeholder { color: rgb(11 18 32 / .38); opacity: 1; }
 .contacto-campo :is(input[type="text"], textarea):hover, .contacto-opciones label:hover { background: #eceef1; }
-.contacto-campo :is(input[type="text"], textarea):focus, .contacto-opciones label:has(:focus-visible) { outline: none; background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--acento), 0 0 0 4px rgb(2 109 204 / .12); }
+.contacto-campo :is(input[type="text"], textarea):focus, .contacto-opciones input:focus { outline: none; background-color: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--acento), 0 0 0 4px rgb(2 109 204 / .12); }
 /* las cuatro respuestas de «¿Qué necesitas?»: pastillas con punto, en la misma retícula de los campos */
 .contacto-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; clear: both; }
 .contacto-opciones label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
 .contacto-opciones input { flex: none; appearance: none; width: 13px; height: 13px; margin: 0; border-radius: 50%; background: var(--blanco); box-shadow: inset 0 0 0 1.5px rgb(11 18 32 / .3); cursor: inherit; transition: box-shadow var(--rapido) var(--curva-ui); }
-.contacto-opciones input:focus-visible { outline: none; }
-.contacto-opciones input:checked { box-shadow: inset 0 0 0 4px var(--acento); }
+.contacto-opciones input:checked { background: radial-gradient(closest-side, var(--tinta) 58%, transparent 66%) var(--blanco); }
+.contacto-opciones input:checked:not(:focus) { box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .contacto-opciones label:has(:checked) { background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .contacto-campo.falla :is(input[type="text"], textarea, .contacto-opciones label) { box-shadow: inset 0 0 0 1.5px var(--mal-campo); }
 .contacto-error { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--mal-campo); }
@@ -53,6 +53,7 @@
 /* aquí el cuadrito de la flecha va del mismo color que el botón y se enciende al pasar */
 .contacto .boton--tinta:not(:hover, :focus-visible) .boton-icono { background: var(--tinta); }
 .contacto .boton--linea { background: none; }
+.contacto .boton--linea:is(:hover, :focus-visible) { background: rgb(11 18 32 / .04); }
 .contacto.envia .boton--tinta { pointer-events: none; }
 .contacto.envia .boton--tinta .boton-icono { animation: contacto-vuela .9s cubic-bezier(.6, 0, .3, 1) both; }
 @keyframes contacto-vuela { 40% { translate: -3px 3px; } 100% { translate: 40px -40px; opacity: 0; } }

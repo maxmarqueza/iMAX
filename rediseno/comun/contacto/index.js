@@ -1,9 +1,8 @@
 // Ventana de contacto de todo el sitio. Se abre con cualquier [data-contacto] (data-asunto="renta | venta | construccion | parque" es opcional).
 // Nace del botón que se tocó y regresa a él. Cómo se usa: LEEME.md
-import { $, $$, raiz, quieto, fino } from "../guion/utiles.js";
+import { $, $$, raiz, quieto } from "../guion/utiles.js";
 import { cierra as cierraMenu } from "../guion/barra.js";
 import { detente } from "../guion/rueda.js";
-import { llena } from "../guion/boton.js";
 import { ASUNTOS, asunto } from "./mensaje.js";
 import { conecta } from "./forma.js";
 
@@ -57,7 +56,7 @@ const resto = () => [...document.body.children].filter(e => e !== caja && !/^(SC
 
 function arma() {
   caja = document.createElement("div"); caja.className = "contacto"; caja.hidden = true; caja.innerHTML = HTML; document.body.append(caja);
-  ventana = $(".contacto-ventana", caja); forma = $(".contacto-forma", caja); final = $(".contacto-final", caja); if (fino()) $$(".boton--linea", caja).forEach(llena);
+  ventana = $(".contacto-ventana", caja); forma = $(".contacto-forma", caja); final = $(".contacto-final", caja);
   $(".contacto-velo", caja).addEventListener("click", cierra);
   caja.addEventListener("click", e => { const b = e.target.closest("[data-hace]"); if (!b) return; if (b.dataset.hace === "cierra") cierra(); else if (b.dataset.hace === "amplia") b.setAttribute("aria-pressed", caja.classList.toggle("ancha")); else { caja.classList.add("completa"); $("#ct-superficie", caja).focus(); } });
   caja.addEventListener("keydown", e => {                                  // el teclado no se sale de la ventana
