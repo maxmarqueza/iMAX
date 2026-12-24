@@ -27,13 +27,8 @@
 @media (max-width: 480px) { .vt-junto:last-child { white-space: normal; } }
 .sv-texto .vt-pide .boton { margin-top: 30px; }
 .sv-texto .vt-aviso { max-width: none; margin-top: 14px; font-size: var(--c-s); }
-/* cierre: los tres nombres quedan a la misma altura aunque una frase tenga más renglones */
-.sv-cierre a { align-content: space-between; }
 @media (max-width: 900px) {
   .sv-cuatro.vt-cuatro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  /* cuando la escena se enciende, las tarjetas de la portada y la flecha se apagan */
-  html.js .sv.entra.enciende :is(.sv-muestra, .sv-baja) { opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }
-  html.js .sv.entra:not(.enciende) .sv-muestra { transition: opacity .2s var(--curva-ui); }
 }
 /* tableta: el tablero mide 43.5rem y la escena abierta queda completa debajo de la orilla */
 @media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(43.5rem * (var(--z1) - var(--z0)) + 70px); } .sv-escena { inset: 60px 2% 10px; } }
