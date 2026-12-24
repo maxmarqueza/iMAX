@@ -26,6 +26,9 @@
 .pq-muestra:is([data-cuadro="2"], [data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos > div { opacity: 1; translate: 0 0; transition: opacity .3s var(--curva-ui), translate .5s var(--curva); transition-delay: calc(.25s + var(--i) * .14s); }
 .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos dd { background: transparent; } .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos dd > span { opacity: 1; transition-delay: calc(var(--i) * .3s); }
 .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-mapa--mini > img { scale: 1; transition: scale .8s var(--curva) .9s; } .pq-muestra[data-cuadro="4"] .pq-mapa--mini i { opacity: 1; }
+/* al cerrar la vuelta, las tarjetas suben 10 px y se van; de ahí mismo vuelven a entrar. La petición crece ya que nadie la ve */
+html.js .pq-muestra[data-cuadro="0"] > [data-desde] { translate: 0 -10px; transition: opacity .35s var(--curva-ui), translate .35s var(--curva-ui); transition-delay: calc(var(--i, 0) * .12s); }
+.pq-muestra[data-cuadro="0"] .pq-p-pide { font-size: .8125rem; color: var(--tinta-2); } .pq-muestra[data-cuadro="1"] .pq-p-pide { transition: none; }
 
 /* ——— Medidas propias de la columna de texto ——— */
 .pq-respiro { display: none; }   /* en pantallas chicas, el paisaje se asoma un poco entre la escena y el papel */
@@ -110,8 +113,14 @@
 .pq-anda * { stroke: none; } .pq-anda .v-sombra { fill: rgb(11 18 32 / .16); } .pq-anda .v-caja { fill: #fff; stroke: #aab5c3; stroke-width: .7; } .pq-anda .v-linea { stroke: #d5dce5; stroke-width: .7; } .pq-anda .v-cabina { fill: var(--cielo); } .pq-anda .v-vidrio { fill: #0b1220; opacity: .75; }
 
 @media (max-width: 900px) {
+  /* relevo: cuando enciende la escena, la película y la flecha se apagan */
+  html.js .sv :is(.pq-muestra, .sv-baja) { transition: opacity .2s var(--curva-ui); }
+  html.js .sv.enciende :is(.pq-muestra, .sv-baja):not(:focus-visible) { opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }
   .pq-respiro { display: block; position: relative; height: min(8svh, 88px); clip-path: inset(0); isolation: isolate; background: var(--cielo); }
   .pq-muestra .sv-mi svg { width: 16px; height: 16px; } .pq-muestra .pq-p-carta { padding: 16px 18px 18px; } .pq-p-pide { font-size: .9375rem; } .pq-p-datos > div { min-height: 36.5px; padding: 7px 10px; }
   .pq-lista > li { flex-direction: column; gap: 2px; } .pq-pares > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; } .pq-renglones > li { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .pq-pestanas-fondo::after { display: none; } }
+/* sin JavaScript: la película se ve ya terminada y en pantallas chicas no queda el hueco de la escena */
+html:not(.js) .pq-p-pide { font-size: .8125rem; color: var(--tinta-2); } html:not(.js) .pq-p-hoja { max-height: none; opacity: 1; } html:not(.js) .pq-p-datos > div { opacity: 1; translate: none; } html:not(.js) .pq-p-datos dd { background: none; } html:not(.js) :is(.pq-p-datos dd > span, .pq-mapa--mini i) { opacity: 1; }
+@media (max-width: 900px) { html:not(.js) .parques :is(.sv-vista, .pq-respiro) { display: none; } }
