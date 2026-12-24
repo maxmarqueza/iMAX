@@ -57,7 +57,7 @@ const cifras = $(".tr-cifras"); alEntrar(cifras, () => { if (!quieto()) for (con
   const centra = (b, behavior) => tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior });
   const sel = pestanas(tira, n => {
     const b = sel.B[n], d = b.dataset; let m = $(`[data-toma="${d.toma}"]`, escena); centra(b, quieto() ? "auto" : "smooth"); escena.setAttribute("aria-labelledby", b.id); titulo.textContent = b.textContent; dice.textContent = d.dice; cual.textContent = n + 1;
-    if (!m) { m = document.createElement("div"); m.className = "tr-visor-toma"; m.dataset.toma = d.toma; m.dataset.cuadros = "mano"; m.append(Object.assign(new Image(1600, 900), { alt: d.alt, sizes: $("img", uno).sizes, srcset: `${d.fotoCh} 1200w, ${d.foto} 2400w`, src: d.foto })); ficha.before(m); }   // cada foto se baja hasta que alguien la pide
+    if (!m) { m = document.createElement("div"); m.className = "tr-visor-toma"; m.dataset.toma = d.toma; m.dataset.cuadros = "mano"; m.append(Object.assign(new Image(2400, 1350), { alt: d.alt, sizes: $("img", uno).sizes, srcset: `${d.fotoCh} 1200w, ${d.foto} 2400w`, src: d.foto })); ficha.before(m); }   // cada foto se baja hasta que alguien la pide
     pasa(m);
   });
   let armada = false; alVer(visor, (_, ve) => {                            // al bajar se arma con la tercera parte a la vista; si se llega desde abajo, en cuanto asoma
