@@ -41,5 +41,7 @@ html.js .rt-jornada[data-cuadro="0"] [data-desde] { translate: 0 -10px; transiti
   .rt-libre em { padding: 4px 9px; font-size: .75rem; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .rt-dia > p br { display: none; } }
+/* sin JavaScript: el estado final */
+html:not(.js) .rt-barras i { transform: none; } html:not(.js) .rt-barras em { opacity: 1; } html:not(.js) .rt-libre { display: none; }
 /* celular ancho y acostado: solo las dos primeras, para no tocar el logo */
 @media (min-width: 901px) and (max-height: 540px) { .rt-turno { display: none; } }
