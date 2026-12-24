@@ -1,11 +1,11 @@
 /* Plantilla de servicio: renta, venta, construcción y parques. La hace el agente 05; cómo se usa, en LEEME.md
    Se importa en el index.css de la página:  @import "../../comun/servicio/servicio.css";
    --t     avance de la hoja, de 0 a 1 (atado al scroll)      --abre  lo mismo con su curva: 0 vista completa, 1 a la mitad
-   Lo que cada página puede cambiar:  --foco (qué parte del paisaje queda a la vista)  --foco-cel  --z0 y --z1 (de dónde a dónde se usa el tablero) */
+   Lo que cada página puede cambiar:  --foco (qué parte del paisaje queda a la vista)  --foco-cel  --z0 y --z1 (de dónde a dónde se usa el tablero)  --tablero-tab (qué tanto mide en tableta) */
 @import "./muestra.css";
 @import "./piezas.css";
 
-.sv { --r-hoja: 0px; --foco: 50%; --z0: .0625; --z1: .965; --sv-orilla: clamp(48px, 5vw, 88px); --sv-raya: clamp(48px, 8svh, 88px); --curva-pieza: cubic-bezier(.22, 1, .36, 1); }
+.sv { --r-hoja: 0px; --foco: 50%; --z0: .0625; --z1: .965; --tablero-tab: 36rem; --sv-orilla: clamp(48px, 5vw, 88px); --sv-raya: clamp(48px, 8svh, 88px); --curva-pieza: cubic-bezier(.22, 1, .36, 1); }
 .sv-fondo { position: absolute; inset: 0; z-index: -1; display: block; }
 .sv-fondo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco) 50%; }
 .sv-estela { right: auto; width: calc(200% / (2 - var(--abre, 0))); }
@@ -130,7 +130,8 @@ body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-
   .sv-bloque:nth-child(2) { padding-top: 8svh; }
   .sv-pasos { margin-top: 24px; } .sv-pasos > li { padding-bottom: 12svh; } .sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 22px 0 26px; }
 }
-@media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(36rem * (var(--z1) - var(--z0)) + 84px); } }
+@media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(var(--tablero-tab) * (var(--z1) - var(--z0)) + 84px); } }
+@media (max-width: 900px) and (orientation: landscape) { .sv-fondo img { object-position: var(--foco) 62%; } }
 @media (max-width: 900px) {
   .sv-dos > li, .sv-dos--toca button { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
