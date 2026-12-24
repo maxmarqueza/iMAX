@@ -17,7 +17,7 @@
 .ind-foto { grid-column: 1 / -1; position: relative; height: clamp(22rem, 62svh, 40rem); margin-top: clamp(48px, 5vw, 72px); overflow: hidden; border-radius: var(--r-escena); background: var(--tono, #3b3024); }
 .ind-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
 .ind-punto { position: absolute; left: var(--x, 32%); top: var(--y, 40%); z-index: 2; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 5px rgb(255 255 255 / .35); }
-.ind-ficha { position: absolute; left: calc(var(--x, 32%) + 56px); top: calc(var(--y, 40%) - 40px); display: flex; flex-direction: column; gap: 6px; width: 17rem; padding: 14px; border-radius: 12px; background: var(--papel); box-shadow: 0 0 0 1px var(--raya); }
+.ind-ficha { position: absolute; left: calc(var(--x, 32%) + 56px); top: calc(var(--y, 40%) - 40px); display: flex; flex-direction: column; gap: 6px; width: 17rem; max-width: calc(100% - var(--x, 32%) - 72px); padding: 14px; border-radius: 12px; background: var(--papel); box-shadow: 0 0 0 1px var(--raya); }
 .ind-ficha::before { content: ""; position: absolute; left: -48px; top: 40px; width: 48px; height: 1px; background: rgb(255 255 255 / .8); }
 .ind-ficha-t { margin-bottom: 4px; font: 500 .75rem/1.5 var(--letra); color: var(--tinta-2); }
 .ind-ficha-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 8px; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); font: 400 .8125rem/1.5 var(--letra); }
