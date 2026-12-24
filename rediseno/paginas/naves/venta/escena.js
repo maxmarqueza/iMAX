@@ -27,13 +27,13 @@ export const cuadros = {
 const seis = (l, ms) => [0, 1, 2, 3, 4, 5].flatMap(i => [l + i, ms]).slice(0, -1);
 export const pasos = {
   inicio: ["conecta", 900, "piezas"],
-  terreno: ["sueltos", 1500, "modelo", 1500, "revisa", { repite: 3400, desde: "modelo" }],
+  terreno: ["sueltos", 1300, "modelo", 1500, "revisa", { repite: 3400, desde: "modelo" }],
   nave: ["modelo", 500, "altura", 3400, "piso", 1900, "luz", { repite: 2200, desde: "altura", quieto: "altura" }],
   papeles: [...seis("p", 420), 1300, ...seis("q", 1500), { repite: 1500, desde: "q0", quieto: "p5" }],
   lecturas: ["lt", 3000, "la", 3000, "lp", 3000, "lo", { repite: 3000, desde: "lt", quieto: "lt" }],
   corte: ["cAltura", 3000, "cPiso", 3000, "cLuz", { repite: 3000, desde: "cAltura", quieto: "cTodo" }],
   lista: { cuadros: ["lista"], entra: E => marca(E), avance: (p, E) => marca(E) },
-  pregunta: ["mensaje", 900, "contesta"],
+  pregunta: ["mensaje", 1050, "contesta"],
 };
 
 // ——— lo que no es mover piezas ———

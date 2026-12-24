@@ -18,8 +18,8 @@
 .vt[data-cara="corte"] .vt-anillos circle:first-child { opacity: 0; }
 
 /* ——— Caras de una pieza: loseta suelta, ficha y lo que se abre ——— */
-.cara { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .2s var(--curva-ui); }
-.vt[data-cara="loseta"] .cara--loseta, .vt:is([data-cara="ficha"], [data-cara="corte"]) .cara--ficha { opacity: 1; transition: opacity .35s var(--curva-ui) .2s; }
+.cara { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .22s var(--curva-ui) calc(.06s + var(--dl, 0ms)); }
+.vt[data-cara="loseta"] .cara--loseta, .vt:is([data-cara="ficha"], [data-cara="corte"]) .cara--ficha { opacity: 1; transition: opacity .4s var(--curva-ui) calc(.12s + var(--dl, 0ms)); }
 .vt[data-cara="corte"] [data-pieza="nave"] .cara--ficha { opacity: 0; transition: opacity .15s; }
 .vt .cara--abre.va { transition: opacity .35s var(--curva-ui) .32s; }
 
@@ -62,6 +62,8 @@
 .vt-tres > i { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; box-shadow: 0 0 0 1px rgb(11 18 32 / .09); color: var(--tinta); }
 .vt-tres svg { width: 1.3em; height: 1.3em; }
 .vt-tira { display: grid; margin-top: .85em; padding: .7em .85em; border-radius: .75em; background: rgb(11 18 32 / .04); font-size: var(--l); white-space: nowrap; color: var(--tinta-2); }
+/* el renglón gris llega al último, ya que todo está en su lugar */
+.vt-tira { opacity: 0; transition: opacity .1s; } .vt[data-cara="ficha"] .vt-tira { opacity: 1; transition: opacity .35s var(--curva-ui) 1.2s; }
 .vt-tira > span { grid-area: 1 / 1; display: flex; align-items: center; gap: .6em; } .vt-tira b { color: var(--tinta); }
 
 /* lo que se abre debajo de la ficha */
@@ -158,3 +160,16 @@
 .vt-usa em { display: inline-flex; align-items: center; gap: .45em; padding: .35em .8em; border-radius: 99em; background: rgb(11 18 32 / .05); font-weight: 500; } .vt-usa i { width: .62em; height: .62em; border-radius: 50%; background: rgb(11 18 32 / .22); transition: background-color .3s var(--curva-ui); }
 .vt-usa .ya:nth-of-type(1) i { background: #2563eb; } .vt-usa .ya:nth-of-type(2) i { background: #16a34a; } .vt-usa .ya:nth-of-type(3) i { background: #d97706; }
 .vt .vt-mensaje [data-en] { translate: 0 .35em; transition: opacity .2s; } .vt .vt-mensaje [data-en].va { translate: 0 0; transition: opacity .4s var(--curva-ui), translate .6s var(--curva); } .vt .vt-corto.va { transition-delay: 60ms !important; } .vt .vt-usa.va { transition-delay: .12s !important; }
+
+/* ——— Celular: la letra no baja de 8 px, así que se aprietan los huecos ——— */
+@media (max-width: 640px) {
+  [data-pieza="nave"] > .cara--ficha { padding-top: .55em; }
+  .vt-tres > i { width: 1.95em; height: 1.95em; }
+  .cara--ficha > b, [data-pieza="nave"] > .cara--ficha > b { margin-top: .16em; }
+  .vt-tira { margin-top: .4em; padding: .32em .7em; }
+  .vt-sub { padding-top: .16em; }
+  .vt-renglon { margin-top: .16em; } .vt-renglon em { padding: .08em .6em; }
+  .vt-cifra { height: 3.75em; margin-top: 0; } .vt-cifra strong { font-size: 1.7em; line-height: 1.05; } .vt-cifra .dz { height: 3.6em; }
+  .vt-lee em { padding: .1em .6em; } .vt-lectura .dz { height: 3.4em; }
+  .vt-canal { padding: .7em 0 .55em; } .vt-mensaje > div { padding-top: .5em; } .vt-mensaje--imax > div { padding-top: .8em; } .vt-usa { margin-top: .7em; } .vt-usa em { padding: .25em .7em; }
+}
