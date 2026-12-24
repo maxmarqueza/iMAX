@@ -83,7 +83,7 @@ servicio({
 
 ## Al llegar desde otra página
 
-No pongas `data-recibe`: aquí el paisaje que viene ya ocupa toda la pantalla y la plantilla acomoda los tiempos (título .6 s, tarjetas 1.1 s, barra 1.5 s).
+No pongas `data-recibe`: aquí el paisaje que viene ya ocupa toda la pantalla y la plantilla acomoda los tiempos (título .4 s, tarjetas .95 s, barra 1.25 s después de abrir).
 
 ## Para revisar
 

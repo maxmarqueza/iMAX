@@ -1,4 +1,4 @@
-import { $, $$, alVer } from "../../comun/guion/utiles.js";
+import { $, $$ } from "../../comun/guion/utiles.js";
 import { servicio, cuenta } from "../../comun/servicio/servicio.js";
 import { maqueta, BASE } from "./index.maqueta.js";
 
@@ -67,5 +67,6 @@ servicio({
   portada(k, c) { const a = $(".cn-andenes", c), s = $(".cn-superficie", c); if (k === 1) { a.textContent = "4"; s.textContent = "2,400"; } if (k === 4) { a.textContent = "6"; cuenta(s, 2400, 2880); } }
 });
 
-// las fotos de las etapas se piden cuando la escena ya está cerca
-alVer($(".sv-texto"), () => $$(".cn-foto img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); }), { umbral: 0, margen: "0px 0px 60% 0px" });
+// las fotos de las etapas se piden cuando la persona empieza a bajar
+const trae = () => $$(".cn-foto img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+if (scrollY > 40) trae(); else addEventListener("scroll", trae, { once: true, passive: true });

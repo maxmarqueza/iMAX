@@ -82,7 +82,7 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
 
   /* ——— Entrada.  Si se llega de otra página, el paisaje ya viene puesto: título, tarjetas y al final la barra ——— */
   const viene = raiz.classList.contains("llega") && !!llegada?.imagen; if (viene) document.body.setAttribute("data-barra-espera", "");
-  pasoListo.then(async () => { if (viene) await espera(380); S.classList.add("entra"); if (muestra) { if (quieto()) cara(tiempos.length); else setTimeout(() => rueda(1), viene ? 540 : 280); } if (viene) { await espera(850); barraLista(); } });
+  pasoListo.then(async () => { if (viene) { S.classList.add("luz"); await espera(170); } S.classList.add("entra"); if (muestra) { if (quieto()) cara(tiempos.length); else setTimeout(() => rueda(1), viene ? 450 : 280); } if (viene) { await espera(850); barraLista(); } });
 
   /* ——— Cierre: la frase se llena palabra por palabra ——— */
   $$(".sv-cierre-frase").forEach(f => { const t = f.textContent.trim().split(/[ \n\t]+/); f.replaceChildren(...t.flatMap((w, i) => { const s = document.createElement("span"); s.textContent = w; s.style.setProperty("--w", i); return i ? [" ", s] : [s]; })); });

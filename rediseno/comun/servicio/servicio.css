@@ -94,7 +94,7 @@ body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-
   .sv-portada > .sv-fondo { display: none; }
   .sv-titular { position: absolute; inset: 0 var(--orilla) 0 calc(50% + var(--sv-orilla)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px; opacity: calc(1 - 2.2 * var(--abre, 0)); }
   .sv-titular::before { content: ""; position: absolute; inset: 16% -10% 16% -14%; z-index: -1; background: radial-gradient(closest-side, rgb(0 98 211 / .62), rgb(0 98 211 / .38) 55%, rgb(0 98 211 / 0)); }
-  html.js .sv-titular::before { opacity: 0; } html.js .sv.entra .sv-titular::before { opacity: 1; transition: opacity .6s var(--curva-ui); }
+  html.js .sv-titular::before { opacity: 0; } html.js .sv:is(.luz, .entra) .sv-titular::before { opacity: 1; transition: opacity .6s var(--curva-ui); }
   .sv-escena { position: absolute; left: 1vw; top: 12%; width: 48vw; height: 76%; container-type: size; opacity: calc((var(--t, 0) - .22) / .17); }
   .sv-tablero { --u: min(1cqw, 1cqh); left: 50%; top: 50%; translate: -50% -50%; }
   .sv-texto { grid-area: 1 / 2; padding: 0 var(--orilla) 0 var(--sv-orilla); }
