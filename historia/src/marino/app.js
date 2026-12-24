@@ -34,7 +34,7 @@ async function arranca() {
   // si lo que falta está por llegar vale la pena esperarlo un instante: así todo lo pesado queda hecho antes de que algo se mueva
   await Promise.race([Promise.all([X.datos, X.vista.lista, mv, lt]).catch(() => {}), espera(Math.max(60, 460 - performance.now() + s.ini))]); if (!X) return; Vi.t = poco ? ARMA + 14 : EN; Vi.pinta(); await X.acaba(); hito("lista");
   new ResizeObserver(async () => { if (!X || lienzo.clientWidth === s.W && lienzo.clientHeight === s.H) return; await mide(); if (s.estado === "viva" || s.estado === "quieta") Vi.pinta(); else if (s.estado !== "lista") { mira(); if (s.dibujo) pinta(s.dibujo); } }).observe(lienzo);
-  if (poco) { pon("cg--viva", true); pon("cg--texto", true); s.estado = "quieta"; X.visto = true; X.vista.grande(); const o = setInterval(() => { if (!X) return clearInterval(o); Vi.pinta(); if (X.vista.nitida && X.hayMoviles && performance.now() - Math.max(X.llegan, X.vista.desde) > 1700) clearInterval(o); }, 100); return; } s.estado = "lista"; revisa();
+  if (poco) { pon("cg--viva", true); pon("cg--texto", true); pon("cg--fin", true); s.estado = "quieta"; X.visto = true; X.vista.grande(); const o = setInterval(() => { if (!X) return clearInterval(o); Vi.pinta(); if (X.vista.nitida && X.hayMoviles && performance.now() - Math.max(X.llegan, X.vista.desde) > 1700) clearInterval(o); }, 100); return; } s.estado = "lista"; revisa();
 }
 // empieza el dibujo. Si ya se veía la retícula de la espera, sigue desde ahí
 function sale() { mira(); if (X) anota(); Object.assign(s, { t: 0, abre: 0, mezcla: 1, r0: raiz.classList.contains("cg--viva") ? 0 : lim(+getComputedStyle(raiz, "::before").opacity || 0), estado: "sale" }); pinta(s.dibujo = { blanco: 0, reticula: s.r0 }); pon("cg--viva", true); hito("sale"); }
@@ -43,7 +43,8 @@ function avanza(d, paso) {
   if (s.estado === "sale") { s.t += paso; if (X && !s.abre && firma() !== s.firma && s.mezcla === 1) { if (reparto() === s.reparto) { Vi.pinta(); puntos.copia(); } else { mira(); s.mezcla = 0; } anota(); } s.mezcla = Math.min(1, s.mezcla + paso / 280);
     if (!s.abre && s.t >= ABRE && s.mezcla === 1 && lista() && (!X || firma() === s.firma)) { s.abre = s.t; hito("abre"); if (X) X.ocupado = X.visto = true; }
     s.dibujo = dibujo(s.t, s.abre, suave(s.mezcla), s.r0); const u = s.abre ? (s.t - s.abre) / LLENA : 0; if (u > .62) pon("cg--texto", true);
-    if (u < 1) return pinta(s.dibujo); if (!X) trama.quita(); s.estado = "viva"; s.t = 0; s.dibujo = null; hito("viva"); if (varias) espera(1200).then(() => todas.forEach((o) => o.baja())); if (X) { Vi.pinta(); X.ocupado = false; } return; }
+    if (u < 1) return pinta(s.dibujo); if (!X) trama.quita(); s.estado = "viva"; s.t = 0; s.dibujo = null; hito("viva"); pon("cg--fin", true);          // con «cg--fin» el sitio empieza a pedir los videos de más abajo (fx/auto.js)
+    if (varias) espera(1200).then(() => todas.forEach((o) => o.baja())); if (X) { Vi.pinta(); X.ocupado = false; } return; }
   // vista previa: se deshace igual de suave, se queda un instante como si cargara y vuelve a salir
   if (s.estado === "tapa") { s.t += paso; const u = suave(lim(s.t / CIERRA)); pinta(s.dibujo = { blanco: 0, color: 1 - u }); if (u === 1) { s.estado = "pausa"; s.t = 0; pon("cg--texto", false); pon("cg--sale", false); } return; }
   if (s.estado === "pausa") { s.t += paso; if (s.t < 300) return; if (X) Vi.t = EN; else if (s.video) s.video.currentTime = 0; return sale(); }
@@ -60,12 +61,12 @@ function ajusta(d) {
 }
 const falla = (e) => { console.error(e); window.__error = String((e && e.stack) || e); enVideo(); };
 // sin aceleración gráfica: en la página con varias opciones se queda en foto; en el sitio sale igual, pero de la foto, y luego corre la misma portada en video (tools/graba-marino.mjs)
-function enFoto() { X = null; s.estado = "foto"; raiz.classList.add("pr--sin3d"); pon("cg--texto", true); }
+function enFoto() { X = null; s.estado = "foto"; raiz.classList.add("pr--sin3d"); pon("cg--texto", true); pon("cg--fin", true); }
 async function enVideo() {
   if (varias || estilo !== "linea") return enFoto(); if (s.video) return; const ya = s.estado === "viva", alto = raiz.clientWidth / raiz.clientHeight < 1.02, b = `${base}historia/marino/`, v = s.video = document.createElement("video"); X = null; s.estado = "video"; raiz.classList.add("pr--video"); trama = crearTrama(raiz, AZUL); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto", className: "pr__video", poster: `${b}foto-linea${alto ? "-alta" : ""}.webp?v=2` }); v.setAttribute("aria-hidden", "true"); lienzo.after(v);
   // en ventanas bajitas el video se recorta igual que la toma en vivo; en celular se ancla a la izquierda, para que el logo del muro salga completo, y en los bajitos arriba, para que las nubes no pasen detrás del título
   const M = O.marco[op + "-ancha"], acomoda = () => { const W = raiz.clientWidth, H = raiz.clientHeight, sh = Math.max(W, H * 1.6) / 1.6, sobra = sh - H; if (alto || sobra < 2) { v.style.objectPosition = alto ? (W / H < .62 ? "0% 0%" : "0% 50%") : ""; return; } const t = texto.getBoundingClientRect().bottom - raiz.getBoundingClientRect().top; v.style.objectPosition = `50% ${(lim((horizonte(M, 1440, 900, 290) / 900 * sh - horizonte(M, W, H, t)) / sobra) * 100).toFixed(2)}%`; }; acomoda(); document.fonts?.ready.then(acomoda); new ResizeObserver(acomoda).observe(raiz);
-  const foto = s.foto = new Image(); foto.src = v.poster; await foto.decode().catch(() => {}); if (poco) { pon("cg--viva", true); pon("cg--texto", true); return; }
+  const foto = s.foto = new Image(); foto.src = v.poster; await foto.decode().catch(() => {}); if (poco) { pon("cg--viva", true); pon("cg--texto", true); pon("cg--fin", true); return; }
   v.src = `${b}video-linea${alto ? "-alta" : ""}.mp4?v=1`; if (ya) { s.estado = "viva"; pon("cg--texto", true); } else sale(); new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .15 }).observe(raiz);
 }
 // empieza al llegar a ella; en la vista previa, al irse de la pantalla se guarda y al volver sale otra vez

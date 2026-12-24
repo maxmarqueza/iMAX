@@ -95,7 +95,20 @@
     return b;
   }
 
-  // 1. Portada: su entrada (la cortina que sube) va completa en fx/portada.js
+  // 1. Portada: su entrada va completa en historia/marino.js
+  // Lo pesado de las secciones de abajo (sus videos, el cartel y el polvo de «De polvo a nave») se pide cuando la portada
+  // ya terminó su entrada, o en cuanto empiezan a bajar: pedido junto con ella, con internet lento la retrasaba un segundo
+  const raiz = document.documentElement;
+  const sigue = new Promise((res) => {
+    const ya = () => { mira.disconnect(); removeEventListener("scroll", baja); raiz.classList.add("fx--sigue"); res(); };
+    const ve = () => { if (raiz.classList.contains("cg--fin") || document.querySelector("#inicio.pr--sin3d")) ya(); };
+    const baja = () => { if (scrollY > 30) ya(); };
+    const mira = new MutationObserver(ve);
+    mira.observe(raiz, { attributes: true, attributeFilter: ["class"] });
+    addEventListener("scroll", baja, { passive: true });
+    setTimeout(ya, 12000);
+    if (raiz.classList.contains("cg")) { ve(); baja(); } else ya();
+  });
 
   // 2 y 5. Escenas con video: el video corre solo y el avance sale de su tiempo
   function videoScene(id, { rate, end, tail }) {
@@ -105,7 +118,8 @@
     const s = scene(act);
     if (act.querySelector(".anat__trazo")) act.__e = 0;
     v.muted = true; v.playsInline = true; v.preload = "auto";
-    v.src = FX.videoSrc(v.dataset.scSrc, v.dataset.scSrcMobile, v.getAttribute("data-sc-src-4k"));
+    const pide = () => { if (!v.getAttribute("src")) v.src = FX.videoSrc(v.dataset.scSrc, v.dataset.scSrcMobile, v.getAttribute("data-sc-src-4k")); };
+    sigue.then(pide);
     let rafV = 0;
     const follow = () => {
       if (v.duration) s.set((v.currentTime / v.duration) * end);
@@ -124,6 +138,7 @@
       v.addEventListener("canplaythrough", () => { clearTimeout(t); res(); }, { once: true });
     });
     const play = async () => {
+      pide();
       s.set(0);
       v.currentTime = 0;
       v.playbackRate = rate;
@@ -142,7 +157,8 @@
         requestAnimationFrame(step);
       } else v.play().catch(() => s.tween(1, 2500));
     };
-    onShow(act, play, 0.55);
+    // Se mira la escena y no la sección entera: en celular «Proceso» es más alta que la pantalla y su video nunca arrancaba
+    onShow(act.querySelector("[data-sc-stage]") || act, play, 0.55);
     replay(act, play);
   }
   // Los archivos ya vienen acelerados (unos 5 s a 30 cuadros): se reproducen a velocidad normal. Reproducirlos
@@ -155,9 +171,10 @@
   if (tour) {
     const v = tour.querySelector(".tour__video");
     v.muted = true; v.playsInline = true; v.preload = "auto";
-    v.src = FX.videoSrc(v.dataset.src, v.dataset.srcMobile, v.getAttribute("data-src-4k"));
+    const pide = () => { if (!v.getAttribute("src")) v.src = FX.videoSrc(v.dataset.src, v.dataset.srcMobile, v.getAttribute("data-src-4k")); };
+    sigue.then(pide);
     v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
-    const play = () => { v.currentTime = 0; v.play().catch(() => {}); };
+    const play = () => { pide(); v.currentTime = 0; v.play().catch(() => {}); };
     onShow(tour.querySelector(".tour__stage"), play, 0.5);
     replay(tour, play);
     const cards = [...tour.querySelectorAll(".tour__card")];

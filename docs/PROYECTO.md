@@ -19,7 +19,7 @@ Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` 
 ## 2. El sitio hoy, sección por sección (de arriba a abajo)
 
 Regla general: **nada se mueve con el scroll**; cada sección se anima sola, rápido, cuando aparece
-(lo controla `fx/auto.js`, función `onShow` con IntersectionObserver). Las escenas con video miden una pantalla
+(lo controla `fx/auto.js`, función `onShow` con IntersectionObserver; sus videos se piden cuando la portada termina de entrar). Las escenas con video miden una pantalla
 (`fx/sin-scroll.css`). Hay un botón «Repetir» en las escenas con animación larga.
 
 ### Barra superior

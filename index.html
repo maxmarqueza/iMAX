@@ -23,7 +23,7 @@
   <script>(function () { var f = { a: "Geist:wght@100..600", b: "IBM+Plex+Sans:wght@100..600", c: "Geist:wght@100..600&family=Newsreader:opsz,wght@6..72,200..500" }[document.documentElement.getAttribute("data-v-letra")]; if (f) document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + f + '&display=swap"><link rel="stylesheet" href="fx/letra.css?v=1">'); })();</script>
   <script>(function () { var m = location.search.match(/[?&]solo=([a-z]+)/); if (!m) return; document.documentElement.setAttribute("data-solo", m[1]); document.write("<style>main > :not(#" + m[1] + "), .top, .skip, [data-sc-progress] { display: none !important; } html { scroll-padding-top: 0; }</style>"); })();</script>
   <!-- La portada al cargar (historia/src/marino/): lo de la primera imagen se pide desde aquí. «cg» en <html>: el menú espera al título (fx/barra.css); si algo falla, se quita solo -->
-  <link rel="modulepreload" href="historia/marino.js?v=2" fetchpriority="high">
+  <link rel="modulepreload" href="historia/marino.js?v=3" fetchpriority="high">
   <script>(function () {
     var d = devicePixelRatio || 1, E = document.documentElement, b = new URL("historia/", location.href).href, alta = innerWidth / innerHeight < 1.02, v = "c-" + (alta ? "alta" : "ancha"), q = window.__pide = {};
     E.style.setProperty("--lado", Math.max(1, Math.round((innerWidth < 2250 ? 1 : 1.5) * d)) / d + "px");
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="historia/natural.css?v=4">
   <link rel="stylesheet" href="historia/carga.css?v=4">
   <link rel="stylesheet" href="fx/barra.css?v=5">
-  <link rel="stylesheet" href="fx/replanteo.css">
+  <link rel="stylesheet" href="fx/replanteo.css?v=2">
   <link rel="stylesheet" href="fx/cielo.css">
   <link rel="stylesheet" href="fx/tiempos.css">
   <link rel="stylesheet" href="fx/kinetic.css">
@@ -143,7 +143,7 @@
     <!-- 3. De polvo a nave: terreno vacío, tormenta de polvo, la nave entera en piezas y la nave armada (video real) -->
     <section class="anat" id="anatomia" data-sc-drift="#f0f3f4">
       <div data-sc-stage class="anat__stage">
-        <img class="sc-stage__poster" src="img/despiece-poster.webp" fetchpriority="low" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
+        <img class="sc-stage__poster" src="img/despiece-poster.webp" fetchpriority="low" loading="lazy" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
         <video data-sc-scrub data-sc-src="media/despiece.mp4" data-sc-src-mobile="media/despiece-m.mp4" data-sc-src-4k="media/despiece-4k.mp4" muted playsinline></video>
         <img class="anat__still" src="img/despiece-piezas.webp" alt="Nave industrial desarmada por completo: lámina de cubierta, largueros, armaduras, columnas, paneles de muro, andenes y oficinas flotando por separado" loading="lazy">
         <div class="anat__shade anat__shade--top" aria-hidden="true"></div>
@@ -494,9 +494,9 @@
   <script src="fx/escala.js"></script>
   <script src="fx/kinetic.js"></script>
   <script src="fx/salida.js"></script>
-  <script src="fx/auto.js?v=2"></script>
-  <script src="fx/variantes.js"></script>
-  <script type="module" src="historia/marino.js?v=2" onerror="sin3d()"></script>
+  <script src="fx/auto.js?v=3"></script>
+  <script src="fx/variantes.js?v=2"></script>
+  <script type="module" src="historia/marino.js?v=3" onerror="sin3d()"></script>
   <script type="module" src="historia/servicios.js?v=8" onerror="sinMaquetas()"></script>
   <script nomodule>sin3d(); sinMaquetas()</script>
 </body>

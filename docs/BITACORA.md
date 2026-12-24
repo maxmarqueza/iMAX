@@ -675,6 +675,7 @@ Max pidió cuatro cambios sobre esa portada:
 ## 2026-12-24 · La portada con la nave en partículas azul marino ya está en el sitio
 
 - Max mandó la captura de `/opciones/portada-marino/` con «Partículas y línea fina» y escribió «1». **Se publicó esa nave en la portada**; el cielo, las nubes, el jardín y las lomas no cambiaron. La 2 no fue (no borrar). La nave realista sigue en `/opciones/portada-entrada-2/`.
-- **La entrada empieza antes que la de la portada anterior:** los puntos blancos ya no esperan a que llegue todo; lo demás se suma mientras corren, y el color abre con la nave ya hecha de partículas. En la primera visita, 170 ms antes.
+- **La entrada empieza antes que la de la portada anterior:** los puntos blancos ya no esperan a que llegue todo; lo demás se suma mientras corren, y el color abre con la nave ya hecha de partículas. En la primera visita, 170 ms antes. Además, los videos de las secciones de abajo (15 a 36 MB) ya no se bajan al mismo tiempo que la portada, sino al terminar su entrada: con internet lento queda lista un segundo antes.
+- De paso se corrigió que en celular el video de «Proceso» no arrancaba solo.
 - Se rehicieron con esta nave el video y las fotos de respaldo, la imagen que sale al compartir el sitio y las fotos de `/opciones/tipografia-2/`.
 - Probada en Chrome y en el motor de Safari, en computadora, tableta y celular, con internet lento, girando el teléfono, cambiando el tamaño de la ventana y con archivos que no llegan. Falta un iPhone físico. Sin créditos.

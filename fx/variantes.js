@@ -377,7 +377,7 @@
 
     if (vt === "a") {
       sec.classList.add("trab--a");
-      sec.innerHTML = `<div class="trab__stage"><img src="img/trabajos/reel.webp" alt=""><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="trab__shade" aria-hidden="true"></div><div class="trab__copy">${head}</div></div>`;
+      sec.innerHTML = `<div class="trab__stage"><img src="img/trabajos/reel.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="trab__shade" aria-hidden="true"></div><div class="trab__copy">${head}</div></div>`;
       const v = sec.querySelector("video");
       if (!FX.reduce) enVista(v, () => FX.videoSrc("media/trabajos/reel.mp4", "media/trabajos/reel-m.mp4"));
       v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
