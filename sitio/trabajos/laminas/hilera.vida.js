@@ -1,0 +1,2 @@
+// Una olla llega a la obra: entra por la calle del parque y sigue hasta la tierra. Se desvanece en las dos orillas del dibujo, nunca aparece de golpe
+export default ({ pon, celular }) => { const A = celular ? 118 : 138, B = celular ? -12 : -40, L = A - B; return (t) => { const s = (t * 5 + (celular ? 20 : 34)) % (L + 40), x = A - s; if (s < L) pon("olla", { x, y: -21.5, ruta: "carril", cuadro: (t * .28) % 1, alfa: Math.max(0, Math.min(1, s / 14, (L - s) / 14)) }); }; };

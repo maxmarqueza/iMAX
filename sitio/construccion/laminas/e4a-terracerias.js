@@ -1,0 +1,8 @@
+// Etapa 4, obra: terracerías. A la derecha todavía está el cerrito que se corta; a la izquierda la plataforma ya quedó a nivel y compactada
+import * as o from "./obra.js"; import * as e from "./etapas-modelo.js"; const s = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const borde = (y) => 47 + 3 * Math.sin(y * .13) + 1.6 * Math.sin(y * .31 + 1), z = (x, y) => { const k = s(borde(y), borde(y) + 4.5, x); return k * (Math.max(.5, o.loma(x, y)) + 1.5 + .35 * Math.sin(x * .5 + y * .3)); };
+export default { tam: [1000, 519], camara: e.camara, celular: e.celular, ajustes: e.ajustes, densidad: 1.8, dibuja(M) {
+  e.predio(M, z, { memoria: true }); o.terreno(M, e.B, z, { n: 1, sombra: .8, fuera: (x, y) => x < borde(y) - 1 }); const [x0, y0] = e.B; for (let y = y0; y < e.B[3]; y += 2) { const b = borde(y + 1) - 1; M.piso(x0, y, b, y + 2, 0, { t: (y / 2) % 2 ? .035 : .075 }); } for (let y = y0 + 2; y < e.B[3]; y += 2) M.hilo([x0, y, .02], [borde(y) - 1, y, .02], { g: .5, t: .3 });
+  o.excavadora(M, 41, 14, -88, { torre: 4, alcance: .4 }); o.volteo(M, 38.6, 4.4, 160); o.volteo(M, 20, -26, 78, { carga: false }); o.motoconformadora(M, 15, 6, 88); o.compactador(M, -2, 22, 90); o.compactador(M, 24, 29, -90); o.monte(M, 34, -14, 4.4, 2.6, { s: 3 }); o.monte(M, 27, -11, 3.4, 1.9, { s: 5 }); o.excavadora(M, 40, -17, 62, { torre: -6 });
+  for (const [x, y] of [[-10, -32], [10, -32], [30, -32], [-10, 40], [10, 40], [30, 40], [-10, 4]]) o.estaca(M, x, y, 0, { h: 1.4 }); o.topografo(M, 5, -12, 0, 30); o.persona(M, 34, 1, 200); o.persona(M, 11, 14, 40); for (const [x, y, h] of [[60, 39, 6.2], [70, 34, 5.6], [73, 14, 5]]) M.dentro(o.mat(x, y, z(x, y)), () => o.arbol(M, 0, 0, { h, s: x, ancho: .42 }));
+} };

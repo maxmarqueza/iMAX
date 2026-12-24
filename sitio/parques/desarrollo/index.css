@@ -1,0 +1,22 @@
+/* Desarrollo: de la parcela al parque */
+.pq-nota > * { padding: 6px 12px 7px; border: 0; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea-2); border-radius: 2px; left: -1px; }
+/* cabeza: cinco hojas que suben en diagonal; el título vive arriba a la izquierda y cada hoja lleva su nombre al costado */
+.pd-hoja { position: absolute; z-index: 3; left: var(--x); top: var(--y); margin: 0; display: grid; gap: 3px; width: 13.5em; padding-left: 18px; transform: translateY(10px); line-height: 1.35; } .pd-hoja strong { color: var(--marino); font-weight: 300; font-size: clamp(1.2rem, .9rem + .75vw, 1.6rem); letter-spacing: -.02em; }
+.con-js .lamina .pd-hoja { opacity: 0; } .con-js .lamina--lista .pd-hoja { opacity: 1; transition: opacity .5s calc(var(--i, 0) * 60ms); }
+@media (min-width: 861px) { .pd-cabeza { padding-top: calc(var(--barra) + 8px); } .pd-cabeza__texto { position: absolute; z-index: 4; left: max(var(--margen), calc((100% - var(--ancho)) / 2)); top: calc(var(--barra) + clamp(14px, 2.4vw, 52px)); width: min(41vw, 720px); } .pd-cabeza__texto .entrada { max-width: 21em; } .pd-botones { display: grid; justify-items: start; } }
+@media (max-width: 860px) { .pd-cabeza__texto { padding-inline: var(--margen); } .pd-hoja { left: 18px; top: calc(97% - var(--i, 0) * 9.35%); padding: 0; width: auto; transform: translateY(-50%); } .pd-hoja span { display: none; } .pd-hoja strong { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.01em; } }
+/* leer el terreno */
+.pd-lee__marco { display: grid; gap: 26px var(--hueco); } .pd-lee__texto { display: grid; gap: 20px; align-content: start; }
+@media (min-width: 861px) { .pd-lee__marco { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; } .pd-lee__texto { grid-column: 1 / span 5; } .pd-ficha { grid-column: 1 / span 5; grid-row: 2; align-self: start; } .pd-plano { grid-column: 6 / -1; grid-row: 1 / span 2; align-self: center; margin-right: calc(-1 * var(--margen)); } .pd-ficha > div { padding: 15px 0; } }
+/* el camino */
+@media (min-width: 861px) { .pd-camino .titular { margin-bottom: 0; } .pd-franja { margin-top: -26px; } .pd-camino .titular--lado > :first-child { grid-column: 1 / span 8; } .pd-camino .titular--lado > :last-child { grid-column: 9 / -1; } }
+.pd-botones { gap: 6px 22px; } .pd-pasos { display: grid; gap: 22px var(--hueco); margin-top: 18px; } .pd-pasos p { margin-top: 6px; line-height: 1.45; }
+@media (min-width: 861px) { .pd-pasos { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pd-franja { margin-inline: -1.7%; } }
+@media (max-width: 860px) { .pd-pasos li { display: grid; grid-template-columns: 7.4em 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--linea); } .pd-pasos { gap: 0; } .pd-pasos p { margin: 0; } }
+/* dueños e inversionistas */
+.pd-quien__marco { display: grid; gap: 56px var(--hueco); } .pd-quien article { display: grid; gap: 18px; align-content: start; } .pd-quien article > p:not(.entrada) { max-width: 34em; } @media (min-width: 861px) { .pd-quien__marco { grid-template-columns: 1fr 1fr; } .pd-quien article + article { padding-left: clamp(24px, 4vw, 72px); border-left: 1px solid var(--linea-2); } }
+/* qué traer: los papeles a la izquierda, la lista a la derecha */
+@media (min-width: 861px) { .pd-trae .marco { row-gap: clamp(8px, 1.4vw, 22px); } .pd-papeles { grid-column: 1 / span 6; grid-row: 2; margin-left: -3%; } .pd-lista { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: start; margin-top: 10px; } } @media (max-width: 860px) { .pd-papeles { margin-top: 18px; } }
+.pd-trae__nota { margin-top: 20px; } .pd-lista { border-top: 1px solid var(--linea-2); } .pd-lista li { padding: 18px 0; border-bottom: 1px solid var(--linea); } .pd-lista strong { color: var(--marino); font-weight: 450; } @media (max-width: 860px) { .pd-lista { margin-top: 26px; } .pq-nota--pc { display: none; } }
+@media (min-width: 861px) { .pd-lista li { padding: clamp(18px, 1.75vw, 30px) 0; } }
+@media (max-width: 860px) { .pd-capas { margin-bottom: 30px; } .pd-capas .ilustra { bottom: -24px; } }

@@ -1,0 +1,8 @@
+/* Construcción en el inicio */
+.ci { overflow: clip; } .ci__titular { margin-bottom: clamp(18px, 2vw, 34px); } .ci__lado { display: grid; gap: 16px; } .ci__ligas { display: flex; flex-wrap: wrap; gap: 4px 34px; }
+.ci__obra { width: 100%; max-width: 2100px; margin-inline: auto; margin-bottom: 52px; } .ci__obra .ilustra { bottom: -44px; }
+.ci__paso { position: absolute; z-index: 2; left: var(--x); top: var(--y); padding: 26px 0 0 10px; border-left: 1px solid var(--marino); color: var(--marino); font-size: clamp(.9375rem, .8rem + .35vw, 1.125rem); line-height: 1.15; font-weight: 420; white-space: nowrap; }
+@media (min-width: 861px) { .ci__paso--izq { translate: -100% 0; padding: 26px 10px 0 0; border-left: 0; border-right: 1px solid var(--marino); } }
+.con-js .ci__obra .ci__paso { opacity: 0; } .con-js .en-vista .ci__obra .ci__paso { animation: ci-paso .5s calc(.35s + var(--i) * .3s) var(--sube) both; } @keyframes ci-paso { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .ci__paso { left: var(--xm); top: var(--ym); padding: 12px 0 0 7px; font-size: .8125rem; } .ci__obra { margin-bottom: 40px; } .ci__obra .ilustra { bottom: -36px; } }
+@media (max-width: 860px) { .ci__paso--fin { translate: -100% 0; width: 68px; white-space: normal; text-align: right; padding: 104px 7px 0 0; border-left: 0; border-right: 1px solid var(--marino); } }

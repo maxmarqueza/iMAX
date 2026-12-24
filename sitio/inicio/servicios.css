@@ -1,0 +1,26 @@
+/* Qué hacemos. El dibujo mide 192 m de lado a lado y los lotes van a cada 44: las columnas usan esas mismas proporciones, así cada texto queda justo abajo de su lote en cualquier pantalla */
+.sv { overflow-x: clip; --paso: 22.9167vw; --orilla: 5vw; } .sv__cab { position: relative; z-index: 2; display: grid; gap: clamp(12px, 1.2vw, 20px); padding-inline: var(--margen); pointer-events: none; } .sv__cab > * { pointer-events: auto; justify-self: start; }
+.sv__lote { position: relative; } .sv__lote a { display: block; text-decoration: none; } .sv__lote p { margin-top: 10px; max-width: 22em; text-wrap: pretty; } .sv__lote .ir { margin-top: 8px; }
+.sv__ilustra { font-size: .8125rem; line-height: 1.3; color: var(--tenue); font-weight: 420; }
+.sv__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; } .sv__pie .t4 { max-width: 46em; text-wrap: pretty; }
+@media (min-width: 861px) {
+  .sv .corte { margin-bottom: clamp(20px, 2.4vw, 40px); } .sv__cab { padding-inline: var(--orilla); } .sv__cab .entrada { max-width: 36em; } .sv__pano { margin-top: -9.4vw; } .sv__tramo { display: none; } .sv__ilustra { margin: 14px var(--orilla) 0; text-align: right; }
+  /* cada lote es una sola liga: su columna de texto y, arriba, su tramo del dibujo */
+  .sv__lotes { display: grid; grid-template-columns: repeat(4, 21.2vw); column-gap: 1.7167vw; padding-inline: var(--orilla); } .sv__lote a { height: 100%; padding: 26px 16px 14px 20px; border-radius: 0 0 var(--radio) var(--radio); display: flex; flex-direction: column; } .sv__lote .ir { margin-top: auto; padding-top: 6px; }
+  .sv__lote a::after { content: ""; position: absolute; left: 0; top: -31vw; width: 36vw; height: calc(100% + 31vw); clip-path: polygon(12vw 0, 34.6vw 0, 21.2vw 25.8vw, 21.2vw 100%, 0 100%, 0 25.8vw); }
+  /* el lindero: baja del corte y se vuelve el margen del texto */
+  .sv__lote::before { content: ""; position: absolute; left: 0; top: -5.1vw; bottom: 0; width: 1px; background: var(--marino); transform-origin: 0 0; transition: box-shadow .3s; } .sv__lote::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; border-radius: var(--radio); transition: box-shadow .35s; }
+  .sv__pie { margin: clamp(16px, 1.6vw, 28px) var(--orilla) 0; padding-top: clamp(20px, 2vw, 32px); border-top: 1px solid var(--linea); }
+}
+@media (hover: hover) and (min-width: 861px) { .sv__lote h3, .sv__lote p, .sv__lote .ir { transition: transform .35s var(--sube); } .sv__lote a:hover { background: var(--blanco); } .sv__lote a { transition: background-color .3s; } .sv__lote:has(a:hover)::after { box-shadow: inset 0 0 0 1.5px var(--marino), 0 26px 40px -28px rgba(12, 34, 73, .42); } .sv__lote a:hover .ir::after { width: 46px; } }
+@media (max-width: 860px) {
+  .sv .corte { margin-bottom: 26px; } .sv__pano { display: none; } .sv__lotes { margin-top: 10px; } .sv__lote a { position: static; display: block; padding: 18px var(--margen) 26px calc(var(--margen) + 16px); } .sv__lote a::after { content: ""; position: absolute; inset: 0; } .sv__lote p { max-width: none; } .sv__lote .ir { margin-top: 4px; }
+  .sv__lote::before { content: ""; position: absolute; left: var(--margen); bottom: 26px; top: calc(95.4vw - 7vw); width: 1px; background: var(--marino); } .sv__ilustra { padding-inline: var(--margen); margin-top: -8px; }
+  .sv__tramo--parque { -webkit-mask-image: linear-gradient(transparent 0, #000 17%); mask-image: linear-gradient(transparent 0, #000 17%); }
+  .sv__pie { margin: 26px var(--margen) 0; padding-top: 24px; border-top: 1px solid var(--linea); } .sv__pie .boton { width: 100%; }
+}
+/* en computadora cada columna entra cuando las partículas llegan a su lote; el lindero crece hacia abajo */
+@media (prefers-reduced-motion: no-preference) {
+  .sv__lote:nth-child(2) { --k: 1; } .sv__lote:nth-child(3) { --k: 2; } .sv__lote:nth-child(4) { --k: 3; } .con-js .sv__lote::before { transform: scaleY(0); transform-origin: 0 0; } .con-js .en-vista .sv__lote::before { transform: none; transition: transform .8s .2s var(--sube); }
+  @media (min-width: 861px) { .con-js .en-vista .sv__lote[data-entra] { animation-delay: calc(.8s + var(--k, 0) * .3s); } .con-js .en-vista .sv__lote::before { transition-delay: calc(.8s + var(--k, 0) * .3s); } .con-js .en-vista :is(.sv__pie, .sv__ilustra) { animation: entra .75s 1.9s var(--sube) backwards; } }
+}

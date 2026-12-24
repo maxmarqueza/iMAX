@@ -1,0 +1,3 @@
+// El tráiler recorre las marcas del piso: llega por el carril, se pasa del andén, entra de reversa, y se va por el mismo camino
+import { flota } from "./flota.js"; import { viaje } from "./camion.js"; const SALE = 53, CICLO = 80, INICIO = 8.4;
+export default (V) => { const F = flota(V, "maniobra", { caja: { g: [0], medio: [7, 1, 1.3] }, tractor: { g: [0], medio: [3.6, 1, 1.3] } }); let t0; return (t) => { if (!F.listo) return F.pinta(); t0 ??= t; const q = viaje(0, INICIO + ((t - t0) % (CICLO - INICIO)), SALE); if (q) { const x = q.x - 22; F.pon("caja", { x, y: q.y, g: q.c, hondo: 1 }); F.pon("tractor", { x, y: q.y, g: q.h, hondo: 0 }); } F.pinta(); }; };

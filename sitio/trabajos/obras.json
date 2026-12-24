@@ -1,0 +1,19 @@
+{
+  "_como_se_llena": [
+    "Aquí va cada obra terminada cuando haya datos y fotos reales. Mientras «obras» esté vacío, la página no enseña nada de esto.",
+    "Copia el ejemplo dentro de «obras», una vez por obra, y cambia lo que dice. Lo que no se sepa se deja en \"\" o se quita: no aparece.",
+    "nombre y fotos son obligatorios. ciudad y texto son opcionales. No pongas al cliente, los metros ni las fechas sin su permiso.",
+    "Las fotos se guardan en sitio/trabajos/obras/ (horizontales, webp, 1600 px de ancho). La primera es la principal; «que» dice lo que se ve en la foto, para quien no puede verla.",
+    "Las fotos son reales: van sin la etiqueta «Imagen ilustrativa»."
+  ],
+  "_ejemplo": {
+    "nombre": "Nombre de la obra",
+    "ciudad": "Ciudad, Estado",
+    "texto": "Una línea: qué se construyó y para qué se usa.",
+    "fotos": [
+      { "archivo": "/sitio/trabajos/obras/nombre-1.webp", "que": "Lo que se ve en la foto" },
+      { "archivo": "/sitio/trabajos/obras/nombre-2.webp", "que": "Lo que se ve en la foto" }
+    ]
+  },
+  "obras": []
+}

@@ -1,0 +1,3 @@
+// De cerca: el patio, visto desde el otro lado, con un tráiler que entra de reversa a su andén
+import { parque, RUTAS } from "./parque.js"; import { flotaDe } from "./flota.js"; import { RUMBOS_DE } from "./cerca.js"; const { s4a, s4b, s4s } = RUTAS();
+export default { tam: [1500, 800], densidad: 1.27, camara: { giro: -32, alto: 34, metros: 118, mira: [262, 43, 2] }, ajustes: { borde: 90, calidad: 0.12 }, celular: { tam: [226, 203], camara: { metros: 62, mira: [263, 40, 2] }, ajustes: { borde: 19, calidad: 0.1 } }, rutas: { s4a, s4b, s4s }, moviles: flotaDe(RUMBOS_DE.patio), dibuja(M) { parque(M); } };

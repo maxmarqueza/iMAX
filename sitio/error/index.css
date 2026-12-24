@@ -1,0 +1,4 @@
+/* 404. Prefijo: no- */
+.no-salidas { display: flex; flex-wrap: wrap; gap: 0 26px; max-width: 40rem; } .no-salidas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--marino); font-weight: 430; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--linea-2); transition: text-decoration-color .2s; } @media (hover: hover) { .no-salidas a:hover { text-decoration-color: var(--marino); } }
+/* la nota: su raya de una sola pieza, y en un renglón */
+.no .nota > * { left: -.5px; max-width: none; white-space: nowrap; }

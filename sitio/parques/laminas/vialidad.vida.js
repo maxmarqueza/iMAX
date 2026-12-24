@@ -1,0 +1,3 @@
+// El bulevar en vivo: el mismo tránsito de la lámina grande, cada quien en su carril
+import { escena } from "./transito.js"; import { vehiculos, piezasDe } from "./vehiculos.js"; import { RUMBOS_DE, carrilDe } from "./cerca.js"; import { DESDE } from "./parque.vida.js"; const T0 = (window.__parque ||= performance.now());
+export default (V) => { const pinta = vehiculos(V, "vialidad", RUMBOS_DE.vialidad); return () => { const L = []; for (const v of escena((performance.now() - T0) / 1000 + DESDE)) if (v.x > 20 && v.x < 170 && v.y > 104 && v.y < 142) L.push(...piezasDe(v, carrilDe(v.y))); pinta(L); }; };

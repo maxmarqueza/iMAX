@@ -1,0 +1,12 @@
+// El predio del que salen todos los dibujos de esta página: su lindero, sus curvas de nivel, su trazo y sus lotes. Metros
+export const LINDE = [[0, 6], [22, 0], [150, 0], [168, 14], [168, 92], [150, 108], [12, 108], [0, 96]], CX = 84, CY = 54;
+export const dentroDe = (x, y, P = LINDE) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; };
+// altura del terreno natural: una loma al fondo a la derecha y un escurrimiento que baja a la izquierda
+export const loma = (x, y) => 5.4 * Math.exp(-(((x - 128) / 46) ** 2 + ((y - 84) / 34) ** 2)) + 3 * Math.exp(-(((x - 40) / 34) ** 2 + ((y - 96) / 30) ** 2)) + .012 * x + .02 * y - 1.7 * Math.exp(-(((x - 78 + (y - 50) * .34) / 11) ** 2));
+// curvas de nivel como líneas, por marchar los cuadros de una malla
+export function curvas(f, [x0, y0, x1, y1], paso, niveles, dentro = () => true) { const o = []; for (const n of niveles) { const s = []; for (let x = x0; x < x1; x += paso) for (let y = y0; y < y1; y += paso) { if (!dentro(x + paso / 2, y + paso / 2)) continue; const v = [f(x, y), f(x + paso, y), f(x + paso, y + paso), f(x, y + paso)].map((k) => k - n), c = [[x, y], [x + paso, y], [x + paso, y + paso], [x, y + paso]], q = []; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; if (v[i] < 0 !== v[j] < 0) { const u = v[i] / (v[i] - v[j]); q.push([c[i][0] + (c[j][0] - c[i][0]) * u, c[i][1] + (c[j][1] - c[i][1]) * u]); } } if (q.length === 2) s.push(q); else if (q.length === 4) s.push([q[0], q[1]], [q[2], q[3]]); } o.push([n, s]); } return o; }
+// calles: entra por la izquierda, corre a lo largo y remata en una glorieta; una pierna baja al frente
+import { rect, disco, une, menor, mayor, menos } from "../../laminas/plan.js";
+const via = menor(rect(-30, 49, 132, 59), rect(79, 14, 87, 54), rect(79, 54, 87, 94)); export const GLO = [134, 54]; export const calle = une(9, une(6, menor(rect(-30, 49, 132, 59)), menor(rect(79, 13, 87, 95))), disco(...GLO, 15)), isla = disco(...GLO, 6.5), calles = menos(calle, isla);
+export const LOTES = [[4, 8, 37, 45], [40, 4, 75, 45], [91, 4, 124, 40], [127, 4, 164, 34], [4, 63, 37, 104], [40, 63, 75, 104], [91, 68, 124, 104], [127, 74, 164, 100]];
+export const NAVES = [[8, 20, 33, 42, "sierra", 4], [44, 16, 71, 42, "aguas"], [95, 14, 120, 36, "aguas"], [131, 10, 158, 30, "sierra", 4], [8, 70, 33, 98, "aguas"], [44, 70, 71, 98, "sierra", 5], [95, 74, 120, 98, "sierra", 4], [131, 78, 156, 96, "aguas"]];

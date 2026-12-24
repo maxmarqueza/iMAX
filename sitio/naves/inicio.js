@@ -1,0 +1,2 @@
+// La nave se arma cerrada y luego se levanta el techo
+const n = document.querySelector("#naves .ni__nave"), figs = [...n.querySelectorAll(".lamina")], abre = () => n.classList.add("abierta"); if (window.IMAX?.poco) abre(); else { const lista = (f) => new Promise((s) => { const ve = () => f.classList.contains("lamina--lista") && (m.disconnect(), s()), m = new MutationObserver(ve); m.observe(f, { attributes: true, attributeFilter: ["class"] }); ve(); }); Promise.all(figs.map(lista)).then(() => setTimeout(abre, 380)); }

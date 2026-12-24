@@ -1,0 +1,17 @@
+/* Parques en el inicio: el plano maestro, vivo, en su hoja de plano. El título, el texto, la simbología y las ligas van en el cuadro de datos */
+.pi { padding-bottom: clamp(56px, 6vw, 104px); } .pi__hoja { position: relative; margin-inline: clamp(12px, 1.7vw, 32px); padding: 7px; display: grid; } .pi__hoja > * { min-width: 0; }
+/* la hoja y su marco, que se trazan solos al llegar */
+.pi__hoja::before, .pi__hoja::after { content: ""; position: absolute; inset: 0; pointer-events: none; --c: var(--linea-2); background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px 100%, linear-gradient(var(--c), var(--c)) 100% 100% / 100% 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px 100%; background-repeat: no-repeat; transition: background-size 1.1s var(--sube); } .pi__hoja::after { inset: 7px; --c: var(--marino); z-index: 2; transition-delay: .12s; }
+.con-js .pi:not(.en-vista) .pi__hoja::before, .con-js .pi:not(.en-vista) .pi__hoja::after { background-size: 0 1px, 1px 0, 0 1px, 1px 0; }
+.pi__datos { padding: 26px 20px 22px; transition: border-color .7s .3s; } .pi__plano { transition: border-color .7s .3s; } .con-js .pi:not(.en-vista) :is(.pi__datos, .pi__plano) { border-color: transparent !important; } .pi__texto { margin-top: 14px; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+.pi__clave { list-style: none; margin: 0; padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 12px 14px; white-space: nowrap; border-top: 1px solid var(--linea-2); font-size: .9375rem; line-height: 1.25; } .pi__clave li { display: flex; align-items: center; gap: 10px; }
+.pi__clave svg { flex: none; width: 36px; height: 22px; fill: none; stroke: var(--marino); stroke-width: 1; } .pi__clave .b { fill: var(--blanco); } .pi__clave .t { stroke-opacity: .28; } .pi__clave .g { stroke-width: 2; } .pi__clave .p { stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0 4.4; }
+.pi__ligas { display: grid; } .pi__ligas .ir { justify-content: space-between; min-height: 54px; padding-inline: 20px; border-top: 1px solid var(--linea-2); transition: background-color .3s; } @media (hover: hover) { .pi__ligas .ir:hover { background: var(--blanco); } }
+.pi__nota { padding: 9px 20px 10px; border-top: 1px solid var(--linea-2); font-size: .8125rem; line-height: 1.3; color: var(--tenue); font-weight: 420; }
+@media (max-width: 860px) { .pi__plano { border-top: 1px solid var(--linea-2); } }
+/* cuadro de datos a la derecha, como en los planos de obra */
+@media (min-width: 1180px) {
+  .pi__hoja { grid-template-columns: minmax(0, 1fr) clamp(300px, 23.4vw, 400px); grid-template-rows: 1fr auto auto auto; } .pi__plano { grid-column: 1; grid-row: 1 / -1; align-self: center; } .pi__hoja > :not(.pi__plano) { grid-column: 2; border-left: 1px solid var(--marino); }
+  .pi__datos { padding: clamp(24px, 2.2vw, 40px) clamp(20px, 1.7vw, 32px); } .pi__datos .t2 { font-size: clamp(2.3rem, .75rem + 2.2vw, 3.9rem); } .pi__texto { margin-top: clamp(14px, 1.5vw, 30px); font-size: clamp(1.0625rem, .68rem + .5vw, 1.4rem); } .pi__clave, .pi__ligas .ir, .pi__nota { padding-inline: clamp(20px, 1.7vw, 32px); }
+}
+@media (min-width: 861px) and (max-width: 1179px) { .pi__datos { display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: end; border-bottom: 1px solid var(--linea-2); } .pi__clave { grid-template-columns: repeat(4, auto); } .pi__ligas { grid-template-columns: 1fr 1fr; } }

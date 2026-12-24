@@ -1,0 +1,72 @@
+<!--{
+  "ruta": "/parques/", "titulo": "Parques industriales | IMAX",
+  "descripcion": "Desarrollamos parques industriales completos: acceso controlado, vialidades de concreto, redes de servicios, patios de maniobras y naves listas u hechas a la medida.",
+  "cierre": { "titulo": "Dinos cómo trabaja tu empresa.", "texto": "Con eso te decimos si te conviene un parque o un lote propio.", "corte": "cimientos", "liga": "/contacto/" }
+}-->
+<section class="cabeza pq-cabeza" data-escena>
+  <div class="marco cabeza__texto pq-cabeza__texto">
+    <h1 class="t1" data-entra>Todo lo que rodea a tu nave, funcionando.</h1>
+    <p class="entrada" data-entra>Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
+    <p class="botones" data-entra><a class="boton" href="~/contacto/">Cotizar</a><a class="ir" href="~/parques/desarrollo/">Tengo un terreno</a></p>
+  </div>
+  {{lamina parques/laminas/parque alt="Parque industrial visto desde arriba: caseta de acceso sobre la carretera, bulevar con dos glorietas, nueve naves con sus patios y andenes, áreas verdes, subestación y tanque de agua, con tráileres y autos circulando" etiqueta clase="pq-parque"}}
+    <span class="nota pq-nota" punto="15,123,7" style="--alto:104px;--alto-m:52px;--i:0"><span>Acceso controlado</span></span>
+    <span class="nota nota--izq-m pq-nota" punto="180,123,6" style="--alto:120px;--alto-m:64px;--i:1"><span>Vialidad interna</span></span>
+    <span class="nota pq-nota pq-nota--pc" punto="262,40,2" style="--alto:110px;--i:2"><span>Patio y andenes</span></span>
+    <span class="nota pq-nota pq-nota--pc" punto="300,200,11" style="--alto:54px;--i:3"><span>Nave en obra</span></span>
+    <span class="nota nota--izq pq-nota pq-nota--pc" punto="25,175,8" style="--alto:104px;--i:4"><span>Oficinas</span></span>
+  {{/lamina}}
+</section>
+
+<section class="seccion pq-cerca" data-escena data-corte="vialidad" id="cerca">
+  <div class="marco">
+    <div class="titular titular--lado"><h2 class="t2" data-entra>Cinco partes, un solo parque.</h2><p class="entrada" data-entra>Es el mismo parque de arriba, visto de cerca. Los tráileres son los mismos que acabas de ver entrar.</p></div>
+  </div>
+  <div class="pq-piezas marco">
+    <article class="pq-pieza pq-acceso">{{lamina parques/laminas/acceso alt="Caseta de acceso del parque con cuatro carriles, plumas y casa de vigilancia al centro" etiqueta orden="hondo"}}{{/lamina}}<div class="pq-pieza__texto" data-entra><h3 class="t3">Acceso controlado</h3><p>Caseta de vigilancia, barda perimetral y un solo punto de entrada y salida, con carriles separados para carga y para personal. Sobre la carretera, carriles de aceleración y desaceleración.</p></div></article>
+    <article class="pq-pieza pq-vialidad">{{lamina parques/laminas/vialidad alt="Bulevar del parque con dos sentidos, camellón arbolado, banquetas y alumbrado" etiqueta orden="hondo"}}{{/lamina}}<div class="pq-pieza__texto" data-entra><h3 class="t3">Vialidad interna</h3><p>Vialidades de concreto para tractocamiones, con guarniciones, banquetas y alumbrado.</p></div></article>
+    <article class="pq-pieza pq-oficinas"><div class="pq-pieza__texto" data-entra><h3 class="t3">Oficinas</h3><p>Oficinas integradas a cada nave, con acceso y estacionamiento separados del tránsito de carga. El parque tiene reglamento interno y administración para las áreas comunes.</p></div>{{lamina parques/laminas/oficinas alt="Oficinas de dos niveles al frente de una nave, con su estacionamiento aparte del patio de carga" etiqueta}}{{/lamina}}</article>
+    <article class="pq-pieza pq-patio">{{lamina parques/laminas/patio alt="Patio de maniobras con un tráiler que entra de reversa a su andén en rampa" etiqueta orden="largo"}}{{/lamina}}<div class="pq-pieza__texto" data-entra><h3 class="t3">Patios de maniobras y andenes</h3><p>Cada nave tiene su patio de concreto para maniobrar tractocamiones y andenes con rampa niveladora, sello, topes y retenedor.</p></div></article>
+    <article class="pq-pieza pq-naves">{{lamina parques/laminas/lotes alt="Tres lotes vecinos: una nave terminada, otra en estructura y un lote libre con sus restricciones marcadas" etiqueta orden="largo"}}<span class="nota pq-nota" punto="24,40,11" style="--alto:70px;--alto-m:40px;--i:0"><span>Lista para ocupar</span></span><span class="nota pq-nota" punto="74,44,11" style="--alto:78px;--alto-m:40px;--i:1"><span>En obra</span></span><span class="nota nota--izq-m pq-nota" punto="123,40,0" style="--alto:110px;--alto-m:50px;--i:2"><span>Lote para tu nave</span></span>{{/lamina}}<div class="pq-pieza__texto" data-entra><h3 class="t3">Naves</h3><p>Naves de inventario listas para ocupar y lotes para naves a la medida. Cada lote deja libres sus restricciones al frente y a los lados, su área verde y su estacionamiento.</p><p class="pq-ligas"><a class="ir" href="~/naves/renta/">Ver renta de naves</a><a class="ir" href="~/construccion/">Construir a la medida</a></p></div></article>
+  </div>
+</section>
+
+<section class="seccion pq-bajo" data-escena data-corte="redes" data-desde="der" id="redes">
+  <div class="marco"><div class="titular titular--lado"><h2 class="t2" data-entra>Lo que no se ve también se construye.</h2><p class="entrada" data-entra>Antes de la primera nave ya están las redes. Van bajo la calle, cada una a su profundidad, y de ahí sale la conexión de cada lote.</p></div></div>
+  {{lamina parques/laminas/bajo alt="Calle del parque abierta a lo largo: bajo la losa de concreto corren, a distinta profundidad, telecomunicaciones, energía, agua y drenaje" orden="largo" clase="pq-corte"}}
+    <span class="nota pq-nota pq-nota--pc" punto="-18,9.3,-.6" style="--alto:150px;--i:0"><span>Telecomunicaciones</span></span>
+    <span class="nota pq-nota pq-nota--pc" punto="-12,6.2,-1.2" style="--alto:120px;--i:1"><span>Energía en media tensión</span></span>
+    <span class="nota pq-nota pq-nota--pc" punto="15,2.9,-2" style="--alto:120px;--i:2"><span>Agua</span></span>
+    <span class="nota pq-nota pq-nota--pc" punto="22,-1.2,-2.7" style="--alto:120px;--i:3"><span>Drenaje y sus pozos</span></span>
+    <span class="nota pq-nota pq-nota--cel" punto="-8.6,9.3,-.6" style="--alto-m:104px;--i:0"><span>Telecomunicaciones</span></span>
+    <span class="nota pq-nota pq-nota--cel" punto="-5,6.2,-1.2" style="--alto-m:70px;--i:1"><span>Energía</span></span>
+    <span class="nota pq-nota pq-nota--cel" punto="4.4,2.9,-2" style="--alto-m:112px;--i:2"><span>Agua</span></span>
+    <span class="nota nota--izq-m pq-nota pq-nota--cel" punto="12,-1.2,-2.7" style="--alto-m:92px;--i:3"><span>Drenaje</span></span>
+  {{/lamina}}
+</section>
+
+<section class="seccion pq-vs" data-escena data-corte="liso" id="lote-o-parque">
+  <div class="marco">
+    <div class="titular"><h2 class="t2" data-entra>La misma nave, en un lote suelto o en un parque.</h2></div>
+    <div class="pq-dos">
+      <figure class="pq-lado" data-lado="En un lote suelto">{{lamina parques/laminas/suelto alt="Nave sola en un lote, con su propia barda, caseta, transformador, cisterna, tanque y planta de tratamiento" etiqueta}}{{/lamina}}</figure>
+      <figure class="pq-lado" data-lado="En un parque">{{lamina parques/laminas/dentro alt="La misma nave dentro de un parque, con calle, banquetas, alumbrado y naves vecinas" etiqueta espera="260"}}{{/lamina}}</figure>
+    </div>
+    <table class="pq-tabla" data-entra>
+      <thead><tr><td></td><th scope="col">En un lote suelto</th><th scope="col">En un parque</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vigilancia</th><td data-de="En un lote suelto">Tu caseta, tu barda y tus turnos.</td><td data-de="En un parque">Un solo acceso controlado para todos.</td></tr>
+        <tr><th scope="row">Servicios</th><td data-de="En un lote suelto">Tramitas cada conexión y la llevas hasta tu predio.</td><td data-de="En un parque">Las redes ya pasan frente a tu lote.</td></tr>
+        <tr><th scope="row">Calles</th><td data-de="En un lote suelto">Las que toquen, aunque no sean para tráiler.</td><td data-de="En un parque">De concreto y trazadas para tractocamión.</td></tr>
+        <tr><th scope="row">Vecinos</th><td data-de="En un lote suelto">Cualquiera puede llegar junto a ti.</td><td data-de="En un parque">Industria como la tuya, con el mismo reglamento.</td></tr>
+        <tr><th scope="row">Mantenimiento</th><td data-de="En un lote suelto">Todo corre por tu cuenta.</td><td data-de="En un parque">Una administración cuida las áreas comunes y se comparte su costo.</td></tr>
+        <tr><th scope="row">Libertad</th><td data-de="En un lote suelto">Decides tú solo: horarios, accesos y ampliaciones.</td><td data-de="En un parque">Te ajustas al reglamento y a las restricciones del lote.</td></tr>
+      </tbody>
+    </table>
+    <div class="pq-conviene"><p data-entra><strong>El lote suelto conviene</strong> si tu proceso es poco común, necesitas mucha superficie o tienes que estar en un punto exacto. También construimos ahí.</p><p data-entra><strong>El parque conviene</strong> si quieres empezar pronto y dedicarte a tu operación, no a la calle, la barda y las conexiones.</p></div>
+  </div>
+</section>
+
+<section class="seccion pq-tierra" data-escena data-corte="capas" data-desde="der">
+  <a class="marco pq-tierra__liga" href="~/parques/desarrollo/"><h2 class="t2" data-entra>¿Tienes la tierra? Hagamos el parque.</h2><span class="ir" data-entra>Ver desarrollo de parques</span></a>
+</section>

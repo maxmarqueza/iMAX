@@ -1,0 +1,73 @@
+<!--{
+  "ruta": "/construccion/proceso/", "titulo": "Proceso de obra de una nave industrial, del terreno a la entrega | IMAX", "corto": "Proceso de obra",
+  "descripcion": "Los cinco pasos para construir tu nave industrial con IMAX: terreno, proyecto, permisos, obra y entrega. Qué pasa y qué recibes en cada uno.",
+  "cierre": { "titulo": "El paso uno es revisar el terreno.", "texto": "Mándanos la ubicación, o dinos qué zona buscas, y empezamos por ahí.", "corte": "cimientos", "liga": "/contacto/?quiero=construir" }
+}-->
+<section class="cabeza cabeza--frente pr-cabeza" id="terreno" data-escena>
+  <div class="marco cabeza__texto">
+    <h1 class="t1" data-entra>Del terreno a la entrega.</h1>
+    <p class="entrada" data-entra>Cinco pasos y un solo responsable. Es el mismo predio, visto siempre desde el mismo lugar, mientras aparece tu nave.</p>
+    <p class="botones" data-entra><a class="boton" href="~/contacto/?quiero=construir">Cotizar mi nave</a></p>
+  </div>
+  {{lamina construccion/laminas/e1-terreno alt="Maqueta de un terreno cortado al frente: curvas de nivel, árboles, linderos con mojoneras y un topógrafo midiendo" etiqueta orden="hondo" clase="pr-grande"}}
+    <span class="nota nota--izq nota--izq-m" punto="26,30,1.6" style="--alto:96px;--alto-m:40px;--i:0"><span>Curvas de nivel</span></span>
+    <span class="nota nota--izq nota--izq-m" punto="74,26,3.4" style="--alto:120px;--alto-m:52px;--i:1"><span>Lindero</span></span>
+  {{/lamina}}
+  <div class="marco pr-uno">
+    <div class="pr-paso" data-entra><b class="pr-num">01</b><div><h2 class="t2">Terreno y factibilidad</h2>
+      <p>Revisamos uso de suelo, mecánica de suelos, topografía y factibilidades de agua, drenaje y energía.</p>
+      <p class="pr-recibes"><strong>Recibes</strong> una respuesta clara antes de comprometer el proyecto: si el terreno sirve y qué habría que resolver.</p></div></div>
+  </div>
+</section>
+
+<section class="seccion pr-papel" data-escena data-corte="liso">
+  <div class="marco pr-dos">
+    <article id="proyecto">
+      {{lamina construccion/laminas/e2-proyecto alt="La nave trazada en líneas sobre el mismo terreno, con sus ejes, columnas, armaduras, oficinas y andenes" orden="alto"}}{{/lamina}}
+      <div class="pr-paso" data-entra><b class="pr-num">02</b><div><h2 class="t2">Proyecto e ingeniería</h2>
+        <p>Arquitectura, estructura e instalaciones: claros, altura libre, andenes, cargas de piso y energía, a partir de cómo va a trabajar tu operación.</p>
+        <p class="pr-recibes"><strong>Recibes</strong> los planos de tu nave y el programa de la obra.</p></div></div>
+    </article>
+    <article id="permisos">
+      {{lamina construccion/laminas/e3-permisos alt="El volumen de la nave en su lote, con franjas de restricción, árboles, hidrantes y el radio de giro del acceso" orden="alto" espera="380"}}{{/lamina}}
+      <div class="pr-paso" data-entra><b class="pr-num">03</b><div><h2 class="t2">Permisos</h2>
+        <p>Uso de suelo, impacto ambiental, impacto vial, Protección Civil y licencia de construcción con Director Responsable de Obra. Gestionamos lo que pida cada municipio.</p>
+        <p class="pr-recibes"><strong>Recibes</strong> la licencia en regla. Sin ella no movemos tierra.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="seccion pr-obra" id="obra" data-escena data-corte="redes" data-desde="der">
+  <div class="marco">
+    <div class="pr-paso pr-paso--obra"><b class="pr-num" data-entra>04</b><div class="pr-obra__cab"><h2 class="t2" data-entra>Obra</h2>
+      <p class="entrada" data-entra>Aquí es donde se ve: cuatro etapas, cada una encima de la anterior.</p></div></div>
+    <ol class="pr-avance" data-entra><li><a href="#terracerias">Terracerías</a></li><li><a href="#estructura">Cimentación y estructura</a></li><li><a href="#cubierta">Muros y cubierta</a></li><li><a href="#instalaciones">Instalaciones y patio</a></li></ol>
+  </div>
+</section>
+<section class="pr-etapa" id="terracerias" data-escena>
+  <div class="marco pr-etapa__m"><div class="pr-etapa__t" data-entra><h3 class="t3">Terracerías</h3><p>Despalme, cortes y rellenos compactados por capas. Lo que sobra de un lado rellena lo que falta del otro.</p><p class="pr-recibes"><strong>Queda</strong> la plataforma a nivel, antes de colar un solo metro de concreto.</p></div>
+  <div class="pr-etapa__d" data-antes="e1-terreno">{{lamina construccion/laminas/e4a-terracerias alt="Excavadoras, motoconformadora y compactadores dejan el terreno a nivel; al fondo queda el cerro que se está cortando" etiqueta orden="largo"}}{{/lamina}}</div></div>
+</section>
+<section class="pr-etapa pr-etapa--ancha" id="estructura" data-escena>
+  <div class="marco pr-etapa__m"><div class="pr-etapa__t" data-entra><h3 class="t3">Cimentación y estructura</h3><p>Se cuelan las zapatas, las columnas se anclan a sus placas base y la grúa asienta las armaduras. Después, los largueros las amarran.</p><p class="pr-recibes"><strong>Queda</strong> tu nave en pie: ya se camina entre sus ejes.</p></div></div>
+  <div class="pr-etapa__d" data-antes="e4a-terracerias">{{lamina construccion/laminas/e4b-estructura alt="Columnas y armaduras de acero montadas a la izquierda; una grúa trae la siguiente armadura y a la derecha se cuelan las últimas zapatas" etiqueta orden="largo" clase="pr-grande"}}
+    <span class="nota nota--izq pr-m-der" punto="0,36,12.2" style="--alto:56px;--alto-m:26px;--i:0"><span>Armaduras</span></span>
+    <span class="nota" punto="63,36,.4" style="--alto:92px;--alto-m:44px;--i:1"><span>Zapatas</span></span>
+  {{/lamina}}</div>
+</section>
+<section class="pr-etapa pr-etapa--der" id="cubierta" data-escena>
+  <div class="marco pr-etapa__m"><div class="pr-etapa__t" data-entra><h3 class="t3">Muros y cubierta</h3><p>Suben los muros y la lámina engargolada, con su aislamiento. El diente de sierra deja pasar la luz del día.</p><p class="pr-recibes"><strong>Queda</strong> una nave cerrada y protegida del clima.</p></div>
+  <div class="pr-etapa__d" data-antes="e4b-estructura">{{lamina construccion/laminas/e4c-cubierta alt="Media nave ya techada y con muros; la otra mitad en estructura, con la grúa subiendo lámina" etiqueta orden="largo"}}{{/lamina}}</div></div>
+</section>
+<section class="pr-etapa" id="instalaciones" data-escena>
+  <div class="marco pr-etapa__m"><div class="pr-etapa__t" data-entra><h3 class="t3">Instalaciones, andenes y patio</h3><p>Energía, drenaje y red contra incendio. Afuera se cuelan las rampas, que bajan para que la caja quede al ras del piso, y las losas del patio.</p><p class="pr-recibes"><strong>Queda</strong> todo conectado y listo para probarse.</p></div>
+  <div class="pr-etapa__d" data-antes="e4c-cubierta">{{lamina construccion/laminas/e4d-instalaciones alt="La nave con parte del techo abierto para ver sus instalaciones, las rampas de los andenes, las losas del patio en colado y la zanja del drenaje" etiqueta orden="largo"}}
+    <span class="nota" punto="31.5,30,12.6" style="--alto:50px;--alto-m:24px;--i:0"><span>Red contra incendio y luz</span></span>
+  {{/lamina}}</div></div>
+</section>
+
+<section class="seccion pr-entrega" id="entrega" data-escena data-corte="anden">
+  <div class="marco"><div class="pr-paso" data-entra><b class="pr-num">05</b><div class="pr-obra__cab"><h2 class="t2">Entrega</h2>
+    <div class="pr-entrega__t"><p>Probamos las instalaciones, terminamos los detalles y recorremos la nave contigo.</p><p class="pr-recibes"><strong>Recibes</strong> tu nave completa, probada y con su patio de maniobras, lista para instalar tu equipo y empezar a operar.</p></div></div></div></div>
+  <div class="pr-etapa__d" data-antes="e4d-instalaciones">{{lamina construccion/laminas/e5-entrega alt="La nave terminada y operando en el mismo predio: tres tráileres en sus andenes, oficinas, autos, árboles y un tráiler que cruza el patio" etiqueta orden="largo" dura="2000" clase="pr-grande"}}{{/lamina}}</div>
+</section>

@@ -1,0 +1,19 @@
+{
+  "_como_se_llena": "Lista de naves disponibles que enseñan /naves/renta/ y /naves/venta/. Mientras «naves» esté vacía, las dos páginas invitan a preguntar por WhatsApp. Cada nave es un renglón de «naves» con los campos de abajo. Solo datos confirmados por IMAX: lo que no se sepa se deja fuera (o vacío) y simplemente no aparece.",
+  "_campos": {
+    "id": "Clave corta y única, sin espacios. Obligatorio. Sale en el mensaje de WhatsApp para saber de cuál preguntan.",
+    "nombre": "Cómo se llama la nave. Obligatorio.",
+    "operacion": "Obligatorio: [\"renta\"], [\"venta\"] o [\"renta\", \"venta\"]. Decide en qué página sale.",
+    "zona": "Ciudad y zona o parque. Obligatorio.",
+    "superficie": "Metros cuadrados de nave, solo el número.",
+    "terreno": "Metros cuadrados de terreno, solo el número.",
+    "andenes": "Cuántos andenes tiene, solo el número.",
+    "altura": "Altura libre en metros, solo el número.",
+    "energia": "Energía contratada, como texto, con su unidad.",
+    "entrega": "Cuándo se puede ocupar, como texto.",
+    "precio": "Solo si IMAX lo quiere publicar, como texto con moneda y a qué corresponde. Si se deja fuera, la tarjeta dice «Precio a solicitud».",
+    "foto": "Ruta de una foto REAL de esa nave, desde la raíz del sitio. Sin foto se deja fuera y la tarjeta va sin imagen.",
+    "nota": "Una frase corta con lo que la distingue."
+  },
+  "naves": []
+}

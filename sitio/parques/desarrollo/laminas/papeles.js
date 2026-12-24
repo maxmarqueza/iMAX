@@ -1,0 +1,34 @@
+// Lo que conviene traer a la primera plática: el punto en el mapa, el plano con sus medidas, la escritura, el predial y un croquis de lo que se quiere hacer. En centímetros, sobre la mesa
+import * as p from "../../../comun/laminas/piezas.js"; import * as k from "../../laminas/kit.js"; import * as D from "./predio.js"; const T = p.FILO.todo, PI = Math.PI;
+const hoja = (M, x, y, z, giro, w, h, f, canto = .3) => M.dentro(p.mat(x, y, z, giro * PI / 180), () => { M.caja(-w / 2, -h / 2, 0, w / 2, h / 2, canto, { t: .28, f: T, g: 1, T: { t: 0 }, I: { t: 0 } }, "tfida"); f(canto + .06); });
+const renglon = (M, x, y, w, z, r, t = .55) => { let a = x; while (a < x + w - 1) { const l = Math.min(x + w - a, 1.4 + r() * 4); M.hilo([a, y, z], [a + l, y, z], { g: 1.3, t }); a += l + .9; } };
+const marco = (M, a, b, c, d, z, o) => { for (const [q, w] of [[[a, b], [c, b]], [[c, b], [c, d]], [[c, d], [a, d]], [[a, d], [a, b]]]) M.hilo([...q, z], [...w, z], o); };
+const linde = (M, e, z, o, dx = 0, dy = 0) => D.LINDE.forEach((q, i) => { const w = D.LINDE[(i + 1) % D.LINDE.length]; M.hilo([(q[0] - 84) * e + dx, (q[1] - 54) * e + dy, z], [(w[0] - 84) * e + dx, (w[1] - 54) * e + dy, z], o); });
+export default {
+  tam: [980, 640], camara: { giro: -20, alto: 50, metros: 156, mira: [71, 42, 0] }, ajustes: { borde: 0, calidad: .24, suelo: false }, densidad: 1.5, celular: { tam: [290, 196], camara: { metros: 154 }, ajustes: { calidad: .18 } },
+  dibuja(M) {
+    const r = p.azar(77);
+    // el mapa, con sus dobleces, y el punto donde está el terreno
+    hoja(M, 40, 60, 0, 7, 84, 58, (z) => {
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) M.piso(-42 + i * 21, -29 + j * 29, -21 + i * 21, j * 29, z, { t: (i + j) % 2 ? .07 : 0 }); for (let i = 1; i < 4; i++) M.hilo([-42 + i * 21, -29, z], [-42 + i * 21, 29, z], { g: .7, t: .5 }); M.hilo([-42, 0, z], [42, 0, z], { g: .7, t: .5 });
+      const via = (P, w, o) => { for (const s of w ? [-w, w] : [0]) for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L * s, ny = (b[0] - a[0]) / L * s; M.hilo([a[0] + nx, a[1] + ny, z + .02], [b[0] + nx, b[1] + ny, z + .02], o); } }, C = (f, n = 26) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+      via(C((u) => [-41 + 82 * u, -13 + 16 * u + 5 * Math.sin(u * 4)]), 1, { g: 1.5, t: 1 }); via(C((u) => [-22 + 9 * Math.sin(u * 2.4), -28 + 56 * u]), .7, { g: 1.1, t: .9 }); via(C((u) => [-41 + 82 * u, 19 - 7 * u + 3 * Math.sin(u * 6 + 1)]), 0, { g: 1, t: .6 }); via(C((u) => [26 - 6 * u, -28 + 56 * u]), 0, { g: 1, t: .6 });
+      for (let i = 0; i < 7; i++) via([[-40 + i * 3.6, -26], [-37 + i * 3.6, -16.6]], 0, { g: .7, t: .5 }); for (let j = 0; j < 4; j++) via([[-40.6 + j, -25 + j * 2.7], [-17 + j * .8, -25.6 + j * 2.7]], 0, { g: .7, t: .5 });
+      for (const [h, s] of D.curvas((x, y) => Math.hypot((x - 24) / 1.25, y - 20) + 1.6 * Math.sin(x * .3) * Math.cos(y * .24), [2, 7, 41, 28], 1, [3.4, 6, 8.6, 11.4, 14.4], () => true)) for (const [a, b] of s) M.hilo([a[0], a[1], z + .02], [b[0], b[1], z + .02], { g: .7, t: .45 });
+      const X = 6, Y = -11; M.dentro(p.mat(X, Y, 0, .2), () => linde(M, .055, z + .04, { g: 1.8, t: 1 })); M.cil([X, Y, z], [X, Y, z + 9.4], .16, { t: .9 }, 14, 2.5, false); M.bola(X, Y, z + 11.2, 3.3, { t: .62, n: 3 });
+    }, .22);
+    // la escritura: varias hojas cosidas, con su sello
+    hoja(M, 120, 74, 0, -9, 27, 38, (z) => { M.piso(-13.5, -19, -11, 19, z, { t: .7 }); M.hilo([-11, -19, z], [-11, 19, z], { g: 1, t: 1 }); renglon(M, -6, 14.6, 13, z, r, .95); for (let i = 0; i < 11; i++) renglon(M, -8, 10.6 - i * 1.75, i % 5 === 4 ? 10 : 19, z, r, .6); k.aro(M, 6, -13, 3.6, z, { g: 1.4, t: .95 }); k.aro(M, 6, -13, 2.7, z, { g: .8, t: .8 }); for (let i = 0; i < 10; i++) { const a = i * PI / 5; M.hilo([6 + .8 * Math.cos(a), -13 + .8 * Math.sin(a), z], [6 + 2.1 * Math.cos(a), -13 + 2.1 * Math.sin(a), z], { g: 1, t: .85 }); } M.hilo([-8, -14.6, z], [0, -14.6, z], { g: 1, t: .9 }); }, 2.2);
+    // el plano, con sus medidas y su norte
+    hoja(M, 92, 26, .5, 5, 66, 46, (z) => {
+      marco(M, -31, -21, 31, 21, z, { g: 1.1, t: .95 }); const e = .27, dx = -5, dy = 2.4; M.dentro(p.mat(dx, dy, 0), () => { for (const [h, s] of D.curvas(D.loma, [0, 0, 168, 108], 3, Array.from({ length: 14 }, (_, i) => -1.4 + i * .72), D.dentroDe)) for (const [a, b] of s) M.hilo([(a[0] - 84) * e, (a[1] - 54) * e, z], [(b[0] - 84) * e, (b[1] - 54) * e, z], { g: .6, t: .45 }); }); linde(M, e, z + .02, { g: 2.2, t: 1 }, dx, dy); for (const q of D.LINDE) k.plato(M, (q[0] - 84) * e + dx, (q[1] - 54) * e + dy, .55, z + .04, { t: 1 }, 10);
+      const X0 = -84 * e + dx, X1 = 84 * e + dx, Y0 = -54 * e + dy, Y1 = 54 * e + dy, c = { g: .9, t: .9 }; M.hilo([X0, Y0 - 2.6, z], [X1, Y0 - 2.6, z], c); M.hilo([X1 + 2.4, Y0, z], [X1 + 2.4, Y1, z], c); for (const x of [X0, X1]) { M.hilo([x, Y0 - 3.6, z], [x, Y0 - 1, z], c); M.hilo([x - .7, Y0 - 3.3, z], [x + .7, Y0 - 1.9, z], { g: 1.4, t: 1 }); } for (const y of [Y0, Y1]) { M.hilo([X1 + 1, y, z], [X1 + 3.4, y, z], c); M.hilo([X1 + 1.7, y - .7, z], [X1 + 3.1, y + .7, z], { g: 1.4, t: 1 }); }
+      M.hilo([22.4, -21, z], [22.4, 21, z], { g: 1, t: .9 }); k.aro(M, 26.7, 15.6, 2.6, z, { g: 1, t: .9 }); M.tri([26.7, 19.4, z], [25.5, 14, z], [26.7, 15, z], { t: 1 }); M.tri([26.7, 19.4, z], [27.9, 14, z], [26.7, 15, z], { t: .1, f: T, g: .8 }); for (let i = 0; i < 8; i++) renglon(M, 23.6, 8.6 - i * 1.9, i % 4 === 3 ? 4 : 6.4, z, r, i % 4 ? .55 : .95); for (const y of [-9, -13, -17]) M.hilo([22.4, y, z], [31, y, z], { g: .8, t: .8 });
+    }, .25);
+    // el predial
+    hoja(M, 27, 16, .3, -8, 30, 20, (z) => { M.piso(-15, 5.6, 15, 10, z, { t: .55 }); for (let i = 0; i < 4; i++) { const y = 3 - i * 2.7; M.hilo([-13.4, y - 1.1, z], [13.4, y - 1.1, z], { g: .7, t: .6 }); renglon(M, -13, y, 11, z, r, .6); renglon(M, 7, y, 5.6, z, r, .85); } for (let i = 0; i < 26; i++) if (r() > .28) M.hilo([-12.6 + i * .46, -9.2, z], [-12.6 + i * .46, -7.4, z], { g: 1 + r() * 1.2, t: 1 }); });
+    // el croquis de lo que se quiere hacer, a mano, con su lápiz
+    hoja(M, 58, -6, .9, 12, 29, 21, (z) => { linde(M, .13, z, { g: 1.7, t: 1 }); const v = .13; M.hilo([-10.9, 0, z], [3, 0, z], { g: 1.2, t: .9 }); M.hilo([3, -7, z], [3, 7, z], { g: 1.4, t: 1 }); for (let i = 0; i < 9; i++) M.hilo([3.4 + i * .82, -6.6, z], [3.4 + i * .82 + .6, 6.4 - Math.max(0, i - 6) * .8, z], { g: .8, t: .7 }); for (const x of [-9.6, -5.4, -1.2]) for (const y of [1.4, -5.6]) marco(M, x, y, x + 3.2, y + 4, z, { g: 1, t: .85 }); }, .2);
+    M.dentro(p.mat(79, -11, .6, .16), () => { const R = .85; M.cil([0, 0, R], [23, 0, R], R, { t: .62 }, 6, R, true); M.cil([23, 0, R], [26.4, 0, R], R, { t: .03 }, 12, .22, false); M.cil([26.4, 0, R], [27.4, 0, R], .24, { t: 1 }, 8, .04, false); M.cil([-1.6, 0, R], [0, 0, R], R + .04, { t: .1 }, 12, R + .04, true); });
+  },
+};

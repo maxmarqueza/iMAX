@@ -1,0 +1,3 @@
+// Etapa 1: el terreno como está. Curvas de nivel, linderos y el topógrafo midiendo
+import * as o from "./obra.js"; import * as e from "./etapas-modelo.js"; const z = o.loma;
+export default { tam: e.tam, camara: e.camara, celular: e.celular, ajustes: e.ajustes, densidad: e.densidad, dibuja(M) { e.predio(M, z); o.terreno(M, e.B, z, { sombra: .9 }); e.linderos(M, z); e.campo(M, z); o.topografo(M, 12, -14, z(12, -14), -38); o.estadal(M, 41, 8, z(41, 8), 150); o.estadal(M, -3, 17, z(-3, 17), 210); for (const [x, y] of [[0, 0], [63, 0], [63, 36], [0, 36], [27, 0], [27, 36]]) o.estaca(M, x, y, z(x, y), { h: 1.4 }); } };
