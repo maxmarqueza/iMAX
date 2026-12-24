@@ -118,7 +118,7 @@
 .rt-tablero .rt-corte { flex: 1; min-width: 0; height: 100%; overflow: hidden; }
 .rt-corte path, .rt-corte circle { fill: none; stroke: var(--muro); stroke-width: .07; stroke-linejoin: round; stroke-linecap: round; }
 .rt-corte .suelo { fill: #eef1f5; stroke: none; } .rt-corte .losa { fill: #cfd7e2; stroke: none; }
-.rt-corte .lamina { fill: var(--blanco); stroke: none; } .rt-corte .rollo { fill: #cfd7e2; }
+.rt-corte .muro { fill: var(--muro); stroke: none; } .rt-corte .marquesina { fill: #9fb0c7; stroke: none; } .rt-corte .rollo { fill: #dfe5ee; stroke: #8fa0b8; } .rt-corte .riel { stroke: #8fa0b8; }
 .rt-corte .rack path { stroke: #8fa0b8; } .rt-corte .rack .caja { fill: var(--clara); stroke: none; }
 .rt-corte .carga { fill: #7fb2e6; stroke: none; }
 .rt-corte .cuerpo { fill: var(--pasto); } .rt-corte .monta circle { fill: var(--muro); stroke: none; }
@@ -177,7 +177,8 @@
 
 /* en celular ninguna letra baja de 8 px, como en la referencia */
 @media (max-width: 900px) {
-  .rt-tablero :is(.rt-chip, .rt-pie, .rt-arriba span, .rt-medidas-arriba, .rt-camion p span, .rt-mitad p, .rt-contrato > div:first-child p, .rt-entrega-arriba em, .rt-renglones > p:first-child, .rt-chat-pie) { font-size: max(8px, .74em); }
+  .rt-tablero :is(.rt-chip, .rt-pie, .rt-arriba span, .rt-medidas-arriba, .rt-camion p span, .rt-mitad p, .rt-contrato > div:first-child p, .rt-entrega-arriba em, .rt-renglones > p:first-child, .rt-chat-pie) { font-size: max(min(8px, 1em), .74em); }
+  .rt-contrato { gap: 1em; } .rt-contrato-lado { min-width: 11.4em; }
   .rt-corte text { display: none; }
 }
 @media (min-width: 641px) and (max-width: 900px) { .rt-corte text { display: inline; } }

@@ -14,5 +14,7 @@ export function frase(form, escena) {
     globo.replaceChildren("Hola, busco una nave en renta en ", marca(z), " de unos ", marca(s), " m². La quiero para ", marca(v("uso")), " y la necesito ", marca(v("fecha")), "."); fila("zona", z); fila("superficie", s && s + " m²"); fila("uso", v("uso")[0].toUpperCase() + v("uso").slice(1) + ", " + v("fecha")); falta.textContent = !z ? "Falta la zona" : !s ? "Falta la superficie" : "Listo para enviar";
   }
   for (const c of Object.values(C)) for (const e of ["input", "change"]) c.addEventListener(e, () => { mide(c); pon(); });
+  // Enter pasa al otro campo si falta; con los dos llenos, abre WhatsApp
+  for (const n of ["zona", "superficie"]) C[n].addEventListener("keydown", e => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); const otro = C[n === "zona" ? "superficie" : "zona"]; if (v(n) && !otro.value.trim()) otro.focus(); else if (v(n)) boton.click(); });
   form.addEventListener("submit", e => { e.preventDefault(); boton.click(); }); const todos = () => Object.values(C).forEach(mide); todos(); pon(); document.fonts?.ready.then(todos); addEventListener("resize", todos); return { texto };
 }

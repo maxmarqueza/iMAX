@@ -36,5 +36,10 @@ html.js .rt-jornada[data-cuadro="0"] [data-desde] { translate: 0 -10px; transiti
   .rt-turno > * { grid-area: 1 / 1; }
   html.js .rt-jornada[data-cuadro="4"] .rt-libre { opacity: 0; translate: 0 -10px; transition-duration: .35s; }
   .rt-fin { font-size: .875rem; }
+  .rt-libre.sv-tarjeta--fila { padding: 12px 16px; font-size: .8125rem; }
+  .rt-libre b { font-size: .875rem; }
+  .rt-libre em { padding: 4px 9px; font-size: .75rem; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .rt-dia > p br { display: none; } }
+/* celular ancho y acostado: solo las dos primeras, para no tocar el logo */
+@media (min-width: 901px) and (max-height: 540px) { .rt-turno { display: none; } }
