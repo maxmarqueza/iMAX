@@ -679,3 +679,13 @@ Max pidió cuatro cambios sobre esa portada:
 - De paso se corrigió que en celular el video de «Proceso» no arrancaba solo.
 - Se rehicieron con esta nave el video y las fotos de respaldo, la imagen que sale al compartir el sitio y las fotos de `/opciones/tipografia-2/`.
 - Probada en Chrome y en el motor de Safari, en computadora, tableta y celular, con internet lento, girando el teléfono, cambiando el tamaño de la ventana y con archivos que no llegan. Falta un iPhone físico. Sin créditos.
+
+## 2026-12-24 · Letra elegida, plan del sitio completo y un chat por sección
+
+- Max contestó «A»: **Geist en todo el sitio**. Ya está publicada (vive en `fx/marino.css`).
+- Y pidió: «Quiero que hagas un un plan para todas las paginas, sub paginas y menus del sitio web y que lo organices a la perfeccion. Y quiero que deleges a distintos agentes/chats secciones del sitio web. Cada agente/chat para cada seccion debe trabajar con razonamiento Extra. Y no debe parar hasta terminar a la perfeccion todo. Se tienen que auto analizar la seccion y si hay algo que corregir y mejorar lo hacen hasta dejarlo perfecto. Quiero que sean diseños sumamente limpios con diseño/formato institucional . Se tiene que ver muy avanzado, profesional e impactante.»
+- **Plan:** catorce páginas en cinco menús (Naves, Construcción, Parques, Trabajos, Nosotros) y el botón Cotizar. El visitante llega con una intención (rentar, comprar, construir o desarrollar un parque) y en dos clics está en la página que le habla solo de eso. Todo en `docs/SITIO.md`; la versión visual, en `/nuevo/plan/`.
+- **Base común** (`sitio/`): los mismos colores, letra, menú y pie en todas las páginas. Los dibujos son nuestros: se modelan en metros y se graban en partículas y línea fina azul marino; al aparecer se arman del piso al techo, y adentro hay vehículos que se mueven y se esconden detrás de lo que tienen enfrente. Cada sección abre con una línea de terreno que se dibuja de lado a lado: es la transición entre secciones.
+- **Decisiones mías:** dibujos en vista axonométrica (la portada es la única escena realista), para no repetir su nave; material real solo en «Trabajos»; sin cifras en ninguna página; el listado de naves disponibles queda listo pero vacío, y mientras invita a preguntar.
+- **Se lanzaron siete chats** con razonamiento Extra, cada uno solo en su carpeta. No publican ni gastan créditos; el coordinador revisa, junta y publica.
+

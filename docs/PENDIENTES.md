@@ -2,18 +2,19 @@
 
 ## Para retomar — 2026-12-24
 
-- **Portada y logo: listos y publicados (2026-12-24).** Portada con la nave en partículas azul marino y línea fina, la 1 de `/opciones/portada-marino/` («1»), con su entrada al cargar en puntos blancos («Mejor as[í] ya publica»), y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno ni por `/opciones/portada-azul/`, `-entrada/`, `-entrada-2/`, `-nave/` o `-marino/`. Falta verla en un iPhone físico.
-- **Falta que Max elija tipografía (2026-12-23): A, B o C** en `/opciones/tipografia-2/` («las opciones limpias e intitucionales de tipografia»). Ya se ven sobre la portada nueva. Sustituyen a las de `/opciones/tipografia/`, que nunca eligió: no preguntar por esas. Al elegir: pasar los valores de esa letra en `fx/letra.css` a `fx/marino.css` (`:root`), a los títulos de `historia/reticula.css`, `historia/natural.css` y `historia/servicios.css`, cambiar las fuentes en `index.html` y quitar de ahí la línea de `?v=letra-…`.
-- **Falta que Max apruebe el orden de las secciones** (Portada, Qué hacemos, Parques, Cómo construimos, Preguntas, Contacto; ver el final de `docs/BITACORA.md`). Después: opciones nuevas de «Cómo construimos», sin nubes y sin la nave de la portada. Ya no preguntar por `de-polvo-a-nave` a `-8`.
-- **Después, las demás secciones igual:** gris liso sin puntos y fotos de Higgsfield (Nano Banana 3, 8K). Receta en `docs/FOTOS-SECCIONES.md`.
-- Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.
-- Sin publicar y sin enseñar: las de fondo de color (`opciones/portada-color/`, solo en la Mac). Max las cambió por el dibujo a color sobre el gris; no preguntarle por ellas.
+- **El sitio completo está en marcha con un chat por sección** (Max, 2026-12-24). Plan, menús y reparto: `docs/SITIO.md`; reglas de esos chats: `sitio/GUIA.md`. Se arma en `/nuevo/` (vista previa); la página publicada no cambia hasta que Max lo diga.
+  - Chats: «Inicio: Qué hacemos y transiciones», «Naves: renta y venta», «Construcción y proceso de obra», «Parques industriales y desarrollo», «Trabajos: material real de obra», «Nosotros, preguntas y glosario», «Contacto, cotización y legales». Todos con razonamiento Extra y cada uno solo en su carpeta de `sitio/`.
+  - Al terminar cada uno: el coordinador revisa sus páginas (fotos en computadora, celular y Safari), pide correcciones, junta todo, publica `/nuevo/` y se lo enseña a Max.
+  - Cuando Max diga que se publica: `node sitio/arma.mjs --final`, mapa del sitio para Google, revisar que las ligas viejas sigan sirviendo y retirar `/nuevo/`.
+- **Tipografía elegida: la A, Geist** (Max: «A»), ya publicada en todo el sitio. No volver a preguntar.
+- **Portada y logo: listos y publicados.** No volver a preguntar por ellos ni por las opciones de `/opciones/portada-*`, `/opciones/tipografia*` o `/opciones/de-polvo-a-nave*`.
+- El orden de secciones que se había propuesto y las opciones de «De polvo a nave» quedan sustituidos por el plan nuevo. El chat «imax (fork)» ya no tiene pendientes.
 - **Regla (Max):** en la portada las partículas son solo para «construir»; ya construida, sin partículas.
-- Después, en este orden: **«De polvo a nave»** (`#anatomia`, opciones A y B a medias en `opciones/de-polvo-a-nave/`, sin publicar) y **mejorar «Qué hacemos»** (Max: «y quiero mejorar la seccion 1 despues de la portada»).
+- **Datos que solo Max puede dar:** naves disponibles, ciudades, teléfono, correo y domicilio, razón social para el aviso de privacidad (que lo revise su abogado), qué obras puede enseñar con nombre y si «operaciones desde 2010» es correcto.
 
 ## Para retomar — 2026-12-22 (noche)
 
-- **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
+- (Ya no: el 2026-12-24 pidió un chat por sección.) Se trabaja sección por sección (Max, 2026-12-22: «Mejor vamos sección por sección»). `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
 - **Portada final publicada** (2026-12-22, Max: «Publícala»). Falta verla en un iPhone físico.
 - **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul «Marino profundo» `#0c2249` en diseños y textos. Ya aplicada con `fx/marino.css`.
 - **«Qué hacemos» publicada con la opción A** (Max, 2026-12-22: «A»). No volver a preguntar. **Siguiente sección: «De polvo a nave» (`#anatomia`)**, que todavía usa video a color y no sigue la regla de gris y azul marino.

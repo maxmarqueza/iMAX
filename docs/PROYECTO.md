@@ -1,10 +1,12 @@
 # IMAX — estado completo del proyecto
 
-Última actualización: 2026-12-22. Sitio en vivo: **https://grupoimax.mx** (GitHub Pages, rama `gh-pages`).
+Última actualización: 2026-12-24. Sitio en vivo: **https://grupoimax.mx** (GitHub Pages, rama `gh-pages`).
 Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` (historial de decisiones),
 `docs/PENDIENTES.md` y `docs/VIDEO.md`.
 
 ---
+
+**En preparación (2026-12-24): el sitio completo, con catorce páginas, en `sitio/` → vista previa `/nuevo/`.** Plan en `docs/SITIO.md`. Lo que sigue describe la página publicada hoy.
 
 ## 1. El negocio
 
