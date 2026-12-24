@@ -1,28 +1,22 @@
-<!-- Tarjetas de la portada: una nave de ejemplo en plena jornada. Corren solas en cuatro cuadros (data-b), ver jornada.js -->
-<div class="rt-jornada" data-b="0" aria-hidden="true">
-  <div class="rt-j rt-j-arriba">
-    <span class="rt-j-icono"><svg viewBox="0 0 24 24"><path d="M3.5 19.5v-9l5.7-4v4l5.6-4v4l5.7-4v13z"/><path d="M9.5 19.5v-4.8h5v4.8"/></svg></span>
+<!-- Tarjetas de la portada: una nave de ejemplo en plena jornada. Corren solas en cuatro cuadros (plantilla de servicio) -->
+<div class="sv-muestra rt-jornada" role="img" aria-label="Ejemplo de una nave en jornada: cinco de seis andenes ocupados, un tráiler espera en el patio, se desocupa el andén 4 y entra" data-tiempos="2600 1700 1600 3900">
+  <div class="sv-pastilla" data-desde="1">
+    <span class="sv-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 19.5v-9l5.7-4v4l5.6-4v4l5.7-4v13z"/><path d="M9.5 19.5v-4.8h5v4.8"/></svg></span>
     <b>Nave de ejemplo</b>
-    <span class="rt-j-dice">
-      <span data-b="1"><i>1</i>Abre la jornada</span>
-      <span data-b="2"><i>2</i>Cargan los andenes</span>
-      <span data-b="3"><i>3</i>Un tráiler espera</span>
-      <span data-b="4"><i>4</i>Sale uno, entra otro</span>
-    </span>
+    <span class="sv-dice"><span data-en="1"><i>1</i>Abre la jornada</span><span data-en="2"><i>2</i>Cargan los andenes</span><span class="aviso" data-en="3"><i>3</i>Un tráiler espera</span><span data-en="4"><i>4</i>Sale uno, entra otro</span></span>
   </div>
-  <div class="rt-j rt-j-dia">
+  <div class="sv-tarjeta rt-dia" data-desde="1" style="--i:1">
     <p>Así se ve una nave en renta<br> un martes a las 9:40.</p>
-    <div class="rt-j-barras">
-      <div style="--i:0;--v:.83"><span>Andenes</span><i></i><em>5 de 6</em></div>
-      <div style="--i:1;--v:.92"><span>Piso</span><i></i><em>92 %</em></div>
-      <div class="rt-j-espera" style="--i:2;--v:.4"><span>Patio</span><i></i><em>1 espera</em></div>
-      <div style="--i:3;--v:.67"><span>Oficinas</span><i></i><em>8 de 12</em></div>
+    <div class="rt-barras">
+      <div style="--n:0;--v:.83"><span>Andenes</span><i></i><em>5 de 6</em></div>
+      <div style="--n:1;--v:.92"><span>Piso</span><i></i><em>92 %</em></div>
+      <div style="--n:2;--v:.4" data-resalta="3 4"><span>Patio</span><i></i><em>1 espera</em></div>
+      <div style="--n:3;--v:.67"><span>Oficinas</span><i></i><em>8 de 12</em></div>
     </div>
-    <i class="rt-j-luz"></i>
+    <i class="rt-luz"></i>
   </div>
-  <div class="rt-j rt-j-libre"><span>Andén 4</span><b>Se acaba de desocupar</b><em>Ya puede entrar</em></div>
-  <div class="rt-j rt-j-fin">
-    <span class="rt-j-icono"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h11.5v10H2.5zM14 10h3.8l3.7 3.4v3.1H14"/><circle cx="6.8" cy="17.6" r="1.7"/><circle cx="17.3" cy="17.6" r="1.7"/></svg></span>
-    <span>El que esperaba entra al <b>andén 4</b> y el <b>patio</b> queda libre para maniobrar</span>
+  <div class="rt-turno">
+    <div class="sv-tarjeta sv-tarjeta--fila rt-libre" data-desde="3"><span>Andén 4</span><b>Se acaba de desocupar</b><em class="bien" data-en="3 4">Ya puede entrar</em></div>
+    <div class="sv-pastilla rt-fin" data-desde="4"><span class="sv-mi rt-mi-claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6.5h11.5v10H2.5zM14 10h3.8l3.7 3.4v3.1H14"/><circle cx="6.8" cy="17.6" r="1.7"/><circle cx="17.3" cy="17.6" r="1.7"/></svg></span><span class="rt-fin-dice">El que esperaba entra al <b>andén 4</b> y el <b>patio</b> queda libre para maniobrar</span></div>
   </div>
 </div>

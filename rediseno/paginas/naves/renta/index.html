@@ -1,10 +1,64 @@
-<!-- { "titulo": "Renta de naves industriales | IMAX", "descripcion": "Naves industriales en renta con andenes, patio de maniobras y oficinas. Cómo elegirla, qué revisar en la visita y qué se acuerda.", "piso": "cielo", "clase": "servicio", "borrador": true } -->
-<div class="hoja pv">
-  <div class="pv-vista" data-piso="cielo">
-    <img class="pv-paisaje" src="/recursos/paisajes/renta.webp" alt="" width="1600" height="1000">
-    <div class="pv-jornada">{{incluye jornada.html}}</div>
-    <div class="pv-abre"><div class="pv-abre-t"><p>Renta de naves</p><h1>Llegas, te instalas y operas.</h1></div><button class="pv-baja" type="button" aria-label="Bajar al contenido">{{icono abajo}}{{icono abajo}}</button></div>
-    <div class="pv-escena"><div class="pv-cuadro">{{incluye escenas.html}}</div></div>
+<!-- { "titulo": "Renta de naves industriales | IMAX", "descripcion": "Naves industriales en renta con andenes, patio de maniobras y oficinas. Cómo elegir la tuya, qué revisar en la visita y qué se acuerda por escrito.", "piso": "cielo", "clase": "servicio", "paisaje": "renta", "imagen": "/recursos/paisajes/renta.webp" } -->
+<div class="hoja sv rt" style="--foco: 62%; --z0: .0776; --z1: .9276">
+  {{incluye ../../../comun/servicio/arranque.html}}
+  <header class="sv-portada" data-piso="cielo">
+    {{incluye ../../../comun/servicio/fondo.html}}
+    <div class="sv-titular">
+      <div class="sv-dicho"><p class="sv-rotulo">Renta de naves</p><h1 class="sv-titulo">Llegas, te&nbsp;instalas y&nbsp;operas.</h1></div>
+      {{incluye ../../../comun/servicio/baja.html}}
+    </div>
+    {{incluye jornada.html}}
+  </header>
+
+  <div class="sv-vista" data-piso="cielo">
+    {{incluye ../../../comun/servicio/fondo.html}}
+    <div class="sv-escena">{{incluye escenas.html}}</div>
   </div>
-  <div class="pv-texto"><div class="pv-hueco"></div>{{incluye textos.html}}</div>
+
+  <div class="sv-texto">
+    <div class="sv-hueco" data-paso="mueves" aria-hidden="true"></div>
+    <section class="sv-bloque" id="camino">
+      <h2>De la pregunta a la nave que te sirve.</h2>
+      <ol class="sv-pasos sv-pasos--raya">
+        <li data-paso="mueves"><h3>Cuéntanos qué mueves</h3><p>Qué guardas o fabricas, en qué zona, cuántos metros necesitas y para cuándo.</p></li>
+        <li data-paso="sirve"><h3>Vemos cuál te sirve</h3><p>Comparamos lo que pides con lo que tiene cada nave, para que no visites de más.</p></li>
+        <li data-paso="recorre"><h3>La recorremos juntos</h3><p>Vas a verla con nosotros y ahí mismo resolvemos lo que haya que adecuar.</p></li>
+      </ol>
+    </section>
+    <section class="sv-bloque" id="visita">
+      <div data-paso="visita">
+        <h2>Antes de firmar, recórrela así.</h2>
+        <p>Una visita bien hecha evita sorpresas. Este es el camino, con lo que hay que revisar en cada parada.</p>
+        <ol class="rt-pares">
+          <li><b>Oficinas y baños</b><span>Cuenta lugares y abre las llaves. Pregunta qué se queda y qué se llevan.</span></li>
+          <li><b>Tablero eléctrico</b><span>Pide la capacidad que ya está contratada, no la que se podría tramitar.</span></li>
+          <li><b>Altura libre</b><span>Mide hasta lo más bajo: lámparas, ductos y rociadores cuentan.</span></li>
+          <li><b>Piso y techo</b><span>Busca grietas, juntas abiertas y manchas de agua.</span></li>
+          <li><b>Andenes</b><span>Abre las cortinas y confirma que la caja quede al ras del piso.</span></li>
+          <li><b>Patio y salida</b><span>Haz entrar tu camión más largo. Si batalla vacío, va a batallar siempre.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="sv-bloque" id="acuerdo">
+      <div data-paso="acuerdo">
+        <h2>Lo que acuerdas, por escrito.</h2>
+        <p>Así suele firmarse una renta industrial en México. Los números los vemos contigo, según la nave.</p>
+        <ol class="rt-lista">
+          <li><b>Renta</b><span>Se cotiza por metro cuadrado al mes, según la zona, el tamaño y lo que la nave ya trae instalado.</span></li>
+          <li><b>Aparte</b><span>Predial, seguro y mantenimiento suelen ir por separado. Pregunta siempre qué incluye y qué no.</span></li>
+          <li><b>Plazo</b><span>Contrato de varios años, con un ajuste anual.</span></li>
+          <li><b>Entrega</b><span>Se anota cómo recibes la nave y empiezas a instalarte.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="sv-bloque" id="pregunta">
+      <div data-paso="pregunta">
+        <h2>Pregunta por las naves que hay hoy.</h2>
+        <p>La lista cambia seguido. Completa la frase y te contestamos con lo que hay en este momento.</p>
+        {{incluye frase.html}}
+        <p class="rt-ninguna">¿Ninguna te queda? <a class="liga" href="/construccion/">La construimos a tu medida</a></p>
+      </div>
+    </section>
+  </div>
 </div>
+{{incluye ../../../comun/servicio/cierre/renta.html}}
