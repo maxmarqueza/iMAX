@@ -1,0 +1,56 @@
+:root {
+  /* ——— Color ——— */
+  --cielo: #0062d3; --cielo-hondo: #00479c; --cielo-pie: #0065cc;
+  --nube: #f3f6fb; --nube-2: rgb(243 246 251 / .76); --nube-3: rgb(243 246 251 / .5); --nube-raya: rgb(243 246 251 / .26);
+  --papel: #f3f4f6; --blanco: #fff; --hundido: #e6e8ec;
+  --tinta: #0b1220; --tinta-2: rgb(11 18 32 / .55); --tinta-3: rgb(11 18 32 / .12); --tinta-quieta: rgb(11 18 32 / .22); --raya: rgb(11 18 32 / .06);
+  --acento: #026dcc; --acento-tenue: rgb(0 98 211 / .08); --acento-tinta: #0b3f86;
+  --pasto: #e4c45c;
+  --area-cielo: #2c5a9c; --area-cielo-fondo: #dfe8f4;
+  --area-tierra: #7c4a30; --area-tierra-fondo: #f0e5dc;
+  --area-agua: #2c636d; --area-agua-fondo: #dcebeb;
+  --aviso: #6e5420; --aviso-fondo: #f3e9cb;
+  --bien: #147c73; --bien-tinta: #2a6253; --bien-fondo: #e1ede7;
+  --mal: #8a3a41; --mal-fondo: #f3e2e2;
+  --vidrio: rgb(10 10 10 / .4); --vidrio-2: rgb(10 10 10 / .68); --vidrio-3: rgb(10 10 10 / .82); --vidrio-borroso: 16px;
+  --punto-rojo: #ff5f57; --punto-amarillo: #febc2e; --punto-verde: #28c840;
+
+  /* ——— Letra ——— */
+  --letra: "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --letra-datos: "Space Mono", ui-monospace, Menlo, monospace;
+  --t-portada: clamp(2.625rem, 6vw, 6.5rem);
+  --t-portada-2: clamp(2.125rem, 5.4vw, 5.5rem);
+  --t-xl: clamp(2.25rem, 4.6vw, 4.25rem);
+  --t-declara: clamp(1.75rem, 3.35vw, 3.5rem);
+  --t-g: clamp(1.875rem, 3.3vw, 3rem);
+  --t-mg: clamp(1.375rem, 1.9vw, 1.875rem);
+  --t-m: 1.375rem; --t-s: 1.25rem;
+  --c-g: 1.0625rem; --c: 1rem; --c-s: .9375rem; --c-menu: .96875rem; --c-nota: .8125rem; --c-ante: .6875rem;
+  --junta-portada: -.035em; --junta-titulo: -.02em; --junta-ante: .12em;
+  --alto-portada: .98; --alto-titulo: 1.04; --alto-cuerpo: 1.5;
+
+  /* ——— Medidas ——— */
+  --margen: 20px; --max: 1920px; --orilla: max(var(--margen), calc((100vw - var(--max)) / 2));
+  --col: 24px;
+  --y-seccion: clamp(80px, 7.7vw, 128px); --y-bloque: clamp(48px, 5vw, 84px);
+  --r-control: 18px; --r-hoja: 40px; --r-tarjeta: 30px; --r-pildora: 999px; --r-escena: 4px;
+  --r-ventana: var(--r-control); --cuadrirredondo: superellipse(1.8);
+  --barra-alto: 68px;
+
+  /* ——— Movimiento ——— */
+  --curva: cubic-bezier(.16, 1, .3, 1);      /* lo que se mueve */
+  --curva-ui: cubic-bezier(.2, 0, 0, 1);     /* lo que cambia de color u opacidad */
+  --curva-paso: cubic-bezier(.7, 0, .2, 1);  /* de una página a otra */
+  --curva-sube: cubic-bezier(.2, .8, .2, 1); /* palabras que suben */
+  --rapido: .15s; --base: .35s; --lento: .6s; --entrada: 1.1s;
+
+  /* ——— Granito del papel ——— */
+  --grano: url(/recursos/textura/grano.png); --grano-fuerza: .42;
+  --puntos: radial-gradient(circle, rgb(11 18 32 / .16) .9px, transparent 1.3px);
+}
+@media (min-width: 1200px) { :root { --margen: 40px; } }
+@media (prefers-reduced-motion: reduce) { :root { --base: 1ms; --lento: 1ms; --entrada: 1ms; } }
+
+/* Lo que se escribe encima cambia de color según el piso */
+[data-piso="cielo"] { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
+[data-piso="papel"] { --sobre: var(--tinta); --sobre-2: var(--tinta-2); --sobre-3: var(--tinta-3); --sobre-fondo: var(--papel); }

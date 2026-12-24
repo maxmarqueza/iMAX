@@ -1,0 +1,27 @@
+<!-- { "titulo": "Muestra de la base | IMAX", "descripcion": "Las piezas compartidas del sitio, para revisarlas. No se publica.", "piso": "papel", "clase": "muestra", "borrador": true } -->
+<div class="hoja">
+  <section class="caja muestra-arriba">
+    <p class="antetitulo" data-entra>Muestra de la base</p>
+    <h1 class="titulo-xl" data-palabras>Las piezas que comparte todo el sitio</h1>
+    <p class="texto-g tenue" data-entra>Se usan tal cual. Si una página necesita otra cosa, se pide en la entrega.</p>
+    <figure class="muestra-foto" data-recibe><img src="/recursos/paisajes/renta.webp" alt="" width="1600" height="660" style="object-position:62% 60%"></figure>
+  </section>
+  <section class="caja muestra-bloque">
+    <h2 class="titulo-g" data-palabras>Escalones de letra</h2>
+    <div data-turnos class="muestra-letras">
+      <p class="titulo-portada">Portada 6 vw</p><p class="titulo-xl">Título XL</p><p class="declara">Declaración con <b>palabras en negritas</b></p><p class="titulo-g">Título grande</p><p class="titulo-mg">Título mediano grande</p><p class="titulo-m">Título mediano</p><p class="titulo-s">Título chico</p><p class="texto-g">Texto grande para la entrada de una sección.</p><p class="texto">Texto normal del sitio, a 16 px con renglón de 1.5.</p><p class="texto-s">Texto chico para tarjetas.</p><p class="nota">Nota</p><p class="antetitulo">Antetítulo</p><p class="datos">18.40 × 60.00 m</p>
+    </div>
+  </section>
+  <section class="caja muestra-bloque">
+    <h2 class="titulo-g" data-palabras>Botones y ligas</h2>
+    <div class="muestra-fila">{{componente boton {"texto":"Contáctanos","ruta":"/contacto/","estilo":"tinta","contacto":true}}} {{componente boton {"texto":"Ver trabajos","ruta":"/trabajos/","estilo":"linea"}}} {{componente boton-simple {"texto":"Chico","ruta":"/muestra/","estilo":"tinta","chico":true}}} {{componente sigue {"texto":"Ver más","ruta":"/naves/renta/"}}} <a class="liga" href="/naves/">liga dentro de un texto</a> <span class="pildora">Píldora</span> <span class="pildora pildora--bien">Listo</span> <span class="pildora pildora--aviso">Pendiente</span></div>
+    <div class="muestra-cielo" data-piso="cielo">{{componente boton {"texto":"Contáctanos","ruta":"/contacto/","contacto":true}}} {{componente boton {"texto":"Ver trabajos","ruta":"/trabajos/","estilo":"linea"}}} {{componente boton-simple {"texto":"Cómo trabajamos","ruta":"#ventana","estilo":"fantasma"}}} <span class="pildora">Píldora</span></div>
+  </section>
+  <section class="caja muestra-bloque" id="ventana">
+    <h2 class="titulo-g" data-palabras>Escena con ventana y foto que se arma</h2>
+    <div class="muestra-dos">
+      <div class="escena muestra-escena" data-piso="cielo"><img class="escena-fondo" src="/recursos/paisajes/construccion.webp" alt=""><div class="ventana">{{componente ventana-barra {"titulo":"IMAX: Obra"}}}<div class="ventana-vista"><p class="titulo-m" style="padding:1.2em">Se arrastra por la barra</p></div></div></div>
+      <a class="muestra-tarjeta" href="/muestra/otra/" data-crece data-cursor="contorno"><span data-cuadros data-marco><img src="/recursos/paisajes/parques.webp" alt="" width="1600" height="1000"></span><b data-crece-texto>Esta tarjeta crece hasta llenar la pantalla</b></a>
+    </div>
+  </section>
+</div>
