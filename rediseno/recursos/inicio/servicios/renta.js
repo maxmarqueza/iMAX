@@ -14,7 +14,7 @@ export const renta = {
   fin: 8300, otra: 6620, vive: true,
   camara: [[0, 1.084, 800, 510], [0, 1.331, 848, 538], [1760, 1.331, 731, 600], [5220, 1.001, 800, 510]],
   cubre: 1.075,
-  alta: { camara: [[0, .758, 820, 531], [0, .79, 820, 548], [1760, .8, 820, 576], [5220, .722, 820, 578]] },
+  alta: { camara: [[0, .722, 820, 530], [0, .794, 820, 530], [5220, .722, 820, 578.5]] },
   arma(mundo, alta) {
     const M = maneja(), puerta = x => `M${x - 14} ${S}v0M${x + 14} ${S}`;
     const v = nodo(`<div class="sv-ventana sv-r ${alta ? "sv-alta" : ""}">${barra("IMAX: Renta de naves")}

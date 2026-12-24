@@ -24,8 +24,8 @@ const FILAS = [["Barda", "Calle principal", "Redes", "Nave tipo", "Energía", "L
 export const parques = {
   fin: T.fin, otra: T.fin, vive: true,
   camara: [[0, .457, 729, 375], [1250, .621, 750, 415, 950]],
-  cursor: [[0, 1281, 738], [1300, 887, 518, 1000]], cursorVe: [[1220, T.abre + 40]], toques: [T.toca],
-  alta: { camara: [[0, .56, 380, 420], [1250, .69, 380, 492, 950]], cursor: [[0, 690, 760], [1300, 470, 520, 1000]] },
+  cursorTam: 1.87, cursor: [[0, 1281, 738], [1300, 887, 518, 1000]], cursorVe: [[1220, T.abre + 40]], toques: [T.toca],
+  alta: { camara: [[0, .547, 367, 467], [1250, .69, 380, 480, 950]], cursor: [[0, 690, 760], [1300, 470, 520, 1000]] },
   arma(mundo, alta) {
     const W = alta ? 760 : 1500, H = alta ? 850 : 830, LADO = alta ? 100 : 116, AW = W - LADO, AH = H - 223, MIA = alta ? [120, 165, 400, 244] : [497, 159, 400, 244], x0 = alta ? -300 : 77, F = Math.min(1.6, Math.max(1, (devicePixelRatio || 1) * .55));
     const v = nodo(`<div class="sv-ventana sv-q ${alta ? "sv-alta" : ""}" style="width:${W}px;height:${H}px">${barra("IMAX: Parques industriales")}
