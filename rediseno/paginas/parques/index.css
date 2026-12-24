@@ -117,8 +117,6 @@
   .parques .sv-bloque:nth-child(2) { padding-top: min(8svh, 88px); }
   .pq-lista > li { flex-direction: column; gap: 2px; } .pq-pares > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; } .pq-renglones > li { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
-/* tableta: el cuadro de la escena mide 562 px, y su caja 542 */
-@media (min-width: 641px) and (max-width: 900px) { .parques .sv-vista { height: calc(562px * (var(--z1) - var(--z0)) + 84px); } }
 @media (prefers-reduced-motion: reduce) { .pq-pestanas-fondo::after { display: none; } }
 /* sin JavaScript: la película se ve ya terminada y en pantallas chicas no queda el hueco de la escena */
 html:not(.js) .pq-p-pide { font-size: .8125rem; color: var(--tinta-2); } html:not(.js) .pq-p-hoja { max-height: none; opacity: 1; } html:not(.js) .pq-p-datos > div { opacity: 1; translate: none; } html:not(.js) .pq-p-datos dd { background: none; } html:not(.js) :is(.pq-p-datos dd > span, .pq-mapa--mini i) { opacity: 1; }
