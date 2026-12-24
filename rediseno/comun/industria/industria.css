@@ -3,7 +3,7 @@
    Cómo se usa: comun/industria/LEEME.md. Color, letra, curvas y tiempos salen de comun/estilo/medidas.css. */
 
 /* ——— Arriba: nombre en tinta, frase apagada, texto a la derecha y la foto ancha ——— */
-.ind { --hueco-columna: clamp(24px, 4vw, 64px); --linea: 1px solid var(--tinta-3); padding-top: clamp(48px, 8svh, 96px); }
+.ind { --hueco-columna: clamp(24px, 4vw, 64px); --linea: 1px solid var(--tinta-3); padding-block: clamp(48px, 8svh, 96px); }
 .ind-arriba { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--hueco-columna); padding-top: clamp(112px, 15svh, 150px); }
 .ind-titulo { font: 400 clamp(2.2rem, 4.6vw, 5rem)/.98 var(--letra); letter-spacing: -.045em; }
 .ind-titulo > span { display: block; text-wrap: balance; }
