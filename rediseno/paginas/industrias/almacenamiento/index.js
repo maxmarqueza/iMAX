@@ -10,9 +10,8 @@ const niveles = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [`n$
 
 // El letrero de lámina: sus cuatro esquinas en la foto, de 0 a 1
 const LETRERO = [[.535, .17], [.7675, .17], [.77, .3765], [.5355, .3775]];
-let puesto = false;
 
-industria({
+const hechas = industria({
   iconos,
   demos: {
     "#altura": {
@@ -24,13 +23,13 @@ industria({
       ],
     },
     "#pasillo": {
-      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige un montacargas" }, tiempos, sola: SOLA,
+      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo sube cel-arriba cel-izquierda cel-chica", nombre: "Elige un montacargas" }, tiempos, sola: SOLA,
       estados: [
         { pestana: "Contrapesado", titulo: "Contrapesado", dato: "Ejemplo", a: ["Pasillo", "3.70 m"], b: ["Líneas de rack", "18"], resultado: ["bien", "También sale al patio", ""], nota: "En una nave de 60 m de ancho", letrero: "3.70" },
         { pestana: "Retráctil", titulo: "Retráctil", dato: "Ejemplo", a: ["Pasillo", "2.80 m"], b: ["Líneas de rack", "22"], resultado: ["bien", "Cuatro líneas más", ""], nota: "Trabaja adentro, sobre piso parejo", letrero: "2.80" },
         { pestana: "Pasillo angosto", titulo: "De pasillo angosto", dato: "Ejemplo", a: ["Pasillo", "1.80 m"], b: ["Líneas de rack", "28"], resultado: ["aviso", "Diez líneas más, y piso superplano", ""], nota: "Con guía en el piso para no topar", letrero: "1.80" },
       ],
-      alPoner(e, { $, plano }) { const l = $(".alm-letrero"); $("[data-l]").textContent = e.letrero; if (!puesto) { puesto = true; acuesta(l, plano, LETRERO); } },
+      alPoner(e, { $ }) { $("[data-l]").textContent = e.letrero; },
     },
     "#rociadores": {
       carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige qué guardas" }, tiempos, sola: SOLA,
@@ -42,3 +41,4 @@ industria({
     },
   },
 });
+const { $, plano } = hechas["#pasillo"].ctx; acuesta($(".alm-letrero"), plano, LETRERO);          // el letrero ya está en su lugar cuando la foto aparece
