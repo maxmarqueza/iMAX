@@ -6,7 +6,7 @@ Antes de trabajar, lee también `AGENTS.md` (reglas de Max), `docs/BITACORA.md` 
 
 ---
 
-**Terminado y por publicar (2026-12-24): el sitio completo, con catorce páginas, en `sitio/` → vista previa `/nuevo/` (solo en la Mac de Max).** Plan en `docs/SITIO.md`. Lo que sigue describe la página publicada hoy.
+**Publicado el 2026-12-24: el sitio completo, que se edita en `sitio/` y se arma en la raíz.** Trece páginas; la catorce, el aviso de privacidad, espera datos de Max. Plan en `docs/SITIO.md`. Lo que sigue describe la página anterior, que se conserva en `/opciones/sitio-anterior/`.
 
 ## 1. El negocio
 

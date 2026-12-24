@@ -24,5 +24,6 @@
     { "titulo": "IMAX", "rutas": ["/nosotros/", "/trabajos/", "/preguntas/", "/preguntas/glosario/", "/contacto/"] }
   ],
   "nombres": { "/": "Inicio", "/trabajos/": "Nuestros trabajos", "/contacto/": "Cotizar", "/privacidad/": "Aviso de privacidad" },
+  "pendientes": ["/privacidad/"],
   "contacto": { "whatsapp": "523314671188", "whatsappTexto": "33 1467 1188", "telefono": "", "correo": "", "domicilio": "", "razonSocial": "" }
 }

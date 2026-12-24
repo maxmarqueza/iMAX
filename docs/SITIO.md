@@ -51,7 +51,7 @@ Reglas de diseño, piezas y revisión: `sitio/GUIA.md`.
 
 ## Cómo se arma y se publica
 
-`node sitio/arma.mjs` junta todo en `nuevo/` (vista previa, sin buscadores): `https://grupoimax.mx/nuevo/`. La página publicada en la raíz no cambia hasta que Max diga que se publica; entonces `node sitio/arma.mjs --final`, mapa del sitio para Google y retirar `/nuevo/`.
+`node sitio/arma.mjs` junta todo en `nuevo/` (vista previa, solo en la Mac). **Publicado el 2026-12-24.** Para publicar un cambio: `node sitio/arma.mjs --final` (arma las páginas en la raíz, `sitemap.xml` y `robots.txt`), guardar y subir. Lo que está en `pendientes` de `sitio/mapa.json` no se publica ni se liga.
 
 ## Lo que solo Max puede dar
 

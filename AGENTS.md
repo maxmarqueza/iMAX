@@ -86,6 +86,7 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 
 ## Cómo publicar (GitHub Pages)
 
+- **Antes de subir, armar: `node sitio/arma.mjs --final`.**
 - Repo: `git@github.com:maxmarqueza/iMAX.git` (en la Mac de Max el push funciona **solo por SSH**).
 - El sitio se sirve desde la rama **`gh-pages`**. Para publicar:
   ```bash
@@ -114,8 +115,8 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 
 ## Mapa rápido del código
 
-- **`sitio/` — el sitio nuevo, con sus páginas y subpáginas (terminado el 2026-12-24; se publica cuando Max lo diga).** `node sitio/arma.mjs` lo junta en `nuevo/` (vista previa sin buscadores, no se edita a mano). `sitio/mapa.json` = menú, pie y rutas;
-  `sitio/comun/` = colores, letra, menú, láminas y líneas de terreno; `sitio/hornea.mjs` = los dibujos; `sitio/revisa.mjs` = fotos y revisión; `sitio/encimados.mjs` = textos encimados en ocho medidas; `sitio/iphone.mjs` = el Safari del iPhone simulado. Lo de abajo es lo que sigue publicado en la raíz.
+- **`sitio/` — el sitio nuevo, con sus páginas y subpáginas (publicado el 2026-12-24, Max: «Publícalo»).** `node sitio/arma.mjs` lo junta en `nuevo/` (vista previa sin buscadores) y `node sitio/arma.mjs --final` en la raíz, para publicar; ninguna de las dos copias se edita a mano. `sitio/mapa.json` = menú, pie y rutas;
+  `sitio/comun/` = colores, letra, menú, láminas y líneas de terreno; `sitio/hornea.mjs` = los dibujos; `sitio/revisa.mjs` = fotos y revisión; `sitio/encimados.mjs` = textos encimados en ocho medidas; `sitio/iphone.mjs` = el Safari del iPhone simulado. Lo de abajo es de la página anterior (`opciones/sitio-anterior/`), salvo `index.html`, que ya es el sitio nuevo armado.
 - `index.html` — todo el contenido (secciones: `#inicio`, `#servicios`, `#anatomia`, `#parque`, `#proceso`, `#contacto` + pie).
 - `styles.css` — estilos base y de cada sección (tokens en `:root`).
 - `scrollcraft.js` / `scrollcraft.css` — motor heredado (ya no se usa para scroll; aún monta los textos `data-sc-cue`

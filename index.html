@@ -1,29 +1,21 @@
 <!doctype html>
-<html lang="es" data-sin-scroll>
+<html lang="es" class="sin-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>IMAX | Naves y parques industriales en renta, venta y construcción</title>
   <meta name="description" content="IMAX desarrolla, construye, renta y vende naves y parques industriales. Cotiza una nave disponible o un proyecto a la medida.">
   <meta name="theme-color" content="#005fc6">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_MX">
-  <meta property="og:site_name" content="IMAX">
-  <meta property="og:title" content="IMAX | Naves y parques industriales en renta, venta y construcción">
-  <meta property="og:description" content="Inmobiliaria, desarrolladora y constructora de naves y parques industriales. Cotiza una nave disponible o un proyecto a la medida.">
-  <meta property="og:url" content="https://grupoimax.mx/">
-  <meta property="og:image" content="https://grupoimax.mx/img/og-portada.jpg?v=5">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"IMAX","url":"https://grupoimax.mx/","logo":"https://grupoimax.mx/img/simbolo-512.png","description":"Inmobiliaria, desarrolladora y constructora de naves y parques industriales: renta, venta y construcción a la medida.","areaServed":"MX","knowsAbout":["Naves industriales","Parques industriales","Construcción industrial","Build-to-suit"]}</script>
+  <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="IMAX">
+  <meta property="og:title" content="IMAX | Naves y parques industriales en renta, venta y construcción"><meta property="og:description" content="IMAX desarrolla, construye, renta y vende naves y parques industriales. Cotiza una nave disponible o un proyecto a la medida."><meta property="og:url" content="https://grupoimax.mx/"><meta property="og:image" content="https://grupoimax.mx/img/og-portada.jpg?v=c841a254"><meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://grupoimax.mx/">
-  <script>(function () { var m = location.search.match(/[?&]v=([^&]+)/); if (m) decodeURIComponent(m[1]).split(",").forEach(function (p) { var k = p.split("-"); if (k[1]) document.documentElement.setAttribute("data-v-" + k[0], k[1]); }); })();</script>
-  <script>(function () { var m = location.search.match(/[?&]solo=([a-z]+)/); if (!m) return; document.documentElement.setAttribute("data-solo", m[1]); document.write("<style>main > :not(#" + m[1] + "), .top, .skip, [data-sc-progress] { display: none !important; } html { scroll-padding-top: 0; }</style>"); })();</script>
-  <!-- La portada al cargar (historia/src/marino/): lo de la primera imagen se pide desde aquí. «cg» en <html>: el menú espera al título (fx/barra.css); si algo falla, se quita solo -->
-  <link rel="modulepreload" href="historia/marino.js?v=3" fetchpriority="high">
+  <script type="importmap">{"imports":{"/sitio/comun/lamina.js":"/sitio/comun/lamina.js?v=4c89d437","/sitio/comun/laminas/punteado.js":"/sitio/comun/laminas/punteado.js?v=f739130a","/sitio/comun/cortes.js":"/sitio/comun/cortes.js?v=16cdade7","/sitio/inicio/laminas/grua.js":"/sitio/inicio/laminas/grua.js?v=7ffcf7a5","/sitio/inicio/laminas/sesgo.js":"/sitio/inicio/laminas/sesgo.js?v=d8fb2d2a","/sitio/parques/laminas/transito.js":"/sitio/parques/laminas/transito.js?v=21a6195d","/sitio/parques/laminas/trazo.js":"/sitio/parques/laminas/trazo.js?v=549fe347","/sitio/parques/laminas/vehiculos.js":"/sitio/parques/laminas/vehiculos.js?v=9aefd9a9","/sitio/parques/laminas/parque.vida.js":"/sitio/parques/laminas/parque.vida.js?v=cbb2f09a","/sitio/trabajos/videos.js":"/sitio/trabajos/videos.js?v=754b9b7c","/sitio/contacto/mensaje.js":"/sitio/contacto/mensaje.js?v=1aa28ab9","/sitio/contacto/plano/medidas.js":"/sitio/contacto/plano/medidas.js?v=01594bfa"}}</script>
+  <script>document.documentElement.className = document.documentElement.className.replace("sin-js", "con-js");</script>
+  <script>(function () { var m = location.search.match(/[?&]solo=([a-z]+)/); if (!m) return; document.documentElement.setAttribute("data-solo", m[1]); document.write("<style>main > :not(#" + m[1] + "), .top, .pie { display: none !important; }</style>"); })();</script>
+  <!-- La portada al cargar (historia/src/marino/): lo de la primera imagen se pide desde aquí. «cg» en <html>: el menú espera al título (sitio/comun/base.css); si algo falla, se quita solo -->
+  <link rel="modulepreload" href="/historia/marino.js?v=3" fetchpriority="high">
   <script>(function () {
-    var d = devicePixelRatio || 1, E = document.documentElement, b = new URL("historia/", location.href).href, alta = innerWidth / innerHeight < 1.02, v = "c-" + (alta ? "alta" : "ancha"), q = window.__pide = {};
+    var d = devicePixelRatio || 1, E = document.documentElement, b = new URL("/historia/", location.href).href, alta = innerWidth / innerHeight < 1.02, v = "c-" + (alta ? "alta" : "ancha"), q = window.__pide = {};
     E.style.setProperty("--lado", Math.max(1, Math.round((innerWidth < 2250 ? 1 : 1.5) * d)) / d + "px");
     if (E.hasAttribute("data-solo") && E.getAttribute("data-solo") !== "inicio") return;
     E.classList.add("cg"); setTimeout(function () { var i = document.getElementById("inicio"); if (i && !i.classList.contains("cg--texto")) { i.classList.add("cg--texto"); E.classList.remove("cg"); } }, 5000);
@@ -32,470 +24,202 @@
     var pide = function (l, p, tras) { return Promise.all(l.map(function (u) { return q[b + u] = tras.then(function () { return fetch(b + u, { priority: p }); }).then(function (r) { return r.ok ? r.blob().then(function (x) { return new Response(x); }) : r; }); })).catch(function () {}); }, uno = pide(["natural/" + v + ".json?v=4", "entrada/" + v + "-q.webp?v=1", "natural/" + v + "-n.webp?v=4", "natural/" + v + "-t.webp?v=1"], "high", Promise.resolve());
     pide(["natural/moviles.json?v=4", "natural/moviles.bin?v=4", "natural/trazos.bin?v=1", "marino/trama.bin?v=1"], "low", pide(["marino/linea-" + (alta ? "alta" : 1.03 * innerWidth * Math.min(2, d) > 2350 ? "ancha" : "media") + ".bin?v=1", "entrada/" + v + "-f.webp?v=1"], "high", uno));
   })();</script>
-  <script>if (location.protocol === "http:" && location.hostname.endsWith("grupoimax.mx")) location.replace("https://grupoimax.mx" + location.pathname + location.hash);</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@100..600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@100..600&display=swap" media="print" onload="this.media='all'" data-letra>
-  <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="64x64" href="img/icono-64.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="img/icono.svg?v=2">
-  <link rel="apple-touch-icon" href="img/icono-180.png?v=2">
-  <link rel="stylesheet" href="scrollcraft.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="historia/reticula.css?v=11">
-  <link rel="stylesheet" href="historia/sobria.css?v=1">
-  <link rel="stylesheet" href="historia/natural.css?v=5">
-  <link rel="stylesheet" href="historia/carga.css?v=4">
-  <link rel="stylesheet" href="fx/barra.css?v=5">
-  <link rel="stylesheet" href="fx/replanteo.css?v=2">
-  <link rel="stylesheet" href="fx/cielo.css">
-  <link rel="stylesheet" href="fx/tiempos.css">
-  <link rel="stylesheet" href="fx/kinetic.css">
-  <link rel="stylesheet" href="fx/salida.css">
-  <link rel="stylesheet" href="fx/sin-scroll.css">
-  <link rel="stylesheet" href="fx/variantes.css">
-  <link rel="stylesheet" href="fx/marino.css?v=5">
-  <link rel="stylesheet" href="historia/servicios.css?v=7">
-  <link rel="stylesheet" href="fx/gris.css?v=2">
-  <noscript><style>.sv :is(h2 span,.sv__cab p),.sv .sv__item .sv__txt{opacity:1!important;transform:none!important}[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@100..600&display=swap"><link rel="stylesheet" href="historia/natural-fija.css?v=3"></noscript>
-  <script>window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); document.documentElement.classList.remove("cg"); };
-  window.sinMaquetas = function () { document.getElementById("servicios").classList.add("sv--sin3d"); };</script>
+  <script>if (location.protocol === "http:" && location.hostname.endsWith("grupoimax.mx")) location.replace("https://grupoimax.mx" + location.pathname + location.hash); window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); document.documentElement.classList.remove("cg"); };</script>
+  <link rel="stylesheet" href="/historia/reticula.css?v=178ca4a7"><link rel="stylesheet" href="/historia/sobria.css?v=b60df967"><link rel="stylesheet" href="/historia/natural.css?v=ae4f92f3"><link rel="stylesheet" href="/historia/carga.css?v=dbb8bf64">
+  <noscript><link rel="stylesheet" href="/historia/natural-fija.css?v=632f166d"></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..600&display=swap" media="print" onload="this.media='all'" data-letra><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..600&display=swap"></noscript>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icono-32.png?v=f3d566c6"><link rel="icon" type="image/svg+xml" href="/img/icono.svg?v=adb1bbdc"><link rel="apple-touch-icon" href="/img/icono-180.png?v=fb5c0f4e">
+  <link rel="stylesheet" href="/sitio/comun/base.css?v=d3d16694">
+  <link rel="stylesheet" href="/sitio/inicio/servicios.css?v=b97954e7">
+  <link rel="stylesheet" href="/sitio/naves/inicio.css?v=6d09b475">
+  <link rel="stylesheet" href="/sitio/construccion/inicio.css?v=f001971a">
+  <link rel="stylesheet" href="/sitio/parques/inicio.css?v=2e663038">
+  <link rel="stylesheet" href="/sitio/trabajos/inicio.css?v=074b1a96">
+  <link rel="stylesheet" href="/sitio/nosotros/inicio.css?v=55883497">
+  <link rel="stylesheet" href="/sitio/contacto/inicio.css?v=3abc37ae">
+  <link rel="stylesheet" href="/sitio/inicio/index.css?v=f40b1b2c">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"IMAX","url":"https://grupoimax.mx/","logo":"https://grupoimax.mx/img/simbolo-512.png","description":"Inmobiliaria, desarrolladora y constructora de naves y parques industriales: renta, venta y construcción a la medida.","areaServed":"MX"}</script>
 </head>
-<body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <span data-sc-progress></span>
+<body data-base="">
+<a class="salta" href="#contenido">Saltar al contenido</a>
+<header class="top sobre-azul" id="top">
+  <div class="top__bar">
+    <a class="brand" href="/"><img src="/img/simbolo.svg?v=f917934e" width="606" height="700" alt="IMAX, inicio"><img class="brand__blanco" src="/img/simbolo-blanco.svg?v=46cd1a68" width="606" height="700" alt=""></a>
+    <nav class="nav" aria-label="Principal"><button class="nav__link nav__abre" type="button" aria-expanded="false" aria-controls="m-naves">Naves</button><button class="nav__link nav__abre" type="button" aria-expanded="false" aria-controls="m-construccion">Construcción</button><button class="nav__link nav__abre" type="button" aria-expanded="false" aria-controls="m-parques">Parques</button><a class="nav__link" href="/trabajos/">Trabajos</a><button class="nav__link nav__abre" type="button" aria-expanded="false" aria-controls="m-nosotros">Nosotros</button></nav>
+    <a class="top__cta" href="/contacto/"><span>Cotizar</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+  <div class="panel" id="panel" hidden>
+    <div class="panel__grupo" id="m-naves"><div class="panel__cab"><p class="panel__tit">Naves</p><p class="panel__lema">Rentar, comprar o construir: tres caminos para tener tu nave.</p></div><ul class="panel__lista"><li><a href="/naves/"><strong>Naves industriales</strong><span>Qué camino te conviene y cómo es una nave por dentro.</span></a></li><li><a href="/naves/renta/"><strong>Renta de naves</strong><span>Naves terminadas, listas para operar.</span></a></li><li><a href="/naves/venta/"><strong>Venta de naves</strong><span>Patrimonio propio o inversión.</span></a></li></ul><img class="panel__dibujo" data-src="/sitio/naves/laminas/menu.webp?v=6195913a" width="420" height="280" alt=""></div>
+    <div class="panel__grupo" id="m-construccion"><div class="panel__cab"><p class="panel__tit">Construcción</p><p class="panel__lema">Proyecto, permisos y obra de tu nave con un solo responsable.</p></div><ul class="panel__lista"><li><a href="/construccion/"><strong>Construcción a la medida</strong><span>Tu nave, en tu terreno o en el nuestro.</span></a></li><li><a href="/construccion/proceso/"><strong>Proceso de obra</strong><span>Del terreno a la entrega, paso a paso.</span></a></li></ul><img class="panel__dibujo" data-src="/sitio/construccion/laminas/menu.webp?v=51cc27df" width="420" height="280" alt=""></div>
+    <div class="panel__grupo" id="m-parques"><div class="panel__cab"><p class="panel__tit">Parques</p><p class="panel__lema">Parques industriales completos, del trazo a la última nave.</p></div><ul class="panel__lista"><li><a href="/parques/"><strong>Parques industriales</strong><span>Accesos, vialidades, redes, patios y naves.</span></a></li><li><a href="/parques/desarrollo/"><strong>Desarrollo de parques</strong><span>Para quien tiene la tierra o quiere invertir.</span></a></li></ul><img class="panel__dibujo" data-src="/sitio/parques/laminas/menu.webp?v=72442556" width="420" height="280" alt=""></div>
+    <div class="panel__grupo panel__grupo--solo" id="m-trabajos"><div class="panel__cab"><p class="panel__tit"><a href="/trabajos/">Trabajos</a></p></div></div>
+    <div class="panel__grupo" id="m-nosotros"><div class="panel__cab"><p class="panel__tit">Nosotros</p><p class="panel__lema">Inmobiliaria, desarrolladora y constructora.</p></div><ul class="panel__lista"><li><a href="/nosotros/"><strong>Quiénes somos</strong><span>Qué hacemos y cómo trabajamos.</span></a></li><li><a href="/preguntas/"><strong>Preguntas frecuentes</strong><span>Lo que conviene saber antes de rentar, comprar o construir.</span></a></li><li><a href="/preguntas/glosario/"><strong>Glosario industrial</strong><span>Las palabras de una nave, explicadas con dibujos.</span></a></li></ul><img class="panel__dibujo" data-src="/sitio/nosotros/laminas/menu.webp?v=9300d561" width="420" height="280" alt=""></div>
+    <div class="panel__pie"><a class="boton" href="/contacto/">Cotizar</a><a class="boton boton--linea" href="https://wa.me/523314671188" target="_blank" rel="noopener">WhatsApp 33 1467 1188</a></div>
+  </div>
+</header>
+<main id="contenido">
+<!-- la portada publicada, tal cual (coordinador; no tocar) -->
+<section class="reticula reticula--lisa acomodo acomodo--a sobria natural marino" id="inicio" data-carga data-op="c" data-estilo="linea" data-base="/">
+  <canvas class="pr__lienzo" aria-hidden="true"></canvas>
+  <div class="pr__texto">
+    <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script type="module" src="/historia/marino.js?v=3" onerror="sin3d()"></script><script nomodule>sin3d()</script>
+<!-- Qué hacemos: un solo terreno y las cuatro maneras de trabajar con IMAX, cada una sobre su columna. En celular se recompone: un tramo del mismo terreno por cada una.
+     Las láminas van escritas a mano (no con lamina) para que cada pantalla baje solo la suya: a la otra le toca una imagen vacía (chat «Inicio») -->
+<section class="seccion sv" id="servicios" data-escena data-corte="capas" aria-labelledby="sv-titulo">
+  <div class="sv__cab">
+    <h2 class="t2" id="sv-titulo" data-entra>Cuatro formas de trabajar con IMAX.</h2>
+    <p class="entrada" data-entra>Un mismo terreno da para las cuatro: ocupar una nave nuestra, comprarla, encargarnos la tuya o desarrollar el parque completo.</p>
+  </div>
+  <figure class="lamina sv__pano" data-orden="largo" data-dura="2000" data-vida style="--r:1600/680"><picture><source media="(max-width: 860px)" srcset="/sitio/inicio/laminas/nada.gif?v=d8974688"><img data-src="/sitio/inicio/laminas/panorama.webp?v=e6f26b6f" width="1600" height="680" alt="Un mismo terreno industrial con cuatro lotes: una nave en renta con tráileres en sus andenes, una nave en venta con su reja y su jardín, una nave a la medida a media obra con su grúa, y un parque con caseta, calle arbolada y varias naves" decoding="async"></picture></figure>
+  <ul class="sv__lotes">
+    <li class="sv__lote" data-entra>
+      <figure class="lamina sv__tramo sv__tramo--renta" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif?v=d8974688"><img data-src="/sitio/inicio/laminas/lote-renta.webp?v=d9bb109a" width="390" height="372" alt="Nave en renta operando, con un tráiler que entra de reversa a su andén" decoding="async"></picture></figure>
+      <a href="/naves/renta/"><h3 class="t3">Renta</h3><p>Naves dentro de nuestros parques, listas para que instales tu operación.</p><span class="ir">Naves en renta</span></a>
+    </li>
+    <li class="sv__lote" data-entra>
+      <figure class="lamina sv__tramo sv__tramo--venta" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif?v=d8974688"><img data-src="/sitio/inicio/laminas/lote-venta.webp?v=3e17b750" width="390" height="372" alt="Nave en venta en su propio lote, con reja, jardín y acceso" decoding="async"></picture></figure>
+      <a href="/naves/venta/"><h3 class="t3">Venta</h3><p>Una nave o un lote industrial a tu nombre, para usarlo o para invertir.</p><span class="ir">Naves en venta</span></a>
+    </li>
+    <li class="sv__lote" data-entra>
+      <figure class="lamina sv__tramo sv__tramo--medida" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif?v=d8974688"><img data-src="/sitio/inicio/laminas/lote-medida.webp?v=796185f4" width="390" height="372" alt="Nave a la medida a media obra: columnas, armaduras y una grúa que las monta" decoding="async"></picture></figure>
+      <a href="/construccion/"><h3 class="t3">A la medida</h3><p>Tu nave diseñada desde cero, en tu terreno o en uno de los nuestros.</p><span class="ir">Construcción</span></a>
+    </li>
+    <li class="sv__lote" data-entra>
+      <figure class="lamina sv__tramo sv__tramo--parque" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif?v=d8974688"><img data-src="/sitio/inicio/laminas/lote-parque.webp?v=c46a168b" width="390" height="372" alt="Parque industrial con su caseta, su calle arbolada y varias naves" decoding="async"></picture></figure>
+      <a href="/parques/"><h3 class="t3">Parques</h3><p>El parque entero, desde urbanizar el terreno hasta la última nave.</p><span class="ir">Ver parques</span></a>
+    </li>
+  </ul>
+  <p class="sv__ilustra">Imágenes ilustrativas</p>
+  <div class="sv__pie" data-entra><p class="t4">¿No sabes cuál te conviene? Cuéntanos tu operación y te decimos qué opción encaja.</p><a class="boton" href="/contacto/">Cotizar</a></div>
+</section>
 
-  <header class="top sobre-azul" id="top">
-    <div class="top__bar">
-      <a class="brand" href="#inicio"><img src="img/simbolo.svg?v=2" width="606" height="700" alt="IMAX, inicio"><img class="brand__blanco" src="img/simbolo-blanco.svg?v=2" width="606" height="700" alt=""></a>
-      <nav class="nav" aria-label="Principal">
-        <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mega">Qué hacemos</button>
-        <a class="nav__link" href="#anatomia">La nave</a>
-        <a class="nav__link" href="#parque">Parques</a>
-        <a class="nav__link" href="#proceso">Proceso</a>
-      </nav>
-      <a class="btn btn--accent btn--small top__cta" href="#contacto"><span>Cotizar</span></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mega" aria-label="Abrir menú"><span></span><span></span></button>
+<!-- Naves en el inicio: la nave se arma completa, se le levanta el techo y se ve cómo trabaja (chat «Naves») -->
+<section class="seccion ni" id="naves" data-escena data-corte="anden" data-desde="der" aria-labelledby="ni-titulo">
+  <div class="marco ni__cuerpo">
+    <div class="ni__texto"><h2 class="t2" id="ni-titulo" data-entra>Mira la nave por dentro antes de elegirla.</h2><p class="entrada" data-entra>Andenes, altura, piso, luz y energía: adentro es donde se ve si una nave te sirve.</p><p data-entra><a class="ir" href="/naves/">Mira en qué fijarte</a></p></div>
+    <div class="ni__nave">
+      <figure class="lamina" data-orden="alto" data-dura="1500" style="--r:1100/700;--rm:370/330"><picture><source media="(max-width: 860px)" data-srcset="/sitio/naves/laminas/abre-base-m.webp?v=7ae866c7" width="370" height="330"><img data-src="/sitio/naves/laminas/abre-base.webp?v=5cee9db5" width="1100" height="700" alt="Nave industrial vista por dentro: racks, líneas de producción, oficinas y dos tráileres atracados" decoding="async"></picture>
+        <span class="nota ni-izq ni-pc" style="--x:35.94%;--y:38.73%;--xm:35.94%;--ym:41.96%;--alto:29cqw;--i:15"><span>Almacén</span></span><span class="nota ni-izq ni-pc" style="--x:28.71%;--y:53.19%;--xm:28.71%;--ym:52.28%;--alto:22cqw;--i:17"><span>Oficinas</span></span><span class="nota ni-der ni-pc" style="--x:69.36%;--y:34.20%;--xm:69.36%;--ym:38.73%;--alto:15cqw;--i:19"><span>Producción</span></span><span class="nota ni-baja" style="--x:63.03%;--y:64.14%;--xm:63.03%;--ym:60.09%;--alto:12.5cqw;--i:21"><span>Andenes en rampa</span></span>
+      <figcaption class="ilustra">Imagen ilustrativa</figcaption></figure>
+      <div class="ni__techo" aria-hidden="true"><figure class="lamina" data-orden="alto" data-dura="1500" style="--r:1100/700;--rm:370/330"><picture><source media="(max-width: 860px)" data-srcset="/sitio/naves/laminas/abre-techo-m.webp?v=67c96a17" width="370" height="330"><img data-src="/sitio/naves/laminas/abre-techo.webp?v=b0ad00f2" width="1100" height="700" alt="" decoding="async"></picture><span class="nota ni-izq" style="--x:22.06%;--y:44.39%;--xm:22.06%;--ym:46.00%;--alto:7cqw;--alto-m:13cqw;--i:13"><span>Luz natural</span></span></figure></div>
     </div>
+  </div>
+</section>
 
-    <div class="mega" id="mega" hidden>
-      <div class="mega__list">
-        <a class="mega__item is-on" href="#contacto" data-interes="Rentar una nave" data-preview="img/andenes.webp">
-          <strong>Renta de naves</strong><span>Naves terminadas dentro de nuestros parques, listas para operar.</span>
-        </a>
-        <a class="mega__item" href="#contacto" data-interes="Comprar una nave" data-preview="img/oficinas.webp">
-          <strong>Venta de naves</strong><span>Naves y lotes industriales para patrimonio propio o inversión.</span>
-        </a>
-        <a class="mega__item" href="#proceso" data-preview="img/obra.webp">
-          <strong>Construcción a la medida</strong><span>Proyecto y obra de tu nave, en tu terreno o en el nuestro.</span>
-        </a>
-        <a class="mega__item" href="#parque" data-preview="img/parque.webp">
-          <strong>Parques industriales</strong><span>Desarrollo completo: urbanización, vialidades, redes y naves.</span>
-        </a>
-        <a class="mega__item mega__item--mobile" href="#contacto"><strong>Cotizar</strong><span>Cuéntanos qué nave necesitas.</span></a>
+<i id="anatomia" class="vieja"></i><i id="proceso" class="vieja"></i><!-- lugares de la página anterior, para que las ligas viejas lleguen a donde deben -->
+<!-- Construcción en el inicio: una sola nave larga donde la obra avanza de izquierda a derecha (chat «Construcción») -->
+<section class="seccion ci" id="construccion" data-escena data-corte="cimientos" aria-labelledby="ci-titulo">
+  <div class="marco">
+    <div class="titular titular--lado ci__titular"><h2 class="t2" id="ci-titulo" data-entra>Construimos la tuya, desde el terreno.</h2><div class="ci__lado" data-entra><p class="entrada">Proyecto, permisos y obra con un solo responsable, de la primera estaca a la entrega.</p><p class="ci__ligas"><a class="ir" href="/construccion/">Construcción a la medida</a><a class="ir" href="/construccion/proceso/">Ver el proceso</a></p></div></div>
+  </div>
+  <figure class="lamina ci__obra" data-orden="largo" data-dura="2300" data-vida="e5ba8ee0" style="--r:1600/500;--rm:390/350"><picture><source media="(max-width: 860px)" data-srcset="/sitio/construccion/laminas/panorama-m.webp?v=99082850" width="390" height="350"><img data-src="/sitio/construccion/laminas/panorama.webp?v=2955ff8c" width="1600" height="500" alt="Una misma nave en obra, de izquierda a derecha: el terreno natural, las terracerías, la cimentación con sus zapatas, la estructura con una grúa que coloca una armadura, la cubierta y la nave terminada con tráileres en sus andenes" decoding="async"></picture>
+    <span class="ci__paso" style="--x:15.60%;--y:86.11%;--xm:29.51%;--ym:88.25%;--i:0">Terreno</span>
+    <span class="ci__paso" style="--x:28.21%;--y:82.17%;--xm:36.97%;--ym:77.28%;--i:1">Terracerías</span>
+    <span class="ci__paso" style="--x:38.53%;--y:78.95%;--xm:43.07%;--ym:68.30%;--i:2">Cimentación</span>
+    <span class="ci__paso ci__paso--baja" style="--x:51.14%;--y:75.02%;--xm:50.53%;--ym:57.33%;--i:3">Estructura</span>
+    <span class="ci__paso ci__paso--izq" style="--x:64.32%;--y:70.90%;--xm:58.32%;--ym:45.87%;--i:4">Cubierta</span>
+    <span class="ci__paso ci__paso--fin" style="--x:84.34%;--y:89.14%;--xm:90.65%;--ym:38.56%;--i:5">Lista para operar</span>
+  <figcaption class="ilustra">Imagen ilustrativa</figcaption></figure>
+</section>
+
+<i id="parque" class="vieja"></i>
+<section class="seccion pi" id="parques" data-escena data-corte="vialidad" data-desde="der">
+  <div class="pi__hoja">
+    <div class="pi__datos"><h2 class="t2" data-entra>Un parque completo, en un solo plano.</h2><p class="pi__texto" data-entra>Accesos, calles, redes, patios y naves. Lo desarrollamos entero, y se mueve como lo ves.</p></div>
+    <figure class="lamina pi__plano" data-orden="largo" data-vida="95a0c5a4" style="--r:1400/872;--rm:209/365"><picture><source media="(max-width: 860px)" data-srcset="/sitio/parques/laminas/plano-m.webp?v=d912eac6" width="209" height="365"><img data-src="/sitio/parques/laminas/plano.webp?v=049a921a" width="1400" height="872" alt="Plano de un parque industrial visto desde arriba, con su caseta, bulevar, dos glorietas, nueve naves y sus patios; los tráileres entran, dan vuelta y atracan" decoding="async"></picture></figure>
+    <ul class="pi__clave" data-entra>
+      <li><svg viewBox="0 0 36 22" aria-hidden="true"><path class="b" d="M.5.5h35v21H.5z"/><path d="M7.5.5v21M14.5.5v21M21.5.5v21M28.5.5v21"/></svg>Nave</li>
+      <li><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M.5.5h35v21H.5zM.5 7.5h35M.5 14.5h35"/><path class="g" d="M9.5.5v21M18.5.5v21M27.5.5v21"/></svg>Nave en obra</li>
+      <li><svg viewBox="0 0 36 22" aria-hidden="true"><path class="b" d="M.5.5h35v21H.5z"/><path class="t" d="M12.5.5v21M24.5.5v21M.5 11.5h35"/></svg>Patio</li>
+      <li><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M.5.5h35v21H.5z"/><path class="p" d="M5 5.5h27M8 9.5h24M5 13.5h27M8 17.5h24"/></svg>Área verde</li>
+    </ul>
+    <p class="pi__ligas" data-entra><a class="ir" href="/parques/">Conocer los parques</a><a class="ir" href="/parques/desarrollo/">Tengo un terreno</a></p>
+    <p class="pi__nota" data-entra>Imagen ilustrativa</p>
+  </div>
+</section>
+
+<!-- Trabajos en el inicio: después de tantos dibujos, obra de verdad. Tres tomas reales con forma de nave, en hilera sobre su piso (chat «Trabajos») -->
+<section class="seccion ti" id="trabajos" data-escena data-corte="terraceria" aria-labelledby="ti-titulo">
+  <div class="marco">
+    <div class="titular titular--lado"><h2 class="t2" id="ti-titulo" data-entra>Esto no es un dibujo.</h2><div data-entra><p class="entrada">Son tomas reales de nuestra obra, del acero al parque terminado.</p><a class="ir" href="/trabajos/">Ver las once tomas</a></div></div>
+    <ul class="ti-hilera">
+      <li class="ti-nave ti-nave--doble" style="--i:0"><a href="/trabajos/#t-estructura"><div class="ti-toma"><img data-src="/sitio/trabajos/tomas/estructura.webp?v=a75a0595" width="800" height="450" alt="Marcos blancos de acero a dos aguas sobre el piso de concreto, con trabajadores" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/estructura-m-av1.mp4?v=29dc61ae" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/estructura-m.mp4?v=5e675443" type="video/mp4"><source src="/sitio/trabajos/tomas/estructura-av1.mp4?v=b619a5f4" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source src="/sitio/trabajos/tomas/estructura.mp4?v=d1f7e585" type="video/mp4"></video></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V10L25 0 50 10 75 0 100 10V100"/></svg><h3 class="t4">Estructura</h3></a></li>
+      <li class="ti-nave" style="--i:1"><a href="/trabajos/#t-bomba"><div class="ti-toma"><img data-src="/sitio/trabajos/tomas/bomba.webp?v=60458097" width="800" height="450" alt="Camión con bomba y pluma para colar, frente a naves ya techadas" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/bomba-m-av1.mp4?v=d4411a88" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/bomba-m.mp4?v=061a71a1" type="video/mp4"><source src="/sitio/trabajos/tomas/bomba-av1.mp4?v=51d2f2a8" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source src="/sitio/trabajos/tomas/bomba.mp4?v=1e511f2c" type="video/mp4"></video></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V10L50 0 100 10V100"/></svg><h3 class="t4">Colado</h3></a></li>
+      <li class="ti-nave ti-nave--doble ti-nave--sola-m" style="--i:2"><a href="/trabajos/#t-parque"><div class="ti-toma"><img data-src="/sitio/trabajos/tomas/parque.webp?v=60f9197b" width="800" height="450" alt="Dos hileras largas de naves con cubierta blanca, vistas desde el aire" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/parque-m-av1.mp4?v=9a916071" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source media="(max-width: 860px)" src="/sitio/trabajos/tomas/parque-m.mp4?v=ef1f826a" type="video/mp4"><source src="/sitio/trabajos/tomas/parque-av1.mp4?v=db619b45" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;"><source src="/sitio/trabajos/tomas/parque.mp4?v=48a223b8" type="video/mp4"></video></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="compu" d="M0 100V10L25 0 50 10 75 0 100 10V100"/><path class="cel" d="M0 100V10L50 0 100 10V100"/></svg><h3 class="t4">Parque</h3></a></li>
+    </ul>
+  </div>
+  <button class="ti-pausa" type="button" hidden>Pausar videos</button>
+</section>
+
+<section class="seccion" id="preguntas" data-escena data-corte="liso" data-desde="der">
+  <div class="marco rejilla ni">
+    <div class="ni-dudas">
+      <h2 class="t2" data-entra>Antes de&nbsp;decidir, pregunta.</h2>
+      <div class="ni-lista" data-entra>
+        <details class="pregunta" open><summary>¿Cómo se cotiza la renta de una nave?</summary><p>Por metro cuadrado al mes. Además suelen pagarse predial, seguro y mantenimiento, y el contrato suele ser de varios años, con un ajuste anual.</p></details>
+        <details class="pregunta"><summary>¿Qué debo revisar antes de firmar?</summary><p>Que la nave sirva para lo que haces: permiso, energía, altura, piso y maniobra. <a href="/preguntas/#revisar-antes-de-rentar">Ver los cinco puntos</a>.</p></details>
+        <details class="pregunta"><summary>¿Cuánto tarda en construirse una nave?</summary><p>Depende del tamaño, del terreno y, sobre todo, de los permisos y de la energía eléctrica. El plazo de tu proyecto se fija en el programa de obra.</p></details>
+        <details class="pregunta"><summary>¿Cuántos andenes necesito?</summary><p>Depende de cuántos camiones recibes y despachas por turno: una nave logística necesita más que una de manufactura.</p></details>
+        <details class="pregunta"><summary>¿Qué datos necesito para cotizar?</summary><p>Lo que hace tu empresa, cuánto espacio ocupa y dónde. Si ya tienes la altura, los andenes y la energía, mejor; si no, lo vemos contigo.</p></details>
       </div>
-      <div class="mega__preview" aria-hidden="true">
-        <img src="img/andenes.webp" alt="" loading="lazy">
-        <img src="img/oficinas.webp" alt="" loading="lazy">
-        <img src="img/obra.webp" alt="" loading="lazy">
-        <img src="img/parque.webp" alt="" loading="lazy">
+      <p data-entra class="ni-sale"><a class="ir" href="/preguntas/">Ver todas las preguntas</a></p>
+    </div>
+    <div class="ni-atlas">
+      <div class="ni-hoja">
+        <a href="/preguntas/glosario/#anden"><figure class="lamina" data-orden="alto" data-dura="1200" style="--r:360/260;--rm:240/173"><picture><source media="(max-width: 860px)" data-srcset="/sitio/preguntas/laminas/anden-m.webp?v=74e7defc" width="240" height="173"><img data-src="/sitio/preguntas/laminas/anden.webp?v=1ea48e06" width="360" height="260" alt="Tráiler en el andén, con el piso de la caja al nivel del de la nave" decoding="async"></picture></figure><strong>Andén</strong><span>Donde el tráiler carga y descarga.</span></a>
+        <a href="/preguntas/glosario/#claro"><figure class="lamina" data-orden="alto" data-espera="160" data-dura="1200" style="--r:360/260;--rm:240/173"><picture><source media="(max-width: 860px)" data-srcset="/sitio/preguntas/laminas/claro-m.webp?v=c056be50" width="240" height="173"><img data-src="/sitio/preguntas/laminas/claro.webp?v=dac1507b" width="360" height="260" alt="Regla que mide la distancia entre dos columnas" decoding="async"></picture></figure><strong>Claro</strong><span>La distancia libre entre columnas.</span></a>
+        <a href="/preguntas/glosario/#zapata"><figure class="lamina" data-orden="alto" data-espera="320" data-dura="1200" style="--r:360/260;--rm:240/173"><picture><source media="(max-width: 860px)" data-srcset="/sitio/preguntas/laminas/zapata-m.webp?v=4f65184f" width="240" height="173"><img data-src="/sitio/preguntas/laminas/zapata.webp?v=eb5d4b1f" width="360" height="260" alt="Columna sobre su base de concreto, con la tierra cortada" decoding="async"></picture></figure><strong>Zapata</strong><span>La base que recibe a la columna.</span></a>
+        <a href="/preguntas/glosario/#diente-de-sierra"><figure class="lamina" data-orden="alto" data-espera="480" data-dura="1200" style="--r:360/260;--rm:240/173"><picture><source media="(max-width: 860px)" data-srcset="/sitio/preguntas/laminas/sierra-m.webp?v=ea2aeb49" width="240" height="173"><img data-src="/sitio/preguntas/laminas/sierra.webp?v=841554a8" width="360" height="260" alt="Techo en escalones con vidrios verticales" decoding="async"></picture></figure><strong>Diente de sierra</strong><span>El techo que deja entrar luz pareja.</span></a>
+      </div>
+      <p class="ni-pie" data-entra><span>¿Una palabra no te suena? Las dibujamos.</span><a class="ir" href="/preguntas/glosario/">Abrir el glosario</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto en el inicio: una frase que se llena con tres datos y su planta a escala. De ahí, a WhatsApp o a /contacto/ con lo ya escrito (chat «Contacto») -->
+<section class="seccion nx" id="contacto" data-escena data-corte="acometida" aria-labelledby="nx-titulo">
+  <form class="marco nx__marco" id="nx" novalidate action="https://wa.me/523314671188" method="get" target="_blank">
+    <div class="nx__lado">
+      <h2 class="nx__titulo" id="nx-titulo" data-entra>Dinos qué necesitas.</h2>
+      <p class="nx__frase" data-entra>
+        <span>Busco <label class="nx__hueco nx__hueco--elige" data-v="rentar una nave"><select name="quiero" aria-label="Qué buscas"><option value="rentar" selected>rentar una nave</option><option value="comprar">comprar una nave</option><option value="construir">construir una nave</option><option value="parque">hacer un parque</option><option value="lote">un lote</option></select></label></span>
+        <span>de <label class="nx__hueco" data-v="5,000"><input name="superficie" aria-label="Superficie en metros cuadrados" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="5,000"></label> m²</span>
+        <span>en <label class="nx__hueco nx__hueco--zona" data-v="tu ciudad"><input name="zona" aria-label="Ciudad o zona" autocomplete="off" maxlength="60" placeholder="tu ciudad"></label>.</span>
+      </p>
+      <div class="nx__fin" data-entra>
+        <p class="botones"><button class="boton" type="submit">Cotizar por WhatsApp</button><a class="boton boton--linea" id="nx-sigue" href="/contacto/">Dibujarla completa</a></p>
+        <p class="dato nx__estado" role="status"></p>
+        <p class="dato">Se abre tu WhatsApp con el mensaje escrito; tú decides si lo mandas.</p>
       </div>
     </div>
-  </header>
+    <figure class="nx__planta">
+      <svg viewBox="0 0 640 600" role="img" aria-labelledby="nx-dice"><title id="nx-dice">Planta a escala de una nave de 5,000 m²</title></svg>
+      <figcaption class="dato">Imagen ilustrativa</figcaption>
+    </figure>
+  </form>
+</section>
 
-  <main id="contenido">
-
-    <!-- 1. Portada (Max, 2026-12-23: la 1 de opciones/portada-marino/): la nave en esquina, hecha de partículas finas azul marino con línea muy delgada;
-         el cielo, las nubes y el jardín, a color. Al cargar, el azul se llena de puntos blancos muy finos que la dibujan completa y entre ellos sale el
-         color; luego el patio trabaja y el campo se mueve (historia/src/marino/, vista c). Corre sola, sin interactividad. -->
-    <section class="reticula reticula--lisa acomodo acomodo--a sobria natural marino" id="inicio" data-carga data-op="c" data-estilo="linea" data-sc-drift="#f0f3f4">
-      <canvas class="pr__lienzo" aria-hidden="true"></canvas>
-      <div class="pr__texto">
-        <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
-        <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
-      </div>
-    </section>
-
-    <!-- 2. Cuatro formas de trabajar: una corriente sale de la portada y arma cuatro maquetas en partículas; corre solo (historia/src/servicios/) -->
-    <section class="sv sv--a" id="servicios" data-op="a" aria-label="Qué hacemos" data-sc-drift="#f0f3f4">
-      <canvas class="sv__lienzo" aria-hidden="true"></canvas>
-      <div class="sv__cab"><h2 data-aire><span>Cuatro formas</span> <span>de trabajar con IMAX</span></h2><p data-aire>Somos inmobiliaria, desarrolladora y constructora. Puedes ocupar una nave nuestra, comprarla o encargarnos la tuya.</p></div>
-      <div class="sv__lista">
-          <a class="sv__item" href="#contacto" data-interes="Rentar una nave"><span class="sv__caja"><noscript><img src="historia/servicios/a0.webp?v=2" alt=""></noscript></span>
-            <span class="sv__txt" data-aire><span class="sv__raya"></span><span class="sv__tipo">Renta</span><h3>Naves listas para operar</h3><p>Naves terminadas o en obra dentro de nuestros parques, con contrato de arrendamiento y entrega lista para instalar tu operación.</p><span class="sv__ir">Preguntar por naves en renta</span></span>
-          </a>
-          <a class="sv__item" href="#contacto" data-interes="Comprar una nave"><span class="sv__caja"><noscript><img src="historia/servicios/a1.webp?v=2" alt=""></noscript></span>
-            <span class="sv__txt" data-aire><span class="sv__raya"></span><span class="sv__tipo">Venta</span><h3>Patrimonio industrial</h3><p>Naves y lotes industriales para empresas que quieren patrimonio propio y para inversionistas que buscan renta industrial.</p><span class="sv__ir">Preguntar por naves en venta</span></span>
-          </a>
-          <a class="sv__item" href="#proceso"><span class="sv__caja"><noscript><img src="historia/servicios/a2.webp?v=2" alt=""></noscript></span>
-            <span class="sv__txt" data-aire><span class="sv__raya"></span><span class="sv__tipo">A la medida</span><h3>Tu nave, a tu manera</h3><p>Diseñamos y construimos tu nave (build-to-suit) en tu terreno o en uno de los nuestros: claros, altura libre y andenes definidos por tu operación.</p><span class="sv__ir">Ver el proceso de obra</span></span>
-          </a>
-          <a class="sv__item" href="#parque"><span class="sv__caja"><noscript><img src="historia/servicios/a3.webp?v=2" alt=""></noscript></span>
-            <span class="sv__txt" data-aire><span class="sv__raya"></span><span class="sv__tipo">Parques</span><h3>Un parque completo</h3><p>Desarrollamos parques industriales completos, desde la urbanización del terreno hasta la última nave.</p><span class="sv__ir">Ver cómo se arma un parque</span></span>
-          </a>
-      </div>
-      <div class="sv__pie"><p data-aire>¿No sabes cuál te conviene? Cuéntanos tu operación y te decimos qué opción encaja.</p><a class="sv__btn" href="#contacto">Cotizar</a></div>
-    </section>
-
-    <!-- 3. De polvo a nave: terreno vacío, tormenta de polvo, la nave entera en piezas y la nave armada (video real) -->
-    <section class="anat" id="anatomia" data-sc-drift="#f0f3f4">
-      <div data-sc-stage class="anat__stage">
-        <img class="sc-stage__poster" src="img/despiece-poster.webp" fetchpriority="low" loading="lazy" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
-        <video data-sc-scrub data-sc-src="media/despiece.mp4" data-sc-src-mobile="media/despiece-m.mp4" data-sc-src-4k="media/despiece-4k.mp4" muted playsinline></video>
-        <img class="anat__still" src="img/despiece-piezas.webp" alt="Nave industrial desarmada por completo: lámina de cubierta, largueros, armaduras, columnas, paneles de muro, andenes y oficinas flotando por separado" loading="lazy">
-        <div class="anat__shade anat__shade--top" aria-hidden="true"></div>
-        <div class="anat__shade anat__shade--bottom" aria-hidden="true"></div>
-
-        <div class="anat__world" aria-hidden="true">
-          <div class="anat__cielo">
-            <span data-a="-1" data-b="0.085">Terreno</span>
-            <span data-a="0.085" data-b="0.205">Terracerías</span>
-            <span data-a="0.205" data-b="0.33">Estructura</span>
-            <span data-a="0.33" data-b="0.56" data-dim>Piezas</span>
-            <span data-a="0.56" data-b="0.9">Montaje</span>
-            <span data-a="0.9" data-b="2">Entrega</span>
-          </div>
-          <svg class="anat__trazo" viewBox="0 0 1942 1080" preserveAspectRatio="none"></svg>
-          <span class="anat__tag anat__tag--m" style="--x:46%;--y:23.4%;--in:.445"><span class="anat__lbl"><b>Lámina de cubierta</b></span></span>
-          <span class="anat__tag anat__tag--m" style="--x:66.7%;--y:29.4%;--xm:44%;--ym:30%;--in:.45"><span class="anat__lbl"><b>Largueros</b></span></span>
-          <span class="anat__tag anat__tag--m" style="--x:28%;--y:41.4%;--xm:46.7%;--ym:39.6%;--in:.455"><span class="anat__lbl"><b>Armaduras</b></span></span>
-          <span class="anat__tag anat__tag--m" style="--x:53.3%;--y:52.8%;--in:.46"><span class="anat__lbl"><b>Columnas</b></span></span>
-          <span class="anat__tag" style="--x:76.7%;--y:67.5%;--in:.465"><span class="anat__lbl"><b>Paneles de muro</b></span></span>
-          <span class="anat__tag anat__tag--m" style="--x:60%;--y:61.2%;--xm:50.7%;--ym:65.3%;--in:.47"><span class="anat__lbl"><b>Andenes</b></span></span>
-          <span class="anat__tag" style="--x:36%;--y:62.4%;--in:.475"><span class="anat__lbl"><b>Oficinas</b></span></span>
-          <span class="anat__tag anat__tag--left" style="--x:25.3%;--y:63%;--in:.48"><span class="anat__lbl"><b>Piso industrial</b></span></span>
-          <span class="anat__tag" style="--x:58.7%;--y:79%;--in:.485"><span class="anat__lbl"><b>Patio de maniobras</b></span></span>
-        </div>
-
-        <div class="anat__copy">
-          <div class="anat__beat" data-sc-cue="0 0.085 0">
-            <h2 class="hd-lg">De polvo a nave</h2>
-            <p class="lede">Así empieza: un terreno nivelado y viento. Sigue bajando y mira cómo se levanta una nave completa, pieza por pieza.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.075 0.215 0.2 0.2">
-            <h3 class="hd-md">Primero se mueve la tierra</h3>
-            <p class="lede">Despalme, cortes y rellenos compactados por capas. Las terracerías dejan la plataforma a nivel antes de colar un solo metro de concreto.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.2 0.335 0.2 0.2">
-            <h3 class="hd-md">Cimentación, piso y estructura</h3>
-            <p class="lede">Sobre la plataforma se cuelan las zapatas, la losa y el patio de maniobras. Las columnas de acero se anclan a sus placas base y reciben las armaduras.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.32 0.56 0.25 0.12">
-            <h3 class="hd-md">Una nave, pieza por pieza</h3>
-            <p class="lede">Así se ve por dentro, con medidas de referencia del mercado. Cada pieza se fabrica a medida antes de montarse.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.545 0.77">
-            <h3 class="hd-md">Montaje de estructura y muros</h3>
-            <p class="lede">Las armaduras y los largueros bajan sobre las columnas y fijan el claro y la altura libre. Los paneles cierran las cuatro fachadas alrededor de los andenes.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.755 0.895 0.2 0.2">
-            <h3 class="hd-md">Cubierta</h3>
-            <p class="lede">Al final baja la lámina engargolada, con su aislamiento y sus franjas translúcidas, y la nave queda cerrada y protegida del clima.</p>
-          </div>
-          <div class="anat__beat" data-sc-cue="0.88 1 0.3 0">
-            <h3 class="hd-md">Lista para operar</h3>
-            <p class="lede">Así la entregamos: completa, probada y con su patio de maniobras, lista para instalar tu operación.</p>
-          </div>
-        </div>
-
-        <ol class="anat__rail" aria-hidden="true">
-          <li style="--s:0">Terreno</li>
-          <li style="--s:.08">Terracerías</li>
-          <li style="--s:.22">Estructura</li>
-          <li style="--s:.34">Piezas</li>
-          <li style="--s:.56">Montaje</li>
-          <li style="--s:.89">Entrega</li>
-        </ol>
-        <p class="note anat__note">Imagen ilustrativa</p>
-      </div>
-    </section>
-
-    <!-- 4. Parque industrial: video que corre solo al aparecer y las cinco partes en tarjetas -->
-    <section class="tour" id="parque" data-sc-drift="#f0f3f4">
-      <div class="cab">
-        <h2 class="hd-lg">Así se arma un parque industrial</h2>
-        <p class="lede">Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
-      </div>
-      <div data-sc-stage class="tour__stage">
-        <img class="tour__poster" src="img/parque-poster.webp" fetchpriority="low" loading="lazy" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central y caseta de acceso">
-        <video class="tour__video" muted playsinline preload="none" data-src="media/parque.mp4" data-src-mobile="media/parque-m.mp4" data-src-4k="media/parque-4k.mp4" aria-hidden="true"></video>
-        <div class="tour__shade" aria-hidden="true"></div>
-        <p class="note tour__note">Imagen ilustrativa</p>
-      </div>
-      <div class="tour__grid">
-          <article class="tour__card"><b class="tour__num">1</b><h3>Acceso controlado</h3><p>Caseta de vigilancia, barda perimetral y un solo punto de entrada y salida, con carriles separados para carga y para personal. Sobre la carretera, carriles de aceleración y desaceleración.</p></article>
-          <article class="tour__card"><b class="tour__num">2</b><h3>Vialidad interna</h3><p>Vialidades de concreto para tractocamiones, con guarniciones, banquetas y alumbrado. Debajo van las redes de agua, drenaje, energía en media tensión y telecomunicaciones.</p></article>
-          <article class="tour__card"><b class="tour__num">3</b><h3>Patios de maniobras y andenes</h3><p>Cada nave tiene su patio de concreto para maniobrar tractocamiones y andenes con rampa niveladora, sello, topes y retenedor.</p></article>
-          <article class="tour__card"><b class="tour__num">4</b><h3>Naves</h3><p>Naves de inventario listas para ocupar y lotes para naves a la medida. Cada lote deja libres sus restricciones al frente y a los lados, su área verde y su estacionamiento.</p></article>
-          <article class="tour__card"><b class="tour__num">5</b><h3>Oficinas</h3><p>Oficinas integradas a cada nave, con acceso y estacionamiento separados del tránsito de carga. El parque tiene reglamento interno y administración para las áreas comunes.</p></article>
-      </div>
-    </section>
-
-    <!-- 5. Proceso: del terreno a la llave, con el plano que se dibuja y, al final, tres tiempos del mismo predio -->
-    <section class="build" id="proceso" data-sc-drift="#f0f3f4">
-      <div class="cab">
-        <h2 class="hd-lg">De un terreno vacío a una nave operando</h2>
-        <p class="lede">Cinco pasos, una sola empresa responsable de todos.</p>
-      </div>
-      <div data-sc-stage class="build__stage">
-        <img class="sc-stage__poster" src="img/build-poster.webp" fetchpriority="low" loading="lazy" alt="">
-        <video data-sc-scrub data-sc-src="media/obra.mp4" data-sc-src-mobile="media/obra-m.mp4" data-sc-src-4k="media/obra-4k.mp4" muted playsinline></video>
-        <img class="build__final" src="img/nave.webp" alt="Nave industrial terminada al anochecer, con los andenes iluminados" loading="lazy">
-        <img class="build__lot" src="img/terreno.webp" alt="" loading="lazy">
-        <!-- Tres tiempos: terreno y estructura registrados con el último cuadro del video -->
-        <img class="build__steel" src="img/tiempo-estructura.webp" alt="" loading="lazy">
-        <img class="build__then" src="img/tiempo-terreno.webp" alt="" loading="lazy">
-
-        <svg class="plan" viewBox="0 0 2752 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g class="plan__g plan__g--1">
-            <path pathLength="1" d="M40 948 H2712"/>
-            <path pathLength="1" d="M120 948 V727 L517 659 H2265 L2667 722 V948"/>
-            <path pathLength="1" d="M120 727 L2667 722"/>
-          </g>
-          <g class="plan__axes">
-            <path d="M628 606 V948 M955 606 V948 M1290 606 V948 M1634 606 V948 M1960 606 V948 M2270 606 V948"/>
-            <circle cx="628" cy="582" r="24"/><circle cx="955" cy="582" r="24"/><circle cx="1290" cy="582" r="24"/>
-            <circle cx="1634" cy="582" r="24"/><circle cx="1960" cy="582" r="24"/><circle cx="2270" cy="582" r="24"/>
-            <text x="628" y="593">A</text><text x="955" y="593">B</text><text x="1290" y="593">C</text>
-            <text x="1634" y="593">D</text><text x="1960" y="593">E</text><text x="2270" y="593">F</text>
-          </g>
-          <g class="plan__g plan__g--2">
-            <path pathLength="1" d="M122 762 H328 V948 M122 858 H328 M163 762 V948 M204 762 V948 M245 762 V948 M287 762 V948"/>
-            <path pathLength="1" d="M620 846 H2272"/>
-            <path pathLength="1" d="M620 933 H2272"/>
-            <path pathLength="1" d="M715 933 V873 H770 V933 M805 933 V873 H860 V933 M892 933 V873 H947 V933 M1042 933 V873 H1097 V933 M1132 933 V873 H1187 V933 M1220 933 V873 H1275 V933 M1307 933 V873 H1362 V933 M1395 933 V873 H1450 V933 M1485 933 V873 H1540 V933 M1575 933 V873 H1630 V933 M1662 933 V873 H1717 V933 M1752 933 V873 H1807 V933 M1840 933 V873 H1895 V933 M1932 933 V873 H1987 V933 M2020 933 V873 H2075 V933 M2107 933 V873 H2162 V933"/>
-            <path pathLength="1" d="M657 933 V884 H680 V933 M968 933 V884 H1012 V933 M2202 933 V882 H2225 V933"/>
-            <path pathLength="1" d="M372 796 H402 V825 H372 Z M452 796 H482 V825 H452 Z M372 885 H402 V915 H372 Z M452 885 H482 V915 H452 Z M2490 792 H2522 V822 H2490 Z M2582 792 H2617 V822 H2582 Z M2490 884 H2522 V914 H2490 Z M2582 884 H2617 V914 H2582 Z"/>
-            <path pathLength="1" d="M512 995 L685 930 M2200 930 L2407 995"/>
-          </g>
-          <g class="plan__g plan__g--3 plan__dim">
-            <path pathLength="1" d="M540 727 V948 M526 727 H554 M526 948 H554"/>
-            <path pathLength="1" d="M1160 873 V792 H1196"/>
-            <path pathLength="1" d="M1700 690 V640 H1722"/>
-            <path pathLength="1" d="M225 762 V640 H261"/>
-          </g>
-          <g class="plan__labels">
-            <text x="566" y="848">Altura libre</text>
-            <text x="1208" y="803">Andenes con rampa niveladora</text>
-            <text x="1734" y="651">Cubierta</text>
-            <text x="273" y="651">Oficinas</text>
-          </g>
-        </svg>
-
-        <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
-
-        <!-- Tres tiempos: dos cortes que se arrastran sobre el mismo encuadre -->
-        <div class="tt" role="group" aria-label="Comparador: el mismo predio como terreno, estructura y nave terminada">
-          <div class="tt__shade" aria-hidden="true"></div>
-          <p class="tt__zone tt__zone--1" aria-hidden="true"><i>01</i>Terreno</p>
-          <p class="tt__zone tt__zone--2" aria-hidden="true"><i>02</i>Estructura</p>
-          <p class="tt__zone tt__zone--3" aria-hidden="true"><i>03</i>Nave terminada</p>
-          <div class="tt__line tt__line--1" aria-hidden="true"></div>
-          <div class="tt__line tt__line--2" aria-hidden="true"></div>
-          <button class="tt__grip tt__grip--1" type="button" role="slider" aria-orientation="horizontal" aria-label="Corte entre terreno y estructura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33"><b>1</b></button>
-          <button class="tt__grip tt__grip--2" type="button" role="slider" aria-orientation="horizontal" aria-label="Corte entre estructura y nave terminada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67"><b>2</b><span class="tt__hint">Arrastra</span></button>
-        </div>
-
-        <ol class="build__steps">
-          <li class="sc-copy sc-copy--lead tt__copy" data-sc-cue="0.8 1 0.35 0">
-            <h3 class="hd-md">Tres tiempos, un mismo predio</h3>
-            <p class="lede">El terreno, la estructura de acero y la nave terminada, vistos desde el mismo punto. Arrastra los cortes o elige un tiempo.</p>
-          </li>
-        </ol>
-
-        <div class="tt__modes" role="group" aria-label="Elegir qué tiempo ver">
-          <button type="button" data-tt="terreno" aria-pressed="false">Terreno</button>
-          <button type="button" data-tt="estructura" aria-pressed="false">Estructura</button>
-          <button type="button" data-tt="nave" aria-pressed="false">Nave</button>
-          <button type="button" data-tt="tres" aria-pressed="true">Los tres</button>
-        </div>
-
-        <p class="note build__note">Imágenes ilustrativas</p>
-      </div>
-      <div class="build__grid">
-        <article class="build__card"><b class="build__num">01</b><h3>Terreno y factibilidad</h3><p>Revisamos uso de suelo, mecánica de suelos, topografía y factibilidades de agua, drenaje y energía antes de comprometer el proyecto.</p></article>
-        <article class="build__card"><b class="build__num">02</b><h3>Proyecto e ingeniería</h3><p>Proyecto arquitectónico, estructural y de instalaciones: claros, altura libre, andenes, cargas de piso y energía, a partir de cómo va a trabajar tu operación.</p></article>
-        <article class="build__card"><b class="build__num">03</b><h3>Permisos</h3><p>Uso de suelo, impacto ambiental, impacto vial, Protección Civil y licencia de construcción con Director Responsable de Obra: gestionamos lo que pida cada municipio antes de arrancar.</p></article>
-        <article class="build__card"><b class="build__num">04</b><h3>Obra</h3><p>Terracerías y plataformas, cimentación, montaje de la estructura, cubierta engargolada, muros, piso industrial, instalaciones, red contra incendio y urbanización.</p></article>
-        <article class="build__card"><b class="build__num">05</b><h3>Entrega</h3><p>Pruebas de instalaciones, terminación de obra y entrega de la nave lista para instalar equipo y empezar a operar.</p></article>
-      </div>
-    </section>
-
-    <!-- 6. Contacto -->
-    <section class="contact" id="contacto" data-sc-act="flow" data-sc-drift="#f0f3f4">
-      <div class="sc-wrap faq">
-        <div class="faq__head">
-          <h2 class="hd-lg">Preguntas que nos hacen antes de cotizar</h2>
-          <p class="lede">Si la tuya no está aquí, escríbenos y la resolvemos.</p>
-        </div>
-        <div class="faq__list">
-          <div class="faq__slot"><details>
-            <summary>¿Qué es una nave a la medida o build-to-suit?</summary>
-            <p>Es una nave que se proyecta y se construye para una empresa en particular. La superficie, la altura libre, los andenes, la energía y las oficinas salen de su operación. A cambio suele firmarse un contrato de mayor plazo que en una nave ya construida.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Y una nave de inventario o especulativa?</summary>
-            <p>Es la que se construye antes de tener inquilino, con especificaciones estándar de mercado, para entregarla en poco tiempo. Las adecuaciones que necesite cada inquilino se acuerdan aparte.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Cómo se cotiza la renta de una nave industrial?</summary>
-            <p>Por metro cuadrado al mes. Además de la renta suelen pagarse predial, seguro y mantenimiento, y el contrato es de varios años con un ajuste anual. Las condiciones de cada nave te las confirmamos al cotizar.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Qué datos necesito para pedir una cotización?</summary>
-            <p>El giro de tu operación, superficie, altura libre, número de andenes y rampas, energía eléctrica en kVA, ciudad o zona, fecha de ocupación y plazo. Con eso sabemos si te sirve una nave disponible o conviene construir.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Cuántos andenes necesita mi nave?</summary>
-            <p>Depende de cuántos camiones recibes y despachas por turno: una nave logística necesita más que una de manufactura. Lo definimos contigo y dejamos preparaciones en el muro para abrir más puertas después.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Cuánto tarda en construirse una nave a la medida?</summary>
-            <p>Depende del tamaño, del terreno y, sobre todo, de los permisos y de la energía eléctrica. El plazo de tu proyecto se fija en el programa de obra.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Qué trámites lleva construir una nave?</summary>
-            <p>Cambian en cada municipio. Lo habitual: dictamen de uso de suelo, factibilidades de agua, drenaje y energía, autorización de impacto ambiental, dictamen de impacto vial, visto bueno de Protección Civil y licencia de construcción con un Director Responsable de Obra. Antes del proyecto se hacen los estudios de mecánica de suelos, topografía e hidrología; al final se tramita la terminación de obra.</p>
-          </details></div>
-          <div class="faq__slot"><details>
-            <summary>¿Qué debe tener un parque industrial?</summary>
-            <p>La norma mexicana NMX-R-046-SCFI-2015 lo define: título de propiedad, autorización de impacto ambiental, proyecto ejecutivo, reglamento interno y administración permanente; vialidades pavimentadas, alumbrado y señalización; y redes de agua, drenaje, energía en media tensión y telecomunicaciones con dotaciones mínimas por hectárea.</p>
-          </details></div>
-        </div>
-      </div>
-
-      <div class="contact__band">
-      <div class="contact__marquee" aria-hidden="true"><div class="contact__track"><span>Renta</span><span>Venta</span><span>Construcción a la medida</span><span>Parques industriales</span><span>Renta</span><span>Venta</span><span>Construcción a la medida</span><span>Parques industriales</span></div></div>
-      <div class="sc-wrap contact__grid">
-        <div class="contact__intro" data-sc-in>
-          <h2 class="hd-lg">Cuéntanos qué nave necesitas</h2>
-          <p class="lede">Con la superficie aproximada y el uso que le darás podemos decirte qué hay disponible o preparar una cotización de construcción.</p>
-          <figure class="escala">
-            <svg viewBox="0 0 520 300" aria-hidden="true"></svg>
-            <figcaption>Escribe la superficie y los andenes: dibujamos tu nave a escala junto a una caja de 53 pies. Proporción ilustrativa.</figcaption>
-            <p class="sr escala__status" role="status" aria-live="polite"></p>
-          </figure>
-          <dl class="contact__data">
-            <div><dt>WhatsApp</dt><dd><a data-cfg="whatsappText" href="#contacto">Por definir</a></dd></div>
-            <div><dt>Teléfono</dt><dd><a data-cfg="phone" href="#contacto">Por definir</a></dd></div>
-            <div><dt>Correo</dt><dd><a data-cfg="email" href="#contacto">Por definir</a></dd></div>
-            <div><dt>Oficina</dt><dd data-cfg="address">Por definir</dd></div>
-          </dl>
-        </div>
-
-        <form class="form" id="form-contacto" novalidate data-sc-in>
-          <div class="field">
-            <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="f-empresa">Empresa</label>
-            <input id="f-empresa" name="empresa" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="f-telefono">Teléfono</label>
-            <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required>
-          </div>
-          <div class="field">
-            <label for="f-interes">Me interesa</label>
-            <select id="f-interes" name="interes">
-              <option>Rentar una nave</option>
-              <option>Comprar una nave</option>
-              <option>Construir una nave a la medida</option>
-              <option>Desarrollar un parque industrial</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-superficie">Superficie en m² <span class="opt">(opcional)</span></label>
-            <input id="f-superficie" name="superficie" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="f-zona">Ciudad o zona <span class="opt">(opcional)</span></label>
-            <input id="f-zona" name="zona">
-          </div>
-          <div class="field">
-            <label for="f-altura">Altura libre en m <span class="opt">(opcional)</span></label>
-            <input id="f-altura" name="altura" inputmode="decimal">
-          </div>
-          <div class="field">
-            <label for="f-andenes">Andenes <span class="opt">(opcional)</span></label>
-            <input id="f-andenes" name="andenes" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="f-energia">Energía en kVA <span class="opt">(opcional)</span></label>
-            <input id="f-energia" name="energia" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="f-fecha">Fecha de ocupación <span class="opt">(opcional)</span></label>
-            <input id="f-fecha" name="fecha" placeholder="Mes y año">
-          </div>
-          <div class="field field--wide">
-            <label for="f-mensaje">Detalles <span class="opt">(opcional)</span></label>
-            <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
-          </div>
-          <div class="field field--wide form__end">
-            <button class="btn btn--accent" type="submit">Enviar por WhatsApp</button>
-            <p class="form__status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-      </div>
-      </div>
-
-      <footer class="foot">
-        <div class="sc-wrap foot__top">
-          <div class="foot__brand">
-            <img class="foot__logo" src="img/simbolo.svg?v=2" width="606" height="700" alt="IMAX" loading="lazy">
-            <p class="foot__claim">Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
-          </div>
-          <nav class="foot__nav" aria-label="Pie de página">
-            <a href="#servicios">Qué hacemos</a>
-            <a href="#anatomia">La nave</a>
-            <a href="#parque">Parques</a>
-            <a href="#proceso">Proceso</a>
-          </nav>
-        </div>
-        <!-- Salida: la cámara regresa por la M y la página termina viendo IMAX con la nave adentro -->
-        <div class="foot__scene">
-          <div class="foot__stage">
-            <picture>
-              <source media="(max-width: 860px)" srcset="img/portada-parque-m.webp">
-              <img class="foot__poster" src="img/portada-parque.webp" alt="" aria-hidden="true" loading="lazy">
-            </picture>
-            <canvas class="foot__plate" aria-hidden="true"></canvas>
-            <div class="foot__draw" aria-hidden="true">
-              <svg class="foot__line" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice">
-                <path pathLength="1" d="M0 140 H1440"/>
-                <path pathLength="1" d="M40 140 V70 L220 50 L400 70 V140 M80 140 V104 H120 V140 M140 140 V104 H180 V140 M200 140 V104 H240 V140 M260 140 V104 H300 V140 M340 140 V112 H362 V140"/>
-                <path pathLength="1" d="M470 140 V58 L690 34 L910 58 V140 M510 140 V100 H556 V140 M576 140 V100 H622 V140 M642 140 V100 H688 V140 M708 140 V100 H754 V140 M774 140 V100 H820 V140 M852 140 V110 H876 V140"/>
-                <path pathLength="1" d="M980 140 V70 L1160 50 L1340 70 V140 M1020 140 V104 H1060 V140 M1080 140 V104 H1120 V140 M1140 140 V104 H1180 V140 M1200 140 V104 H1240 V140 M1282 140 V112 H1304 V140"/>
-              </svg>
-              <div class="foot__truck"></div>
-            </div>
-            <div class="sc-wrap foot__end">
-              <span>© <span id="anio">2026</span> IMAX</span>
-              <span>Imagen ilustrativa</span>
-              <span>grupoimax.mx</span>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </section>
-  </main>
-
-  <script src="scrollcraft.js"></script>
-  <script src="fx/core.js"></script>
-  <script src="script.js?v=2"></script>
-  <script src="fx/replanteo.js"></script>
-  <script src="fx/cielo.js"></script>
-  <script src="fx/tiempos.js"></script>
-  <script src="fx/escala.js"></script>
-  <script src="fx/kinetic.js"></script>
-  <script src="fx/salida.js"></script>
-  <script src="fx/auto.js?v=3"></script>
-  <script src="fx/variantes.js?v=2"></script>
-  <script type="module" src="historia/marino.js?v=3" onerror="sin3d()"></script>
-  <script type="module" src="historia/servicios.js?v=8" onerror="sinMaquetas()"></script>
-  <script nomodule>sin3d(); sinMaquetas()</script>
+</main>
+<footer class="pie" data-escena>
+  <figure class="lamina pie__panorama" data-orden="largo" style="--r:1800/128;--rm:430/84"><picture><source media="(max-width: 860px)" data-srcset="/sitio/comun/pie/panorama-m.webp?v=a583e298" width="430" height="84"><img data-src="/sitio/comun/pie/panorama.webp?v=f9c1815c" width="1800" height="128" alt="" decoding="async"></picture></figure>
+  <div class="marco pie__marco">
+    <div class="pie__marca"><a href="/"><img src="/img/simbolo.svg?v=f917934e" width="606" height="700" alt="IMAX, inicio" loading="lazy"></a><p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p></div>
+    <nav class="pie__mapa" aria-label="Mapa del sitio"><div><p class="pie__tit">Naves</p><ul><li><a href="/naves/">Naves industriales</a></li><li><a href="/naves/renta/">Renta de naves</a></li><li><a href="/naves/venta/">Venta de naves</a></li></ul></div><div><p class="pie__tit">Construcción</p><ul><li><a href="/construccion/">A la medida</a></li><li><a href="/construccion/proceso/">Proceso de obra</a></li></ul></div><div><p class="pie__tit">Parques</p><ul><li><a href="/parques/">Parques industriales</a></li><li><a href="/parques/desarrollo/">Desarrollo de parques</a></li></ul></div><div><p class="pie__tit">IMAX</p><ul><li><a href="/nosotros/">Quiénes somos</a></li><li><a href="/trabajos/">Trabajos</a></li><li><a href="/preguntas/">Preguntas frecuentes</a></li><li><a href="/preguntas/glosario/">Glosario industrial</a></li><li><a href="/contacto/">Cotizar</a></li></ul></div></nav>
+    <div class="pie__datos"><p class="pie__tit">Contacto</p><ul><li><a href="https://wa.me/523314671188" target="_blank" rel="noopener">WhatsApp 33 1467 1188</a></li></ul></div>
+  </div>
+  <div class="marco pie__fin"><p>© 2026 IMAX</p></div>
+</footer>
+<script type="module" src="/sitio/comun/base.js?v=a3673368"></script>
+<script type="module" src="/sitio/inicio/servicios.js?v=8aec70c0"></script>
+<script type="module" src="/sitio/naves/inicio.js?v=db3f7380"></script>
+<script type="module" src="/sitio/parques/inicio.js?v=79328c63"></script>
+<script type="module" src="/sitio/trabajos/inicio.js?v=e2850f34"></script>
+<script type="module" src="/sitio/contacto/inicio.js?v=4dd72077"></script>
 </body>
 </html>

@@ -699,3 +699,9 @@ Max pidió cuatro cambios sobre esa portada:
 - En las tomas reales de Trabajos no se distingue ninguna cara ni placa.
 - El aviso de privacidad está escrito, con corchetes en lo que solo Max sabe. Falta que lo vea su abogado.
 - **No se ha publicado.** Se le enseña a Max y él decide.
+
+## 2026-12-24 (mañana) · El sitio completo, publicado
+
+- Max: **«Publícalo».** El sitio nuevo sustituye a la página anterior en grupoimax.mx, con mapa para Google; las ligas viejas llegan a su sección.
+- **Sin aviso de privacidad por ahora:** faltan razón social, domicilio, correo y quién atiende los datos. No se publica ni se liga hasta tenerlos.
+- La página anterior se conserva en `/opciones/sitio-anterior/`.
