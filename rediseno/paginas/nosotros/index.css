@@ -4,7 +4,7 @@
 
 /* ——— Entrada: cielo pálido, título y video ancho ——— */
 .nos-entrada { position: relative; isolation: isolate; padding: clamp(140px, 22vh, 220px) 0 var(--y-seccion); }
-.nos-entrada::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: var(--cielo-palido-alto); pointer-events: none; background: var(--cielo-palido); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); /* el grano del papel entra poco a poco, sin orilla */ }
+.nos-entrada::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: var(--cielo-palido-alto); pointer-events: none; background: var(--cielo-palido); }
 .nos-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: end; gap: 28px var(--hueco); }
 @media (min-width: 981px) { .nos-cabeza { grid-template-columns: minmax(max-content, 1fr) minmax(17rem, 23rem); } }   /* el título siempre en dos renglones; en pantallas justas cede el texto */
 .nos-titulo { text-wrap: balance; }
@@ -25,7 +25,6 @@
 .nos-subtitulo { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 5% max(12px, 2.2cqw); font: 500 clamp(.8125rem, 2.3cqw, 2.375rem)/1.2 var(--letra); letter-spacing: .02em; text-align: center; color: var(--blanco); text-shadow: 0 1px 3px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .35); opacity: 0; pointer-events: none; }
 .nos-video.corre .nos-subtitulo { opacity: 1; }
 .nos-toca { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; }
-.cursor-marco.juega + .cursor-punto { opacity: 0; }   /* dentro del aro solo va el ícono */
 .nos-toca:focus-visible { outline: none; }
 .nos-video:has(.nos-toca:focus-visible) { outline: 2px solid var(--acento); outline-offset: 4px; }
 
