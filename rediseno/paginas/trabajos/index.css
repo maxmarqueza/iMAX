@@ -20,6 +20,7 @@
 
 /* la toma y su video ocupan siempre todo su marco */
 :is(.tr-foto, .tr-toma, .tr-marco, .tr-visor-toma) :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
+[data-toma="estructura"] { --foco: 50% 78%; } [data-toma="colado"] { --foco: 70% 96%; } [data-toma="entrepiso"] { --foco: 50% 90%; }   /* que la gente quede a la vista al recortar */
 .trabajos video { opacity: 0; transition: opacity var(--rapido) var(--curva-ui); }
 .trabajos video.corre { opacity: 1; }
 
@@ -130,7 +131,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 .tr-ficha { position: absolute; left: 24px; top: 24px; z-index: 3; width: 256px; padding: 12px 14px 13px; border-radius: 12px; background: var(--papel); font: 500 12.5px/1.3 var(--letra); }
 .tr-ficha span { color: var(--tinta-2); }
 .tr-ficha b { display: block; margin: 5px 0 4px; font: 500 23px/1.05 var(--letra); letter-spacing: -.02em; }
-.tr-ficha p { font-weight: 400; }
+.tr-ficha p { font-weight: 400; text-wrap: balance; }
 .tr-mandos { position: absolute; right: 16px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); }
 .tr-pestanas { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: var(--papel); box-shadow: inset 0 0 0 1px var(--raya); }
 .tr-pestanas button { flex: none; padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
@@ -192,6 +193,8 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
   .tr-visor { aspect-ratio: auto; height: 432px; }
   .tr-ficha { left: 14px; top: 14px; width: 224px; padding: 10px 12px 11px; }
 }
+
+@media (max-width: 356px) { .tr-cifra b { font-size: 2.4rem; } }   /* para que «1 responsable» quepa en un renglón */
 
 /* quien pide menos movimiento lo ve todo ya en su lugar */
 @media (prefers-reduced-motion: reduce) {
