@@ -1,4 +1,4 @@
-// Obra real: tres renglones durante 3 s, lo que quedó hecho durante 3.7 s, y otra vez. Solo corre mientras se ve y siempre empieza por la lista.
+// La obra: tres renglones durante 3 s, la etapa en que va durante 3.7 s, y otra vez. Solo corre mientras se ve y siempre empieza por la lista.
 import { $, alVer, quieto } from "../../comun/guion/utiles.js";
 const escena = $(".obra-escena");
 if (escena) {
