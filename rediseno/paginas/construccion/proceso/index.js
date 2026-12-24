@@ -2,6 +2,7 @@
 import { $, $$, quieto, fino, cuadro, alVer, carga, espera, raiz, siguiente } from "../../../comun/guion/utiles.js";
 import { arma } from "../../../comun/guion/cuadros.js";
 import { pasoListo, llegada } from "../../../comun/guion/paso.js";
+import { VIDEOS } from "../../trabajos/tomas.js";
 
 // ——— Foto ancha: llega en cuadros y baja un poco menos que la página (5 % de lo recorrido)
 const ancha = $(".proceso-ancha");
@@ -49,6 +50,9 @@ for (const b of $$("[data-mas]")) {
 }
 
 // ——— Ventana de las tomas: crece desde donde se tocó, se cierra con Escape y regresa el foco
+// Cada toma trae [grande AV1, grande H.264, chica AV1, chica H.264], corre pareja y cierra en ciclo. Los archivos van escritos completos para que arma.mjs los copie.
+const TOMAS = { ...VIDEOS, recorrido: [, "/recursos/reales/reel.mp4", , "/recursos/reales/reel-m.mp4"] };
+const fuente = (src, codec) => Object.assign(document.createElement("source"), { src, type: `video/mp4; codecs="${codec}"` });
 let visor, de, video, avanza = false;
 function haz() {
   visor = document.createElement("div"); visor.className = "visor"; visor.innerHTML = `<div class="visor-velo"></div><section class="ventana" role="dialog" aria-modal="true"><div class="ventana-barra"><span class="ventana-puntos"><button type="button" aria-label="Cerrar"></button><i></i><i></i></span><span class="ventana-titulo"></span></div><div class="ventana-vista"><video playsinline muted loop></video><button class="visor-pausa" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg></button><i class="visor-avance"></i></div></section>`;
@@ -58,9 +62,11 @@ function haz() {
 }
 const otros = () => [...document.body.children].filter(e => e !== visor && !/^(SCRIPT|STYLE)$/.test(e.tagName));
 async function muestra(liga, e) {
-  if (!visor) haz(); de = liga; const v = $(".ventana", visor), t = liga.dataset.toma, chico = innerWidth <= 900; v.setAttribute("aria-label", t); $(".ventana-titulo", visor).textContent = "IMAX: " + t;
+  if (!visor) haz(); de = liga; const v = $(".ventana", visor), t = liga.dataset.toma; v.setAttribute("aria-label", t); $(".ventana-titulo", visor).textContent = "IMAX: " + t;
   v.style.left = v.style.top = v.style.margin = ""; const r = liga.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, W = v.offsetWidth, H = v.offsetHeight; visor.style.setProperty("--vx", `${x - (innerWidth - W) / 2}px`); visor.style.setProperty("--vy", `${y - (innerHeight - H) / 2}px`);
-  const src = liga.getAttribute("href").replace(/\.mp4$/, chico ? "-m.mp4" : ".mp4"); if (video.getAttribute("src") !== src) { video.src = src; const p = $("img", liga)?.getAttribute("src") || src.replace(/(-m)?\.mp4$/, ".webp"); video.poster = p; } video.currentTime = 0;
+  const chica = W * Math.min(2, devicePixelRatio || 1) <= 1000, lote = liga.dataset.video + (chica ? "-m" : "");
+  if (video.dataset.lote === lote) video.currentTime = 0;
+  else { const [av1, h264] = TOMAS[liga.dataset.video].slice(chica ? 2 : 0); video.dataset.lote = lote; video.poster = liga.dataset.espera; video.replaceChildren(...[av1 && fuente(av1, chica ? "av01.0.04M.10" : "av01.0.08M.10"), fuente(h264, "avc1.640028")].filter(Boolean)); video.load(); }
   await siguiente(); visor.classList.add("abierto"); raiz.classList.add("fija"); otros().forEach(o => { o.inert = true; }); $(".ventana-puntos button", visor).focus({ preventScroll: true }); video.play().catch(() => {});
   if (!avanza) { avanza = true; const linea = $(".visor-avance", visor); cuadro(() => { if (!visor.classList.contains("abierto")) { avanza = false; return false; } linea.style.transform = `scaleX(${video.duration ? video.currentTime / video.duration : 0})`; }); }
 }
