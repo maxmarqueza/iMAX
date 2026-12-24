@@ -36,7 +36,7 @@ escena("#esc-redes", (E, i, primera) => {
   const s = escena("#esc-lotes", (E, i, primera) => {
     const ficha = (k, pone) => { const p = PIEZAS[k]; E.$$(".lote").forEach((n, j) => n.classList.toggle("elegido", j === k)); for (const [g, v, e] of [["t", p.t], ["la", p.la], ["a", p.a], ["lb", p.lb], ["b", p.b], ["v", p.v, p.e], ["n", p.n]]) pone(g, v, e); };
     const cambia = () => { E.$$(".lote").forEach((n, j) => n.classList.toggle("ve", PIEZAS[j].paso === i || (i > 0 && PIEZAS[j].paso === i - 1))); ficha(ELIGE[i], primera ? E.ya : E.pon); E.di(DICE[i]); }; E.ficha = ficha;
-    if (primera) E.en(600, cambia); else cambia();
+    if (primera) E.en(555, cambia); else cambia();
   }, { avanza: 3400, unaVuelta: true });
   s && svg.querySelectorAll(".lote").forEach((n, k) => { const ve = () => { if (n.classList.contains("ve") && !n.classList.contains("elegido")) s.E.ficha(k, s.E.pon); }; n.addEventListener("pointerenter", ve); n.addEventListener("click", ve); });
 }

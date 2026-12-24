@@ -15,8 +15,8 @@ function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
   E.en(q, () => { pone(); for (const g of ["h", "lb"]) E.$(`[data-g=${g}]`)?.classList.remove("fuera"); for (const [g, v] of [["a", d.a], ["b", d.b]]) { const n = E.$(`[data-g=${g}]`); n.textContent = v; n.removeAttribute("data-e"); } resultado(E, d); const m = E.$("[data-g=n]"); m.textContent = d.n; if (d.mal) m.dataset.e = "mal"; else m.removeAttribute("data-e"); });
   E.en(q + 160, () => E.letrero(puntos[0]));
   E.en(q + 760, () => E.$("[data-g=a]").classList.remove("fuera")); E.en(q + 1060, () => E.$("[data-g=b]").classList.remove("fuera"));
-  if (malo) E.en(q + 1660, () => { E.$(`[data-g=${malo}]`).dataset.e = "mal"; });
-  if (puntos[1]) E.en(q + 1860, () => { E.letrero(puntos[1]); E.clase(".medida", "ve"); });
+  if (malo) E.en(q + 1700, () => { E.$(`[data-g=${malo}]`).dataset.e = "mal"; });
+  if (puntos[1]) E.en(q + 1910, () => { E.letrero(puntos[1]); E.clase(".medida", "ve"); });
   E.en(q + 2010 + tarde, () => { E.$("[data-g=r]").classList.remove("fuera"); E.$("[data-g=n]").classList.remove("fuera"); const p = E.$(`[data-pt=${puntos.at(-1)}]`); p.classList.add(d.mal ? "mal" : "bien"); E.di(d.di); });
 }
 
