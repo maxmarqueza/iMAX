@@ -53,19 +53,19 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 
 | Nº | Chat | Entorno comprobado | Razonamiento comprobado | Etapa | Evidencias | Observaciones | Correcciones pendientes | Verificaciones | Aprobación del coordinador |
 |---|---|---|---|---|---|---|---|---|---|
-| 00 | este chat | Sí, nube | Sí, MAX | 1–3 terminadas; 4 en curso | `docs/REFERENCIA.md` | — | — | — | — |
-| 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 04 | `session_01AbPSw8RvFCQSYN37Vy8qjs` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 05 | `session_01AbPSw8X2L3DHiDkWf5w17r` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 06 | `session_01AbPSw7KrbPyv7zuLsvcB23` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 07 | `session_01AbPSw5vsD6ntb3Cfmrrang` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 08 | `session_01AbPSw8Rn4y7dPK6bEYjxEo` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 09 | `session_01AbPSwAPgNFB2LwDbopJDwx` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 10 | `session_01AbPSw7sjFAV9WJqr6mRYMZ` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 11 | `session_01AbPSw6RA41W6i4kPm5b8Xh` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
-| 12 | `session_01AbPSw7NxceisoaVAj3xdNc` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 00 | este chat | Sí, nube | Sí, MAX | 4 y 5 en curso: portada con vuelo por enseñar a Max | `docs/REFERENCIA.md`, `paginas/inicio/portada.*`, `herramientas/paisaje/` | La portada publicada sigue intacta como alternativa | Elección de Max entre las dos portadas; fotos definitivas | Portada en 5 tamaños, bajando y subiendo; entrada; rueda; teclado; movimiento reducido | — |
+| 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/01.md` | — | Paisajes definitivos ya puestos; falta su revisión | Las suyas, en `docs/entregas/01.md` | Pendiente de la revisión final |
+| 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/02.md` | — | Fotos de industrias | Las suyas, en `docs/entregas/02.md` | Pendiente de la revisión final |
+| 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/03.md` | — | Paisaje definitivo ya puesto; falta su revisión | Las suyas, en `docs/entregas/03.md` | Pendiente de la revisión final |
+| 04 | `session_01AbPSw8RvFCQSYN37Vy8qjs` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/04.md` | — | Paisaje con la toma más baja que pidió | Las suyas, en `docs/entregas/04.md` | Pendiente de la revisión final |
+| 05 | `session_01AbPSw8X2L3DHiDkWf5w17r` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/05.md` | — | Seis fotos de etapas; dos promesas del texto por confirmar con Max | Las suyas, en `docs/entregas/05.md` | Pendiente de la revisión final |
+| 06 | `session_01AbPSw7KrbPyv7zuLsvcB23` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/06.md` | — | Paisaje definitivo ya puesto; falta su revisión | Las suyas, en `docs/entregas/06.md` | Pendiente de la revisión final |
+| 07 | `session_01AbPSw5vsD6ntb3Cfmrrang` | Sí, nube (iMAX sitio web) | Sí, MAX | 5, puliendo | `docs/entregas/07.md` | — | 4 fotos principales y 12 de detalle | Las suyas, en `docs/entregas/07.md` | Pendiente de la revisión final |
+| 08 | `session_01AbPSw8Rn4y7dPK6bEYjxEo` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/08.md` | — | 4 fotos principales y 12 de detalle | Las suyas, en `docs/entregas/08.md` | Pendiente de la revisión final |
+| 09 | `session_01AbPSwAPgNFB2LwDbopJDwx` | Sí, nube (iMAX sitio web) | Sí, MAX | 5, puliendo | `docs/entregas/09.md` | — | Última toma de video por subir | Las suyas, en `docs/entregas/09.md` | Pendiente de la revisión final |
+| 10 | `session_01AbPSw7sjFAV9WJqr6mRYMZ` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/10.md` | — | Foto `mesa.webp` | Las suyas, en `docs/entregas/10.md` | Pendiente de la revisión final |
+| 11 | `session_01AbPSw6RA41W6i4kPm5b8Xh` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/11.md` | — | Seis fotos de etapas | Las suyas, en `docs/entregas/11.md` | Pendiente de la revisión final |
+| 12 | `session_01AbPSw7NxceisoaVAj3xdNc` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/12.md` | — | Datos de la empresa para el aviso de privacidad (los da Max) | Las suyas, en `docs/entregas/12.md` | Pendiente de la revisión final |
 
 ## Orden de arranque
 
@@ -81,3 +81,6 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-24. Se le propuso a Max un repositorio privado para el rediseño, porque el actual es público. Contestó: «Usa el actual». El trabajo va en ramas aparte, sin tocar lo publicado.
 - 2026-12-24. Max: «Y es importante no utilizar fotos ni dibujos que ya tenemos hechos. Para fotos prefiero crear fotos nuevas en Higgsfield.» Toda la imagen del sitio se hace de nuevo, portada incluida. Solo se conservan los videos y fotos reales de obra, para Trabajos y Nosotros.
 - 2026-12-24, 11:33 (hora de México). Se crearon los doce chats a la vez. En los doce se comprobó con `get_session`: entorno en la nube, razonamiento MAX y su rama propia.
+- 2026-12-24. El vuelo de la portada y los paisajes de servicios se dibujan con un programa propio (`herramientas/paisaje/`), cuadro por cuadro y sin gastar créditos. Son nuevos: nada viene de los dibujos anteriores.
+- 2026-12-24. Portada. Max: «No, la portada estaba bien como la teníamos, era nomás perfeccionarla. ¿Estás haciendo una portada nueva?» y enseguida: «O a ver, termina la portada que estabas haciendo y muéstramela.» Se termina la nueva y se le enseña; la publicada no se toca. Si prefiere la publicada, la portada del rediseño parte de esa.
+- 2026-12-24. Las doce secciones ya están juntas en `main-3qeq64`, sin choques. El pie lleva los mismos renglones que el de la referencia (7 y 3) para medir lo mismo.

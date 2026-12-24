@@ -111,7 +111,7 @@ body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-
   .sv-barra { height: 234px; }
   .sv-portada, .sv-vista { clip-path: inset(0); isolation: isolate; color: var(--nube); }
   .sv-fondo { position: fixed; height: 100lvh; }
-  .sv-fondo img { object-position: var(--foco-cel, var(--foco)) 0; }
+  .sv-fondo img { object-position: var(--foco-cel, 50%) 0; }
   .sv-portada { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(env(safe-area-inset-top, 0px) + 92px) 16px 20px; background: var(--cielo); }
   .sv-portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 98 211 / .55), rgb(0 98 211 / 0) 42%); }
   .sv-titular { display: contents; }

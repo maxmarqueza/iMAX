@@ -64,10 +64,11 @@ Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Ú
 
 ## Portada
 
-- Título: «Naves industriales para rentar, comprar o construir.»
+- Título: «Naves industriales para rentar, comprar o construir» (sin punto, como en la referencia)
 - Texto: «Inmobiliaria, desarrolladora y constructora de naves y parques industriales.»
 - Botones: «Contáctanos» y «Cómo trabajamos».
-- Frase que se arma con el scroll: «**Rentamos, vendemos y construimos** naves industriales. Conocemos el **terreno**, el **patio** y la **obra**, y un solo equipo responde **de principio a fin**.»
+- Tira de abajo: «Una nave para cada tipo de operación» (almacén, ensamble, última milla, cámara fría, refacciones, empaque, comercio en línea, maquinaria).
+- Frase que se arma con el scroll, en dos partes: «**Rentamos, vendemos y construimos** naves industriales. Conocemos el **terreno,** el **patio** y la **obra.**» y «Un solo equipo responde **de principio a fin.**»
 - Título de la hoja: «Una nave lista. Un patrimonio propio. Una obra a tu medida.»
 
 ## Imágenes

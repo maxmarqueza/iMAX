@@ -26,8 +26,8 @@
       LOMAS = [](f x, f z) { f h = fondo(x, z, 91); h += loma(x, z, -120, 150, 160, 46, 47, -.18f) + loma(x, z, 78, 470, 310, 150, 34, .04f) + loma(x, z, -460, 830, 270, 170, 38) + loma(x, z, 520, 900, 280, 170, 34) + loma(x, z, 180, 1300, 340, 180, 48) + loma(x, z, -280, 1500, 360, 210, 54) + loma(x, z, 760, 1720, 400, 240, 66) + loma(x, z, -1000, 1800, 420, 260, 72); return h; };
       SURCO = [](f x, f z) { return x * .42f + z * .90f + 62 * fbm(x / 235, z / 235, 101, 2) + 15 * fbm(x / 90, z / 90, 102, 2); };
       NAVES = {{74, 470, .30f, 118, 52, 10.4f, 9, 0, 0, false, .58f, 0}}; ARBOLES = {{-46, 520, 14, 16, 12}, {-66, 540, 11, 12, 13}}; arboleda(-300, 700, 80, 30, 20, 14); arboleda(330, 760, 80, 28, 16, 15); arboleda(20, 960, 60, 26, 12, 16);
-      CALLES.clear(); NUBES = alto ? vector<Nube>{{250, 1000, 1900, 640, 230, 26, 1, 2}, {-100, 660, 2300, 420, 84, 6, .8f, 1}} : vector<Nube>{{500, 735, 1900, 740, 250, 26, .95f, 2}, {-760, 700, 2300, 560, 110, 5, .85f, 1}, {-250, 372, 2300, 400, 70, 6, .55f, 1}};
-      E.cam = [](f) { return !alto ? Cam{{0, 49, 0}, 0, 7.9f * G, 46 * G} : Cam{{0, 49, 0}, 7.6f * G, 11.6f * G, 30 * G}; }; E.flor = 1.7f; E.cercaPasto = 170; E.orilla = 150; E.centro = {40, 20, 600}; E.medio = 460; E.alta = alto; return;
+      CALLES.clear(); NUBES = alto ? vector<Nube>{{250, 860, 1900, 640, 230, 26, 1, 2}, {-100, 660, 2300, 420, 84, 6, .8f, 1}} : vector<Nube>{{500, 735, 1900, 740, 250, 26, .95f, 2}, {-760, 700, 2300, 560, 110, 5, .85f, 1}, {-250, 372, 2300, 400, 70, 6, .55f, 1}};
+      E.cam = [](f) { return !alto ? Cam{{0, 49, 0}, 0, 9.2f * G, 46 * G} : Cam{{0, 49, 0}, 7.6f * G, 11.6f * G, 30 * G}; }; E.flor = 1.7f; E.cercaPasto = 170; E.orilla = 150; E.centro = {40, 20, 600}; E.medio = 460; E.alta = alto; return;
     }
     if (n == "pie") {                                                      // solo cielo con sus nubes
       LOMAS = [](f, f) { return 0.f; }; SURCO = [](f, f z) { return z; }; NAVES.clear(); ARBOLES.clear(); CALLES.clear(); NUBES = {{-470, 1055, 1900, 900, 300, 52, 1, 0}, {470, 985, 2100, 560, 100, 5, .7f, 1}};

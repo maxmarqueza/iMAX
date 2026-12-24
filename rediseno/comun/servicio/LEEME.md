@@ -29,9 +29,9 @@ La plantilla ya hace: hoja que entra de lado, paisaje, barra, entrada, flecha �
 | Variable | Qué cambia |
 |---|---|
 | `--foco` | qué parte del paisaje queda a la vista cuando la vista se angosta (0 % izquierda, 100 % derecha). La nave debe verse en los dos tamaños |
-| `--foco-cel` | lo mismo en celular, si hace falta otro |
+| `--foco-cel` | lo mismo para la foto vertical de celular y tableta; si no lo pones, va centrada |
 | `--z0`, `--z1` | de qué altura a qué altura del tablero usas (0 a 1). En celular la escena se agranda para llenar el panel con ese pedazo |
-| `--tablero-tab` | cuánto mide el tablero en tableta (641 a 900 px); si no lo pones, 36rem. En la referencia cambia por página: Agentes 36rem, BI 34.5rem, Apps 562px, Ontología 677px. El panel mide `--tablero-tab × (--z1 − --z0) + 84px` |
+| `--tablero-tab` | cuánto mide el tablero en tableta (641 a 900 px); si no lo pones, 36rem. En la referencia cambia por página: Agentes 36rem, BI 34.5rem, Apps 562px, Ontología 43.5rem (con 14 px menos de orilla). El panel mide `--tablero-tab × (--z1 − --z0) + 84px` |
 
 La vista va siempre a la izquierda, como en las cuatro páginas de la referencia.
 
