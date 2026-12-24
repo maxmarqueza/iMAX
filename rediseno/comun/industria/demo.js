@@ -12,6 +12,10 @@ const CARTA = `<p class="ind-carta-t"><b data-d="titulo"></b><span data-d="dato"
 <div class="ind-carta-d"><p data-p="a"><span data-d="ak"></span><b data-d="a"></b></p><p data-p="b"><span data-d="bk"></span><b data-d="b"></b></p></div>
 <p class="ind-carta-r"><b data-d="r"></b><span data-d="rs"></span></p><p class="ind-carta-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 21V4h12l-3 4.500 3 4.500H6"/></svg><span data-d="nota"></span></p>`;
 
+const BANDERA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 21V4h12l-3 4.500 3 4.500H6"/></svg>`;
+/** Letrero con banderita y color:  texto: avisa("mal", "Se detiene") */
+export const avisa = (t, dice) => `<b class="es-${t}">${BANDERA}${dice}</b>`;
+
 export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, sola = 0, inicia = 0, alPoner } = {}) {
   const pieza = typeof donde === "string" ? $(donde) : donde; if (!pieza) return; const marco = $(".ind-marco", pieza), T = { ...TIEMPOS, ...tiempos };
   const c = crea("div", mas("ind-carta", carta), CARTA); marco.append(c);
@@ -30,13 +34,15 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
   const piezas = { a: [D.a], b: [D.b], resultado: [voz], nota: [D.nota.parentElement], titulo: [D.titulo], dato: [D.dato] };
   /** Cambia textos de la tarjeta con un desvanecido:  di({ nota: "Sumando…", b: ["Mesas", "12"] }) */
   function di(que) { const E = Object.keys(que).flatMap(k => piezas[k]); E.forEach(e => e.classList.add("sale")); luego(160, () => { for (const [k, v] of Object.entries(que)) { pon[k](v); if (k === "a" || k === "b") tono(D[k], D[k].dataset.tono); } E.forEach(e => e.classList.remove("sale")); }); }
+  /** Cambia el texto de un letrero:  letrero("puerta", "<b>Sale en 5 min</b>") */
+  function letrero(k, html) { const l = marcas[k] && $(".ind-letrero", marcas[k]); if (!l) return; l.classList.add("sale"); luego(160, () => { l.innerHTML = html; acomoda(); l.classList.remove("sale"); }); }
   function escribe(e) {
     const x = { ...e, ...(e.antes || {}) }; pon.titulo(x.titulo); pon.dato(x.dato); pon.a(x.a || []); pon.b(x.b || []); pon.resultado(x.resultado || []); pon.nota(x.nota); c.classList.toggle("espera", !!e.antes);
     for (const [k, m] of Object.entries(marcas)) {
-      const v = e.marcas?.[k]; m.classList.toggle("no-va", !v && !m.hasAttribute("data-siempre")); if (!v) continue; const l = $(".ind-letrero", m); if (v.texto !== undefined && l) l.innerHTML = v.texto; m.classList.toggle("muda", v.texto === "");
+      const v = e.marcas?.[k]; m.classList.toggle("no-va", !v && !m.hasAttribute("data-siempre")); if (!v) continue; const l = $(".ind-letrero", m), dice = e.antes?.letreros?.[k] ?? v.texto; if (dice !== undefined && l) l.innerHTML = dice; m.classList.toggle("muda", dice === "");
       for (const [p, q] of [["x", "--x"], ["y", "--y"], ["an", "--an"], ["al", "--al"]]) if (v[p] !== undefined) m.style.setProperty(q, v[p] + "%"); if (v.lado !== undefined) m.dataset.lado = v.lado; if (v.numero !== undefined) m.dataset.numero = v.numero;
     }
-    acomoda();
+    ponTrazos(e); acomoda();
   }
 
   // una demostración puede cambiar de foto con cada pestaña:  foto: "/recursos/…", foco: [.5, .5]
@@ -52,10 +58,10 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
 
   // ——— El letrero nunca se sale de la foto ni queda debajo de la tarjeta: se recorre, y si no cabe de un lado se pasa al otro ———
   function acomoda() {
-    const R = marco.getBoundingClientRect(), aire = 12; if (!R.width) return; const topes = [c, grupo].filter(Boolean).map(e => e.getBoundingClientRect()); esquina(R, topes);
+    const R = marco.getBoundingClientRect(), aire = 12; if (!R.width) return; const topes = [c, grupo].filter(Boolean).map(e => e.getBoundingClientRect()); esquina(R, topes); mideTrazos();
     for (const m of Object.values(marcas)) {
       const l = $(".ind-letrero", m); if (!l || m.classList.contains("no-va")) continue; const cuadro = m.classList.contains("ind-cuadro"), p = m.getBoundingClientRect(), cx = p.left + p.width / 2, cy = p.top + p.height / 2, an = l.offsetWidth, alto = l.offsetHeight; let lado = m.dataset.lado || "";
-      if (!cuadro) m.classList.toggle("fuera", cx < R.left + 6 || cx > R.right - 6 || cy < R.top + 6 || cy > R.bottom - 6);
+      m.classList.toggle("fuera", cuadro ? Math.min(p.right, R.right) - Math.max(p.left, R.left) < p.width * .3 : cx < R.left + 6 || cx > R.right - 6 || cy < R.top + 6 || cy > R.bottom - 6);
       if (lado === "derecha" && cx + 19 + an > R.right - aire && cx - 19 - an > R.left + aire) lado = "izquierda"; else if (lado === "izquierda" && cx - 19 - an < R.left + aire && cx + 19 + an < R.right - aire) lado = "derecha";
       if ((lado === "derecha" && cx + 19 + an > R.right - aire) || (lado === "izquierda" && cx - 19 - an < R.left + aire)) lado = "";   // de lado no cabe: va arriba
       for (const x of ["derecha", "izquierda", "abajo"]) m.classList.toggle("ind-marca--" + x, lado === x); l.style.removeProperty("--dx"); if (lado === "derecha" || lado === "izquierda") continue;
@@ -65,23 +71,38 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
         return { dx, cabe };
       };
       let r = prueba(lado === "abajo"); if (!r.cabe && !cuadro) { const s = prueba(lado !== "abajo"); if (s.cabe) { r = s; m.classList.toggle("ind-marca--abajo", lado !== "abajo"); } }   // si arriba topa con la tarjeta, se pasa abajo
+      if (cuadro) { m.classList.toggle("dentro", !r.cabe); if (!r.cabe) r.dx = Math.max(R.left + aire - p.left - 6, Math.min(0, R.right - aire - p.left - 6 - an)); }   // la etiqueta de un recuadro que no cabe arriba se mete en él
       l.style.setProperty("--dx", r.dx.toFixed(1) + "px");
     }
   }
 
+  // ——— Trazos: líneas delgadas que se dibujan solas sobre la foto (el camino de un camión, el recorrido de un proceso) ———
+  const SVG = "http://www.w3.org/2000/svg", hoja = $(".ind-plano", marco); let lienzo = null, trazos = [];
+  const nodo = clase => { const e = document.createElementNS(SVG, "path"); e.setAttribute("class", clase); lienzo.append(e); return e; };
+  function ponTrazos(e) {
+    trazos = []; lienzo?.replaceChildren(); if (!e.trazos) return; if (!lienzo) { lienzo = document.createElementNS(SVG, "svg"); lienzo.setAttribute("class", "ind-trazos"); hoja.prepend(lienzo); }
+    trazos = e.trazos.map(t => { const l = nodo("ind-trazo"); l.setAttribute("pathLength", 1); l.style.setProperty("--dura", (t.dura ?? 1100) + "ms"); return { t, l, p: t.punta ? nodo("ind-punta") : null }; }); mideTrazos();
+  }
+  function mideTrazos() {
+    if (!trazos.length) return; const W = hoja.offsetWidth, H = hoja.offsetHeight; lienzo.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    for (const { t, l, p } of trazos) { const q = t.puntos.map(([x, y]) => [x * W, y * H]); l.setAttribute("d", "M" + q.map(v => v[0].toFixed(1) + " " + v[1].toFixed(1)).join("L")); if (!p) continue; const b = q.at(-1), a = q.at(-2), g = Math.atan2(b[1] - a[1], b[0] - a[0]), u = s => [b[0] - 9 * Math.cos(g + s), b[1] - 9 * Math.sin(g + s)].map(v => v.toFixed(1)).join(" "); p.setAttribute("d", `M${u(.5)}L${b.map(v => v.toFixed(1)).join(" ")}L${u(-.5)}`); }
+  }
+
   // ——— Secuencia ———
   const enciende = (m, v = {}) => { m.classList.add("ve"); tono(m, v.tono); m.classList.toggle("elegida", !!v.elegida); const l = $(".ind-letrero", m); if (l && m.classList.contains("ind-cuadro")) tono(l, v.tono); };
-  const ctx = { pieza, marco, plano: $(".ind-plano", marco), carta: c, marcas, luego, di, enciende, $: s => $(s, marco), $$: s => $$(s, marco), acomoda, quieto: quieto() };
+  const ctx = { pieza, marco, plano: $(".ind-plano", marco), carta: c, marcas, luego, di, letrero, enciende, $: s => $(s, marco), $$: s => $$(s, marco), acomoda, quieto: quieto() };
   const dato = k => { P[k].classList.add("ve"); tono(D[k], D[k].dataset.tono); };
   function apaga() { limpia?.(); limpia = null; P.a.classList.remove("ve"); P.b.classList.remove("ve"); c.classList.remove("resuelta"); for (const m of Object.values(marcas)) { m.classList.remove("ve", "elegida"); tono(m, ""); } }
+  const trazosDe = e => (e.trazos || []).map((t, i) => ({ t, l: () => trazos[i]?.l.classList.add("ve"), p: t.punta && (() => trazos[i]?.p.classList.add("ve")) }));   // el trazo se busca al momento: al cambiar de caso se vuelven a crear
   function corre(e, d0) {
-    let i = 0; for (const [k, m] of Object.entries(marcas)) { const v = e.marcas?.[k]; if (v) { luego(d0 + (v.a ?? T.marca + T.entre * i), () => enciende(m, v)); i++; } }
-    if (e.antes) { P.a.classList.add("ve"); P.b.classList.add("ve"); for (const k of ["a", "b"]) if (e.antes[k] && e[k]) luego(d0 + T[k], () => di({ [k]: e[k] })); luego(d0 + T.resultado, () => { di({ resultado: e.resultado, nota: e.nota, ...(e.antes.titulo ? { titulo: e.titulo } : {}) }); luego(160, () => c.classList.add("resuelta")); }); }
+    let i = 0; for (const [k, m] of Object.entries(marcas)) { const v = e.marcas?.[k]; if (v) { luego(d0 + (v.a ?? T.marca + T.entre * i), () => enciende(m, { ...v, elegida: false })); if (v.elegida) luego(d0 + (v.elegida === true ? T.resultado : v.elegida), () => m.classList.add("elegida")); i++; } }
+    if (e.antes) { P.a.classList.add("ve"); P.b.classList.add("ve"); for (const k of ["a", "b"]) if (e.antes[k] && e[k]) luego(d0 + T[k], () => di({ [k]: e[k] })); luego(d0 + T.resultado, () => { di({ resultado: e.resultado, nota: e.nota, ...(e.antes.titulo ? { titulo: e.titulo } : {}) }); for (const k of Object.keys(e.antes.letreros || {})) letrero(k, e.marcas[k].texto); luego(160, () => c.classList.add("resuelta")); }); }
     else { luego(d0 + T.a, () => dato("a")); luego(d0 + T.b, () => dato("b")); luego(d0 + T.resultado, () => c.classList.add("resuelta")); }
+    for (const { t, l, p } of trazosDe(e)) { luego(d0 + (t.a ?? 400), () => l()); if (p) luego(d0 + (t.a ?? 400) + (t.dura ?? 1100) * .82, p); }
     for (const [ms, fn] of e.pasos || []) luego(d0 + ms, () => fn(ctx)); luego(d0, () => { limpia = alPoner?.(e, ctx, estados.indexOf(e)) || null; });
     if (sola && !tocada && estados.length > 1) luego(d0 + sola, () => { if (vista && !tocada) elige((puesto + 1) % estados.length); });
   }
-  function deUna(e) { ponFoto(e); escribe({ ...e, antes: null }); for (const [k, m] of Object.entries(marcas)) if (e.marcas?.[k]) enciende(m, e.marcas[k]); dato("a"); dato("b"); c.classList.add("resuelta"); limpia = alPoner?.(e, ctx, estados.indexOf(e)) || null; }   // sin movimiento
+  function deUna(e) { ponFoto(e); escribe({ ...e, antes: null }); for (const [k, m] of Object.entries(marcas)) if (e.marcas?.[k]) enciende(m, e.marcas[k]); for (const { l, p } of trazosDe(e)) { l(); p && p(); } dato("a"); dato("b"); c.classList.add("resuelta"); limpia = alPoner?.(e, ctx, estados.indexOf(e)) || null; }   // sin movimiento
   function elige(i) {
     if (i === puesto && empezo) return; para(); puesto = i; const e = estados[i]; botones.forEach((b, j) => b.setAttribute("aria-pressed", j === i)); apaga();
     if (quieto()) { empezo = true; return deUna(e); }

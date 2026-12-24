@@ -6,7 +6,7 @@ import { arma } from "../guion/cuadros.js";
 import { pasoListo, llegada } from "../guion/paso.js";
 import { iconos } from "./iconos.js";
 import { demo } from "./demo.js";
-export { demo, tono } from "./demo.js"; export { plano, acuesta, trazo } from "./perspectiva.js"; export { va, recto, punta } from "./iconos.js";
+export { demo, tono, avisa } from "./demo.js"; export { plano, acuesta, trazo, recorrido, lugar } from "./perspectiva.js"; export { va, recto, punta } from "./iconos.js";
 
 // Arriba: la foto llega (o se arma de cuadros), suben las palabras y al final aparecen el punto y su tarjeta
 function arriba() {

@@ -128,33 +128,36 @@ Todo lo que se escribe aquí es un ejemplo. No prometas medidas, plazos ni resul
 | En celular: `cel-arriba`, `cel-abajo`, `cel-sobre` (abajo, encima de las pestañas), `cel-ancha` | `llana` = rótulo gris, datos a la vista desde el principio y resultado en dos renglones |
 | | `suelta` = datos juntos · `aviso` = resultado grande y nota con banderita · `chapa` = resultado en chapa de color |
 
-**Pestañas (`pestanas.lado`):** nada = abajo a la izquierda en blanco; `derecha`, `arriba`, `papel`. En celular: `cel-ancho` (de lado a lado), `cel-arriba`, `cel-abajo`, `cel-izquierda`, `cel-centro`, `cel-chica`.
+**Pestañas (`pestanas.lado`):** nada = abajo a la izquierda en blanco; `derecha`, `arriba`, `papel` (fondo de papel), `velo` (blanco que deja ver un poco la foto). En celular: `cel-ancho` (de lado a lado), `cel-arriba`, `cel-abajo`, `cel-izquierda`, `cel-centro`, `cel-chica`.
 
 **Lo que se señala sobre la foto** va dentro de `.ind-plano`, en porcentajes **de la foto completa**, no de lo que se alcanza a ver: así sigue pegado a su objeto en cualquier pantalla. `--fx` y `--fy` (0 a 1) dicen qué parte se ve cuando la foto se recorta; `--fx-m` y `--fy-m`, en celular.
 
 | Pieza | Cómo |
 | --- | --- |
 | Punto con letrero | `<span class="ind-marca" data-marca="x" style="--x:72%; --y:44%"><span class="ind-letrero"></span></span>`. Con `data-lado="derecha"`, `izquierda` o `abajo` cambia de lado |
-| Recuadro | `<span class="ind-cuadro" data-marca="x" style="--x:18%; --y:18%; --an:16%; --al:44%"><span class="ind-letrero"></span></span>` |
+| Recuadro | `<span class="ind-cuadro" data-marca="x" style="--x:18%; --y:18%; --an:16%; --al:44%"><span class="ind-letrero"></span></span>`. Está siempre a la vista; con la clase `ind-cuadro--sale` aparece solo al señalarse, y con `data-siempre` no se quita en los casos que no lo nombran |
 | Punto con número | clase extra `ind-marca--numero` y `data-numero="1"`; el número se abre al agregarle la clase `contada` |
 | Que no salga en celular | clase `solo-ancho` |
 
-En cada estado una marca puede llevar: `texto` (vacío = solo el punto), `x`, `y`, `an`, `al`, `lado`, `numero`, `tono`, `elegida` y `a` (en qué milésima aparece). La marca que un estado no nombra se esconde. El letrero se recorre solo si se sale de la foto o topa con la tarjeta.
+En cada estado una marca puede llevar: `texto` (vacío = solo el punto; `avisa("mal", "Se detiene")` le pone banderita y color), `x`, `y`, `an`, `al`, `lado`, `numero`, `tono`, `elegida` (`true` la pinta de azul junto con el resultado; un número, en esa milésima) y `a` (en qué milésima aparece). La marca que un estado no nombra se esconde. El letrero se recorre solo si se sale de la foto o topa con la tarjeta.
+
+**Trazos** que se dibujan solos sobre la foto (el camino de un camión, el recorrido de un proceso): `trazos: [{ puntos: [[.1, .9], [.4, .6]], a: 400, dura: 1100, punta: true }]`. Los puntos van de 0 a 1 en la foto completa, `a` es cuándo empieza y `punta` le pone flecha al final.
 
 **Más movimiento:**
 
-- `antes: { a: ["Mesas", "—"], resultado: ["", "Revisando", ""], nota: "Leyendo el plan" }`: la tarjeta empieza con esto y cambia a lo definitivo a su tiempo.
+- `antes: { a: ["Mesas", "—"], resultado: ["", "Revisando", ""], nota: "Leyendo el plan" }`: la tarjeta empieza con esto y cambia a lo definitivo a su tiempo. Con `letreros: { puerta: "<b>Cargando</b>" }` un letrero hace lo mismo, junto con el resultado.
 - `pasos: [[900, ctx => …], …]`: funciones a cierta milésima.
 - `alPoner(estado, ctx, i)`: corre cada vez que se pone un caso, y puede devolver una función que lo limpie al cambiar. Con «reducir movimiento» solo corre `alPoner`, no los `pasos`: deja ahí el dibujo terminado.
-- `ctx` trae `pieza`, `marco`, `plano`, `carta`, `marcas`, `luego(ms, fn)` (se cancela al cambiar de caso), `di({ nota, a, b, resultado, titulo, dato })`, `enciende(marca, { tono, elegida })`, `$`, `$$`, `acomoda()` y `quieto`.
+- `ctx` trae `pieza`, `marco`, `plano`, `carta`, `marcas`, `luego(ms, fn)` (se cancela al cambiar de caso), `di({ nota, a, b, resultado, titulo, dato })`, `letrero(marca, html)`, `enciende(marca, { tono, elegida })`, `$`, `$$`, `acomoda()` y `quieto`.
 - `foto: "/recursos/…"` y `foco: [.5, .5]`: el caso cambia de foto.
 
 **Dibujar acostado sobre la foto** (`comun/industria/perspectiva.js`):
 
 ```js
-import { plano, trazo, acuesta } from "../../../comun/industria/industria.js";
+import { plano, recorrido, lugar, acuesta } from "../../../comun/industria/industria.js";
 const piso = plano([[0, 0], [40, 0], [40, 20], [0, 20]], [[.31, .52], [.78, .50], [.95, .88], [.12, .93]]);   // cuatro esquinas en metros y las mismas en la foto (0 a 1)
-camino.setAttribute("d", trazo(piso, [[5, 18], [5, 6], [30, 6]], [1920, 1000]));                             // el viewBox del <svg> que va dentro de .ind-plano
+trazos: [{ puntos: recorrido(piso, [[5, 18], [5, 6], [30, 6]], 3), punta: true }]                            // un recorrido en metros, con vueltas de 3 m de radio
+marcas: { anden: { ...lugar(piso, 30, 6), texto: "<b>Andén</b>" } }                                          // una marca puesta en metros
 acuesta(hoja, ctx.plano, [[.2, .3], [.6, .25], [.7, .7], [.25, .8]]);                                        // un texto o una caja de HTML sobre cuatro esquinas de la foto
 ```
 
