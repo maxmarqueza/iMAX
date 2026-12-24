@@ -59,10 +59,10 @@ const guia = $("#guia"); if (guia) {
     "puedo igual especial": ["obra", "Se puede construir a tu medida y que la ocupes con un contrato de renta. A cambio suele firmarse por más tiempo."]
   };
   const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta";
-  if (!quieto()) { alVer(marco, () => arma(marco), { umbral: .4 }); alVer(guia, () => guia.classList.add("ya"), { umbral: .3 }); } else { marco.classList.add("ya"); guia.classList.add("ya"); }
   // al contestar la tercera, las preguntas dejan su lugar al resultado; con teclado se quedan, para no quitarle el foco a nadie
-  const filas = $(".guia-filas", guia), otra = $(".guia-otra", guia), muestra = fin => { guia.dataset.va = fin ? "fin" : ""; filas.inert = fin; };
-  otra.addEventListener("click", () => { muestra(false); $("input:checked", guia)?.focus({ preventScroll: true }); });
+  const filas = $(".guia-filas", guia), otra = $(".guia-otra", guia), muestra = e => { guia.dataset.va = e; filas.inert = e === "fin"; };
+  if (quieto()) marco.classList.add("ya"); else { muestra(""); alVer(marco, () => arma(marco), { umbral: .4 }); alVer(guia, () => muestra("plan"), { umbral: .3 }); }
+  otra.addEventListener("click", () => { muestra("plan"); $("input:checked", guia)?.focus({ preventScroll: true }); });
   guia.addEventListener("submit", e => e.preventDefault());
   guia.addEventListener("change", async () => {
     const r = ["cuando", "dueno", "tipo"].map(vale), faltan = r.filter(v => !v).length, yo = ++turno; if (faltan === 3) return;
@@ -70,7 +70,7 @@ const guia = $("#guia"); if (guia) {
     T.forEach(x => x.classList.add("fuera")); await espera(quieto() ? 0 : 165); if (yo !== turno) return;
     n("que").textContent = faltan ? `Por ahora apunta a ${verbo}.` : `Te conviene ${verbo}.`; n("porque").textContent = porque || (faltan === 1 ? "Falta una respuesta para afinarlo." : "Contesta las otras dos para afinarlo."); n("pie").textContent = pie; n("paso").textContent = faltan ? (faltan === 1 ? "Falta 1" : "Faltan 2") : "Listo"; $$("[data-va]", va).forEach(a => { a.hidden = a.dataset.va !== k; }); T.forEach(x => x.classList.remove("fuera"));
     const cierre = $(".ind-salida[data-contacto]"); if (cierre) cierre.dataset.asunto = { renta: "renta", venta: "venta", obra: "construccion" }[k];   // la ventana de contacto ya abre con ese tema
-    if (faltan) muestra(false); else { ["gran", "p1", "s1", "p2", "s2"].forEach((g, i) => { n(g).textContent = GRANDE[k][i]; }); if (!document.activeElement?.matches(":focus-visible")) espera(quieto() ? 0 : 500).then(() => { if (yo === turno) muestra(true); }); }
+    if (faltan) muestra("plan"); else { ["gran", "p1", "s1", "p2", "s2"].forEach((g, i) => { n(g).textContent = GRANDE[k][i]; }); if (!document.activeElement?.matches(":focus-visible")) espera(quieto() ? 0 : 500).then(() => { if (yo === turno) muestra("fin"); }); }
     if (k === camino) return; camino = k; const im = await carga(src).catch(() => null); if (yo !== turno && camino !== k) return; if (im) { foto.src = src; marco.classList.remove("ya"); $$("canvas", marco).forEach(x => x.remove()); arma(marco); }
   });
 }
