@@ -35,7 +35,7 @@ escena("#esc-redes", (E, i, primera) => {
   const listo = (k, ha, m) => ({ t: `Lote ${k}, de ejemplo`, la: "Superficie", a: `${ha} ha`, lb: "Frente a la calle", b: `${m} m`, v: "Listo para una nave", e: "bien", n: "Calle y redes hasta su lindero" });
   const PIEZAS = [
     n([0, 0, 1, 1], { paso: 0, t: "Terreno de ejemplo", la: "Superficie", a: "12 ha", lb: "Frente a carretera", b: "400 m", v: "Una sola pieza", e: "aviso", n: "Todavía sin calles ni redes" }),
-    n([0, .45, 1, .55], { paso: 1, t: "Calle principal, de ejemplo", la: "Ancho", a: "30 m", lb: "Da frente a", b: "6 lotes", v: "Entra y da vuelta un tráiler", e: "bien", n: "Con banquetas, redes y alumbrado" }),
+    n([0, .45, 1, .55], { paso: 1, t: "Calle principal, de ejemplo", la: "Ancho", a: "30 m", lb: "Da frente a", b: "6 lotes", v: "Entra y da vuelta un tráiler", e: "bien", n: "Con banqueta, redes y luz" }),
     n([.01, .015, .355, .435], { paso: 2, ...listo(1, "1.9", 140) }), n([.37, .015, .68, .435], { paso: 2, ...listo(2, "1.6", 125) }), n([.695, .015, .99, .435], { paso: 2, ...listo(3, "1.5", 120) }),
     n([.01, .565, .355, .985], { paso: 2, ...listo(4, "1.9", 140) }), n([.37, .565, .68, .985], { paso: 2, ...listo(5, "1.6", 125) }),
     n([.695, .565, .99, .985], { paso: 2, otro: true, t: "Lote de servicios", la: "Superficie", a: "1.5 ha", lb: "Atiende a", b: "Todos", v: "No se vende", e: "aviso", n: "Subestación, cisterna y caseta" })
@@ -54,7 +54,7 @@ escena("#esc-redes", (E, i, primera) => {
   const ETAPAS = [
     { t: "Parque de ejemplo, etapa 1", a: 6, b: 2, p: 33, e: "aviso", n: "Primero, acceso y calle principal", di: "Ejemplo, etapa 1: seis lotes con redes y dos naves en pie. Primero se abren el acceso y la calle principal." },
     { t: "Parque de ejemplo, etapa 2", a: 12, b: 7, p: 67, e: "aviso", n: "La obra sigue sin estorbar a nadie", di: "Ejemplo, etapa 2: doce lotes con redes y siete naves en pie. La obra sigue sin estorbar a quien ya trabaja." },
-    { t: "Parque de ejemplo, etapa 3", a: 18, b: 16, p: 100, e: "bien", n: "Pasa a manos de su administración", di: "Ejemplo, etapa 3: dieciocho lotes con redes y dieciséis naves en pie. El parque pasa a manos de su administración." }
+    { t: "Parque de ejemplo, etapa 3", a: 18, b: 16, p: 100, e: "bien", n: "Lo toma su administración", di: "Ejemplo, etapa 3: dieciocho lotes con redes y dieciséis naves en pie. El parque pasa a manos de su administración." }
   ]; let antes = { a: 0, b: 0, p: 0 };
   escena("#esc-etapas", (E, i, primera) => {
     const d = ETAPAS[i], de = antes; antes = d; [0, 1, 2].forEach(k => { E.letrero("e" + k, false); E.clase(`[data-pt=e${k}]`, "ve", k <= i && !primera); });

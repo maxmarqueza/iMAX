@@ -38,7 +38,7 @@ escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primer
 
 const TOPES = [
   { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 30, r: ["Altura libre:", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
-  { h: "sin nada colgado", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 19, r: ["Altura libre:", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
+  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 19, r: ["Altura libre:", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
   { h: "con rociadores", lb: "Al rociador", a: "11.5 m", b: "9.6 m", l: "Rociador", y: 24, r: ["Altura libre:", "9.6 m"], n: "Y se deja aire debajo de cada uno", di: "Ejemplo: con rociadores a nueve metros sesenta, esa es la altura libre, y se deja aire debajo de cada uno." }
 ];
 escena("#esc-altura", (E, i, primera) => {

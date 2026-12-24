@@ -44,7 +44,7 @@ escena("#esc-crece", (E, i, primera) => {
 const PIEZAS = [
   { t: "Asientos, entrega de ejemplo", l1: "Andén 2", l2: "Estación 14", la: "Llegan cada", a: 40, ua: " min", lb: "Se guardan", b: 0, ub: " h", p: "En secuencia", e: "bien", r: "Del tráiler a la línea, sin almacén", hi: "", di: "Ejemplo de asientos: llegan cada cuarenta minutos en el orden en que la línea arma y van del tráiler a la línea, sin almacén." },
   { t: "Tableros, entrega de ejemplo", l1: "Andén 5", l2: "Estación 8", la: "Llegan cada", a: 2, ua: " h", lb: "Se guardan", b: 4, ub: " h", p: "Justo a tiempo", e: "", r: "Una fila corta junto a la línea", hi: "", di: "Ejemplo de tableros: llegan cada dos horas y esperan cuatro en una fila corta junto a la línea." },
-  { t: "Tornillería, entrega de ejemplo", l1: "Andén 7", l2: "Racks de línea", la: "Llega cada", a: 7, ua: " días", lb: "Se guarda", b: 10, ub: " días", p: "Con almacén", e: "aviso", r: "Cerca de la línea, para surtir a mano", hi: "b", di: "Ejemplo de tornillería: llega cada siete días y se guarda diez en racks cercanos, para surtir a mano." }
+  { t: "Tornillería, entrega de ejemplo", l1: "Andén 7", l2: "Racks de línea", la: "Llega cada", a: 7, ua: " días", lb: "Se guarda", b: 10, ub: " días", p: "Con almacén", e: "aviso", r: "Racks cerca, surtidos a mano", hi: "b", di: "Ejemplo de tornillería: llega cada siete días y se guarda diez en racks cercanos, para surtir a mano." }
 ];
 escena("#esc-secuencia", (E, i, primera) => {
   const d = PIEZAS[i], q = primera ? 500 : 176; espera(E); E.letrero("anden", false); E.letrero("linea", false);

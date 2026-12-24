@@ -99,7 +99,8 @@
 @container marco (max-width: 480px) {
   .tj, .tj--cuenta, .tj--ficha, .tj--mide { width: 224px; padding: 11px 14px 12px; }
   .tj--cuenta .tj-dos b, .tj--ficha .tj-dos b { font-size: 20px; line-height: 21px; }
-  .pt--m-abajo::before { bottom: auto; top: 100%; transform-origin: 50% 0; } .pt--m-abajo .let { bottom: auto; top: calc(100% + 18px); translate: calc(-50% + var(--dx, 0px)) -6px; }
+  .pt.pt--m-abajo.pt--m-abajo::before { left: 3px; right: auto; top: 100%; bottom: auto; width: 1px; height: 18px; transform-origin: 50% 0; scale: 1 0; } .pt.pt--m-abajo.pt--m-abajo.con::before { scale: 1; }
+  .pt.pt--m-abajo.pt--m-abajo .let { left: 50%; right: auto; top: calc(100% + 18px); bottom: auto; translate: calc(-50% + var(--dx, 0px)) -6px; } .pt.pt--m-abajo.pt--m-abajo.con .let { translate: calc(-50% + var(--dx, 0px)) 0; }
   .pt--m-sola::before, .pt--m-sola .let { display: none; }
   .tj-dos { gap: 10px; margin: 7px 0 9px; } .tj-dos b { margin-top: 3px; font-size: 20px; line-height: 21px; } .tj-v { font-size: 14px; line-height: 17.5px; }
 }

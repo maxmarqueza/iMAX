@@ -45,10 +45,12 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
     letrero(p, si = true) { const n = typeof p === "string" ? $(`[data-pt="${p}"]`, raiz) : p, l = $(".let", n); if (si) { n.classList.add("ve"); acomoda(n, l); } n.classList.toggle("con", si); },
     di: texto => { if (voz && tocada) voz.textContent = texto; }
   };
-  function acomoda(n, l) {
-    if (!l || n.matches(".pt--der, .pt--izq")) return;
-    const m = raiz.getBoundingClientRect(), q = n.getBoundingClientRect(), c = q.left + q.width / 2 - m.left, w = l.offsetWidth / 2, orilla = 10;
-    l.style.setProperty("--dx", `${Math.round(Math.max(orilla - (c - w), 0) - Math.max(c + w - (m.width - orilla), 0))}px`);
+  function acomoda(n, l) {                                   // el letrero no se sale del marco ni se encima en la tarjeta
+    if (!l) return; const m = raiz.getBoundingClientRect(), chico = m.width <= 480, lado = n.matches(".pt--der, .pt--izq") && !(chico && n.matches(".pt--m-abajo")); if (lado) return;
+    const q = n.getBoundingClientRect(), t = $(".tj", raiz)?.getBoundingClientRect(), c = q.left + q.width / 2 - m.left, w = l.offsetWidth / 2, orilla = 10, abajo = n.matches(".pt--abajo") || (chico && n.matches(".pt--m-abajo")), y = abajo ? q.bottom + 18 : q.top - 18 - l.offsetHeight;
+    let dx = Math.max(orilla - (c - w), 0) - Math.max(c + w - (m.width - orilla), 0);
+    if (t && y < t.bottom + 6 && y + l.offsetHeight > t.top - 6 && c + dx + w > t.left - m.left - 8 && c + dx - w < t.right - m.left + 8) { const der = t.right - m.left + 4 - (c - w), izq = t.left - m.left - 4 - (c + w), cabe = d => Math.abs(d) <= w - 10 && c + d - w >= 4 && c + d + w <= m.width - 4; dx = cabe(der) ? der : cabe(izq) ? izq : dx; }
+    l.style.setProperty("--dx", `${Math.round(dx)}px`);
   }
   function corre(i) {
     const primera = !empezo; detiene(); empezo = true; elegida = i; botones.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
