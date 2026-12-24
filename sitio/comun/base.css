@@ -27,7 +27,7 @@ h1, h2, h3, h4, p { margin: 0; } h1, h2, h3, h4, .t1, .t2, .t3, .t4 { color: var
 /* ———— retícula ———— */
 .marco { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
 .rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hueco); } .rejilla > * { grid-column: 1 / -1; min-width: 0; }
-@media (min-width: 861px) { .c3 { grid-column-end: span 3; } .c4 { grid-column-end: span 4; } .c5 { grid-column-end: span 5; } .c6 { grid-column-end: span 6; } .c7 { grid-column-end: span 7; } .c8 { grid-column-end: span 8; } .c9 { grid-column-end: span 9; } .desde7 { grid-column-start: 7; } .desde8 { grid-column-start: 8; } }
+@media (min-width: 861px) { .c3 { grid-column: auto / span 3; } .c4 { grid-column: auto / span 4; } .c5 { grid-column: auto / span 5; } .c6 { grid-column: auto / span 6; } .c7 { grid-column: auto / span 7; } .c8 { grid-column: auto / span 8; } .c9 { grid-column: auto / span 9; } .desde7 { grid-column-start: 7; } .desde8 { grid-column-start: 8; } }
 /* cada sección nace de su línea de terreno: el lienzo .corte lo pone base.js, y al llegar se dibuja sola y levanta lo demás */
 .seccion { position: relative; padding-bottom: var(--aire); } .corte { display: block; width: 100%; height: clamp(74px, 8.4vw, 128px); margin-bottom: clamp(34px, 4.2vw, 68px); pointer-events: none; }
 .titular { display: grid; gap: clamp(14px, 1.6vw, 24px); margin-bottom: clamp(30px, 4vw, 64px); } @media (min-width: 861px) { .titular--lado { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hueco); align-items: end; } .titular--lado > :first-child { grid-column: 1 / span 7; } .titular--lado > :last-child { grid-column: 8 / -1; } }
