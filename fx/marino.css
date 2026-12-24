@@ -1,12 +1,14 @@
 /* Regla del sitio (Max, 2026-12-22): fondo gris #f0f3f4 en todas las secciones y azul «Marino profundo» #0c2249 como único color de textos y diseño.
    Se carga al final: aquí se cambian los colores y la letra de todo el sitio. */
 :root {
-  --marino: #0c2249; --fondo: #f0f3f4; --letra: "Hanken Grotesk", Archivo, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 220; --junta-titulo: -.034em; --peso-texto: 350;
+  --marino: #0c2249; --fondo: #f0f3f4; --letra: Geist, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 150; --junta-titulo: -.042em; --palabra: .01em; --peso-texto: 380;
   --sc-canvas: var(--fondo); --sc-surface: #fff; --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --sc-accent: var(--marino); --sc-accent-ink: #fff; --sc-font-display: var(--letra-titulo); --sc-font-text: var(--letra); --sc-shadow-color: 218 72% 17%;
   --paper: #fff; --concrete: var(--fondo); --line: rgba(12, 34, 73, .14); --line-strong: rgba(12, 34, 73, .3);
 }
+/* letra: Geist, la A de opciones/tipografia-2/ (Max, 2026-12-24). En celular, un poco más de cuerpo */
+@media (max-width: 860px) { :root { --peso-titulo: 200; } }
 html, body { background: var(--fondo); } body { color: var(--marino); font-family: var(--letra); font-weight: var(--peso-texto); }
-h1, h2, h3 { font-weight: var(--peso-titulo); font-stretch: 100%; letter-spacing: var(--junta-titulo); line-height: 1.06; } h3 { font-weight: calc(var(--peso-titulo) + 80); letter-spacing: -.02em; }
+h1, h2, h3 { word-spacing: var(--palabra); font-weight: var(--peso-titulo); font-stretch: 100%; letter-spacing: var(--junta-titulo); line-height: 1.06; } h3 { font-weight: calc(var(--peso-titulo) + 80); letter-spacing: -.02em; }
 .hd-lg { font-size: clamp(2.2rem, 1.3rem + 2.7vw, 4.3rem); }
 .btn, .top__cta { border-radius: 3px; font-weight: 500; font-stretch: 100%; } .btn--accent { background: var(--marino); color: #fff; } .btn--ink { background: var(--marino); } .nav__link { font-weight: 450; }
 .go { border-bottom-width: 1px; font-weight: 500; } .lede strong { font-weight: 500; }
@@ -33,5 +35,5 @@ h1, h2, h3 { font-weight: var(--peso-titulo); font-stretch: 100%; letter-spacing
 .foot { --placa: #f0f3f4; background: var(--fondo); color: var(--marino); border-top: 1px solid var(--line); } .foot__claim { color: var(--marino); font-weight: 300; font-stretch: 100%; } .foot__stage { background: var(--fondo); } .foot__line path { stroke: var(--marino); stroke-width: 1.1; } .foot__truck { background: linear-gradient(90deg, var(--marino) 0 70%, transparent 70% 74%, var(--marino) 74% 100%); } .foot__end { color: var(--marino); }
 @media (hover: hover) { .foot__nav a:hover { color: var(--marino); } }
 .contact__intro h2, .contact__intro h2 * { font-weight: var(--peso-titulo) !important; font-variation-settings: normal !important; font-stretch: 100% !important; } .field label, .field > span { font-weight: 450; } .contact__data dd a { font-weight: 450; text-decoration-thickness: 1px; }
-.reticula { font-family: var(--letra); } .pr__texto p { font-weight: var(--peso-texto); }
+.reticula { font-family: var(--letra); } :is(.pr__nav a, .pr__btn) { font-family: var(--letra); font-weight: 450; } .pr__texto p { font-weight: var(--peso-texto); }
 .foot__logo { height: 92px; }

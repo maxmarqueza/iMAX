@@ -13,9 +13,9 @@
 /* fondo liso, sin puntos reticulados */
 .reticula--lisa { background-image: none; }
 /* título de la elegida: letra muy fina */
-.reticula--lisa :is(h1, h2) { font-family: "Hanken Grotesk", Archivo, system-ui, sans-serif; font-weight: 220; letter-spacing: -.034em; word-spacing: -.06em; line-height: 1.06; }
+.reticula--lisa :is(h1, h2) { font-family: var(--letra-titulo, "Hanken Grotesk", Archivo, system-ui, sans-serif); font-weight: var(--peso-titulo, 220); letter-spacing: var(--junta-titulo, -.034em); word-spacing: var(--palabra, -.06em); line-height: 1.06; }
 @media (min-aspect-ratio: 51/50) and (min-height: 481px) { .reticula--lisa :is(h1, h2) { font-size: clamp(38px, min(3.95vw, 8vh), 86px); } }
-@media (max-width: 860px) { .reticula--lisa :is(h1, h2) { font-weight: 260; } }
+@media (max-width: 860px) { .reticula--lisa :is(h1, h2) { font-weight: var(--peso-titulo, 260); } }
 /* opción B: el texto va arriba, sobre el cielo de puntos */
 @media (min-aspect-ratio: 51/50) and (min-height: 481px) { .reticula--b .pr__texto { top: clamp(104px, 15.5vh, 190px); transform: none; } }
 @keyframes pr-sube { from { opacity: 0; transform: translateY(18px); } }
