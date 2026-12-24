@@ -73,6 +73,23 @@
 .pil[data-e="bien"] { background: var(--bien-fondo); } .pil[data-e="aviso"] { background: var(--aviso-fondo); } .pil[data-e="mal"] { background: var(--mal-fondo); }
 .teclea::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -.14em; background: currentColor; }
 
+/* Ficha: dos datos juntos y su estado; al cambiar se apaga y se prende entera */
+.tj--ficha { width: 256px; padding: 12px 14px; }
+.tj--ficha .tj-dos { display: flex; gap: 22px; margin: 7.5px 0 8px; }
+.tj--ficha .tj-dos span { font-size: 12px; line-height: 14.4px; }
+.tj--ficha .tj-dos b { margin-top: 3px; font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; }
+.tj--ficha > span, .tj--ficha > b { overflow: hidden; font: 500 12.5px/16.25px var(--letra); }
+.tj--ficha > span + b, .tj--ficha > b + span { margin-top: 1px; }
+.tj--ficha .tj-c { font-weight: 400; }
+
+/* Medida: encabezado de dos partes, dos datos y un resultado que empieza con color */
+.tj--mide { width: 256px; padding: 12px 14px 13px; }
+.tj--mide .tj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.tj--mide .tj-h b, .tj--mide .tj-h span { font: 500 13px/16.9px var(--letra); } .tj--mide .tj-h span { color: var(--tinta-2); }
+.tj--mide .tj-dos { margin: 10px 0 11px; } .tj--mide .tj-dos span { font-size: 12px; line-height: 14.4px; } .tj--mide .tj-dos b { overflow: visible; line-height: 23px; letter-spacing: -.02em; }
+.tj--mide .tj-s { font: 500 13px/16.9px var(--letra); } .tj--mide .tj-s i { display: inline; color: var(--bien-tinta); } .tj--mide .tj-s i[data-e="mal"] { color: var(--mal); }
+.tj--mide .tj-m { margin-top: 3px; font: 500 12px/15.6px var(--letra); color: var(--tinta-2); }
+
 /* ——— Pestañas ——— */
 .pes { position: absolute; z-index: 4; display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pildora); background: var(--papel); box-shadow: inset 0 0 0 1px var(--raya); }
 .pes button { padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; color: var(--tinta); font: 500 12.5px/1 var(--letra); white-space: nowrap; transition: background-color .15s var(--curva-ui), color .15s var(--curva-ui); }
@@ -80,8 +97,10 @@
 .pes button:focus-visible { outline-offset: 2px; border-radius: var(--r-pildora); }
 
 @container marco (max-width: 480px) {
-  .tj, .tj--cuenta { width: 224px; padding: 11px 14px 12px; }
-  .tj--cuenta .tj-dos b { font-size: 20px; line-height: 21px; }
+  .tj, .tj--cuenta, .tj--ficha, .tj--mide { width: 224px; padding: 11px 14px 12px; }
+  .tj--cuenta .tj-dos b, .tj--ficha .tj-dos b { font-size: 20px; line-height: 21px; }
+  .pt--m-abajo::before { bottom: auto; top: 100%; transform-origin: 50% 0; } .pt--m-abajo .let { bottom: auto; top: calc(100% + 18px); translate: calc(-50% + var(--dx, 0px)) -6px; }
+  .pt--m-sola::before, .pt--m-sola .let { display: none; }
   .tj-dos { gap: 10px; margin: 7px 0 9px; } .tj-dos b { margin-top: 3px; font-size: 20px; line-height: 21px; } .tj-v { font-size: 14px; line-height: 17.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .esc *, .esc *::before { transition: none !important; } }

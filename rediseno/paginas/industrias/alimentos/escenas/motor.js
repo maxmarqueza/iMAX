@@ -1,5 +1,5 @@
 // Lo que hace correr las escenas de las cuatro páginas del agente 08.
-//   escena(marco, (E, i, primera) => { … }, { avanza, repite })
+//   escena(marco, (E, i, primera) => { … }, { avanza, repite, unaVuelta })     avanza: pasa sola a la siguiente pestaña   repite: vuelve a empezar
 // La función cuenta la escena de la opción i con E.en(ms, …): los ms se cuentan desde que empieza. Si se toca otra pestaña, lo pendiente se cancela y empieza la nueva.
 // Con «reducir movimiento» todo corre en orden y de golpe: queda el estado final.
 import { $, $$, alVer, cuadro, acota, quieto } from "../../../../comun/guion/utiles.js";
@@ -10,7 +10,7 @@ const BANDERA = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stro
 // una línea suave que pasa por todos los puntos (en fracción de la foto), para un SVG de 1600×900
 export const curva = p => { const q = p.map(([x, y]) => [x * 1600, y * 900]), r = v => Math.round(v * 10) / 10; return q.map(([x, y], i) => { if (!i) return `M${r(x)} ${r(y)}`; const a = q[i - 2] ?? q[i - 1], b = q[i - 1], d = q[i + 1] ?? q[i]; return `C${r(b[0] + (x - a[0]) / 6)} ${r(b[1] + (y - a[1]) / 6)} ${r(x - (d[0] - b[0]) / 6)} ${r(y - (d[1] - b[1]) / 6)} ${r(x)} ${r(y)}`; }).join(""); };
 
-export function escena(donde, cuenta, { avanza = 0, repite = 0 } = {}) {
+export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = false } = {}) {
   const raiz = typeof donde === "string" ? $(donde) : donde; if (!raiz) return;
   const botones = $$(".pes button", raiz), voz = $("[aria-live]", raiz), relojes = new Set(), cambios = new Map(), conteos = new Map();
   let elegida = 0, tocada = false, visible = false, empezo = false, cola = null;
@@ -55,11 +55,11 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0 } = {}) {
     if (quieto()) { cola = []; cuenta(E, i, primera); cola.sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (const [, , fn] of cola) fn(); cola = null; return; }
     cuenta(E, i, primera);
     if (repite) luego(repite, () => { if (visible) corre(i); else empezo = false; });
-    if (avanza && !tocada) luego(avanza, () => { if (visible && !tocada) corre((i + 1) % botones.length); });
+    if (avanza && !tocada && !(unaVuelta && i === botones.length - 1)) luego(avanza, () => { if (visible && !tocada) corre((i + 1) % botones.length); });
   }
   botones.forEach((b, i) => b.addEventListener("click", () => { tocada = true; if (i !== elegida || !empezo) corre(i); }));
   raiz.addEventListener("elige", e => { tocada = true; corre(e.detail); });
-  alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) corre(elegida); else if (avanza && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
+  alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) corre(elegida); else if (avanza && !unaVuelta && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
   addEventListener("resize", () => $$(".pt.con", raiz).forEach(n => acomoda(n, $(".let", n))), { passive: true });
   return { corre, E };
 }

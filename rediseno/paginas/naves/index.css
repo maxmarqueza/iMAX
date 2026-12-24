@@ -1,0 +1,31 @@
+@import "../industrias/alimentos/escenas/motor.css";
+@import "../industrias/alimentos/escenas/provisional.css";
+
+/* La línea que mide del piso a lo primero que estorba */
+.medida { stroke: rgb(255 255 255 / .9); stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .2s var(--curva-ui); }
+.medida.ve { opacity: 1; stroke-dashoffset: 0; transition: opacity .2s var(--curva-ui), stroke-dashoffset .6s var(--curva); }
+
+/* ¿Cuál te conviene?: el cuestionario vivo, en la tarjeta ancha */
+.in-guia { padding-top: 28px; }
+.guia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.68fr); column-gap: clamp(32px, 4vw, 58px); align-items: center; padding: 32px; border-radius: var(--r-tarjeta); background: var(--blanco); }
+.guia-txt h2 { max-width: 16.4em; font: 400 clamp(1.375rem, 1.9vw, 1.875rem)/1.12 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
+.guia-txt p { max-width: 25rem; margin-top: 8px; font: 400 1.0625rem/1.42 var(--letra); color: var(--tinta-2); text-wrap: pretty; }
+.guia-txt :is(h2, p) { transition: opacity .16s var(--curva-ui); } .guia-txt :is(h2, p).fuera { opacity: 0; }
+.guia-va { display: flex; margin-top: 22px; transition: opacity .16s var(--curva-ui); } .guia-va.fuera { opacity: 0; visibility: hidden; }
+.guia-panel { display: grid; grid-template-columns: 261fr 435fr; gap: 32px; align-items: center; min-height: 296px; padding: 24px 31px; border-radius: var(--r-control); background: var(--papel); }
+.guia-foto { overflow: hidden; border-radius: 14px; background: var(--blanco); }
+.guia-marco { position: relative; aspect-ratio: 261 / 163; background: var(--cielo); overflow: hidden; } .guia-marco > img { width: 100%; height: 100%; object-fit: cover; }
+.guia-foto figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 11px 13px; font: 400 .8125rem/1.45 var(--letra); color: var(--tinta-2); white-space: nowrap; } .guia-foto b { font-weight: 600; color: var(--tinta); } .guia-foto :is(b, span) { transition: opacity .16s var(--curva-ui); } .guia-foto .fuera { opacity: 0; }
+.guia-filas { display: grid; gap: 7px; }
+.guia fieldset { min-width: 0; margin: 0; padding: 11px 14px 12px; border: 0; border-radius: 14px; background: var(--blanco); }
+.guia legend { float: left; width: 100%; padding: 0; margin-bottom: 7px; font: 500 .875rem/1.35 var(--letra); }
+.guia label { float: left; margin-right: 6px; cursor: pointer; } .guia label:last-child { margin-right: 0; }
+.guia input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.guia label span { display: flex; align-items: center; min-height: 28px; padding: 4px 12px; border-radius: 14px; background: var(--acento-tenue); color: var(--acento-tinta); font: 600 .78rem/1.2 var(--letra); transition: background-color .15s var(--curva-ui), color .15s var(--curva-ui); }
+@media (hover: hover) { .guia label:hover span { background: rgb(0 98 211 / .15); } }
+.guia input:checked + span { background: var(--tinta); color: var(--nube); }
+.guia input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+@supports (corner-shape: superellipse(2)) { .guia { border-radius: calc(var(--r-tarjeta) * 1.8); corner-shape: var(--cuadrirredondo); } .guia-panel { border-radius: calc(var(--r-control) * 1.8); corner-shape: var(--cuadrirredondo); } }
+@media (max-width: 1180px) { .guia-panel { grid-template-columns: 1fr; gap: 12px; padding: 18px; } .guia-foto { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; } .guia-foto figcaption { flex-direction: column; gap: 0; } }
+@media (max-width: 900px) { .guia { grid-template-columns: 1fr; row-gap: 20px; padding: 14px 14px 26px; } .guia-panel { order: -1; min-height: 0; padding: 14px; } .guia-txt { padding: 0 6px; } }
+@media (max-width: 480px) { .guia label { float: none; display: block; margin: 0; } .guia label + label { margin-top: 6px; } .guia label span { min-height: 34px; border-radius: 17px; } }
