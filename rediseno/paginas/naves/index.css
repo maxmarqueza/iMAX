@@ -8,7 +8,7 @@
 /* ¿Cuál te conviene?: el cuestionario vivo, en la tarjeta ancha de la plantilla (.ind-caso-caja). Al contestar las tres, las preguntas dejan su lugar al resultado */
 .guia-tramo { padding-bottom: clamp(96px, 12vw, 170px); scroll-margin-top: 96px; }
 .guia-txt :is(h2, p) { transition: opacity .16s var(--curva-ui); } .guia-txt :is(h2, p).fuera { opacity: 0; }
-.guia-va { display: flex; transition: opacity .16s var(--curva-ui); } .guia-va.fuera { opacity: 0; visibility: hidden; }
+.guia-va { display: flex; transition: opacity .16s var(--curva-ui); } .guia-va.fuera { opacity: 0; } .guia-va [hidden] { display: none; }
 .guia-panel { container-type: inline-size; position: relative; width: 100%; min-height: 18.5rem; border-radius: 18px; background: var(--papel); }
 .guia-dentro { display: grid; grid-template-columns: 33fr 55fr; column-gap: 4%; align-items: center; min-height: inherit; padding: 20px 4%; font-size: .79rem; line-height: 1.5; }
 .guia-foto { overflow: hidden; border-radius: 18px; background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); }

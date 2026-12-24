@@ -58,7 +58,7 @@ const guia = $("#guia"); if (guia) {
     "puedo igual comun": ["renta", "Con tiempo a favor puedes escoger mejor la zona y negociar con calma. No necesitas construir para lo que haces."],
     "puedo igual especial": ["obra", "Se puede construir a tu medida y que la ocupes con un contrato de renta. A cambio suele firmarse por más tiempo."]
   };
-  const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta"; va.classList.add("fuera");
+  const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta";
   if (!quieto()) { alVer(marco, () => arma(marco), { umbral: .4 }); alVer(guia, () => guia.classList.add("ya"), { umbral: .3 }); } else { marco.classList.add("ya"); guia.classList.add("ya"); }
   // al contestar la tercera, las preguntas dejan su lugar al resultado; con teclado se quedan, para no quitarle el foco a nadie
   const filas = $(".guia-filas", guia), otra = $(".guia-otra", guia), muestra = fin => { guia.dataset.va = fin ? "fin" : ""; filas.inert = fin; };
