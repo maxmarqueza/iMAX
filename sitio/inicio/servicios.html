@@ -1,29 +1,17 @@
-<!-- Qué hacemos: un solo terreno y las cuatro maneras de trabajar con IMAX, cada una sobre su columna. En celular se recompone: un tramo del mismo terreno por cada una.
-     Las láminas van escritas a mano (no con lamina) para que cada pantalla baje solo la suya: a la otra le toca una imagen vacía (chat «Inicio») -->
-<section class="seccion sv" id="servicios" data-escena data-corte="capas" aria-labelledby="sv-titulo">
-  <div class="sv__cab">
-    <h2 class="t2" id="sv-titulo" data-entra>Cuatro formas de trabajar con IMAX.</h2>
-    <p class="entrada" data-entra>Un mismo terreno da para las cuatro: ocupar una nave nuestra, comprarla, encargarnos la tuya o desarrollar el parque completo.</p>
+<!-- Qué hacemos: las cuatro maneras de trabajar con IMAX, en fotos (Max, 2026-12-24: sin dibujos) -->
+<section class="seccion sv" id="servicios" data-escena aria-labelledby="sv-titulo">
+  <div class="marco">
+    <div class="sv__cab">
+      <h2 class="t2" id="sv-titulo" data-entra>Cuatro formas de trabajar con IMAX.</h2>
+      <p class="entrada" data-entra>Ocupa una nave nuestra, cómprala, encárganos la tuya o desarrolla el parque completo.</p>
+    </div>
+    <ul class="sv__lista">
+      <li style="--i:0"><a href="~/naves/renta/"><span class="sv__foto"><img src="/sitio/inicio/fotos/renta.webp" width="960" height="1280" alt="Nave de ladrillo y lámina blanca con un tráiler en su rampa" loading="lazy" decoding="async"></span><h3 class="t3">Renta</h3><p>Naves dentro de nuestros parques, listas para que instales tu operación.</p><span class="ir">Naves en renta</span></a></li>
+      <li style="--i:1"><a href="~/naves/venta/"><span class="sv__foto"><img src="/sitio/inicio/fotos/venta.webp" width="960" height="1280" alt="Hilera de naves industriales con sus accesos sobre la calle del parque" loading="lazy" decoding="async"></span><h3 class="t3">Venta</h3><p>Una nave o un lote industrial a tu nombre, para usarlo o para invertir.</p><span class="ir">Naves en venta</span></a></li>
+      <li style="--i:2"><a href="~/construccion/"><span class="sv__foto"><img src="/sitio/inicio/fotos/medida.webp" width="960" height="1280" alt="Estructura de una nave en obra con una grúa que sube una armadura" loading="lazy" decoding="async"></span><h3 class="t3">A la medida</h3><p>Tu nave diseñada desde cero, en tu terreno o en uno de los nuestros.</p><span class="ir">Construcción</span></a></li>
+      <li style="--i:3"><a href="~/parques/"><span class="sv__foto"><img src="/sitio/inicio/fotos/parque.webp" width="960" height="1280" alt="Parque industrial con su caseta de acceso y dos hileras de naves a los lados de la calle" loading="lazy" decoding="async"></span><h3 class="t3">Parques</h3><p>El parque entero, desde urbanizar el terreno hasta la última nave.</p><span class="ir">Ver parques</span></a></li>
+    </ul>
+    <p class="sv__ilustra">Imágenes ilustrativas</p>
+    <div class="sv__pie" data-entra><p class="t4">¿No sabes cuál te conviene? Cuéntanos tu operación y te decimos qué opción encaja.</p><a class="boton" href="~/contacto/">Cotizar</a></div>
   </div>
-  <figure class="lamina sv__pano" data-orden="largo" data-dura="2000" data-vida style="--r:1600/680"><picture><source media="(max-width: 860px)" srcset="/sitio/inicio/laminas/nada.gif"><img data-src="/sitio/inicio/laminas/panorama.webp" width="1600" height="680" alt="Un mismo terreno industrial con cuatro lotes: una nave en renta con tráileres en sus andenes, una nave en venta con su reja y su jardín, una nave a la medida a media obra con su grúa, y un parque con caseta, calle arbolada y varias naves" decoding="async"></picture></figure>
-  <ul class="sv__lotes">
-    <li class="sv__lote" data-entra>
-      <figure class="lamina sv__tramo sv__tramo--renta" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif"><img data-src="/sitio/inicio/laminas/lote-renta.webp" width="390" height="372" alt="Nave en renta operando, con un tráiler que entra de reversa a su andén" decoding="async"></picture></figure>
-      <a href="~/naves/renta/"><h3 class="t3">Renta</h3><p>Naves dentro de nuestros parques, listas para que instales tu operación.</p><span class="ir">Naves en renta</span></a>
-    </li>
-    <li class="sv__lote" data-entra>
-      <figure class="lamina sv__tramo sv__tramo--venta" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif"><img data-src="/sitio/inicio/laminas/lote-venta.webp" width="390" height="372" alt="Nave en venta en su propio lote, con reja, jardín y acceso" decoding="async"></picture></figure>
-      <a href="~/naves/venta/"><h3 class="t3">Venta</h3><p>Una nave o un lote industrial a tu nombre, para usarlo o para invertir.</p><span class="ir">Naves en venta</span></a>
-    </li>
-    <li class="sv__lote" data-entra>
-      <figure class="lamina sv__tramo sv__tramo--medida" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif"><img data-src="/sitio/inicio/laminas/lote-medida.webp" width="390" height="372" alt="Nave a la medida a media obra: columnas, armaduras y una grúa que las monta" decoding="async"></picture></figure>
-      <a href="~/construccion/"><h3 class="t3">A la medida</h3><p>Tu nave diseñada desde cero, en tu terreno o en uno de los nuestros.</p><span class="ir">Construcción</span></a>
-    </li>
-    <li class="sv__lote" data-entra>
-      <figure class="lamina sv__tramo sv__tramo--parque" data-orden="largo" data-dura="1400" data-vida style="--r:390/372"><picture><source media="(min-width: 861px)" srcset="/sitio/inicio/laminas/nada.gif"><img data-src="/sitio/inicio/laminas/lote-parque.webp" width="390" height="372" alt="Parque industrial con su caseta, su calle arbolada y varias naves" decoding="async"></picture></figure>
-      <a href="~/parques/"><h3 class="t3">Parques</h3><p>El parque entero, desde urbanizar el terreno hasta la última nave.</p><span class="ir">Ver parques</span></a>
-    </li>
-  </ul>
-  <p class="sv__ilustra">Imágenes ilustrativas</p>
-  <div class="sv__pie" data-entra><p class="t4">¿No sabes cuál te conviene? Cuéntanos tu operación y te decimos qué opción encaja.</p><a class="boton" href="~/contacto/">Cotizar</a></div>
 </section>

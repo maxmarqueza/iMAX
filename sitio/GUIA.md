@@ -1,5 +1,7 @@
 # Guía para los chats que hacen el sitio de IMAX
 
+**Cambio (Max, 2026-12-24): ya no van dibujos en ninguna sección que no sea la portada.** Lo que esta guía dice de láminas y líneas de terreno ya no aplica a lo nuevo.
+
 Léela completa una vez; es todo lo que necesitas (no leas `docs/BITACORA.md`, es larguísima). El mapa de páginas y quién hace qué: `docs/SITIO.md`.
 
 ## Qué quiere Max (sus palabras)
