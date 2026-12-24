@@ -1,0 +1,654 @@
+{
+ "fotos": {
+  "industrias/logistica/heroe": {
+   "ruta": "recursos/industrias/logistica/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside a distribution warehouse at eye level, looking diagonally toward the wall of loading docks. Four open dock doors; in two of them a trailer box is docked from outside and we see straight into its empty interior, the trailer floor perfectly level with the warehouse floor. Golden sun floods in through the doors and rakes stripes across the floor. The seam between the first docked trailer and the warehouse floor sits at one third of the width from the left and just below mid-height. The centre of the frame, just right of that door, is calm dark floor with a few plain wrapped pallets in shadow. A motion-blurred forklift crosses on the right. On the far left, a white steel column, out of focus and in shadow, fills the edge. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/logistica/detalle-1": {
+   "ruta": "recursos/industrias/logistica/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Drone view about 40 degrees downward at sunset over a large empty concrete truck yard with tyre marks and long shadows. At the back right stands the long white facade of a saw-tooth warehouse with six loading docks whose concrete ramps slope DOWN, below street level, toward the dock doors. The entrance from the street is at the bottom left corner. The whole middle of the yard is open, empty concrete. One single plain white trailer parked far away at the back. The upper left area of the frame is dark: trees and a hill in shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/logistica/detalle-2": {
+   "ruta": "recursos/industrias/logistica/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Outside at dusk, almost night, with warm light glowing inside. A long wall of eight identical dock doors under one continuous canopy, seen almost straight on, slightly diagonally from the left, evenly spread across the whole width of the frame and placed in the middle third of the height, each door fully visible and clearly separated. Concrete ramps slope DOWN to each door. Plain white trailer boxes are backed into the second, third and sixth doors; the others are open and glowing, or closed and clear. Wet concrete with warm reflections in the lower third. The upper left sky is very dark. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, blue hour turning into night: warm amber light from inside the building spilling out over wet concrete, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/logistica/detalle-3": {
+   "ruta": "recursos/industrias/logistica/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside a cross-dock warehouse seen from a mezzanine, looking lengthwise. A wide clear polished floor in the centre, wrapped pallets neatly lined up in lanes, loading docks along both the left wall and the right wall, two motion-blurred forklifts. Sun through the saw-tooth roof rakes stripes across the floor. The clear floor runs unobstructed from the left wall to the right wall at about 60 percent of the height. The upper left is roof structure in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/manufactura/heroe": {
+   "ruta": "recursos/industrias/manufactura/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside a production plant during a shift. The saw-tooth roof with its tall vertical clerestory windows is very visible across the top of the frame, one bright window just right of centre at about one quarter of the height. Shafts of warm daylight fall from it over a line of plain grey machines, a row of white columns and a polished floor. To the right of centre, wall and machines in half-shadow, calm and dark. One operator with a hard hat seen from behind, far away. An out-of-focus dark machine edge close to the lens on the left. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/manufactura/detalle-1": {
+   "ruta": "recursos/industrias/manufactura/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Very low camera near the floor inside a plant. Three things stand side by side from left to right in the middle band of the height: on the left, light assembly benches slightly out of focus; in the centre, a plain grey CNC machining centre; on the right, a tall heavy press bolted to the floor with big anchor bolts. The entire lower third is polished concrete with joints and warm reflections. The lower left corner is a dark out-of-focus foreground. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/manufactura/detalle-2": {
+   "ruta": "recursos/industrias/manufactura/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Outside, golden hour. A white saw-tooth warehouse in the middle distance with hills behind; a small grey service door in its wall just left of the centre of the frame. On the right side, inside a chain-link enclosure, a green pad-mounted electrical transformer at three quarters of the width and just below mid-height, with the utility pole where the medium-voltage line comes down beside it. Dry grass in the foreground; the lower left is ground and grass in deep shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/manufactura/detalle-3": {
+   "ruta": "recursos/industrias/manufactura/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "From a mezzanine, a plant seen lengthwise and symmetric: two rows of white columns, one wide completely empty central aisle of polished concrete running from the bottom centre of the frame straight to the back, and a production line of plain grey machines on each side. Warm daylight from the saw-tooth roof. The upper left is roof in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/almacenamiento/heroe": {
+   "ruta": "recursos/industrias/almacenamiento/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A long aisle between very tall pallet racks, seen from the aisle entrance and slightly diagonally; wrapped pallets without any marks. Above, white roof trusses, hanging lamps and red sprinkler pipes are visible; the lowest truss crosses the frame at one fifth of the height, left of centre. Golden sun enters from the far end of the aisle and draws long reflections on the floor. The area right of centre in the upper half is dark rack in shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/almacenamiento/detalle-1": {
+   "ruta": "recursos/industrias/almacenamiento/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A single tall pallet rack seen perfectly straight on, camera level at a person's height, no tilt, vertical lines perfectly vertical. Six complete storage levels from the floor to just below the roof truss, all filled with identical plain wrapped pallets, with some free space above. The rack fills the frame from just left of the centre to the right edge; the floor line is near the bottom of the frame. Low sun draws soft leaf shadows over the pallets. On the left, a white steel column out of focus and in deep shadow, dark calm area below it. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/almacenamiento/detalle-2": {
+   "ruta": "recursos/industrias/almacenamiento/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A symmetric aisle between pallet racks, centred, with a forklift seen from behind halfway down. Hanging from the ceiling at the beginning of the aisle, in the upper right of the frame, one large completely BLANK rectangular bone-coloured metal sign, about one quarter of the frame width, seen slightly from the side, lit by the sun with soft leaf shadows on it, nothing in front of it. The sign is totally empty, no writing. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/almacenamiento/detalle-3": {
+   "ruta": "recursos/industrias/almacenamiento/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Looking upward from a warehouse aisle: the upper part of tall racks on both sides and, against the saw-tooth roof, three parallel lines of red sprinkler pipe with clearly visible sprinkler heads: one just left of centre at a quarter of the height, one right of centre higher up, one near the right side at a third of the height. Golden side light through the clerestory windows. The lower left is rack in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/comercio-electronico/heroe": {
+   "ruta": "recursos/industrias/comercio-electronico/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "An order-preparation area inside a warehouse: a row of packing tables, plain cardboard boxes without marks, a roller conveyor. At the back, several small doors at floor level stand open, with plain white vans outside and golden sun coming in; one of those bright doors is at about one third of the width from the left and at mid-height. Just right of it, the middle of the frame is dark and calm. An out-of-focus dark shelf edge fills the far left. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/comercio-electronico/detalle-1": {
+   "ruta": "recursos/industrias/comercio-electronico/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "other",
+   "prompt": "On a light wooden packing table, one completely BLANK white letter-size sheet of paper seen in perspective from above and slightly rotated, perfectly flat, no folds, totally empty, large in the frame: it covers the centre and lower part of the picture. Soft leaf shadows fall across it. Around it, an open plain cardboard box, a roll of tape and blank labels. The background is out of focus; the upper left is in deep shadow. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/comercio-electronico/detalle-2": {
+   "ruta": "recursos/industrias/comercio-electronico/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Outside, very early morning. A white ribbed facade with a brick plinth and six small doors at ground level. Three plain white delivery vans seen from behind, backed up to the doors; the one at two thirds of the width has its rear doors open and a courier seen from behind is loading plain boxes into it. The upper left of the frame is dark sky and out-of-focus leaves. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/comercio-electronico/detalle-3": {
+   "ruta": "recursos/industrias/comercio-electronico/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "From a hill at sunset: below and in front, centred in the lower quarter of the frame, the white saw-tooth roof of a warehouse; beyond it, a Mexican city of low flat-roofed houses with its streets and the first lights on, spreading across the centre and right of the frame, and hills on the horizon. The upper left is dark sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/alimentos/heroe": {
+   "ruta": "recursos/industrias/alimentos/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside a freshly washed food plant. Light wet floor with long reflections, stainless-steel tables and plastic crates, white columns and shafts of light from the saw-tooth roof. On the right, a wall of smooth white insulated panel with the sliding door of a cold room half open, at almost three quarters of the width and at mid-height, with a little cold vapour coming out. To the right of and below that door the wall is smooth and empty. In the foreground, out of focus, one person in a white coat and hair net seen from behind. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/alimentos/detalle-1": {
+   "ruta": "recursos/industrias/alimentos/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Looking steeply down from eye height at a light resin floor, just washed and shiny. A narrow drainage channel with a stainless-steel grating crosses the floor right of centre, in the upper half of the frame, and the water runs toward it. At the very top, the foot of a white panel wall with a curved sanitary corner. The lower right quarter is nothing but clean wet floor. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/alimentos/detalle-2": {
+   "ruta": "recursos/industrias/alimentos/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A loading dock seen from inside a warehouse: the box of a refrigerated trailer is pressed against the opening, its floor perfectly level with the warehouse floor. A black rubber dock seal surrounds the opening left of centre, at mid-height; a steel dock leveller plate lies in the floor just below the centre of the frame; a curtain of clear plastic strips hangs to the right of the centre. Pallets with plain boxes. The upper right is wall in half-shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/alimentos/detalle-3": {
+   "ruta": "recursos/industrias/alimentos/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside a food plant seen from a mezzanine: three areas separated by low white panel walls, wide empty aisles between them, stainless-steel process tables, a cold room at the back and dock doors on the right. The floor fills the lower two thirds of the frame, with clear open aisles through the centre and right. The upper left is roof in shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/automotriz/heroe": {
+   "ruta": "recursos/industrias/automotriz/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "An industrial bay with an overhead travelling crane: a yellow bridge crane on a runway beam, white columns with brackets, and a big steel stamping die hanging from the hook, slightly right of the centre of the frame and at mid-height. Large plain grey presses on both sides, sparks far away. To the right of the hanging die, the background is dark and calm. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/automotriz/detalle-1": {
+   "ruta": "recursos/industrias/automotriz/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Three machines from near to far on a polished concrete floor with joints: a very large plain grey stamping press on the left at about one fifth of the width, a plastic injection machine at two fifths, and assembly stations just past the centre. The right side of the frame is calm and dark, top and bottom. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/automotriz/detalle-2": {
+   "ruta": "recursos/industrias/automotriz/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Aerial view at sunset: a white warehouse of three saw-tooth modules on the left half of the frame, in the lower middle, and attached to its right side, with the same depth, a flat compacted empty plot of land ready for expansion, filling the right half. A street, trees and hills around. The upper left is trees and dark sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/automotriz/detalle-3": {
+   "ruta": "recursos/industrias/automotriz/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A truck yard at a person's height, late afternoon: three plain white trailers backing into loading docks whose concrete ramps slope DOWN to the doors, the middle one at about one third of the width. Right of centre, one open dock door through which a lit assembly line is visible inside. The upper right is smooth white wall and sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/desarrollo/heroe": {
+   "ruta": "recursos/industrias/desarrollo/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "nature_animals",
+   "prompt": "A large flat empty plot of land beside a road, seen from a low hill with out-of-focus branches in the foreground. Wooden stakes with ribbon mark one corner. The centre of the plot is at about 63 percent of the width and mid-height. Hills at the back and, far away, the white saw-tooth warehouses of an industrial park. The left side of the frame is trees in deep shadow. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/desarrollo/detalle-1": {
+   "ruta": "recursos/industrias/desarrollo/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A street of an industrial park under construction: an open trench running lengthwise with a blue water pipe, a wide concrete drainage pipe and orange conduits, a concrete manhole box beside it, and on the right a row of utility poles with a transformer. White saw-tooth warehouses in the background. The pipes are in the lower middle and right of the frame. The upper left is open sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/desarrollo/detalle-2": {
+   "ruta": "recursos/industrias/desarrollo/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "nature_animals",
+   "prompt": "A plot of land already levelled and completely empty, seen in perspective from about twelve metres high, with a concrete street around it. The rectangular plot fills the frame from 14 to 86 percent of the width in the lower half, and its four corners are clearly visible. Hills and trees behind it. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/desarrollo/detalle-3": {
+   "ruta": "recursos/industrias/desarrollo/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "An industrial park street with a planted median: white saw-tooth warehouses on both sides. A finished one in the foreground on the right at mid-height, another one still as a white steel frame in the centre, and empty lots behind on the left. The lower left is trees and street in deep shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/naves/heroe": {
+   "ruta": "recursos/industrias/naves/heroe.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "A complete warehouse seen from inside: a clean white steel column with a shaft of light at one third of the width, saw-tooth roof with light beams, tall racks along one side, a forklift in motion, loading docks with a trailer box level with the floor, and two-storey offices with a large interior window at the far end. To the right of that column the space is wide open. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/naves/detalle-1": {
+   "ruta": "recursos/industrias/naves/detalle-1.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "The meeting of a trailer and a warehouse seen in exact profile and from close by, like a section: outside, the concrete ramp slopes DOWN so the trailer sits lower than the street, and its floor is perfectly level with the warehouse floor; a forklift drives straight from one to the other. The joint between both floors is at 70 percent of the width and just below mid-height. The left side of the frame is calm wall in shadow, top and bottom. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/naves/detalle-2": {
+   "ruta": "recursos/industrias/naves/detalle-2.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Inside an empty warehouse looking lengthwise: polished floor, white trusses, hanging lamps, saw-tooth roof and one tall empty rack at the right edge. At three quarters of the width, one hanging lamp is visible against the roof, directly above clear floor. The left side of the frame is calm and dark. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "industrias/naves/detalle-3": {
+   "ruta": "recursos/industrias/naves/detalle-3.webp",
+   "aspecto": "16:9",
+   "uso": "places",
+   "prompt": "Two-storey offices built inside a warehouse, on the right side of the frame, with a large glass window on the upper floor overlooking the operation; a grey electrical panel on the wall just right of the centre; polished concrete floor with clear joints in the foreground right. The left side is calm and dark. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-6": {
+   "ruta": "recursos/etapas/etapa-6.webp",
+   "aspecto": "3:2",
+   "uso": "places",
+   "prompt": "Aerial three-quarter drone view of a rectangular one-hectare plot beside a concrete street in the Mexican highlands, low green hills and scattered trees behind it, clear early-morning sun from the left, long soft shadows, warm natural colours. The plot is centred in the frame with its long side running from lower left to upper right and leaves generous land around it. On the plot stands one finished white saw-tooth warehouse: white ribbed metal walls above a low red-brick plinth, vertical clerestory windows, glazed two-storey office corner, a row of loading docks with concrete ramps that slope DOWN to the doors, a clean concrete truck yard, young trees and lawn. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-5": {
+   "ruta": "recursos/etapas/etapa-5.webp",
+   "aspecto": "3:2",
+   "uso": "edit",
+   "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light, shadows direction, hills, trees, street and surroundings; change only what is inside the plot. The same warehouse is still under construction: its white steel frame already has the complete white saw-tooth roof, but only half of the walls are covered with white ribbed sheet above the red-brick plinth, the rest shows open steel frame; scaffolding on one side, bare compacted earth instead of lawn and yard, no trees inside the plot. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-4": {
+   "ruta": "recursos/etapas/etapa-4.webp",
+   "aspecto": "3:2",
+   "uso": "edit",
+   "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light, shadows direction, hills, trees, street and surroundings; change only what is inside the plot. Only the complete white steel frame of the same saw-tooth warehouse stands on its concrete slab: columns, trusses and purlins, no roof sheet and no walls at all; one yellow mobile crane beside it lifting a beam; bare compacted earth around it. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-3": {
+   "ruta": "recursos/etapas/etapa-3.webp",
+   "aspecto": "3:2",
+   "uso": "edit",
+   "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light, shadows direction, hills, trees, street and surroundings; change only what is inside the plot. There is no building yet: on a smooth compacted earth platform there are regular rows of square concrete footings with anchor bolts and rebar in open excavations, on the same column grid; a plain concrete mixer truck and a few workers beside them. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-2": {
+   "ruta": "recursos/etapas/etapa-2.webp",
+   "aspecto": "3:2",
+   "uso": "edit",
+   "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light, shadows direction, hills, trees, street and surroundings; change only what is inside the plot. There is no building and no footings: the plot is a perfectly levelled, smooth compacted earth platform with crisp edges; one plain yellow roller compactor and one plain yellow grader are working on it. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "etapas/etapa-1": {
+   "ruta": "recursos/etapas/etapa-1.webp",
+   "aspecto": "3:2",
+   "uso": "edit",
+   "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light, shadows direction, hills, trees, street and surroundings; change only what is inside the plot. There is nothing built: the plot is untouched land with dry grass, a few bushes and small stones, and only thin wooden stakes with ribbon marking its corners. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  },
+  "nosotros/mesa": {
+   "ruta": "recursos/nosotros/mesa.webp",
+   "aspecto": "3:2",
+   "uso": "people_lifestyle",
+   "prompt": "Inside a finished white industrial building, a long wooden table with a large architectural floor plan unrolled on it (line drawing only, no writing), a white hard hat, a set of keys and a scale ruler. Three people stand around the table, seen from behind or in three-quarter view from behind, no visible faces, plain work shirts. Natural light from the side with soft leaf shadows on the table, a very bright airy background with white columns and clerestory windows, and a dark polished floor in the lower third. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, 35 mm lens, soft warm natural side light, calm and honest, shallow depth of field, fine film grain, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+  }
+ },
+ "tandas": {
+  "1": [
+   {
+    "index": 1,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside a distribution warehouse at eye level, looking diagonally toward the wall of loading docks. Four open dock doors; in two of them a trailer box is docked from outside and we see straight into its empty interior, the trailer floor perfectly level with the warehouse floor. Golden sun floods in through the doors and rakes stripes across the floor. The seam between the first docked trailer and the warehouse floor sits at one third of the width from the left and just below mid-height. The centre of the frame, just right of that door, is calm dark floor with a few plain wrapped pallets in shadow. A motion-blurred forklift crosses on the right. On the far left, a white steel column, out of focus and in shadow, fills the edge. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 2,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside a production plant during a shift. The saw-tooth roof with its tall vertical clerestory windows is very visible across the top of the frame, one bright window just right of centre at about one quarter of the height. Shafts of warm daylight fall from it over a line of plain grey machines, a row of white columns and a polished floor. To the right of centre, wall and machines in half-shadow, calm and dark. One operator with a hard hat seen from behind, far away. An out-of-focus dark machine edge close to the lens on the left. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 3,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A long aisle between very tall pallet racks, seen from the aisle entrance and slightly diagonally; wrapped pallets without any marks. Above, white roof trusses, hanging lamps and red sprinkler pipes are visible; the lowest truss crosses the frame at one fifth of the height, left of centre. Golden sun enters from the far end of the aisle and draws long reflections on the floor. The area right of centre in the upper half is dark rack in shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 4,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "An order-preparation area inside a warehouse: a row of packing tables, plain cardboard boxes without marks, a roller conveyor. At the back, several small doors at floor level stand open, with plain white vans outside and golden sun coming in; one of those bright doors is at about one third of the width from the left and at mid-height. Just right of it, the middle of the frame is dark and calm. An out-of-focus dark shelf edge fills the far left. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 5,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside a freshly washed food plant. Light wet floor with long reflections, stainless-steel tables and plastic crates, white columns and shafts of light from the saw-tooth roof. On the right, a wall of smooth white insulated panel with the sliding door of a cold room half open, at almost three quarters of the width and at mid-height, with a little cold vapour coming out. To the right of and below that door the wall is smooth and empty. In the foreground, out of focus, one person in a white coat and hair net seen from behind. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 6,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "An industrial bay with an overhead travelling crane: a yellow bridge crane on a runway beam, white columns with brackets, and a big steel stamping die hanging from the hook, slightly right of the centre of the frame and at mid-height. Large plain grey presses on both sides, sparks far away. To the right of the hanging die, the background is dark and calm. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 7,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "nature_animals",
+     "prompt": "A large flat empty plot of land beside a road, seen from a low hill with out-of-focus branches in the foreground. Wooden stakes with ribbon mark one corner. The centre of the plot is at about 63 percent of the width and mid-height. Hills at the back and, far away, the white saw-tooth warehouses of an industrial park. The left side of the frame is trees in deep shadow. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 8,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A complete warehouse seen from inside: a clean white steel column with a shaft of light at one third of the width, saw-tooth roof with light beams, tall racks along one side, a forklift in motion, loading docks with a trailer box level with the floor, and two-storey offices with a large interior window at the far end. To the right of that column the space is wide open. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 9,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "3:2",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Aerial three-quarter drone view of a rectangular one-hectare plot beside a concrete street in the Mexican highlands, low green hills and scattered trees behind it, clear early-morning sun from the left, long soft shadows, warm natural colours. The plot is centred in the frame with its long side running from lower left to upper right and leaves generous land around it. On the plot stands one finished white saw-tooth warehouse: white ribbed metal walls above a low red-brick plinth, vertical clerestory windows, glazed two-storey office corner, a row of loading docks with concrete ramps that slope DOWN to the doors, a clean concrete truck yard, young trees and lawn. Photorealistic documentary drone photograph, natural colours, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 10,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "3:2",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "people_lifestyle",
+     "prompt": "Inside a finished white industrial building, a long wooden table with a large architectural floor plan unrolled on it (line drawing only, no writing), a white hard hat, a set of keys and a scale ruler. Three people stand around the table, seen from behind or in three-quarter view from behind, no visible faces, plain work shirts. Natural light from the side with soft leaf shadows on the table, a very bright airy background with white columns and clerestory windows, and a dark polished floor in the lower third. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, 35 mm lens, soft warm natural side light, calm and honest, shallow depth of field, fine film grain, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   }
+  ],
+  "2": [
+   {
+    "index": 1,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Drone view about 40 degrees downward at sunset over a large empty concrete truck yard with tyre marks and long shadows. At the back right stands the long white facade of a saw-tooth warehouse with six loading docks whose concrete ramps slope DOWN, below street level, toward the dock doors. The entrance from the street is at the bottom left corner. The whole middle of the yard is open, empty concrete. One single plain white trailer parked far away at the back. The upper left area of the frame is dark: trees and a hill in shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 2,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Outside at dusk, almost night, with warm light glowing inside. A long wall of eight identical dock doors under one continuous canopy, seen almost straight on, slightly diagonally from the left, evenly spread across the whole width of the frame and placed in the middle third of the height, each door fully visible and clearly separated. Concrete ramps slope DOWN to each door. Plain white trailer boxes are backed into the second, third and sixth doors; the others are open and glowing, or closed and clear. Wet concrete with warm reflections in the lower third. The upper left sky is very dark. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, blue hour turning into night: warm amber light from inside the building spilling out over wet concrete, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 3,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside a cross-dock warehouse seen from a mezzanine, looking lengthwise. A wide clear polished floor in the centre, wrapped pallets neatly lined up in lanes, loading docks along both the left wall and the right wall, two motion-blurred forklifts. Sun through the saw-tooth roof rakes stripes across the floor. The clear floor runs unobstructed from the left wall to the right wall at about 60 percent of the height. The upper left is roof structure in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 4,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Very low camera near the floor inside a plant. Three things stand side by side from left to right in the middle band of the height: on the left, light assembly benches slightly out of focus; in the centre, a plain grey CNC machining centre; on the right, a tall heavy press bolted to the floor with big anchor bolts. The entire lower third is polished concrete with joints and warm reflections. The lower left corner is a dark out-of-focus foreground. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 5,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Outside, golden hour. A white saw-tooth warehouse in the middle distance with hills behind; a small grey service door in its wall just left of the centre of the frame. On the right side, inside a chain-link enclosure, a green pad-mounted electrical transformer at three quarters of the width and just below mid-height, with the utility pole where the medium-voltage line comes down beside it. Dry grass in the foreground; the lower left is ground and grass in deep shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 6,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "From a mezzanine, a plant seen lengthwise and symmetric: two rows of white columns, one wide completely empty central aisle of polished concrete running from the bottom centre of the frame straight to the back, and a production line of plain grey machines on each side. Warm daylight from the saw-tooth roof. The upper left is roof in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 7,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A single tall pallet rack seen perfectly straight on, camera level at a person's height, no tilt, vertical lines perfectly vertical. Six complete storage levels from the floor to just below the roof truss, all filled with identical plain wrapped pallets, with some free space above. The rack fills the frame from just left of the centre to the right edge; the floor line is near the bottom of the frame. Low sun draws soft leaf shadows over the pallets. On the left, a white steel column out of focus and in deep shadow, dark calm area below it. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 8,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A symmetric aisle between pallet racks, centred, with a forklift seen from behind halfway down. Hanging from the ceiling at the beginning of the aisle, in the upper right of the frame, one large completely BLANK rectangular bone-coloured metal sign, about one quarter of the frame width, seen slightly from the side, lit by the sun with soft leaf shadows on it, nothing in front of it. The sign is totally empty, no writing. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 9,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Looking upward from a warehouse aisle: the upper part of tall racks on both sides and, against the saw-tooth roof, three parallel lines of red sprinkler pipe with clearly visible sprinkler heads: one just left of centre at a quarter of the height, one right of centre higher up, one near the right side at a third of the height. Golden side light through the clerestory windows. The lower left is rack in deep shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 10,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "other",
+     "prompt": "On a light wooden packing table, one completely BLANK white letter-size sheet of paper seen in perspective from above and slightly rotated, perfectly flat, no folds, totally empty, large in the frame: it covers the centre and lower part of the picture. Soft leaf shadows fall across it. Around it, an open plain cardboard box, a roll of tape and blank labels. The background is out of focus; the upper left is in deep shadow. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 11,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Outside, very early morning. A white ribbed facade with a brick plinth and six small doors at ground level. Three plain white delivery vans seen from behind, backed up to the doors; the one at two thirds of the width has its rear doors open and a courier seen from behind is loading plain boxes into it. The upper left of the frame is dark sky and out-of-focus leaves. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 12,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "From a hill at sunset: below and in front, centred in the lower quarter of the frame, the white saw-tooth roof of a warehouse; beyond it, a Mexican city of low flat-roofed houses with its streets and the first lights on, spreading across the centre and right of the frame, and hills on the horizon. The upper left is dark sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   }
+  ],
+  "3": [
+   {
+    "index": 1,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Looking steeply down from eye height at a light resin floor, just washed and shiny. A narrow drainage channel with a stainless-steel grating crosses the floor right of centre, in the upper half of the frame, and the water runs toward it. At the very top, the foot of a white panel wall with a curved sanitary corner. The lower right quarter is nothing but clean wet floor. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 2,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A loading dock seen from inside a warehouse: the box of a refrigerated trailer is pressed against the opening, its floor perfectly level with the warehouse floor. A black rubber dock seal surrounds the opening left of centre, at mid-height; a steel dock leveller plate lies in the floor just below the centre of the frame; a curtain of clear plastic strips hangs to the right of the centre. Pallets with plain boxes. The upper right is wall in half-shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 3,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside a food plant seen from a mezzanine: three areas separated by low white panel walls, wide empty aisles between them, stainless-steel process tables, a cold room at the back and dock doors on the right. The floor fills the lower two thirds of the frame, with clear open aisles through the centre and right. The upper left is roof in shadow. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 4,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Three machines from near to far on a polished concrete floor with joints: a very large plain grey stamping press on the left at about one fifth of the width, a plastic injection machine at two fifths, and assembly stations just past the centre. The right side of the frame is calm and dark, top and bottom. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 5,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Aerial view at sunset: a white warehouse of three saw-tooth modules on the left half of the frame, in the lower middle, and attached to its right side, with the same depth, a flat compacted empty plot of land ready for expansion, filling the right half. A street, trees and hills around. The upper left is trees and dark sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 6,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A truck yard at a person's height, late afternoon: three plain white trailers backing into loading docks whose concrete ramps slope DOWN to the doors, the middle one at about one third of the width. Right of centre, one open dock door through which a lit assembly line is visible inside. The upper right is smooth white wall and sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 7,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "A street of an industrial park under construction: an open trench running lengthwise with a blue water pipe, a wide concrete drainage pipe and orange conduits, a concrete manhole box beside it, and on the right a row of utility poles with a transformer. White saw-tooth warehouses in the background. The pipes are in the lower middle and right of the frame. The upper left is open sky. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 8,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "nature_animals",
+     "prompt": "A plot of land already levelled and completely empty, seen in perspective from about twelve metres high, with a concrete street around it. The rectangular plot fills the frame from 14 to 86 percent of the width in the lower half, and its four corners are clearly visible. Hills and trees behind it. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 9,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "An industrial park street with a planted median: white saw-tooth warehouses on both sides. A finished one in the foreground on the right at mid-height, another one still as a white steel frame in the centre, and empty lots behind on the left. The lower left is trees and street in deep shadow. The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 10,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "The meeting of a trailer and a warehouse seen in exact profile and from close by, like a section: outside, the concrete ramp slopes DOWN so the trailer sits lower than the street, and its floor is perfectly level with the warehouse floor; a forklift drives straight from one to the other. The joint between both floors is at 70 percent of the width and just below mid-height. The left side of the frame is calm wall in shadow, top and bottom. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 11,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Inside an empty warehouse looking lengthwise: polished floor, white trusses, hanging lamps, saw-tooth roof and one tall empty rack at the right edge. At three quarters of the width, one hanging lamp is visible against the roof, directly above clear floor. The left side of the frame is calm and dark. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   },
+   {
+    "index": 12,
+    "params": {
+     "model": "nano_banana_3",
+     "aspect_ratio": "16:9",
+     "resolution": "2k",
+     "thinking_level": "high",
+     "output_format": "png",
+     "use_case": "places",
+     "prompt": "Two-storey offices built inside a warehouse, on the right side of the frame, with a large glass window on the upper floor overlooking the operation; a grey electrical panel on the wall just right of the centre; polished concrete floor with clear joints in the foreground right. The left side is calm and dark. The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections. Cinematic documentary photograph, full-frame camera, 35 to 50 mm lens, last hour of daylight: low amber sun raking in from one side, soft dappled shadows of tree leaves where the sun touches a surface, long shadows, deep warm almost-black shadows toward the edges of the frame, high contrast, slightly underexposed, warm earthy palette with very little blue, shallow depth of field, fine film grain. The place is new, clean and well kept. Quiet, real and unstaged; never a catalogue image, never a 3D render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind or motion-blurred, no recognisable faces. No watermark, no border."
+    }
+   }
+  ]
+ }
+}
