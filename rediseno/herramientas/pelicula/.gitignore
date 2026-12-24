@@ -1,0 +1,10 @@
+sale/
+fin/
+obra8/
+etapas8/
+hondo/
+__pycache__/
+*.npy
+!P.npy
+*.jpg
+*.png
