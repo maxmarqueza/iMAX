@@ -5,6 +5,9 @@ import { irA } from "./rueda.js";
 const LLAVE = "imax-paso", igual = (a, b) => a.replace(/index\.html$/, "") === b.replace(/index\.html$/, "");
 let yendo = false; const traidas = new Map();
 const trae = ruta => { if (!traidas.has(ruta)) traidas.set(ruta, fetch(ruta, { credentials: "same-origin" }).then(r => r.ok).catch(() => false)); return traidas.get(ruta); };  // la siguiente página ya viene en camino
+// en el celular parado, cada paisaje tiene su versión alta: es la que trae puesta la página a la que vas
+const vertical = d => d?.imagen && matchMedia("(max-width: 900px) and (orientation: portrait)").matches && /\/paisajes\/(renta|venta|construccion|parques)\.webp$/.test(d.imagen) ? { imagen: d.imagen.replace(".webp", "-alto.webp"), foco: "50% 50%" } : d;
+const inicio = () => { const r = innerWidth / innerHeight, m = $("meta[name=imax-inicio]")?.content || "/recursos/paisajes/inicio.webp"; return r < .62 ? { imagen: m.replace(".webp", "-alto.webp"), foco: "50% 50%" } : { imagen: m, foco: r <= 1.1 ? "70% 50%" : "50% 50%" }; };
 const escenaDe = ruta => { const a = $$(".panel-liga[data-escena]").find(x => igual(new URL(x.href).pathname, ruta)); return a ? { imagen: a.dataset.escena, foco: a.dataset.foco || "center 75%" } : null; };
 
 function chica(img, f) { try { const w = 192, h = Math.max(1, Math.round(w * innerHeight / innerWidth)), c = document.createElement("canvas"); c.width = w; c.height = h; const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), a = img.naturalWidth * k, b = img.naturalHeight * k, p = foco(f); c.getContext("2d").drawImage(img, (w - a) * p[0], (h - b) * p[1], a, b); return c.toDataURL("image/jpeg", .72); } catch { return ""; } }
@@ -15,7 +18,7 @@ function ve(url, ms, listo) { const ruta = url.pathname + url.search, fin = Prom
 export async function cortina(url, d) {
   if (yendo) return; yendo = true; const p = document.createElement("div"), i = document.createElement("i"); p.className = "paso"; p.append(i); let g;
   if (d?.imagen) { g = guarda(url, d); await Promise.race([carga(d.imagen).then(() => { i.style.backgroundImage = `url("${d.imagen}")`; i.style.backgroundPosition = d.foco || "center 75%"; i.style.backgroundColor = "var(--cielo)"; }).catch(() => {}), espera(250)]); } else g = guarda(url);
-  raiz.classList.add("se-va"); document.body.append(p); void p.offsetWidth; p.classList.add("sube"); setTimeout(() => raiz.classList.add(d?.imagen ? "va-escena" : "va-papel"), 420); setTimeout(cierra, 560); ve(url, 770, g);
+  const enMenu = barra.dataset.modo === "clic"; if (enMenu) barra.classList.add("con-paso"); raiz.classList.add("se-va"); (enMenu ? barra : document.body).append(p); void p.offsetWidth; p.classList.add("sube"); setTimeout(() => raiz.classList.add(d?.imagen ? "va-escena" : "va-papel"), 420); setTimeout(cierra, 560); ve(url, 770, g);
 }
 // copia de un texto con su letra ya resuelta, para que no cambie al salir de su tarjeta
 const LETRA = ["display", "font", "letterSpacing", "lineHeight", "color", "textAlign", "textTransform", "textShadow", "gap", "padding", "flexDirection", "alignItems", "justifyContent"];
@@ -48,8 +51,8 @@ export function inicia() {
     if (raiz.classList.contains("se-va")) return e.preventDefault(); if (quieto()) return; e.preventDefault();
     if (a.matches(".panel-liga[data-escena]") && matchMedia("(min-width: 1024px)").matches) { yendo = true; const d = { imagen: a.dataset.escena, foco: a.dataset.foco || "center 75%" }, g = guarda(url, d); ponEscena(d.imagen, d.foco, !laEscena().classList.contains("puesta")); enciendeEscena(true); laEscena().classList.add("se-va"); barra.classList.add("se-va"); raiz.classList.add("va-escena", "se-va"); cierra(); return ve(url, 520, g); }
     const foto = a.hasAttribute("data-crece") && ($("[data-crece-foto].ve", a) || $("[data-crece-foto]", a) || $("img", a)); if (foto?.naturalWidth) return crece(url, a, foto, $("[data-crece-texto]", a));
-    cortina(url, a.dataset.escena ? { imagen: a.dataset.escena, foco: a.dataset.foco } : url.pathname === "/" ? { imagen: $("meta[name=imax-inicio]")?.content || "/recursos/paisajes/inicio.webp", foco: innerWidth < 900 ? "22% 50%" : "50% 50%" } : escenaDe(url.pathname));
+    cortina(url, vertical(a.dataset.escena ? { imagen: a.dataset.escena, foco: a.dataset.foco } : igual(url.pathname, "/") ? inicio() : escenaDe(url.pathname)));
   });
-  addEventListener("pageshow", e => { if (!e.persisted) return; yendo = false; $$(".paso, .paso-foto, .paso-llega").forEach(n => n.remove()); laEscena()?.classList.remove("puesta", "se-va"); barra.classList.remove("se-va", "con-escena"); raiz.classList.remove("se-va", "va-escena", "va-papel", "llega", "barra-espera"); });
+  addEventListener("pageshow", e => { if (!e.persisted) return; yendo = false; $$(".paso, .paso-foto, .paso-llega").forEach(n => n.remove()); laEscena()?.classList.remove("puesta", "se-va"); barra.classList.remove("se-va", "con-escena", "con-paso"); raiz.classList.remove("se-va", "va-escena", "va-papel", "llega", "barra-espera"); });
   const m = $("[data-recibe]"); if (raiz.classList.contains("llega")) { if (m) recibe(m); else if (!document.body.hasAttribute("data-llega-propio")) Promise.race([carga(llegada.imagen).catch(() => {}), espera(1200)]).then(() => espera(120)).then(async () => { avisa(); raiz.classList.add("suelta"); await espera(360); raiz.classList.remove("suelta"); fin(); }); } else fin();
 }
