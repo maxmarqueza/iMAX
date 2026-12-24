@@ -6,10 +6,10 @@ import { grupo, solos } from "./videos.js";
 
 /* ——— Pestañas: con clic, con el dedo y con las flechas del teclado ——— */
 function pestanas(lista, alElegir) {
-  const B = $$("[role=tab]", lista), de = lista.getAttribute("aria-orientation") === "vertical" && innerWidth > 900 ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"]; let i = Math.max(0, B.findIndex(b => b.getAttribute("aria-selected") === "true"));
+  const B = $$("[role=tab]", lista), parada = lista.getAttribute("aria-orientation") === "vertical"; let i = Math.max(0, B.findIndex(b => b.getAttribute("aria-selected") === "true"));
   const s = { B, get i() { return i; }, pon(n) { n = (n + B.length) % B.length; if (n === i) return; const antes = i; i = n; B.forEach((b, j) => { b.setAttribute("aria-selected", j === n); b.tabIndex = j === n ? 0 : -1; }); alElegir(n, antes); }, elige: null };
   lista.addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) { s.elige?.(); s.pon(B.indexOf(b)); } });
-  lista.addEventListener("keydown", e => { const n = { [de[0]]: i - 1, [de[1]]: i + 1, Home: 0, End: B.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); s.elige?.(); s.pon(n); B[s.i].focus({ preventScroll: true }); });
+  lista.addEventListener("keydown", e => { const n = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: B.length - 1, ...(parada && { ArrowUp: i - 1, ArrowDown: i + 1 }) }[e.key]; if (n === undefined) return; e.preventDefault(); s.elige?.(); s.pon(n); B[s.i].focus({ preventScroll: true }); });
   return s;
 }
 /* Pasa sola mientras se ve y nadie la toca. En cuanto alguien elige o la detiene, se queda donde la dejó. */
@@ -51,15 +51,16 @@ const cifras = $(".tr-cifras"); alEntrar(cifras, () => { if (!quieto()) for (con
 
 /* ——— Las tomas a lo ancho ——— */
 {
-  const visor = $(".tr-visor"), cuantas = $("[data-cual]", visor), titulo = $("b", visor), dice = $("p", visor); let viva = false, pedida = 0;
-  const g = grupo(visor, () => viva ? $$(".tr-visor-toma.aqui", visor) : []);
+  const visor = $(".tr-visor"), escena = $(".tr-escena", visor), cuantas = $("[data-cual]", visor), titulo = $("b", visor), dice = $("p", visor); let viva = false, pedida = 0;
+  const g = grupo(visor, () => viva ? $$(".tr-visor-toma.aqui", visor) : [], { fijo: true });
   const sel = pestanas($(".tr-pestanas", visor), async n => {
-    const b = sel.B[n], d = b.dataset, mio = ++pedida; b.scrollIntoView({ block: "nearest", inline: "center", behavior: quieto() ? "auto" : "smooth" }); titulo.textContent = b.textContent; dice.textContent = d.dice; cuantas.textContent = n + 1;
-    let m = $(`[data-toma="${d.toma}"]`, visor); const src = innerWidth > 640 ? d.foto : d.fotoM; await carga(src).catch(() => {}); if (mio !== pedida) return;
+    const b = sel.B[n], d = b.dataset, mio = ++pedida; tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto() ? "auto" : "smooth" }); escena.setAttribute("aria-labelledby", b.id); titulo.textContent = b.textContent; dice.textContent = d.dice; cuantas.textContent = n + 1;
+    let m = $(`[data-toma="${d.toma}"]`, escena); const src = innerWidth > 640 ? d.foto : d.fotoM; await carga(src).catch(() => {}); if (mio !== pedida) return;
     if (!m) { m = document.createElement("div"); m.className = "tr-visor-toma"; m.dataset.toma = d.toma; m.append(Object.assign(new Image(1600, 900), { src, alt: d.alt })); $(".tr-visor-toma", visor).after(m); void m.offsetWidth; }
     $$(".tr-visor-toma", visor).forEach(x => x.classList.toggle("aqui", x === m)); g.pon();
   });
-  const uno = $(".tr-visor-toma", visor); alVer(visor, () => arma(uno).then(() => { viva = true; g.pon(); }), { umbral: .35 });
+  const uno = $(".tr-visor-toma", visor), tira = $(".tr-pestanas", visor), b0 = sel.B[sel.i]; tira.scrollLeft = b0.offsetLeft - (tira.clientWidth - b0.offsetWidth) / 2;   // en celular la tira empieza donde está la elegida
+  alVer(visor, () => arma(uno).then(() => { viva = true; g.pon(); }), { umbral: .35 });
 }
 
 alVer(vistos.keys(), e => { e.classList.add("ya"); vistos.get(e)(); }); alVer($$(".tr-capitulo").filter(c => !vistos.has(c)), e => e.classList.add("ya"));

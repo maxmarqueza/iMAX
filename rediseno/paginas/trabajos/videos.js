@@ -13,12 +13,12 @@ function crea(marco) {                                                     // el
   v.addEventListener("playing", () => v.classList.add("corre")); marco.append(v); return v;
 }
 /* Un grupo comparte un solo botón de pausa.  activos(): los marcos que toca ver ahora mismo */
-export function grupo(caja, activos, { boton = $(".tr-pausa", caja), alPausar } = {}) {
+export function grupo(caja, activos, { boton = $(".tr-pausa", caja), alPausar, fijo } = {}) {
   let ve = false, para = !solos();
   const pon = () => {
     const van = ve && !para && !document.hidden ? activos() : []; for (const v of $$("video", caja)) if (!van.includes(v.parentElement)) v.pause();
     for (const m of van) crea(m)?.play().catch(() => {});                  // si el navegador no deja correrlo, se queda la foto
-    if (boton) { boton.hidden = !activos().some(m => m.dataset.toma in VIDEOS); boton.classList.toggle("quieta", para); boton.setAttribute("aria-label", para ? "Correr el video" : "Detener el video"); }
+    if (boton) { boton.hidden = !fijo && !activos().some(m => m.dataset.toma in VIDEOS); boton.classList.toggle("quieta", para); boton.setAttribute("aria-label", para ? "Correr el video" : "Detener el video"); }
   };
   const g = { pon, get para() { return para; } }; G.add(g); alVer(caja, (_, s) => { ve = s; pon(); }, { umbral: .15, una: false });
   boton?.addEventListener("click", e => { e.stopPropagation(); para = !para; pon(); alPausar?.(para); }); pon(); return g;
