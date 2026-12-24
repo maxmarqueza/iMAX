@@ -5,7 +5,7 @@
 }
 .trabajos .hoja { padding-block: min(8vh, 96px); }
 
-/* ——— Portada: título y datos a un lado, toma real al otro ——— */
+/* ——— Portada: título y datos a un lado, foto al otro ——— */
 .tr-portada { display: grid; grid-template-columns: var(--dos); gap: var(--entre); align-items: stretch; padding-block: clamp(110px, 15vh, 150px) clamp(40px, 6vh, 72px); }
 .tr-di { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .tr-h1 { margin-top: 4px; font: 400 min(clamp(2.4rem, 4.6vw, 4.8rem), 9.5vh)/.98 var(--letra); letter-spacing: -.045em; text-wrap: balance; }
@@ -18,24 +18,24 @@
 .tr-datos a:hover { text-decoration-color: currentColor; }
 .tr-foto { position: relative; min-height: 26rem; overflow: hidden; border-radius: var(--r-escena); background: var(--hueco); }
 
-/* la toma y su video ocupan siempre todo su marco */
-:is(.tr-foto, .tr-toma, .tr-marco, .tr-visor-toma) :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
-[data-toma="estructura"] { --foco: 50% 78%; } [data-toma="colado"] { --foco: 70% 96%; } [data-toma="entrepiso"] { --foco: 50% 90%; }   /* que la gente quede a la vista al recortar */
-.trabajos video { opacity: 0; transition: opacity var(--rapido) var(--curva-ui); }
-.trabajos video.corre { opacity: 1; }
+/* la foto ocupa siempre todo su marco; --foco es lo que no se debe perder al recortar */
+:is(.tr-foto, .tr-toma, .tr-marco, .tr-visor-toma) img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.tr-visor-toma { --foco: 50% 50%; }
+[data-toma="topografos"] { --foco: 12% 62%; } [data-toma="plataforma"] { --foco: 27% 45%; } [data-toma="bomba"] { --foco: 46% 28%; } [data-toma="colado"] { --foco: 50% 78%; }
+[data-toma="grua"] { --foco: 43% 10%; } [data-toma="lamina"] { --foco: 61% 84%; } [data-toma="entrega"] { --foco: 45% 60%; } [data-toma="parque"] { --foco: 48% 78%; }
 
-/* entrada: el marco se abre, la toma se asienta; luego el texto y los datos, uno por uno */
+/* entrada: el marco se abre, la foto se asienta; luego el texto y los datos, uno por uno */
 html.js .tr-foto { clip-path: inset(8% round var(--r-escena)); animation: tr-hueco .3s .8s both; }   /* el gris de espera solo sale si la foto de verdad tarda */
 @keyframes tr-hueco { from { background-color: transparent; } to { background-color: var(--hueco); } }
-html.js .tr-foto > :is(img, video) { scale: 1.12; }
+html.js .tr-foto > img { scale: 1.12; }
 html.js .tr-entrada { opacity: 0; translate: 0 14px; }
 html.js .tr-datos div { opacity: 0; translate: 0 10px; }
 html.js .tr-foto.ya { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--entrada) var(--curva-paso) .2s; }
-html.js .tr-foto.ya > :is(img, video) { scale: 1; transition: scale var(--entrada) var(--curva-sube) .2s, opacity var(--rapido) var(--curva-ui); }
+html.js .tr-foto.ya > img { scale: 1; transition: scale var(--entrada) var(--curva-sube) .2s; }
 html.js .tr-portada.ya .tr-entrada { opacity: 1; translate: 0; transition: opacity var(--lento) var(--curva) .6s, translate var(--entrada) var(--curva) .6s; }
 html.js .tr-portada.ya .tr-datos div { opacity: 1; translate: 0; transition: opacity var(--lento) var(--curva) var(--t, .8s), translate var(--lento) var(--curva) var(--t, .8s); }
 .tr-datos div:nth-child(2) { --t: .88s; } .tr-datos div:nth-child(3) { --t: .96s; } .tr-datos div:nth-child(4) { --t: 1.04s; } .tr-datos div:nth-child(5) { --t: 1.12s; }
-html.js .tr-portada.puesta .tr-foto, html.js .tr-portada.puesta .tr-foto > :is(img, video) { clip-path: none; scale: 1; transition: opacity var(--rapido) var(--curva-ui); }
+html.js .tr-portada.puesta .tr-foto, html.js .tr-portada.puesta .tr-foto > img { clip-path: none; scale: 1; transition: none; }
 
 /* ——— Dos números ——— */
 .tr-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: var(--aire); }
@@ -66,8 +66,8 @@ html.js .tr-cifras.ya .tr-cifra { opacity: 1; translate: 0; transition: opacity 
 :is(.tr-linea > figcaption, .tr-dice) b { font-weight: 500; font-size: var(--c-g); text-wrap: balance; }
 :is(.tr-linea > figcaption, .tr-dice) span { font-size: 13px; color: var(--tinta-2); text-wrap: balance; }
 .tr-dice { display: grid; text-align: right; }
-.tr-dice > p { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--base) var(--curva-ui), visibility 0s var(--base); }
-.tr-dice > .aqui { visibility: visible; opacity: 1; transition: opacity var(--base) var(--curva-ui) .1s, visibility 0s .1s; }
+.tr-dice > p { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .15s var(--curva-ui), visibility 0s .15s; }
+.tr-dice > .aqui { visibility: visible; opacity: 1; transition: opacity var(--base) var(--curva-ui) .15s, visibility 0s .15s; }
 .tr-barras { position: relative; grid-column: 1 / -1; height: 13rem; }
 .tr-dibujo { cursor: pointer; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; height: 100%; }
 .tr-dibujo::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--tinta-3); }
@@ -80,8 +80,9 @@ html.js .ya .tr-dibujo i::before { transform: none; transition: transform var(--
 .tr-ventana { --u: calc((100% + 2px) / 58); position: absolute; inset-block: 0; left: calc(var(--c, 0) * var(--u)); width: calc(var(--n, 17) * var(--u) - 2px); overflow: hidden; border-radius: var(--r-escena); background: var(--hueco); }
 html.js .tr-ventana { clip-path: inset(50% 0 round 2px); }
 html.js .abierta .tr-ventana { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--lento) var(--curva-sube), left var(--lento) var(--curva); }
-.tr-toma { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity var(--base) var(--curva-ui), visibility 0s var(--base); }   /* la que no toca tampoco la dice el lector */
-.tr-toma.aqui { z-index: 1; visibility: visible; opacity: 1; transition: opacity var(--base) var(--curva-ui); }
+.tr-toma, .tr-visor-toma { position: absolute; inset: 0; visibility: hidden; }   /* la que no toca tampoco la dice el lector */
+.tr-toma.aqui, .tr-visor-toma.aqui { visibility: visible; }
+.tr-ventana > .ilustrativa { z-index: 99; right: 8px; bottom: 8px; font-size: .625rem; }
 .tr-leyenda { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
 .tr-leyenda button { position: relative; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: 400 13px/1.5 var(--letra); color: var(--tinta-2); transition: color var(--base) var(--curva-ui); }
 .tr-leyenda button::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--gris); transition: background-color var(--base) var(--curva-ui); }
@@ -107,45 +108,38 @@ html.js .tr-flujo > li + li::before { scale: 0 1; }
 html.js .ya .tr-flujo > li { opacity: 1; translate: 0; transition: opacity var(--lento) var(--curva), translate var(--lento) var(--curva-sube); transition-delay: calc(var(--i) * .22s); }
 html.js .ya .tr-flujo > li + li::before { scale: 1; transition: scale var(--lento) var(--curva) calc(var(--i) * .22s + .3s); }
 
-/* ——— 3. Antes y después ——— */
+/* ——— 3. El mismo lugar, en obra y terminado ——— */
 .tr-dos { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); column-gap: 20px; }
 .tr-temas { display: flex; flex-direction: column; justify-content: space-around; align-items: flex-start; }
 .tr-temas button { padding: 10px 0; border: 0; background: none; font: 500 var(--c)/1.5 var(--letra); color: var(--tinta-2); transition: color var(--base) var(--curva-ui); }
 .tr-temas :is([aria-selected="true"], button:hover) { color: var(--tinta); }
 .tr-pares { position: relative; display: grid; }
-.tr-pares > .tr-pausa { bottom: 37.5px; }
-.tr-par { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; visibility: hidden; transition: visibility 0s var(--lento); }
+.tr-par { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; visibility: hidden; transition: visibility 0s 1.05s; }   /* el par que sale se queda debajo hasta que el nuevo lo tapa */
 .tr-par.aqui { z-index: 1; visibility: visible; transition: none; }
 .tr-marco { position: relative; overflow: hidden; aspect-ratio: 2; max-height: 17rem; width: 100%; border-radius: var(--r-escena); background: var(--gris-tenue); }
 .listo .tr-marco { background: var(--cielo); }
-.tr-par figcaption { margin-top: 6px; font-size: 13px; color: var(--tinta-2); }
+.tr-par figcaption { margin-top: 6px; font-size: 13px; color: var(--tinta-2); opacity: 0; transition: opacity .15s var(--curva-ui); }
+.tr-par.aqui figcaption { opacity: 1; transition: opacity var(--base) var(--curva-ui) .15s; }
 .tr-par .listo figcaption { font-weight: 500; color: var(--tinta); }
-html.js .tr-marco { clip-path: inset(0 100% 0 0 round 6px); }
+html.js .tr-marco { clip-path: inset(0 100% 0 0 round 6px); transition: clip-path 0s 1.05s; }
 html.js .ya .tr-par.aqui .tr-marco { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--lento) var(--curva-sube) .2s; }
 html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
+.tr-marco > .ilustrativa { opacity: 0; transition: opacity var(--base) var(--curva-ui); }
+.tr-marco.ya > .ilustrativa { opacity: 1; }
 
-/* ——— Tomas a lo ancho ——— */
+/* ——— Momentos a lo ancho ——— */
 .tr-visor { position: relative; overflow: hidden; aspect-ratio: 2.437; border-radius: var(--r-escena); background: var(--hueco); }
 .tr-escena { position: absolute; inset: 0; }
-.tr-visor-toma { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity var(--rapido) var(--curva-ui) var(--rapido), visibility 0s calc(2 * var(--rapido)); }
-.tr-visor-toma.aqui { z-index: 1; visibility: visible; opacity: 1; transition: opacity var(--rapido) var(--curva-ui); }
-.tr-ficha { position: absolute; left: 24px; top: 24px; z-index: 3; width: 256px; padding: 12px 14px 13px; border-radius: 12px; background: var(--papel); font: 500 12.5px/1.3 var(--letra); }
+.tr-visor > .ilustrativa { right: auto; left: 24px; bottom: 28px; z-index: 99; }
+.tr-visor > .ilustrativa::before { content: ""; position: absolute; inset: -26px -64px -26px -56px; z-index: -1; background: radial-gradient(closest-side, rgb(16 20 24 / .46), rgb(16 20 24 / .34) 35%, rgb(16 20 24 / .1) 72%, transparent); }   /* sombra chica para que se lea también sobre la lámina blanca o el concreto fresco */
+.tr-ficha { position: absolute; left: 24px; top: 24px; z-index: 99; width: 256px; padding: 12px 14px 13px; border-radius: 12px; background: var(--papel); font: 500 12.5px/1.3 var(--letra); }
 .tr-ficha span { color: var(--tinta-2); }
 .tr-ficha b { display: block; margin: 5px 0 4px; font: 500 23px/1.05 var(--letra); letter-spacing: -.02em; }
 .tr-ficha p { font-weight: 400; text-wrap: balance; }
-.tr-mandos { position: absolute; right: 16px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); }
+.tr-mandos { position: absolute; right: 16px; bottom: 16px; z-index: 99; display: flex; max-width: calc(100% - 32px); }
 .tr-pestanas { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: var(--papel); box-shadow: inset 0 0 0 1px var(--raya); }
 .tr-pestanas button { flex: none; padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
 .tr-pestanas [aria-selected="true"] { background: var(--tinta); color: var(--nube); }
-
-/* detener o seguir un video: con ratón aparece al acercarse; con el dedo, siempre está */
-.tr-pausa { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--vidrio); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity var(--rapido) var(--curva-ui); }
-.tr-pausa::after { content: ""; position: absolute; inset: -6px; }
-.tr-pausa svg { width: 18px; height: 18px; }
-.tr-pausa .juega, .tr-pausa.quieta .pausa { display: none; } .tr-pausa.quieta .juega { display: block; }
-.tr-pausa:focus-visible { outline-color: #fff; outline-offset: 2px; border-radius: 50%; }
-.tr-mandos .tr-pausa { flex: none; position: relative; inset: auto; width: 32.5px; height: 32.5px; background: var(--papel); color: var(--tinta); }
-@media (hover: hover) and (pointer: fine) { .tr-pausa { opacity: 0; } :is(.tr-foto, .tr-ventana, .tr-pares):hover .tr-pausa, .tr-pausa:focus-visible, .tr-pausa.quieta, .tr-mandos .tr-pausa { opacity: 1; } }
 
 /* ——— Cierre ——— */
 .tr-cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: clamp(120px, 14vw, 200px); }
@@ -165,7 +159,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 .tr-sigue:is(:hover, :focus-visible) .boton-icono svg { rotate: 45deg; }
 
 @media (min-width: 901px) and (max-width: 1000px) { .tr-flujo th { width: 33%; } .tr-flujo th:first-child { width: 34%; } }
-@media (min-width: 561px) and (max-width: 900px) { .tr-br { display: none; } }
+@media (min-width: 561px) and (max-width: 900px) { .tr-br { display: none; } .tr-h1 { max-width: 13em; } }   /* a lo ancho parte en la coma: dos renglones */
 /* ——— Hasta 900 px: una columna ——— */
 @media (max-width: 900px) {
   .tr-portada, .tr-capitulo, .tr-cifras, .tr-flujo, .tr-cierre { grid-template-columns: minmax(0, 1fr); }
@@ -184,6 +178,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
   .tr-pestanas::-webkit-scrollbar { display: none; }
   .tr-pestanas button { padding-inline: 10px; }
 }
+@media (max-width: 760px) { .tr-visor > .ilustrativa { left: auto; right: 18px; bottom: 58px; } }   /* las pestañas ya ocupan todo el renglón: la etiqueta sube */
 @media (max-width: 640px) {
   .tr-linea { grid-template-columns: minmax(0, 1fr); }
   .tr-dice { order: 3; margin-top: 18px; text-align: left; }
@@ -192,14 +187,15 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
   .tr-par { grid-template-columns: minmax(0, 1fr); }
   .tr-marco { aspect-ratio: 16 / 9; }
   .tr-visor { aspect-ratio: auto; height: 432px; }
+  [data-toma="bomba"] { --foco: 58% 50%; } [data-toma="grua"] { --foco: 78% 50%; }   /* para que la gente de la que habla el texto no quede fuera */
   .tr-ficha { left: 14px; top: 14px; width: 224px; padding: 10px 12px 11px; }
 }
 
+@media (max-width: 376px) { .tr-br { display: none; } }   /* aquí «una nave, del terreno» ya no cabe: que se reparta solo */
 @media (max-width: 356px) { .tr-cifra b { font-size: 2.4rem; } }   /* para que «1 responsable» quepa en un renglón */
 
 /* quien pide menos movimiento lo ve todo ya en su lugar */
 @media (prefers-reduced-motion: reduce) {
-  html.js .trabajos :is(.tr-foto, .tr-foto > *, .tr-entrada, .tr-datos div, .tr-cifra, .tr-dibujo i::before, .tr-ventana, .tr-flujo > li, .tr-flujo > li + li::before, .tr-marco) { opacity: 1; translate: none; scale: none; transform: none; clip-path: none; transition: none; }
+  html.js .trabajos :is(.tr-foto, .tr-foto > *, .tr-entrada, .tr-datos div, .tr-cifra, .tr-dibujo i::before, .tr-ventana, .tr-flujo > li, .tr-flujo > li + li::before, .tr-par, .tr-par figcaption, .tr-marco) { opacity: 1; translate: none; scale: none; transform: none; clip-path: none; transition: none; }
   html.js .trabajos .tr-dibujo i::before, html.js .trabajos .tr-flujo > li + li::before { transform: none; scale: none; }
-  html.js .trabajos video:not(.corre) { opacity: 0; }
 }
