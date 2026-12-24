@@ -11,8 +11,8 @@ export { demo, tono, avisa } from "./demo.js"; export { plano, acuesta, trazo, r
 // Arriba: la foto llega (o se arma de cuadros), suben las palabras y al final aparecen el punto y su tarjeta
 function arriba() {
   const a = $(".ind-arriba"); if (!a) return; const foto = $(".ind-foto", a), viene = !!llegada?.imagen && raiz.classList.contains("llega"); if (quieto()) { a.classList.add("ya"); return; }
-  if (!viene && foto) armaFoto(foto).then(() => foto.classList.add("ya")); if (!viene) foto?.classList.add("acerca");
-  pasoListo.then(() => espera(viene ? 230 : 0)).then(() => a.classList.add("ya"));
+  if (foto && viene) foto.classList.add("ya"); else if (foto) { armaFoto(foto); foto.classList.add("acerca"); }   // si viene del menú, la foto ya está puesta y solo aterriza
+  pasoListo.then(() => espera(viene ? 480 : 0)).then(() => a.classList.add("ya"));
   // la foto baja un poquito menos de lo que baja la página
   if (foto) { let pide = 0; const mueve = () => { pide = 0; const y = scrollY; if (y < innerHeight * 2) foto.style.translate = `0 ${(y * .05).toFixed(1)}px`; }; addEventListener("scroll", () => { pide ||= requestAnimationFrame(mueve); }, { passive: true }); pasoListo.then(() => espera(viene ? 1000 : 0)).then(mueve); }
 }
