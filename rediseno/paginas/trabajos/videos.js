@@ -7,7 +7,7 @@ const G = new Set(); document.addEventListener("visibilitychange", () => G.forEa
 
 function crea(marco) {                                                     // el video nace la primera vez que toca verlo, del tamaño justo
   const ya = $("video", marco); if (ya) return ya; const f = VIDEOS[marco.dataset.toma]; if (!f) return null;
-  const chica = !f[0] || "chica" in marco.dataset || marco.clientWidth * Math.min(2, devicePixelRatio || 1) <= 1000, v = document.createElement("video");
+  const chica = !f[0] || "chica" in marco.dataset || Math.max(marco.clientWidth, marco.clientHeight * 16 / 9) * Math.min(2, devicePixelRatio || 1) <= 1000, v = document.createElement("video");
   Object.assign(v, { muted: true, defaultMuted: true, loop: true, playsInline: true, preload: "auto", disablePictureInPicture: true, tabIndex: -1 }); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
   for (const [i, t] of [[chica ? 2 : 0, chica ? "av01.0.04M.10" : "av01.0.08M.10"], [chica ? 3 : 1, "avc1.640028"]]) v.append(Object.assign(document.createElement("source"), { src: f[i], type: `video/mp4; codecs="${t}"` }));
   v.addEventListener("playing", () => v.classList.add("corre")); marco.append(v); return v;
@@ -17,7 +17,7 @@ export function grupo(caja, activos, { boton = $(".tr-pausa", caja), alPausar, f
   let ve = false, para = !solos();
   const pon = () => {
     const van = ve && !para && !document.hidden ? activos() : []; for (const v of $$("video", caja)) if (!van.includes(v.parentElement)) v.pause();
-    for (const m of van) crea(m)?.play().catch(() => {});                  // si el navegador no deja correrlo, se queda la foto
+    for (const m of van) crea(m)?.play().catch(e => { if (e.name === "NotAllowedError" && !para) { para = true; pon(); } });   // si el teléfono no lo deja correr solo (ahorro de energía), se queda la foto y el botón ofrece correrlo
     if (boton) { boton.hidden = !fijo && !activos().some(m => m.dataset.toma in VIDEOS); boton.classList.toggle("quieta", para); boton.setAttribute("aria-label", para ? "Correr el video" : "Detener el video"); }
   };
   const g = { pon, get para() { return para; } }; G.add(g); alVer(caja, (_, s) => { ve = s; pon(); }, { umbral: .15, una: false });
