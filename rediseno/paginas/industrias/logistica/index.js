@@ -23,9 +23,9 @@ industria({
     "#andenes": {
       pestanas: { nombre: "Elige cómo se carga" },
       estados: [
-        { pestana: "Con tarimas", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "40 min"], b: ["Andenes", "8"], resultado: ["bien", "Nadie espera", " en el patio"], nota: "Con montacargas, directo a la caja", marcas: { libre: { x: 59.3, y: 58, texto: "<span>Andén 5</span><b>Libre</b>" }, ocupado: { x: 40, y: 67, texto: "<span>Andén 3</span><b>Cargando</b>", a: 450 } } },
+        { pestana: "Con tarimas", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "40 min"], b: ["Andenes", "8"], resultado: ["bien", "Nadie espera", " en el patio"], nota: "Con montacargas, directo a la caja", marcas: { libre: { x: 59.3, y: 54.2, texto: "<span>Andén 5</span><b>Libre</b>" }, ocupado: { x: 40, y: 67, texto: "<span>Andén 3</span><b>Cargando</b>", a: 450 } } },
         { pestana: "A mano", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "2 h"], b: ["Andenes", "24", "aviso"], resultado: ["aviso", "El triple de puertas", ""], nota: "O se reparten las citas en el día", marcas: { libre: { x: 71, y: 57.4, texto: "<span>Andén 6</span><b>Libre en 90 min</b>" }, ocupado: { x: 40, y: 67, texto: "<span>Andén 3</span><b>Cargando a mano</b>", a: 450 } } },
-        { pestana: "Mitad y mitad", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["En promedio", "80 min"], b: ["Andenes", "16"], resultado: ["bien", "Dos zonas", ": tarimas y a mano"], nota: "Las puertas rápidas quedan al centro", marcas: { libre: { x: 59.3, y: 58, texto: "<span>Andén 5</span><b>Con tarimas</b>" }, ocupado: { x: 28.4, y: 67, texto: "<span>Andén 2</span><b>Carga a mano</b>", a: 450 } } },
+        { pestana: "Mitad y mitad", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["En promedio", "80 min"], b: ["Andenes", "16"], resultado: ["bien", "Dos zonas", ": tarimas y a mano"], nota: "Las puertas rápidas quedan al centro", marcas: { libre: { x: 59.3, y: 54.2, texto: "<span>Andén 5</span><b>Con tarimas</b>" }, ocupado: { x: 28.4, y: 67, texto: "<span>Andén 2</span><b>Carga a mano</b>", a: 450 } } },
       ],
     },
     "#cruce": {
