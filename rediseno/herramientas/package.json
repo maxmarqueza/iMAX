@@ -1,0 +1,1 @@
+{ "name": "imax-herramientas", "private": true, "type": "module", "dependencies": { "esbuild": "^0.25.0", "sharp": "^0.34.0" } }

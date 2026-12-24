@@ -1,0 +1,6 @@
+// node mide.cjs <primero|nuestro> <ruta> "<selector>" [ancho] [alto] [cel] [y]  → posición, tamaño y estilo de lo que case (y = hasta dónde bajar antes)
+const { abre } = require("./nav.cjs"); const A = process.argv.slice(2), cel = A.includes("cel"), [sitio, ruta, sel, w = 1440, h = 900, y = 0] = A.filter(x => x !== "cel");
+(async () => {
+  const o = await abre(sitio, w, h, cel); await o.ir(ruta); if (+y) { await o.p.evaluate(y => scrollTo(0, y), +y); await o.p.waitForTimeout(1500); }
+  console.log((await o.p.$$eval(sel, l => l.slice(0, 40).map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [`<${e.tagName.toLowerCase()} .${String(e.className.baseVal ?? e.className).slice(0, 50)}> «${e.textContent.trim().replace(/\s+/g, " ").slice(0, 60)}»`, `x ${r.x.toFixed(1)} y ${(r.y + scrollY).toFixed(1)} · ${r.width.toFixed(1)}×${r.height.toFixed(1)}`, `letra ${s.fontSize}/${s.lineHeight} ${s.fontWeight} ${s.letterSpacing} ${s.fontFamily.split(",")[0]}`, `color ${s.color} fondo ${s.backgroundColor}`, `relleno ${s.padding} margen ${s.margin} hueco ${s.gap} radio ${s.borderRadius} opacidad ${s.opacity} mueve ${s.transform} transición ${s.transition.slice(0, 160)}`].join("\n  "); }))).join("\n")); await o.b.close();
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,71 @@
+# Documento maestro · Rediseño integral de grupoimax.mx
+
+**Referencia obligatoria:** https://primero.com/?lang=es. Es la especificación visual, de estructura, de movimiento y de navegación. Solo cambian la información, la identidad y los recursos gráficos, que son de IMAX.
+**Criterio principal de aceptación (Max):** «La fidelidad al sitio de referencia será el principal criterio de aceptación de todo el proyecto.»
+**Coordinador general:** el chat «imax». Hace la portada, la base compartida, la integración, la revisión de cada entrega y la auditoría final.
+**Publicación:** nada se publica en grupoimax.mx hasta que Max lo autorice.
+
+Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
+
+## Configuración de todos los agentes
+
+| Qué | Cómo |
+|---|---|
+| Entorno | En la nube, entorno «iMAX sitio web» (abre primero.com, sus videos y grupoimax.mx) |
+| Razonamiento | MAX (`effort: max`), comprobado con `get_session` después de crear cada chat |
+| Código | El repositorio de siempre, en ramas aparte: una por agente (`rediseno/NN-nombre`). Se integra en `main-3qeq64`; `main` y `gh-pages` no se tocan |
+| Reglas | `AGENTS.md`; medidas de la referencia en `docs/REFERENCIA.md`; correspondencias en `docs/MAPA.md`; instrucciones propias en `docs/agentes/NN-*.md` |
+| Entrega | `docs/entregas/NN.md` con la documentación técnica de su sección, la comparación lado a lado y las verificaciones |
+
+## Agentes
+
+| Nº | Chat | Sección a su cargo | Referencia exacta | Apartado | Archivos que puede modificar | Depende de |
+|---|---|---|---|---|---|---|
+| 00 | imax (coordinador) | Portada: carga, pantalla inicial, recorrido con scroll y frase; base compartida; integración | https://primero.com/?lang=es | `#hero`, `#metodo`, `.logos-sec`, menú y pie | `comun/`, `herramientas/`, `paginas/inicio/portada.*`, `docs/` | — |
+| 01 | IMAX 01 · Inicio, los cuatro servicios | Inicio: índice fijo con cuatro escenas (renta, venta, a la medida, parques) | https://primero.com/?lang=es | `#que-hacemos` | `paginas/inicio/servicios.*`, `recursos/inicio/servicios/` | 00 |
+| 02 | IMAX 02 · Inicio, acompañamiento, industrias, obra y guías | Inicio: tres tarjetas 01–03, lista de industrias, obra destacada, panel oscuro y cuatro guías | https://primero.com/?lang=es | `#como`, `#industrias`, `#caso`, `.trust`, «En la prensa» | `paginas/inicio/{pasos,industrias,obra,confianza,guias}.*`, `recursos/inicio/resto/` | 00; fotos de 07 y 08 |
+| 03 | IMAX 03 · Renta de naves | `/naves/renta/` | https://primero.com/product/bi?lang=es | Página completa | `paginas/naves/renta/`, `recursos/renta/` | 00 (plantilla de servicio) |
+| 04 | IMAX 04 · Venta de naves | `/naves/venta/` | https://primero.com/product/ontology?lang=es | Página completa | `paginas/naves/venta/`, `recursos/venta/` | 00 (plantilla de servicio) |
+| 05 | IMAX 05 · Construcción a la medida | `/construccion/` | https://primero.com/product/agents?lang=es | Página completa | `paginas/construccion/index.*`, `recursos/construccion/` | 00 (plantilla de servicio) |
+| 06 | IMAX 06 · Parques industriales | `/parques/` | https://primero.com/product/internal-apps?lang=es | Página completa | `paginas/parques/index.*`, `recursos/parques/` | 00 (plantilla de servicio) |
+| 07 | IMAX 07 · Industrias A | Plantilla de industria y `/industrias/logistica/`, `/industrias/manufactura/`, `/industrias/almacenamiento/`, `/industrias/comercio-electronico/` | https://primero.com/industries/retail?lang=es · /manufacturing · /consumer-packaged-goods · /financial-services | Páginas completas | `paginas/industrias/plantilla.*` y sus cuatro carpetas, `recursos/industrias/` (las suyas) | 00 |
+| 08 | IMAX 08 · Industrias B | `/industrias/alimentos/`, `/industrias/automotriz/`, `/parques/desarrollo/`, `/naves/` | https://primero.com/industries/insurance?lang=es · /governance · /real-estate · /retail | Páginas completas | Sus cuatro carpetas, `recursos/industrias/` (las suyas) | 00 y la plantilla de 07 |
+| 09 | IMAX 09 · Trabajos | `/trabajos/` | https://primero.com/customers/sede?lang=es | Página completa | `paginas/trabajos/`, `recursos/trabajos/` | 00 |
+| 10 | IMAX 10 · Nosotros | `/nosotros/` | https://primero.com/about?lang=es | Página completa | `paginas/nosotros/`, `recursos/nosotros/` | 00 |
+| 11 | IMAX 11 · Proceso, preguntas y glosario | `/construccion/proceso/`, `/preguntas/`, `/preguntas/glosario/` | https://primero.com/resources?lang=es · /careers · /security | Páginas completas | Sus tres carpetas, `recursos/proceso/`, `recursos/glosario/` | 00 |
+| 12 | IMAX 12 · Contacto, privacidad y 404 | Ventana de contacto, `/contacto/`, `/privacidad/`, `404` | https://primero.com/?lang=es (ventana de contacto) · /careers/ai-engineer-fde · /privacy-clients · /terms · /404 | Ventana, formulario, documento legal y página no encontrada | `paginas/contacto/`, `paginas/privacidad/`, `paginas/404/`, `comun/contacto.*` | 00 |
+
+## Objetivo individual
+
+| Nº | Objetivo |
+|---|---|
+| 00 | Que la entrada, el vuelo sobre el campo, la frase que se arma y el paso al papel se sientan igual que en la referencia, con la nave de IMAX como protagonista. Que todo lo compartido sea uno solo |
+| 01 | Que al bajar, el índice quede fijo y cada servicio tome su turno con su propia escena animada dentro de la ventana, igual de sincronizado al subir |
+| 02 | Que las cinco piezas del final del inicio conserven su color, su ritmo y su interacción: tarjetas azul, negra y blanca; lista con foto; tarjeta de obra; panel oscuro con número que gira; cuatro tarjetas finales |
+| 03–06 | Que cada servicio tenga su propio paisaje, su propia historia en tres pasos y sus propias escenas de interfaz, con la hoja que entra de lado hasta quedar a la mitad |
+| 07–08 | Que cada industria tenga su foto cálida con anotación, sus tres columnas con ícono animado, sus tres demostraciones, su lista, sus preguntas y su cierre |
+| 09 | Que la obra real se cuente como el caso de éxito: ficha, dos tarjetas de color, tres capítulos con gráfica y cierre |
+| 10 | Que Nosotros tenga el mismo degradado, el video ancho, el título fijo y la tira final |
+| 11 | Que las etapas de obra se recorran como la lista de medios (con la foto que sigue al cursor), las preguntas como las vacantes y el glosario como el documento con índice y buscador |
+| 12 | Que la ventana de contacto nazca del botón que se tocó, funcione por WhatsApp y que el aviso y la página 404 conserven su comportamiento |
+
+## Estado
+
+| Nº | Chat | Entorno comprobado | Razonamiento comprobado | Etapa | Evidencias | Observaciones | Correcciones pendientes | Verificaciones | Aprobación del coordinador |
+|---|---|---|---|---|---|---|---|---|---|
+| 00 | este chat | Sí, nube | Sí, MAX | 1–3 terminadas; 4 en curso | `docs/REFERENCIA.md` | — | — | — | — |
+| 01–12 | Por crear | — | — | — | — | — | — | — | — |
+
+## Orden de arranque
+
+Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido, no de 3 en 3. Tengo un restablecimiento gratis. Estaré al tanto.»).
+
+## Bitácora de decisiones
+
+- 2026-12-24. Se recorrió la referencia completa en computadora, tableta y celular (inicio, cuatro productos, industrias, caso, nosotros, vacantes, recursos, seguridad, legales, 404, menús, ventana de contacto, botones, cursor, pasos entre páginas y scroll en las dos direcciones).
+- 2026-12-24. La referencia no usa GSAP, Lenis ni Three.js: tiene su propio código. El nuestro también será propio y ligero, sin copiar el suyo.
+- 2026-12-24. (Sustituida ese mismo día) El paisaje de la portada y los de los servicios iban a salir de nuestra escena en 3D ya hecha.
+- 2026-12-24. Donde la referencia enseña cifras, clientes, prensa o inversionistas, va un equivalente con información cierta de IMAX. No se inventa nada.
+- 2026-12-24. Max autorizó los créditos: «Y sí autorizo que uses créditos en Higgsfield. De preferencia Nano Banana 3, 8K, máxima calidad. Quiero lo mejor de lo mejor en este sitio web, sección por sección.» Las fotos las genera solo el coordinador, para que todas compartan luz y estilo y se lleve una sola cuenta del gasto. El video sigue necesitando un permiso aparte.
+- 2026-12-24. Se le propuso a Max un repositorio privado para el rediseño, porque el actual es público. Contestó: «Usa el actual». El trabajo va en ramas aparte, sin tocar lo publicado.
+- 2026-12-24. Max: «Y es importante no utilizar fotos ni dibujos que ya tenemos hechos. Para fotos prefiero crear fotos nuevas en Higgsfield.» Toda la imagen del sitio se hace de nuevo, portada incluida. Solo se conservan los videos y fotos reales de obra, para Trabajos y Nosotros.
