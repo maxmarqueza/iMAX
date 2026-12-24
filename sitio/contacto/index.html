@@ -8,7 +8,7 @@
   <div class="marco pl__marco">
     <div class="cabeza__texto pl__cab">
       <h1 class="t1" id="pl-titulo" data-entra>Dibujemos <span class="pl-que">tu nave.</span></h1>
-      <p class="entrada" data-entra>Contesta lo que ya sepas y mírala a escala al momento.</p>
+      <p class="entrada" data-entra>Contesta lo que ya sepas y <span class="pl-la">mírala</span> a escala al momento.</p>
     </div>
 
     <figure class="pl-dibujo">
@@ -22,8 +22,8 @@
     </figure>
 
     <form class="pl-hoja" id="describe" action="#datos" novalidate data-entra aria-label="Describe lo que buscas">
-      <fieldset class="pl-celda pl-quiero">
-        <legend>¿Qué buscas?</legend>
+      <div role="group" aria-labelledby="l-quiero" class="pl-celda pl-quiero">
+        <p class="pl-rotulo" id="l-quiero">¿Qué buscas?</p>
         <div class="pl-elige" data-n="5">
           <label><input type="radio" name="quiero" value="rentar" required><span>Rentar</span></label>
           <label><input type="radio" name="quiero" value="comprar"><span>Comprar</span></label>
@@ -33,7 +33,7 @@
         </div>
         <p class="dato pl-lema">Elige una y el dibujo cambia contigo.</p>
         <p class="campo__error" id="e-quiero" hidden>Elige qué buscas para armar tu solicitud.</p>
-      </fieldset>
+      </div>
 
       <div class="pl-celda pl-sup">
         <label for="f-superficie" id="l-superficie">Superficie</label>
@@ -46,29 +46,29 @@
         <label for="f-andenes">Andenes</label>
         <span class="pl-cuenta"><button type="button" data-paso="-1" aria-label="Un andén menos">−</button><input id="f-andenes" type="text" inputmode="numeric" autocomplete="off" placeholder="6"><button type="button" data-paso="1" aria-label="Un andén más">+</button></span>
       </div>
-      <fieldset class="pl-celda" data-para="nave">
-        <legend>Niveles de oficina</legend>
+      <div role="group" aria-labelledby="l-oficinas" class="pl-celda" data-para="nave">
+        <p class="pl-rotulo" id="l-oficinas">Niveles de oficina</p>
         <div class="pl-elige" data-n="3">
           <label><input type="radio" name="oficinas" value="0"><span>Sin</span></label>
           <label><input type="radio" name="oficinas" value="1"><span aria-label="Un nivel">1</span></label>
           <label><input type="radio" name="oficinas" value="2"><span aria-label="Dos niveles">2</span></label>
         </div>
-      </fieldset>
-      <fieldset class="pl-celda pl-ancha" data-para="parque" hidden>
-        <legend>¿Ya tienes el terreno?</legend>
+      </div>
+      <div role="group" aria-labelledby="l-terreno" class="pl-celda pl-ancha" data-para="parque" hidden>
+        <p class="pl-rotulo" id="l-terreno">¿Ya tienes el terreno?</p>
         <div class="pl-elige" data-n="2">
           <label><input type="radio" name="terreno" value="ya lo tengo"><span>Ya lo tengo</span></label>
           <label><input type="radio" name="terreno" value="lo estoy buscando"><span>Lo estoy buscando</span></label>
         </div>
-      </fieldset>
-      <fieldset class="pl-celda pl-ancha" data-para="lote" hidden>
-        <legend>¿Para qué lo quieres?</legend>
+      </div>
+      <div role="group" aria-labelledby="l-uso" class="pl-celda pl-ancha" data-para="lote" hidden>
+        <p class="pl-rotulo" id="l-uso">¿Para qué lo quieres?</p>
         <div class="pl-elige" data-n="3">
           <label><input type="radio" name="uso" value="nave"><span>Una nave</span></label>
           <label><input type="radio" name="uso" value="patio"><span>Un patio</span></label>
           <label><input type="radio" name="uso" value=""><span>Por definir</span></label>
         </div>
-      </fieldset>
+      </div>
 
       <div class="pl-celda" data-para="nave">
         <label for="f-altura">Altura libre</label>

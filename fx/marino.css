@@ -1,7 +1,7 @@
 /* Regla del sitio (Max, 2026-12-22): fondo gris #f0f3f4 en todas las secciones y azul «Marino profundo» #0c2249 como único color de textos y diseño.
    Se carga al final: aquí se cambian los colores y la letra de todo el sitio. */
 :root {
-  --marino: #0c2249; --fondo: #f0f3f4; --letra: Geist, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 150; --junta-titulo: -.042em; --palabra: .01em; --peso-texto: 380;
+  --marino: #0c2249; --fondo: #f0f3f4; --letra: Geist, system-ui, sans-serif; --letra-titulo: var(--letra); --peso-titulo: 150; --junta-titulo: -.042em; --palabra: 0em; /* en cero: con otro valor, el iPhone reparte mal los renglones de los títulos */ --peso-texto: 380;
   --sc-canvas: var(--fondo); --sc-surface: #fff; --sc-ink: var(--marino); --sc-ink-soft: var(--marino); --sc-accent: var(--marino); --sc-accent-ink: #fff; --sc-font-display: var(--letra-titulo); --sc-font-text: var(--letra); --sc-shadow-color: 218 72% 17%;
   --paper: #fff; --concrete: var(--fondo); --line: rgba(12, 34, 73, .14); --line-strong: rgba(12, 34, 73, .3);
 }

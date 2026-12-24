@@ -6,3 +6,4 @@
 .con-js .ci__obra .ci__paso { opacity: 0; } .con-js .en-vista .ci__obra .ci__paso { animation: ci-paso .5s calc(.35s + var(--i) * .3s) var(--sube) both; } @keyframes ci-paso { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 860px) { .ci__paso { left: var(--xm); top: var(--ym); padding: 12px 0 0 7px; font-size: .8125rem; } .ci__obra { margin-bottom: 40px; } .ci__obra .ilustra { bottom: -36px; } }
 @media (max-width: 860px) { .ci__paso--fin { translate: -100% 0; width: 68px; white-space: normal; text-align: right; padding: 104px 7px 0 0; border-left: 0; border-right: 1px solid var(--marino); } }
+@media (min-width: 861px) and (max-width: 1260px) { .ci__paso { font-size: .875rem; } .ci__paso--baja { padding-top: 50px; } }

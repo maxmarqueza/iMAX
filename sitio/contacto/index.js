@@ -45,7 +45,7 @@ import("./plano/plano.js").then(({ plano }) => new Promise((s) => requestAnimati
 
 // ———— cada cambio ————
 function acomoda(anima = true) {
-  const t = tipo(), q = elegido("quiero"); if (t !== actual) { escrito[actual] = f.superficie.value; actual = t; f.superficie.value = escrito[t]; } marcas(); ponRegla(); $(".pl-lema").textContent = LEMA[q]; const que = $(".pl-que"), n = { nave: "tu nave.", parque: "tu parque.", lote: "tu lote." }[t]; if (que.textContent !== n) { que.textContent = n; que.classList.remove("es-otro"); void que.offsetWidth; if (anima) que.classList.add("es-otro"); }
+  const t = tipo(), q = elegido("quiero"); if (t !== actual) { escrito[actual] = f.superficie.value; actual = t; f.superficie.value = escrito[t]; } marcas(); ponRegla(); $(".pl-lema").textContent = LEMA[q]; const que = $(".pl-que"), n = { nave: "tu nave.", parque: "tu parque.", lote: "tu lote." }[t]; if (que.textContent !== n) { que.textContent = n; $(".pl-la").textContent = t === "nave" ? "mírala" : "míralo"; que.classList.remove("es-otro"); void que.offsetWidth; if (anima) que.classList.add("es-otro"); }
   let i = 0; $$(".pl-celda", hoja).forEach((c) => { if (c.dataset.para) c.hidden = !c.dataset.para.split(" ").includes(t); if (c.dataset.crece !== undefined) c.classList.toggle("pl-ancha", t !== "nave"); if (c.hidden) return; const ancha = c.matches(".pl-quiero, .pl-sup, .pl-ancha, .pl-fin"); if (ancha) i = 0; else { c.classList.toggle("es-der", i % 2 === 1); i++; } });
 }
 const cambia = () => { tocado = true; dibuja(); mensaje(); };

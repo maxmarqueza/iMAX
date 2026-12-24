@@ -52,3 +52,5 @@
   .tj-pie { padding: 14px 14px 10px; gap: 4px 11px; } .tj-pausa span { transform: scale(.94); } :is(.tj-tres, .tj-triptico) > :not(:first-child) .tj-pie { grid-template-rows: auto 1fr auto; } :is(.tj-tres, .tj-triptico) > :not(:first-child) .tj-pie > div { display: contents; } :is(.tj-tres, .tj-triptico) > :not(:first-child) .tj-pie p { grid-column: 1 / -1; min-height: 0; } :is(.tj-tres, .tj-triptico) > :not(:first-child) .tj-mini { justify-self: start; margin-left: -4px; } .tj-toma { scroll-margin-top: calc(var(--barra) + 14px); }
   .tj-rotulo { top: 10px; } .tj-rotulo--dibujo { left: 10px; } .tj-rotulo--obra { right: 10px; }
 }
+@media (min-width: 861px) and (max-width: 1240px) { .tj-plano .ilustra { right: auto; left: var(--margen); } }
+@media (min-width: 861px) and (max-width: 1180px) { .cabeza--frente.tj-cabeza .lamina { margin-top: -74px; } }

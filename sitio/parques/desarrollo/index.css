@@ -1,5 +1,5 @@
 /* Desarrollo: de la parcela al parque */
-.pq-nota > * { padding: 6px 12px 7px; border: 0; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea-2); border-radius: 2px; left: -1px; }
+.pq-nota > * { padding: 6px 12px 7px; border: 0; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea-2); border-radius: 2px; left: -1px; } @media (max-width: 860px) { .pq-nota--izq > * { left: auto; right: -1px; } }
 /* cabeza: cinco hojas que suben en diagonal; el título vive arriba a la izquierda y cada hoja lleva su nombre al costado */
 .pd-hoja { position: absolute; z-index: 3; left: var(--x); top: var(--y); margin: 0; display: grid; gap: 3px; width: 13.5em; padding-left: 18px; transform: translateY(10px); line-height: 1.35; } .pd-hoja strong { color: var(--marino); font-weight: 300; font-size: clamp(1.2rem, .9rem + .75vw, 1.6rem); letter-spacing: -.02em; }
 .con-js .lamina .pd-hoja { opacity: 0; } .con-js .lamina--lista .pd-hoja { opacity: 1; transition: opacity .5s calc(var(--i, 0) * 60ms); }
@@ -20,3 +20,8 @@
 .pd-trae__nota { margin-top: 20px; } .pd-lista { border-top: 1px solid var(--linea-2); } .pd-lista li { padding: 18px 0; border-bottom: 1px solid var(--linea); } .pd-lista strong { color: var(--marino); font-weight: 450; } @media (max-width: 860px) { .pd-lista { margin-top: 26px; } .pq-nota--pc { display: none; } }
 @media (min-width: 861px) { .pd-lista li { padding: clamp(18px, 1.75vw, 30px) 0; } }
 @media (max-width: 860px) { .pd-capas { margin-bottom: 30px; } .pd-capas .ilustra { bottom: -24px; } }
+/* tableta horizontal: las hojas bajan un poco y el texto se angosta para que no se toquen */
+@media (min-width: 861px) and (max-width: 1180px) { .pd-capas { margin-top: clamp(30px, calc(420px - 33vw), 130px); } .pd-cabeza__texto .entrada { max-width: 17.5em; } }
+@media (min-width: 1181px) and (max-width: 1400px) { .pd-cabeza__texto .entrada { max-width: 19em; } }
+/* la última hoja, «La tierra», cabe entera antes de la línea del terreno */
+@media (min-width: 861px) { .cabeza.pd-cabeza { padding-bottom: clamp(44px, calc(116px - 2.4vw), 96px); } }

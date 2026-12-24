@@ -27,3 +27,4 @@
 @media (max-width: 860px) { .vt-capa--terreno .vt-capa__nombre { left: 9%; top: 90%; } .vt-capa--terreno .vt-capa__nombre::before { height: calc(var(--w) * .072); } .vt-capa--terreno .vt-capa__nombre::after { bottom: calc(100% + 2px + var(--w) * .072); } }
 @media (min-width: 1740px) { .vt-cabeza .cabeza__texto { padding-left: max(var(--margen), (100vw - var(--ancho)) / 2); } .vt-cabeza { grid-template-columns: minmax(0, 1fr) auto; } .vt-pila { --w: min(49vw, (100svh - var(--barra) - 30px) * 1.044); margin-right: 60px; } }
 .vt-cabeza .botones { gap: 8px 24px; align-items: center; }
+@media (min-width: 861px) and (max-width: 1180px) { .vt-pila .ilustra { right: auto; left: 0; } }

@@ -28,3 +28,5 @@
 @media (min-width: 861px) { .pq-tabla tr > :last-child { padding-left: calc(var(--hueco) / 2); } }
 /* el marco entra con su dibujo, no antes */
 :is(.pq-pieza, .pq-lado) .lamina { transition: box-shadow .5s; } .con-js [data-escena]:not(.en-vista) :is(.pq-pieza, .pq-lado) .lamina { box-shadow: 0 0 0 1px transparent; } .con-js [data-escena]:not(.en-vista) :is(.pq-pieza, .pq-lado) .ilustra { opacity: 0; }
+/* tableta horizontal: el parque baja para no tocar el texto */
+@media (min-width: 861px) and (max-width: 1180px) { .pq-cabeza .pq-parque { margin-top: -11vw; } }
