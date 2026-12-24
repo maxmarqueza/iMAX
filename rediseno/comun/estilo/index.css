@@ -1,0 +1,11 @@
+/* Base compartida del sitio. La administra el coordinador: aquí viven letra, color, medidas, menú, pie, botones y movimiento.
+   Cada página pone lo suyo en su propio index.css, con estas mismas medidas. */
+@import "./letras.css";
+@import "./medidas.css";
+@import "./piso.css";
+@import "./boton.css";
+@import "./barra.css";
+@import "./pie.css";
+@import "./ventana.css";
+@import "./movimiento.css";
+@import "../contacto/index.css";
