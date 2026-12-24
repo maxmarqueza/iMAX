@@ -4,7 +4,7 @@ import { maqueta, BASE } from "./index.maqueta.js";
 
 /* El plano vivo: el mismo modelo, visto como lo pide cada texto. Las medidas son de ejemplo. */
 const obra = { az: 32, el: 31, planta: 0, cotas: 0, ejes: 0, dx: -.02, dy: .01, esc: .0108, estr: 1, techo: 1, muros: 1, color: 1, corte: 0, camiones: 4 };
-const PLANTA = { ...BASE, traza: 1, esc: .0102, dx: -.015, dy: .005 }, grande = { largo: 72, andenes: 6 };
+const PLANTA = { ...BASE, traza: 1, esc: .0102, dx: -.02, dy: .02 }, grande = { largo: 72, andenes: 6 };
 const VISTAS = {
   plano: PLANTA, medido: PLANTA,
   estructura: { ...BASE, ...obra, techo: 0, muros: 0, color: 0, niveles: 0, puertas: 0, camiones: 0 },
@@ -20,6 +20,7 @@ const VISTAS = {
 // qué se mueve primero: la cámara gira, luego crece o entra lo demás
 const camara = { az: [0, .7], el: [0, .7], dx: [0, .75], dy: [0, .75], esc: [0, .75], cotas: [0, .3], ejes: [0, .3], planta: [.05, .5] };
 const RITMO = {
+  plano: [1500, { ...camara, camiones: [0, .25], techo: [0, .45], muros: [.1, .6], color: [.1, .7], niveles: [.3, .8], cotas: [.6, 1], ejes: [.5, 1], planta: [.4, .9] }],
   estructura: [1900, { ...camara, estr: [.25, 1], niveles: [0, .4], puertas: [0, .4], techo: [0, .4], muros: [0, .4], color: [0, .5], camiones: [0, .2] }],
   nave: [2100, { techo: [0, .6], muros: [.15, .65], color: [.1, .7], puertas: [.4, .7], niveles: [.4, .8], camiones: [.55, 1] }],
   medidas: [1500, { ...camara, techo: [0, .3], racks: [0, .4], taller: [0, .3], cotas: [.6, 1], ejes: [.5, 1], largo: [.35, 1], andenes: [.55, 1], camiones: [0, .3] }],
@@ -35,7 +36,7 @@ let enPlano = false;
 function dibuja(n, E) {
   const v = VISTAS[n]; if (!v || !m) { enPlano = false; m?.corre(false); return; }
   if (!enPlano) m.pon(n === "plano" ? { ...PLANTA, traza: 0 } : n === "estructura" || n === "nave" ? PLANTA : { ...v, camiones: 0 });      // el plano entra en blanco y se traza
-  enPlano = true; m.corre(n === "uso"); if (n === "plano") m.va(v, m.estado.traza < 1 ? 2000 : 1400, m.estado.traza < 1 ? {} : camara); else m.va(v, ...(RITMO[n] || [1200, camara]));
+  enPlano = true; m.corre(n === "uso"); if (n === "plano" && m.estado.traza < 1) m.va(v, 2000); else m.va(v, ...(RITMO[n] || [1200, camara]));
 }
 
 servicio({
@@ -53,8 +54,11 @@ servicio({
   },
   pasos: {
     inicio: ["idea"], describe: ["lista", 1200, "resuelta"], proyecta: ["plano", 2100, "medido"],
-    // la nave se levanta sola; si la persona baja rápido, el scroll la apura
-    levanta: { cuadros: ["estructura", 2300, "nave", 2700, "real"], avance(p, E) { if (p > .86 && E.cuadro !== "real") E.pon("real"); else if (p > .42 && E.cuadro === "estructura") E.pon("nave"); } },
+    // la nave se levanta sola; si la persona baja rápido, el scroll la apura, y si viene de regreso ya está terminada
+    levanta: {
+      entra(E, antes) { if (E.quieto || !["inicio", "describe", "proyecta"].includes(antes)) return E.pon("real"); E.pon("estructura"); E.luego(2300, () => E.cuadro === "estructura" && E.pon("nave")); E.luego(5100, () => E.pon("real")); },
+      avance(p, E) { if (p > .86 && E.cuadro === "nave") E.pon("real"); else if (p > .42 && E.cuadro === "estructura") E.pon("nave"); }
+    },
     avisa: ["et1", 1900, "et2", 1900, "et3", 1900, "et4", 1900, "et5", 1900, "et6", { repite: 3200 }],
     uso: ["uso"], medidas: ["medidas"], altura: ["altura"], andenes: ["andenes"], piso: ["piso"], oficinas: ["oficinas"], luz: ["luz"],
     terreno: ["tuyo", 3500, "nuestro", { repite: 3500, quieto: "tuyo" }]
