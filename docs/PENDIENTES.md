@@ -4,7 +4,7 @@
 
 - **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A»), con su entrada al cargar en puntos blancos («Mejor as[í] ya publica»), y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno ni por `/opciones/portada-azul/`, `-entrada/`, `-entrada-2/` o `-nave/` (pasó por alto la nave en puntos y en grabado). Falta verla en un iPhone físico.
 - **Falta que Max elija (2026-12-23): la nave en partículas finas azul marino, 1 o 2,** en `/opciones/portada-marino/` («del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino»; «se mantiene tood el fondo, el jardin, cielo y nubes»). La publicada sigue igual hasta que elija. Cómo ponerla en el sitio: `docs/PORTADA-3D.md`, sección 00000000000000.
-- **Tipografía:** pidió «las opciones limpias e intitucionales de tipografia»; sustituyen a las de `/opciones/tipografia/`, que nunca eligió.
+- **Falta que Max elija tipografía (2026-12-23): A, B o C** en `/opciones/tipografia-2/` («las opciones limpias e intitucionales de tipografia»). Sustituyen a las de `/opciones/tipografia/`, que nunca eligió: no preguntar por esas. Al elegir: pasar los valores de esa letra en `fx/letra.css` a `fx/marino.css` (`:root`), a los títulos de `historia/reticula.css`, `historia/natural.css` y `historia/servicios.css`, cambiar las fuentes en `index.html` y quitar de ahí la línea de `?v=letra-…`.
 - **Falta que Max apruebe el orden de las secciones** (Portada, Qué hacemos, Parques, Cómo construimos, Preguntas, Contacto; ver el final de `docs/BITACORA.md`). Después: opciones nuevas de «Cómo construimos», sin nubes y sin la nave de la portada. Ya no preguntar por `de-polvo-a-nave` a `-8`.
 - **Después, las demás secciones igual:** gris liso sin puntos y fotos de Higgsfield (Nano Banana 3, 8K). Receta en `docs/FOTOS-SECCIONES.md`.
 - Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.
@@ -17,7 +17,6 @@
 - **Se trabaja sección por sección** (Max, 2026-12-22: «Mejor vamos sección por sección»). No lanzar agentes por sección. `docs/prompts/agentes-secciones.md` queda como guía de estilo propuesta, sin aprobar.
 - **Portada final publicada** (2026-12-22, Max: «Publícala»). Falta verla en un iPhone físico.
 - **Regla del sitio (Max):** fondo `#f0f3f4` en todas las secciones y solo azul «Marino profundo» `#0c2249` en diseños y textos. Ya aplicada con `fx/marino.css`.
-- **Falta que Max elija tipografía (A, B o C)** en `/opciones/tipografia/`. Al elegir: cambiar `--letra`, `--peso-titulo` y `--junta-titulo` en `fx/marino.css`, el título en `historia/reticula.css` y las fuentes en `index.html`.
 - **«Qué hacemos» publicada con la opción A** (Max, 2026-12-22: «A»). No volver a preguntar. **Siguiente sección: «De polvo a nave» (`#anatomia`)**, que todavía usa video a color y no sigue la regla de gris y azul marino.
 - En el Chrome de Max la aceleración gráfica estaba apagada: ahí la portada sale como imagen fija. «Qué hacemos» sí se mueve (video de respaldo).
 

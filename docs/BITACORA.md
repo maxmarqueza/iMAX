@@ -663,3 +663,11 @@ Max pidió cuatro cambios sobre esa portada:
 - Ya formada la nave no hay flujo de partículas: se mueven el patio, el agua, las banderas y las nubes.
 - Probadas en Chrome, en el motor de Safari y en un iPhone simulado, sin cuadros perdidos. Falta un iPhone físico.
 - El sitio no cambia hasta que elija.
+
+## 2026-12-23 (noche) · Tipografía limpia e institucional, tres opciones
+
+- Max: «nomas las opciones limpias e intitucionales de tipografia».
+- **Vista previa `/opciones/tipografia-2/`**, una debajo de otra, cada una sobre la portada publicada y sobre los textos de «Qué hacemos» en gris: **A** Geist (limpia y sobria), **B** IBM Plex Sans (técnica, de ingeniería), **C** Newsreader en los títulos con Geist en los textos (clásica, de institución). Al final, las tres juntas, y en cada una un botón para ver todo el sitio con esa letra.
+- Se compararon treinta letras sobre la portada real. Quedaron fuera las que se ven pesadas en título fino y Montserrat, porque fue la letra del Gobierno de México.
+- Aquí la portada va quieta para que se compare la letra; con «Ver todo el sitio así» se mueve igual que la publicada.
+- Probadas en Chrome y en el motor de Safari, en computadora, tableta y celular. El sitio no cambia hasta que elija.
