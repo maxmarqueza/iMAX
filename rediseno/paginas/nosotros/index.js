@@ -43,6 +43,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   toca.addEventListener("click", () => abierto ? cierra("toca") : abre()); toca.addEventListener("pointerenter", enCursor);
   addEventListener("keydown", e => { if (e.key === "Escape") cierra("escape"); });
   addEventListener("resize", () => { if (abierto && !caja.classList.contains("se-mueve")) pon(medida(true)); });
+  addEventListener("pageshow", e => { if (e.persisted && seVe && !abierto && !ahorra()) corre(resumen); });   // al regresar con «atrás»
   new IntersectionObserver(v => { const e = v.at(-1); seVe = e.isIntersecting; if (abierto) { if (e.intersectionRatio < .25) cierra("fuera"); } else if (seVe && !ahorra()) corre(resumen); else resumen.pause(); }, { threshold: [0, .24, .25, .26, .5] }).observe(caja);
 }
 
@@ -56,7 +57,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   const alFrente = n => fotos.forEach((f, i) => f.classList.toggle("va", i === n));
   async function cambia(n) {
     const mio = ++turno; if (quieto()) { alFrente(n); marco.classList.add("ya"); return; } await lista_(fotos[n]); if (mio !== turno) return; if (!fotos[n].naturalWidth) return;
-    if (!lienzo.isConnected) marco.append(lienzo); for (let p = 1; p <= 4; p++) { await paso(fotos[n], p); if (mio !== turno) return; if (p === 1) alFrente(n); await espera(85); if (mio !== turno) return; }
+    for (let p = 1; p <= 4; p++) { await paso(fotos[n], p); if (mio !== turno) return; if (p === 1) { alFrente(n); marco.append(lienzo); } await espera(85); if (mio !== turno) return; }
     marco.classList.add("ya"); marco.classList.remove("arma"); lienzo.remove();
   }
   function elige(i) {
@@ -71,7 +72,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   lista.addEventListener("focusout", e => { if (!lista.contains(e.relatedTarget) && !lista.matches(":hover")) elige(-1); });
   lista.addEventListener("keydown", e => { if (e.key === "Escape") elige(-1); });
   // la foto espera hecha cuadros azules y se arma cuando ya se ve
-  alVer(marco, async () => { await lista_(fotos[0]); if (!vista && !quieto() && !turno) { marco.append(lienzo); await paso(fotos[0], 0); } }, { umbral: 0, margen: "60% 0px" });
+  alVer(marco, async () => { await lista_(fotos[0]); if (!vista && !quieto() && !turno) { await paso(fotos[0], 0); if (!turno) marco.append(lienzo); } }, { umbral: 0, margen: "60% 0px" });
   alVer(marco, () => { vista = true; cambia(activa + 1); fotos.forEach(lista_); }, { umbral: .35 });
   // centrada contra la foto, sin que un renglón abierto se salga por abajo; ese alto queda reservado para que nada brinque
   const acomoda = () => {
