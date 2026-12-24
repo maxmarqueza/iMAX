@@ -1,0 +1,86 @@
+<div class="vt" data-vt role="img" aria-label="Esquema: terreno, accesos, patio, nave y oficinas se unen en un solo patrimonio">
+  <svg class="vt-anillos" viewBox="0 0 400 400"><circle cx="200" cy="170" r="84"/><circle cx="200" cy="170" r="168"/></svg>
+  <svg class="vt-lineas" viewBox="0 0 400 400"></svg>
+
+  <div class="pz" data-p="centro"><div class="cara cara--fija vt-centro">
+    <span class="vt-simbolo">{{icono simbolo}}</span><b>Tu nave</b>
+    <span class="vt-estado"><em data-e="1">Conectando<i></i></em><em data-e="2" class="bien">5 piezas conectadas</em><em data-e="3">Primero, el terreno</em></span>
+  </div></div>
+
+  <div class="pz" data-p="r1"><div class="cara cara--fija vt-suelto"><span class="vt-ic"><svg><use href="#i-ubicacion"/></svg></span><p><b>Ubicación</b><span class="vt-cambia"><span>Dónde está</span><span>Cerca de tu ruta</span></span></p></div></div>
+  <div class="pz" data-p="r2"><div class="cara cara--fija vt-suelto"><span class="vt-ic"><svg><use href="#i-suelo"/></svg></span><p><b>Uso de suelo</b><span class="vt-cambia"><span>Qué permite</span><span>Permite tu giro</span></span></p></div></div>
+  <div class="pz" data-p="r3"><div class="cara cara--fija vt-suelto"><span class="vt-ic"><svg><use href="#i-linderos"/></svg></span><p><b>Linderos</b><span class="vt-cambia"><span>Hasta dónde llega</span><span>Como en la escritura</span></span></p></div></div>
+
+  <div class="pz" data-p="terreno" data-tono="terreno">
+    <div class="cara cara--loseta"><span class="vt-ic"><svg><use href="#i-terreno"/></svg></span><b>Terreno</b></div>
+    <div class="cara cara--ficha"><p class="vt-tipo"><span><i></i>Terreno</span></p><b>Lo que no se desgasta</b></div>
+    <div class="cara cara--abre" data-abre="revisa"><p class="vt-sub"><svg><use href="#i-suelo"/></svg>Qué revisar</p><p class="vt-par">Uso de suelo<em>Tu giro</em></p><p class="vt-par">Medidas<em>Las de la escritura</em></p><p class="vt-par">Crecer<em>Con lugar</em></p></div>
+    <div class="cara cara--abre" data-abre="lectura">
+      <svg class="dz" viewBox="0 0 266 76"><rect class="suelo" x="5" y="5" width="256" height="66" rx="3"/><g class="in"><rect class="tinte" x="5" y="5" width="256" height="66" rx="3"/></g><path class="fino" d="M15 5h236M261 15v46M251 71H15M5 61V15" stroke-dasharray="5 4"/><path class="fuerte" d="M5 15V5h10M251 5h10v10M261 61v10h-10M15 71H5V61"/><g transform="translate(22 16)"><rect class="hoja" width="104" height="44"/><path class="fino" d="M13 0v44M26 0v44M39 0v44M52 0v44M65 0v44M78 0v44M91 0v44"/></g><g class="op"><rect class="nuevo" x="134" y="16" width="104" height="44" pathLength="100"/><path class="acento" d="M186 30v16M178 38h16"/></g><g class="in"><path class="acento lleno" d="M190 56s-13-10.700-13-22a13 13 0 0 1 26 0c0 11.300-13 22-13 22Z"/><circle class="hoja" cx="190" cy="34" r="4.500"/></g></svg>
+      <p class="vt-lee"><span class="op"><em>Operar</em>Lugar para crecer</span><span class="in"><em>Invertir</em>Pesa dónde está</span></p></div>
+  </div>
+
+  <div class="pz" data-p="accesos" data-tono="accesos">
+    <div class="cara cara--loseta"><span class="vt-ic"><svg><use href="#i-accesos"/></svg></span><b>Accesos</b></div>
+    <div class="cara cara--ficha"><p class="vt-tipo"><span><i></i>Accesos</span></p><b>Por donde se entra</b></div>
+    <div class="cara cara--abre" data-abre="lectura">
+      <svg class="dz" viewBox="0 0 266 76"><rect class="calle" y="46" width="266" height="30"/><path class="raya" d="M4 61h262" stroke-dasharray="11 9"/><path class="fuerte" d="M0 41h140M198 41h68"/><rect class="hoja" x="206" y="16" width="22" height="17" rx="1.500"/><path class="fino" d="M211 21h12v6h-12z"/><path class="fuerte" d="M198 37l-26-21"/><g class="op"><path class="acento" d="M82 61h42c30 0 45-14 45-34V9" pathLength="100"/><path class="acento" d="m163 15 6-7 6 7"/><g class="unidad"><rect x="12" y="54" width="46" height="14" rx="1.500"/><rect x="61" y="55.500" width="12" height="11" rx="2.500"/></g></g><g class="in"><g class="unidad"><rect x="14" y="54" width="54" height="14" rx="1.500"/><rect x="71" y="55.500" width="12" height="11" rx="2.500"/><rect x="112" y="54.500" width="32" height="13" rx="1.500"/><rect x="147" y="55.500" width="11" height="11" rx="2.500"/><rect x="190" y="56" width="24" height="10" rx="3.500"/></g></g></svg>
+      <p class="vt-lee"><span class="op"><em>Operar</em>Sin maniobrar en la calle</span><span class="in"><em>Invertir</em>Llegan más empresas</span></p></div>
+  </div>
+
+  <div class="pz" data-p="patio" data-tono="patio">
+    <div class="cara cara--loseta"><span class="vt-ic"><svg><use href="#i-patio"/></svg></span><b>Patio</b></div>
+    <div class="cara cara--ficha"><p class="vt-tipo"><span><i></i>Patio y andenes</span></p><b>Donde se carga</b></div>
+    <div class="cara cara--abre" data-abre="plano"><p class="vt-sub"><svg><use href="#i-planos"/></svg>Plano de ejemplo</p><div class="vt-cifra"><p><b>Andenes a la vez</b><strong>4</strong></p><svg class="dz" viewBox="0 0 128 78"><rect class="muro" width="128" height="9"/><path class="puerta" d="M9 9h18v4H9zM39 9h18v4H39zM69 9h18v4H69zM99 9h18v4H99z"/><g class="unidad"><rect x="10" y="14" width="16" height="40" rx="1.500"/><rect x="11" y="57" width="14" height="11" rx="2.500"/><rect x="40" y="14" width="16" height="40" rx="1.500"/><rect x="41" y="57" width="14" height="11" rx="2.500"/><rect x="70" y="14" width="16" height="40" rx="1.500"/><rect x="71" y="57" width="14" height="11" rx="2.500"/><rect x="100" y="14" width="16" height="40" rx="1.500"/><rect x="101" y="57" width="14" height="11" rx="2.500"/></g></svg></div></div>
+    <div class="cara cara--abre" data-abre="lectura">
+      <svg class="dz" viewBox="0 0 266 76"><rect class="suelo" y="9" width="266" height="67"/><rect class="muro" width="266" height="9"/><path class="puerta" d="M36 9h24v4H36zM84 9h24v4H84zM132 9h24v4h-24zM180 9h24v4h-24z"/><path class="fino" d="M36 13v14M60 13v14M84 13v14M108 13v14M132 13v14M156 13v14M180 13v14M204 13v14"/><g class="op"><g class="unidad"><rect x="39" y="14" width="18" height="42" rx="1.500"/><rect x="40.500" y="59" width="15" height="12" rx="2.500"/><rect x="87" y="14" width="18" height="42" rx="1.500"/><rect x="88.500" y="59" width="15" height="12" rx="2.500"/><rect x="135" y="14" width="18" height="42" rx="1.500"/><rect x="136.500" y="59" width="15" height="12" rx="2.500"/><rect x="183" y="14" width="18" height="42" rx="1.500"/><rect x="184.500" y="59" width="15" height="12" rx="2.500"/></g></g><g class="in"><g class="unidad"><rect x="87" y="14" width="18" height="42" rx="1.500"/><rect x="88.500" y="59" width="15" height="12" rx="2.500"/></g><path class="acento" d="M234 15v55" pathLength="100"/><path class="acento" d="m229 20 5-6 5 6M229 65l5 6 5-6"/><path class="fino" d="M112 73h106" stroke-dasharray="4 4"/></g></svg>
+      <p class="vt-lee"><span class="op"><em>Operar</em>Cuántos atiendes a la vez</span><span class="in"><em>Invertir</em>Un patio corto limita</span></p></div>
+  </div>
+
+  <div class="pz" data-p="oficinas" data-tono="oficinas">
+    <div class="cara cara--loseta"><span class="vt-ic"><svg><use href="#i-oficinas"/></svg></span><b>Oficinas</b></div>
+    <div class="cara cara--ficha"><p class="vt-tipo"><span><i></i>Oficinas</span></p><b>Donde se decide</b></div>
+    <div class="cara cara--abre" data-abre="lectura">
+      <svg class="dz" viewBox="0 0 266 76"><path class="hoja" d="M8 70V40l27-16v16l27-16v16l27-16v46Z"/><path class="fino" d="M8 60h81M12 70V60M20 70V60M28 70V60M36 70V60M44 70V60M52 70V60M60 70V60M68 70V60M76 70V60M84 70V60"/><rect class="hoja" x="89" y="20" width="84" height="50"/><path class="fino" d="M89 45h84"/><path class="fuerte" d="M0 70h266"/><g class="ventana-of"><path d="M97 27h12v11H97zM114 27h12v11h-12zM131 27h12v11h-12zM148 27h17v11h-17zM97 52h12v11H97zM114 52h12v11h-12z"/></g><path class="fino" d="M137 70V53h15v17"/><g class="op"><path class="acento" d="M196 58c-14 0-20 0-30 0" pathLength="100"/><path class="acento" d="m172 52-7 6 7 6"/><circle class="acento" cx="206" cy="49" r="4"/><path class="acento" d="M206 54v9M206 63l-4 7M206 63l4 7M201 58h10"/></g><g class="in"><rect class="nuevo" x="179" y="20" width="58" height="50" pathLength="100"/><path class="acento" d="M208 37v16M200 45h16"/></g></svg>
+      <p class="vt-lee"><span class="op"><em>Operar</em>Cerca de la operación</span><span class="in"><em>Invertir</em>Crecen sin tocar la nave</span></p></div>
+  </div>
+
+  <div class="pz" data-p="nave" data-tono="nave">
+    <div class="cara cara--loseta"><span class="vt-ic"><svg><use href="#i-nave"/></svg></span><b>Nave</b></div>
+    <div class="cara cara--ficha"><p class="vt-tipo"><span><i></i>La nave</span><span class="vt-tres"><i><svg><use href="#i-altura"/></svg></i><i><svg><use href="#i-piso"/></svg></i><i><svg><use href="#i-luz"/></svg></i></span></p><b>Lámina blanca y diente de sierra</b><p class="vt-dice">Rodapié de ladrillo y columnas blancas</p>
+      <p class="vt-tira"><span data-t="0"><i></i><b>Al centro</b>Las demás piezas dependen de ella</span><span data-t="1"><i></i><b>Altura libre</b>Lo que puedes estibar</span><span data-t="2"><i></i><b>Piso</b>Parejo, para tu carga</span><span data-t="3"><i></i><b>Luz natural</b>Entra por el techo</span><span data-t="4"><i></i><b>Una sola escritura</b>Terreno y construcción</span></p></div>
+    <div class="cara cara--abre vt-corte" data-abre="corte">
+      <p class="vt-tipo"><span><i></i>La nave, en corte</span><span class="vt-tres vt-tres--texto"><em data-c="altura">Altura</em><em data-c="piso">Piso</em><em data-c="luz">Luz</em></span></p>
+      <svg class="dz" viewBox="0 0 528 232">
+        <g data-c="luz" class="rayos"><path d="M62 52 142 176H98L62 112ZM187 52l80 124h-44l-36-64ZM312 52l80 124h-44l-36-64Z"/></g>
+        <path class="tierra" d="M0 190h54v14h388l0 12c14 0 50-24 86-26v42H0Z"/>
+        <path class="hoja" d="M54 190V92h8v98ZM434 190V92h8v98Z"/><path class="ladrillo" d="M54 166h8v24h-8zM434 166h8v24h-8z"/>
+        <path class="fino" d="M184 92v98M190 92v98M309 92v98M315 92v98"/>
+        <path class="vidrio" d="M62 92V50M187 92V50M312 92V50"/><path class="fuerte" d="M62 50l125 42V50l125 42V50l125 42"/><path class="fino" d="M62 92h375"/>
+        <rect class="losa" x="54" y="190" width="388" height="9"/>
+        <g class="estante"><path d="M84 190v-66M126 190v-66M168 190v-66M84 130h84M84 151h84M84 172h84"/><path class="cajas" d="M88 116h16v13H88zM107 119h15v10h-15zM131 115h17v14h-17zM151 118h13v11h-13zM88 138h14v12H88zM105 136h17v14h-17zM130 137h15v13h-15zM149 139h15v11h-15zM88 159h17v12H88zM109 157h13v14h-13zM131 158h17v13h-17zM152 160h12v11h-12zM88 178h15v11H88zM106 177h17v12h-17zM130 178h15v11h-15zM148 176h16v13h-16z"/></g>
+        <g class="monta"><path d="M352 184v-20h16l7 14h9v6ZM386 189v-44M386 186h15M388 170h13v15h-13z"/><circle cx="358" cy="185" r="4.500"/><circle cx="379" cy="185" r="4.500"/></g>
+        <g class="caja-trailer"><rect x="446" y="146" width="82" height="44"/><path d="M446 193h82"/><circle cx="478" cy="203" r="7.500"/><circle cx="497" cy="200.500" r="7.500"/></g>
+        <g data-c="altura"><path class="acento" d="M250 97v88" pathLength="100"/><path class="acento" d="m244 104 6-8 6 8M244 178l6 8 6-8"/></g>
+        <g data-c="piso"><rect class="losa-acento" x="54" y="190" width="388" height="9"/></g>
+      </svg>
+      <p class="vt-pie-corte"><span data-c="altura"><b>Altura libre</b>del piso a lo más bajo del techo</span><span data-c="piso"><b>Piso</b>al ras de la caja del tráiler</span><span data-c="luz"><b>Luz natural</b>entra por el diente de sierra</span></p>
+    </div>
+  </div>
+
+  <div class="pz pz--papel" data-p="c0"><div class="cara cara--fija"><svg><use href="#i-escritura"/></svg></div></div>
+  <div class="pz pz--papel" data-p="c1"><div class="cara cara--fija"><svg><use href="#i-gravamen"/></svg></div></div>
+  <div class="pz pz--papel" data-p="c2"><div class="cara cara--fija"><svg><use href="#i-suelo"/></svg></div></div>
+  <div class="pz pz--papel" data-p="c3"><div class="cara cara--fija"><svg><use href="#i-predial"/></svg></div></div>
+  <div class="pz pz--papel" data-p="c4"><div class="cara cara--fija"><svg><use href="#i-licencia"/></svg></div></div>
+  <div class="pz pz--papel" data-p="c5"><div class="cara cara--fija"><svg><use href="#i-planos"/></svg></div></div>
+
+  <div class="pz" data-p="l1"><div class="cara cara--fija vt-cabeza"><span class="vt-ic"><svg><use href="#i-escritura"/></svg></span><p><b>Antes de firmar</b><span>Guía general</span></p><span class="vt-cuenta"><em><i data-cuenta>0</i> de 8</em><em class="bien">Ahora, tu notario</em></span></div></div>
+  <div class="pz" data-p="l2"><ul class="cara cara--fija vt-lista"><li><i>{{icono palomita}}</i><b>Escritura</b><span><em>Por revisar</em><em>Revisada</em></span></li><li><i>{{icono palomita}}</i><b>Libertad de gravamen</b><span><em>Por revisar</em><em>Revisada</em></span></li><li><i>{{icono palomita}}</i><b>Uso de suelo</b><span><em>Por revisar</em><em>Revisado</em></span></li><li><i>{{icono palomita}}</i><b>Predial y agua</b><span><em>Por revisar</em><em>Al corriente</em></span></li><li><i>{{icono palomita}}</i><b>Licencia y terminación de obra</b><span><em>Por revisar</em><em>Revisada</em></span></li><li><i>{{icono palomita}}</i><b>Planos</b><span><em>Por revisar</em><em>Completos</em></span></li><li><i>{{icono palomita}}</i><b>Energía</b><span><em>Por revisar</em><em>Revisada</em></span></li><li><i>{{icono palomita}}</i><b>Reglamento y cuotas</b><span><em>Por revisar</em><em>Revisado</em></span></li></ul></div>
+
+  <div class="pz" data-p="m1"><div class="cara cara--fija vt-mensaje"><p class="vt-canal">{{icono whatsapp}}<b>WhatsApp</b></p><div><span class="vt-quien"><svg><use href="#i-persona"/></svg></span><div><p class="vt-de"><b>Tú</b><span>Ahora</span></p><p class="vt-texto">Hola, quiero comprar una nave en <mark data-frase="zona">una zona por definir</mark> de unos <mark data-frase="superficie">m² por definir</mark>. Es para <mark data-frase="uso">operar mi empresa</mark>.</p></div></div></div></div>
+  <div class="pz" data-p="m2"><div class="cara cara--fija vt-mensaje vt-mensaje--imax"><div><span class="vt-quien vt-quien--imax">{{icono simbolo}}</span><div><p class="vt-de"><b>IMAX</b><i>WhatsApp</i><span>Ejemplo</span></p><p class="vt-grande">Con eso buscamos</p><p class="vt-corto">Te contestamos con lo que tenemos en este momento.</p><p class="vt-usa"><span>Con</span><em data-dato="zona"><i></i>Zona</em><em data-dato="superficie"><i></i>Superficie</em><em data-dato="uso"><i></i>Para qué</em></p></div></div></div></div>
+
+  <span class="vt-rotulo" data-r="terreno"><span>sostiene</span></span><span class="vt-rotulo" data-r="oficinas"><span>dirige</span></span><span class="vt-rotulo" data-r="accesos"><span>conecta</span></span><span class="vt-rotulo" data-r="patio"><span>carga</span></span>
+  <span class="vt-rotulo vt-rotulo--papel" data-r="papel"><span></span></span>
+</div>
