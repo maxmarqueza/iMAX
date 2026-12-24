@@ -13,7 +13,7 @@ function reloj(seVe) { const T = new Set(); const luego = (ms, fn) => { const o 
 
 export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: alPoner, linea = .6 } = {}) {
   const S = $(".sv"); if (!S) return; const vista = $(".sv-vista", S), frente = $(".sv-portada", S), texto = $(".sv-texto", S), tablero = $(".sv-tablero", S), muestra = $(".sv-muestra", S), B = $$("[data-paso]", texto);
-  let ve = true, T = -1, frenteVe = true, pide = 0;
+  let ve = true, T = -1, frenteVe = true, pide = 0, fijo = null, relleno = [];
 
   /* ——— Escenas: piezas con su lugar en cada cuadro ——— */
   const piezas = tablero ? $$("[data-pieza]", tablero) : [], porCuadro = tablero ? $$("[data-en]", tablero) : [], marcas = $$("[data-marca], [data-ve]", S), inter = tablero ? $$("[data-va]", tablero) : [], R = reloj(() => ve && !document.hidden), hechos = {}, trazos = []; let lineas;
@@ -42,8 +42,8 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
     if (quieto()) { const c = q.cuadros.filter(x => typeof x === "string"); q.entra?.(E, antes); if (c.length) pon(q.quieto || c.at(-1)); return; }
     R.luego(antes ? 100 : 0, () => { q.entra?.(E, antes); corre(q); });
   }
-  // la persona elige: se queda ahí y, si ese paso se repite solo, vuelve a andar a los 9 segundos
-  function elige(n) { const q = orden(E.paso), c = q.cuadros, i = c.indexOf(n); R.limpia(); pon(n); if (q.repite && i >= 0 && !quieto()) R.luego(9000, () => corre(q, i + 1)); }
+  // la persona elige: se queda ahí hasta que baje o suba 120 px; si ese paso se repite solo, vuelve a andar a los 9 segundos
+  function elige(n) { fijo = scrollY; const q = orden(E.paso), c = q.cuadros, i = c.indexOf(n); R.limpia(); pon(n); if (q.repite && i >= 0 && !quieto()) R.luego(9000, () => corre(q, i + 1)); }
   texto.addEventListener("click", e => { const b = e.target.closest("[data-ve]"); if (b) { const P = b.closest("[data-paso]")?.dataset.paso; if (P && P !== E.paso) { R.limpia(); E.paso = P; tablero.dataset.paso = P; } elige(lista(b.dataset.ve)[0]); } });
 
   /* ——— Medir el scroll: la hoja, el paso y su avance ——— */
@@ -55,13 +55,14 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
       const t = acota((y / h - .2) / .75); frenteVe = t < .19;
       if (t !== T) { T = t; const p = (1 - Math.cos(Math.PI * t)) / 2; S.style.setProperty("--t", t.toFixed(4)); S.style.setProperty("--abre", p.toFixed(5)); S.classList.toggle("media", p > .46); const orilla = r.width * (1 - p / 2); for (const a of ligas) { const q = t > 0 && t < .6 ? a.getBoundingClientRect() : null; a.classList.toggle("sobre-papel", !!q && q.left + q.width / 2 > orilla); } }
     }
-    if (!B.length) return; const L = h * (cel ? .832 : linea), A = B.map(b => b.getBoundingClientRect().top); let i = 0; for (let k = 1; k < B.length; k++) if (A[k] <= L) i = k;
+    if (!B.length) return; const L = h * (cel ? .832 : linea), A = B.map((b, i) => b.getBoundingClientRect().top + (relleno[i] || 0)); let i = 0; for (let k = 1; k < B.length; k++) if (A[k] <= L) i = k;
     const P = B[i].dataset.paso; let a = i, z = i + 1; while (a > 0 && B[a - 1].dataset.paso === P) a--; while (z < B.length && B[z].dataset.paso === P) z++;
-    if (P !== E.paso) cambia(P);
+    if (fijo !== null && Math.abs(scrollY - fijo) > 120) fijo = null; if (fijo !== null) return; if (P !== E.paso) cambia(P);
     const s0 = a ? y + A[a] - L : 0, s1 = z < B.length ? y + A[z] - L : y + r.bottom - h, p = acota((y - s0) / Math.max(1, s1 - s0)); if (p !== E.avance) { E.avance = p; tablero?.style.setProperty("--avance", p.toFixed(4)); orden(P).avance?.(p, E); }
   }
+  const rellena = () => { relleno = B.map(b => b.matches(".sv-bloque") ? parseFloat(getComputedStyle(b).paddingTop) || 0 : 0); };   // en un bloque cuenta el título, no la raya de arriba
   const pideMedir = () => { pide ||= requestAnimationFrame(mide); };
-  addEventListener("scroll", pideMedir, { passive: true }); addEventListener("resize", () => { T = -1; pideMedir(); }); CEL.addEventListener("change", () => { T = -1; pideMedir(); }); mide();
+  addEventListener("scroll", pideMedir, { passive: true }); const otra = () => { T = -1; rellena(); pideMedir(); }; addEventListener("resize", otra); CEL.addEventListener("change", otra); rellena(); mide();
 
   /* ——— Portada: las tarjetas corren solas ——— */
   const M = reloj(() => frenteVe && !document.hidden), tiempos = lista(muestra?.dataset.tiempos || "2600 1700 1600 3900").map(Number);
@@ -75,5 +76,5 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
 
   /* ——— Cierre: la frase se llena palabra por palabra ——— */
   $$(".sv-cierre-frase").forEach(f => { const t = f.textContent.trim().split(/\s+/); f.replaceChildren(...t.flatMap((w, i) => { const s = document.createElement("span"); s.textContent = w; s.style.setProperty("--w", i); return i ? [" ", s] : [s]; })); });
-  return E;
+  S.servicio = E; return E;
 }

@@ -1,0 +1,52 @@
+/* Construcción a la medida: lo propio de esta página. Lo demás viene de la plantilla de servicio. */
+@import "../../comun/servicio/servicio.css";
+.cn-iconos { position: absolute; }
+.cn-iconos symbol, .construccion svg:has(> use) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* portada */
+.cn-medidas { display: grid; justify-items: end; } .cn-medidas > span { grid-area: 1 / 1; }
+.cn-total { display: grid; justify-items: end; grid-template-columns: auto auto; column-gap: .22em; }
+.cn-total s { grid-column: 1 / -1; height: 0; overflow: hidden; font: 400 var(--c-s)/1.4 var(--letra); letter-spacing: 0; color: rgb(11 18 32 / .4); opacity: 0; transition: height .5s var(--curva), opacity .3s var(--curva-ui); }
+[data-cuadro="4"] .cn-total s { height: 1.4em; opacity: 1; }
+[data-cuadro="3"] .cn-andenes { color: var(--mal); }
+.sv-pastilla > span b { font-weight: 500; }
+
+/* íconos de color en los renglones */
+.cn-ic--cielo { background: var(--area-cielo-fondo); color: var(--area-cielo); box-shadow: none; } .cn-ic--tierra { background: var(--area-tierra-fondo); color: var(--area-tierra); box-shadow: none; }
+.cn-ic--agua { background: var(--area-agua-fondo); color: var(--area-agua); box-shadow: none; } .cn-ic--ambar { background: var(--aviso-fondo); color: var(--aviso); box-shadow: none; }
+.sv-ic svg { width: 1.3em; height: 1.3em; } .sv-ic--gris svg { width: 1.05em; height: 1.05em; }
+.cn-pila > svg { grid-area: 1 / 1; } .cn-dice > b { font-weight: 600; font-size: .9em; white-space: nowrap; }
+
+[data-cuadro="resuelta"] [data-pieza="r2"] .va { transition-delay: .32s; } [data-cuadro="resuelta"] [data-pieza="r3"] .va { transition-delay: .44s; } [data-cuadro="resuelta"] [data-pieza="r4"] .va { transition-delay: .56s; }
+
+/* plano vivo */
+.sv-pieza.cn-plano { background: var(--blanco) linear-gradient(#e3eefb, #f6faff) no-repeat; background-size: 100% 100%; } .cn-plano::before { content: ""; position: absolute; inset: 0; background: var(--blanco) radial-gradient(circle, rgb(11 18 32 / .13) .5px, transparent .9px) 0 0 / calc(2.2 * var(--u)) calc(2.2 * var(--u)); opacity: 0; transition: opacity .7s var(--curva-ui); }
+:is([data-cuadro="plano"], [data-cuadro="medido"], [data-cuadro="medidas"], [data-cuadro="estructura"]) .cn-plano::before { opacity: 1; }
+.cn-plano canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cn-nota { position: absolute; left: 1.6em; top: 1.3em; font-size: .68em; color: rgb(11 18 32 / .42); }
+
+/* línea de las seis etapas */
+.cn-linea { display: grid; grid-template-columns: repeat(6, 1fr); height: 100%; padding: 1.2em .5em 0; font-size: .66em; line-height: 1.25; text-align: center; color: rgb(11 18 32 / .42); }
+.cn-linea li { position: relative; display: grid; justify-items: center; align-content: start; gap: .85em; padding: 0 .3em; transition: color .35s var(--curva-ui) .2s; }
+.cn-linea li + li::before, .cn-linea li + li::after { content: ""; position: absolute; top: 1.12em; right: calc(50% + 1.5em); left: calc(-50% + 1.5em); height: 1.5px; border-radius: 1px; background: var(--tinta-3); }
+.cn-linea li + li::after { background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--curva-pieza); }
+.cn-linea i { position: relative; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: rgb(11 18 32 / .05); color: var(--blanco); transition: background-color .35s var(--curva-ui) .2s, box-shadow .35s var(--curva-ui) .2s; }
+.cn-linea svg { width: 1.3em; height: 1.3em; stroke-width: 2.6; opacity: 0; scale: .6; transition: opacity .2s var(--curva-ui), scale .4s var(--curva-pieza); }
+.cn-linea i::after { content: ""; position: absolute; inset: .8em; border-radius: 50%; background: var(--acento); opacity: 0; scale: .4; transition: opacity .2s var(--curva-ui), scale .4s var(--curva-pieza); }
+.cn-linea .hecha { color: var(--tinta); } .cn-linea .hecha i { background: var(--acento); } .cn-linea .hecha svg { opacity: 1; scale: 1; transition-delay: .3s; }
+.cn-linea .aqui { font-weight: 600; color: var(--tinta); } .cn-linea .aqui i { background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--acento); } .cn-linea .aqui i::after { opacity: 1; scale: 1; transition-delay: .3s; }
+.cn-linea :is(.hecha, .aqui)::after { transform: scaleX(1) !important; }
+
+/* fotos de la misma obra, una encima de la otra */
+.cn-foto { background: var(--area-cielo-fondo); }
+.cn-foto img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.sv-tablero .cn-foto img[data-en] { transition: opacity .5s var(--curva-ui); } .sv-tablero .cn-foto img.va { transition-delay: 0s; }
+.cn-foto .ilustrativa { font-size: .62em; right: 1.2em; bottom: 1em; }
+
+/* tu terreno o uno nuestro */
+.cn-lote { margin: 0 .7em .3em; border-radius: .75em; overflow: hidden; } .cn-lote svg { width: 100%; height: auto; }
+.cn-lote .campo { fill: #e9efd9; } .cn-lote .parque { fill: #eaf0f7; } .cn-lote .nivel { fill: none; stroke: #c5d1a4; stroke-width: 1; }
+.cn-lote .calle { fill: none; stroke: #fff; stroke-width: 9; } .cn-lote .lote { fill: rgb(2 109 204 / .1); stroke: var(--acento); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.cn-lote .patio { fill: #d9dfe7; } .cn-lote .nave { fill: #fff; stroke: var(--tinta); stroke-width: 1.2; } .cn-lote .diente { fill: none; stroke: #6aa9e4; stroke-width: 2; }
+.cn-lote .vecino { fill: #dde5ee; stroke: #c4cfdc; stroke-width: .8; } .cn-lote .arbol { fill: #9db36b; }
+.cn-donde .sv-lista > li { height: 2.7em; } .cn-donde .sv-lista .sv-lado b { font-size: .84em; color: var(--tinta); }
