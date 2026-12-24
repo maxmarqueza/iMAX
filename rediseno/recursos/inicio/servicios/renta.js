@@ -13,7 +13,8 @@ const maneja = () => { const A = alFrente([[[-190, 452], [318, 452]], [[318, 452
 export const renta = {
   fin: 8300, otra: 6620, vive: true,
   camara: [[0, 1.084, 800, 510], [0, 1.331, 848, 538], [1760, 1.331, 731, 600], [5220, 1.001, 800, 510]],
-  alta: { camara: [[0, .756, 820, 560], [0, .79, 820, 548], [1760, .81, 818, 590], [5220, .722, 820, 578]] },
+  cubre: 1.075,
+  alta: { camara: [[0, .758, 820, 531], [0, .79, 820, 548], [1760, .8, 820, 576], [5220, .722, 820, 578]] },
   arma(mundo, alta) {
     const M = maneja(), puerta = x => `M${x - 14} ${S}v0M${x + 14} ${S}`;
     const v = nodo(`<div class="sv-ventana sv-r ${alta ? "alta" : ""}">${barra("IMAX: Renta de naves")}

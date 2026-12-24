@@ -9,7 +9,7 @@ const CAJAS = { ancha: { pide: [460, 420, 680, 210], app: [440, 220, 720, 488], 
 export const construccion = {
   fin: T.fin + 400, otra: T.fin,
   camara: [[0, 1.561, 800, 525], [2483, 2, 1080, 574, 780], [T.vuelve, 1.256, 800, 464, 900], [6483, 1.343, 800, 464, 3300, C.ui], [T.abre, 1.391, 800, 622, 820], [T.cierra, 1.256, 800, 464, 900]],
-  cursor: [[0, 1375, 825], [2483, 1075, 572, 760], [T.vuelve + 400, 900, 900, 10], [13133, 606, 794, 720]], cursorVe: [[2450, T.vuelve + 40], [13133, T.cierra - 60]], toques: [T.envia, T.firma],
+  cursor: [[0, 1375, 825], [2483, 1075, 572, 760], [T.vuelve + 400, 900, 900, 10], [13133, 602, 774, 720]], cursorVe: [[2450, T.vuelve + 40], [13133, T.cierra - 60]], toques: [T.envia, T.firma],
   alta: { camara: [[0, 1.02, 800, 520], [2483, 1.5, 950, 560, 780], [T.vuelve, .955, 800, 520, 900], [T.abre, .955, 800, 532, 820], [T.cierra, .955, 800, 520, 900]], cursor: [[0, 1130, 860], [2483, 996, 606, 760], [T.vuelve + 400, 900, 850, 10], [13133, 706, 742, 720]] },
   arma(mundo, alta) {
     const K = alta ? CAJAS.alta : CAJAS.ancha, [lx, ly, lw, rh] = K.lista, [px, py, pw, ph] = K.panel, D = 2;
