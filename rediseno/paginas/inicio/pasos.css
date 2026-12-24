@@ -1,6 +1,7 @@
 /* ——— Acompañamiento: tres tarjetas altas (cielo, tinta y blanca) con su ícono dibujado en puntos ——— */
 .pasos { padding-top: var(--y-seccion); padding-bottom: var(--y-bloque); }
 .pasos-titulo { max-width: 20.4em; margin-bottom: clamp(36px, 6vh, 64px); letter-spacing: var(--junta-titulo); text-wrap: balance; }
+@media (min-width: 700px) { .pasos-titulo span { display: inline-block; } }   /* con espacio de sobra, cada frase va en su renglón */
 .pasos-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 18px); }
 .pasos-tarjeta { --relleno: clamp(24px, 2.6vw, 40px); position: relative; display: flex; flex-direction: column; min-height: clamp(22rem, 34vw, 30rem); padding: var(--relleno); border-radius: var(--r-tarjeta); overflow: hidden; text-wrap: pretty; }
 .pasos-tarjeta--cielo { background: var(--cielo); color: var(--nube); }
@@ -12,7 +13,7 @@
 .pasos-tarjeta p { max-width: 20.4rem; min-height: 4.5em; opacity: .78; }
 
 /* las tres entran juntas, una tras otra */
-html.js .pasos-lista > li { opacity: 0; translate: 0 28px; }
+html.js .pasos-lista > li { opacity: 0; translate: 0 56px; }
 html.js .pasos-lista.ya > li { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui), translate var(--entrada) var(--curva); transition-delay: calc(var(--i) * 140ms); }
 @media (prefers-reduced-motion: reduce) { html.js .pasos-lista > li { opacity: 1; translate: 0 0; transition: none; } }
 

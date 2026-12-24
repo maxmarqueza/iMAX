@@ -45,7 +45,7 @@
 [data-estado="lista"] .obra-lista, [data-estado="hecho"] .obra-hecho { opacity: 1; }
 [data-estado="lista"] .obra-renglon { opacity: 1; translate: 0 0; transition-delay: calc(.1s + var(--i) * .22s); }
 [data-estado="hecho"] :is(.obra-grande, .obra-datos) { opacity: 1; translate: 0 0; transition-delay: .1s; }
-[data-estado="hecho"] .obra-datos { transition-delay: .2s; }
+[data-estado="hecho"] .obra-datos { transition-delay: .45s; }
 
 @media (max-width: 900px) {
   .obra { padding-block: clamp(32px, 5vh, 56px) clamp(56px, 8vh, 88px); }
