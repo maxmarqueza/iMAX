@@ -49,6 +49,7 @@ html:not(.js) :is(.sv-indice, .sv-escenario) { display: none; }
 html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-escena > .ilustrativa { right: auto; left: 10px; bottom: 9px; z-index: 0; font-size: .625rem; transition: opacity .25s var(--curva-ui); }
 .sv-escena.pisada > .ilustrativa { opacity: 0; }
+.sv-escena :focus-visible { outline-color: var(--nube); }   /* sin data-piso: sobre la tarjeta el punto del cursor se invierte, igual que sobre el papel */
 
 /* ——— La película: un mundo de 1600×1300 visto por una cámara ——— */
 .sv-peli { position: absolute; inset: 0; z-index: 1; opacity: 0; scale: .96; pointer-events: none; transition: opacity var(--lento) var(--curva-ui), scale var(--lento) var(--curva); }
