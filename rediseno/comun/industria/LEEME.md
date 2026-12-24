@@ -137,7 +137,7 @@ Todo lo que se escribe aquí es un ejemplo. No prometas medidas, plazos ni resul
 | En celular: `cel-arriba`, `cel-abajo`, `cel-sobre` (abajo, encima de las pestañas), `cel-ancha` | `llana` = rótulo gris, datos a la vista desde el principio y resultado en dos renglones |
 | | `suelta` = datos juntos · `aviso` = resultado grande y nota con banderita · `chapa` = resultado en chapa de color |
 
-**Pestañas (`pestanas.lado`):** nada = abajo a la izquierda en blanco; `derecha`, `arriba`, `papel` (fondo de papel), `velo` (blanco que deja ver un poco la foto). En celular: `cel-ancho` (de lado a lado), `cel-arriba`, `cel-abajo`, `cel-izquierda`, `cel-centro`, `cel-chica`.
+**Pestañas (`pestanas.lado`):** nada = abajo a la izquierda en blanco; `derecha`, `arriba`, `papel` (fondo de papel), `velo` (blanco que deja ver un poco la foto), `sube` (si son largas, pasan arriba cuando el marco mide menos de 720). En celular: `cel-ancho` (de lado a lado), `cel-arriba`, `cel-abajo`, `cel-izquierda`, `cel-centro`, `cel-chica`.
 
 **Lo que se señala sobre la foto** va dentro de `.ind-plano`, en porcentajes **de la foto completa**, no de lo que se alcanza a ver: así sigue pegado a su objeto en cualquier pantalla. `--fx` y `--fy` (0 a 1) dicen qué parte se ve cuando la foto se recorta; `--fx-m` y `--fy-m`, en celular.
 
@@ -170,6 +170,8 @@ trazos: [{ puntos: recorrido(piso, [[5, 18], [5, 6], [30, 6]], 3), punta: true }
 marcas: { anden: { ...lugar(piso, 30, 6), texto: "<b>Andén</b>" } }                                          // una marca puesta en metros
 acuesta(hoja, ctx.plano, [[.2, .3], [.6, .25], [.7, .7], [.25, .8]]);                                        // un texto o una caja de HTML sobre cuatro esquinas de la foto
 ```
+
+Lo que va impreso en la foto (un letrero, una hoja) lleva la clase `ind-impreso`: así llega junto con la foto y no se ve antes, sobre los cuadros. Acuéstalo desde el principio, no hasta que se elija su caso.
 
 ## Íconos
 
