@@ -1,0 +1,57 @@
+<!-- Las piezas de la escena. Dónde va cada una y cuándo entra, en index.js -->
+
+  <!-- 1 · Una pieza para cada función -->
+  <div class="sv-pieza pq-tira" data-pieza="tira">
+    <div class="pq-pestanas" data-va="0"><i class="pq-pestanas-fondo"></i>
+      <span data-i="0"><svg viewBox="0 0 24 24"><path d="M5 20.5 9 3.5M19 20.5 15 3.5M12 4.5v2.6M12 10.7v2.6M12 16.9v2.6"/></svg><b>Acceso y vialidad</b></span>
+      <span data-i="1"><svg viewBox="0 0 24 24"><path d="M3 5.5h12.5a3.5 3.5 0 0 1 3.5 3.5v11.5M3 12h7.5a3 3 0 0 1 3 3v5.5M3 18.5h4.5"/></svg><b>Redes y patios</b></span>
+      <span data-i="2"><svg viewBox="0 0 24 24"><path d="M3 20V8.5l6 4.2V8.5l6 4.2V8.5l6 4.2V20z"/></svg><b>Naves y áreas verdes</b></span>
+    </div>
+  </div>
+  <div class="sv-pieza" data-pieza="acceso">
+    <div class="pq-carta"><p class="pq-cab"><b>De la caseta a tu andén</b><span class="pq-cambia"><em class="pq-sello" data-tono="aviso">Acceso</em><em class="pq-sello" data-tono="cielo">Vialidad</em></span></p>
+      <div class="pq-mapa" style="--x:0;--y:0;--w:1054;--h:588"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><small class="pq-ejemplo">Plano de ejemplo</small>
+        <svg class="pq-luz" viewBox="0 0 1054 588" data-mapa="acceso"><g class="pq-l-acceso"><circle cx="146" cy="294" r="62"/><circle cx="146" cy="294" r="42"/></g>
+          <g class="pq-l-via"><path pathLength="1" d="M150 308H900"/><path pathLength="1" d="M900 280H150" style="--i:2"/><path pathLength="1" d="M207 300V525Q207 547 229 547H971Q993 547 993 525V294" style="--i:1"/><path pathLength="1" d="M207 290V63Q207 41 229 41H971Q993 41 993 63V294" style="--i:1"/><path pathLength="1" d="M904 294A26 26 0 0 0 956 294A26 26 0 0 0 904 294M956 294H993" style="--i:5"/></g><path class="pq-l-camino" pathLength="1" d="M124 312H186Q201.5 312 201.5 328V528Q201.5 552.5 226 552.5H270Q292 552.5 292 530V508"/></svg>
+        <svg class="pq-anda" viewBox="0 0 1054 588" data-anda="acceso"></svg><span class="pq-rotulo" style="--a:146;--b:232">Caseta</span></div></div>
+  </div>
+  <div class="sv-pieza" data-pieza="redes">
+    <div class="pq-carta"><p class="pq-cab"><b>Lo que llega a tu lote</b><span class="pq-cambia"><em class="pq-sello" data-tono="cielo">Redes</em><em class="pq-sello" data-tono="tierra">Patio</em></span></p>
+      <div class="pq-mapa" style="--x:186;--y:341;--w:440;--h:245.5"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><small class="pq-ejemplo">Plano de ejemplo</small>
+        <svg class="pq-luz" viewBox="186 341 440 245.5" data-mapa="redes"><path class="pq-l-patio" d="M237 476H459Q462 476 462 479V527Q462 530 459 530H237Q234 530 234 527V479Q234 476 237 476Z"/>
+          <g class="pq-l-redes"><g data-red="datos"><path pathLength="1" d="M213.9 330V525Q213.9 540.1 229 540.1H640"/><path class="pq-toma" pathLength="1" d="M344 540.1V519"/><circle cx="344" cy="516.5" r="3.4"/></g><g data-red="energia" style="--i:1"><path pathLength="1" d="M209.3 330V525Q209.3 544.7 229 544.7H640"/><path class="pq-toma" pathLength="1" d="M355 544.7V519"/><circle cx="355" cy="516.5" r="3.4"/></g><g data-red="agua" style="--i:2"><path pathLength="1" d="M204.7 330V525Q204.7 549.3 229 549.3H640"/><path class="pq-toma" pathLength="1" d="M366 549.3V519"/><circle cx="366" cy="516.5" r="3.4"/></g><g data-red="drenaje" style="--i:3"><path pathLength="1" d="M200.1 330V525Q200.1 553.9 229 553.9H640"/><path class="pq-toma" pathLength="1" d="M377 553.9V519"/><circle cx="377" cy="516.5" r="3.4"/></g></g></svg>
+        <svg class="pq-anda" viewBox="186 341 440 245.5" data-anda="patio"></svg><p class="pq-clave"><span data-red="datos">Datos</span><span data-red="energia">Energía</span><span data-red="agua">Agua</span><span data-red="drenaje">Drenaje</span></p></div></div>
+  </div>
+  <div class="sv-pieza" data-pieza="nave">
+    <div class="pq-carta"><p class="pq-cab"><b>Tu nave, con verde alrededor</b><span class="pq-cambia"><em class="pq-sello" data-tono="cielo">Nave</em><em class="pq-sello" data-tono="bien">Área verde</em></span></p>
+      <div class="pq-mapa" style="--x:64;--y:318;--w:420;--h:234.3"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><small class="pq-ejemplo">Plano de ejemplo</small>
+        <svg class="pq-luz" viewBox="64 318 420 234.3" data-mapa="nave"><g class="pq-l-verde"><path d="M80.9 420Q94.8 330 134 326H192V526Q192 562 230 562H52.3Z"/><rect x="254.5" y="322.5" width="131" height="8" rx="3.6"/><rect x="392.5" y="322.5" width="74" height="8" rx="3.6"/></g><g class="pq-l-copas"></g><g class="pq-l-nave"></g></svg><span class="pq-rotulo pq-rotulo--nave" style="--a:348;--b:424">Tu nave</span></div></div>
+  </div>
+
+  <!-- 2 · Una ruta por persona -->
+  <div class="sv-pieza pq-persona" data-pieza="trailer">
+    <div class="pq-rol" data-tono="cielo"><p class="pq-rol-cab"><span class="pq-area">Tráiler</span><span>Carga</span></p>
+      <div class="pq-mapa" style="--x:66;--y:268;--w:470;--h:292"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><svg class="pq-ruta" viewBox="66 268 470 292"><path class="pq-ruta-b" d="M96 312H186Q201.5 312 201.5 328V528Q201.5 552.5 226 552.5H270Q292 552.5 292 530V500"/><path class="pq-ruta-a" pathLength="1" d="M96 312H186Q201.5 312 201.5 328V528Q201.5 552.5 226 552.5H270Q292 552.5 292 530V500"/><circle class="pq-ruta-c" cx="292" cy="500" r="13"/><circle class="pq-ruta-p" r="9.5"/></svg></div>
+      <b class="pq-rol-a">Andén</b><span class="pq-rol-b">por la vialidad de carga</span><p class="pq-rol-pie"><em class="pq-tecla">Carril de carga</em></p></div>
+  </div>
+  <div class="sv-pieza pq-persona" data-pieza="gente">
+    <div class="pq-rol" data-tono="tierra"><p class="pq-rol-cab"><span class="pq-area">Tu gente</span><span>Turno</span></p>
+      <div class="pq-mapa" style="--x:66;--y:268;--w:470;--h:292"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><svg class="pq-ruta" viewBox="66 268 470 292"><path class="pq-ruta-b" d="M96 303H238Q248 303 248 313V336Q248 341 253 341H300V372"/><path class="pq-ruta-a" pathLength="1" d="M96 303H238Q248 303 248 313V336Q248 341 253 341H300V372"/><circle class="pq-ruta-c" cx="300" cy="374" r="13"/><circle class="pq-ruta-p" r="9.5"/></svg></div>
+      <b class="pq-rol-a">Nave</b><span class="pq-rol-b">por el estacionamiento</span><p class="pq-rol-pie pq-rol-pie--nota"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.6c0 4.3-2.9 7.3-7 8.9-4.1-1.6-7-4.6-7-8.9V6z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg>Sin cruzar el patio</p></div>
+  </div>
+  <div class="sv-pieza pq-persona" data-pieza="visita">
+    <div class="pq-rol" data-tono="agua"><p class="pq-rol-cab"><span class="pq-area">Visita</span><span>Cita</span></p>
+      <div class="pq-mapa" style="--x:66;--y:268;--w:470;--h:292"><img src="/recursos/parques/plano.svg" alt="" width="1054" height="588" decoding="async"><svg class="pq-ruta" viewBox="66 268 470 292"><path class="pq-ruta-b" d="M96 303H376Q386 303 386 313V338Q386 344 392 344H410Q416 344 416 350V362"/><path class="pq-ruta-a" pathLength="1" d="M96 303H376Q386 303 386 313V338Q386 344 392 344H410Q416 344 416 350V362"/><circle class="pq-ruta-c" cx="416" cy="365" r="13"/><circle class="pq-ruta-p" r="9.5"/></svg></div>
+      <b class="pq-rol-a">Oficina</b><span class="pq-rol-b">por el frente de la nave</span><p class="pq-rol-pie pq-rol-pie--pase"><svg viewBox="0 0 57 26" preserveAspectRatio="none"><path d="M0 0h3v26h-3zM4.6 0h2v26h-2zM8.2 0h4v26h-4zM13.799999999999999 0h1v26h-1zM18.4 0h2v26h-2zM22 0h1v26h-1zM27.6 0h2v26h-2zM31.200000000000003 0h3v26h-3zM35.800000000000004 0h1v26h-1zM39.400000000000006 0h4v26h-4zM45.00000000000001 0h2v26h-2zM50.60000000000001 0h1v26h-1zM53.20000000000001 0h3v26h-3z"/></svg></p></div>
+  </div>
+
+  <!-- 3 · El parque prepara. Tú operas -->
+  <div class="sv-pieza" data-pieza="lote">
+    <div class="pq-panel"><p class="pq-panel-cab"><b>Lote 4</b><span>Nave a la medida</span></p>
+      <p class="pq-cifra"><b>6 de 6</b><span>piezas del parque, listas cuando llegas</span></p>
+      <p class="pq-dicho"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></svg><span>Las redes ya pasan frente a tu lote: solo te conectas</span></p>
+      <p class="pq-cierra"><span class="pq-cierra-a"><em class="pq-tecla pq-tecla--clara">Ver reglamento</em><em class="pq-tecla">Empezar a operar</em></span><span class="pq-cierra-b">{{icono palomita}}En operación</span></p></div>
+  </div>
+  <div class="sv-pieza pq-luego" data-pieza="historia">
+    <div class="pq-historia"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.9"/></svg></span><p><b>Tu operación arrancó</b><span>Caseta, calles, redes y patio ya estaban listos</span></p><time>7:00</time></div>
+  </div>

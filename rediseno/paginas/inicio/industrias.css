@@ -1,0 +1,41 @@
+/* ——— Industrias: nombres grandes separados por diagonales y una tarjeta con la foto del que se señala ——— */
+.industrias { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding-block: clamp(64px, 10vh, 120px); }
+.industrias :focus-visible { outline-color: var(--acento); }
+.ind-frase { margin-bottom: 18px; font: 500 var(--c)/var(--alto-cuerpo) var(--letra); color: var(--tinta-2); }
+.ind-nombres { font: 500 clamp(1.9rem, 3.4vw, 3.1rem)/1.12 var(--letra); letter-spacing: -.035em; text-wrap: balance; }
+.ind-nombres li { display: inline; }
+.ind-nombre { white-space: nowrap; color: rgb(11 18 32 / .26); transition: color .25s var(--curva-ui); }
+.ind-nombre.activa { color: var(--tinta); }
+.ind-hueco { position: relative; display: inline-block; width: .8em; text-align: center; }
+.ind-hueco i { font-style: normal; font-weight: 300; color: var(--tinta-3); transition: opacity var(--rapido) var(--curva-ui); }
+.ind-hueco:not(:has(i))::before { content: "\200b"; }
+.ind-flecha { position: absolute; left: 0; top: .14em; width: .8em; height: .8em; overflow: hidden; }
+.ind-flecha svg { width: 100%; height: 100%; stroke-width: 2.2; opacity: 0; translate: -.2em .2em; transition: opacity .2s var(--curva-ui), translate .45s var(--curva-sube); }
+
+.ind-tarjeta { position: relative; isolation: isolate; display: block; height: clamp(300px, 30vw, 380px); overflow: hidden; border-radius: var(--r-control); background: var(--cielo); color: var(--blanco); }
+.ind-tarjeta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(11 18 32 / .62), rgb(11 18 32 / 0) 60%); }
+.ind-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity var(--base) var(--curva-ui), scale .8s var(--curva); }
+.ind-foto.ve { opacity: 1; scale: 1; }
+.ind-tarjeta .ilustrativa--foto { top: 16px; right: 18px; bottom: auto; }
+.ind-frases { position: absolute; inset: auto 20px 20px; font-size: clamp(.92rem, 1.15vw, 1.05rem); line-height: 1.5; text-align: center; }
+.ind-frases > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ind-frases > span:not(.ve) { position: absolute; inset: 0; opacity: 0; translate: 0 8px; transition: opacity .12s var(--curva-ui); }
+.ind-frases > .ve { opacity: .95; transition: opacity .4s var(--curva-ui) .12s, translate .5s var(--curva-sube) .12s; }
+
+@media (hover: hover) and (min-width: 901px) {
+  .ind-nombre:is(:hover, :focus-visible) i { opacity: 0; }
+  .ind-nombre:is(:hover, :focus-visible) .ind-flecha svg { opacity: 1; translate: 0 0; animation: ind-vuela 1.6s .5s linear infinite; }
+}
+@keyframes ind-vuela { 0%, 55% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 75% { transform: translate(100%, -100%); animation-timing-function: step-end; } 75.01% { transform: translate(-100%, 100%); animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ind-nombre *, .ind-foto, .ind-frases > span { animation: none !important; transition: none !important; } }
+
+/* en una columna es una lista sencilla, con su flecha siempre puesta */
+@media (max-width: 900px) {
+  .industrias { grid-template-columns: minmax(0, 1fr); }
+  .ind-tarjeta { display: none; }
+  .ind-nombres { display: flex; flex-direction: column; align-items: flex-start; }
+  .ind-nombres li { display: block; }
+  .ind-nombre { display: block; padding-block: .15em; color: var(--tinta); }
+  .ind-hueco i { opacity: 0; }
+  .ind-flecha svg { opacity: 1; translate: 0 0; }
+}

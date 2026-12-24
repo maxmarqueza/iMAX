@@ -1,0 +1,7 @@
+@import "../../comun/documento/index.css";
+/* datos que faltan y nota de vista previa: solo existen mientras la página es borrador */
+.privacidad-falta { padding: .06em .3em; border-radius: 4px; background: var(--aviso-fondo); color: var(--aviso); }
+.privacidad-previa { position: fixed; right: var(--orilla); bottom: 20px; z-index: 6; max-width: 15rem; padding: 12px 14px; border-radius: 12px; background: var(--aviso-fondo); font-size: var(--c-nota); line-height: 1.45; color: var(--aviso); }
+.privacidad-previa b { font-weight: 600; }
+@media (max-width: 900px) { .privacidad-previa { left: var(--orilla); max-width: none; bottom: 12px; } }
+.privacidad .documento-tabla td:first-child { width: 42%; }

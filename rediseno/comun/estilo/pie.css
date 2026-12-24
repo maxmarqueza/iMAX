@@ -11,7 +11,7 @@
 .pie-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 48px); }
 .pie-columnas > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .pie-columnas h3 { margin-bottom: 10px; font: 500 var(--c-nota)/1.5 var(--letra); letter-spacing: .01em; color: var(--nube-3); }
-.pie-columnas a { font-size: var(--c); } .pie-columnas a[href*="wa.me"] { white-space: nowrap; }
+.pie-columnas a { font-size: var(--c); }
 .pie-raya { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin-top: clamp(56px, 8vh, 96px); padding-top: 20px; border-top: 1px solid rgb(243 246 251 / .35); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--nube-2); }
 .pie-firma { display: inline-flex; align-items: center; gap: 16px; }
 .pie-firma svg { width: auto; height: 1.25rem; color: var(--nube); }

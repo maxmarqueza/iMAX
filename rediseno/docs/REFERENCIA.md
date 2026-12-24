@@ -72,7 +72,7 @@ Los títulos nunca van en negrita. Las frases largas llevan sangría de dos colu
 ## 3. Inicio (10 454 px de alto en 1440×900)
 
 1. **Carga.** Azul liso → puntitos blancos en retícula que dibujan el cielo y el paisaje → sale el color → barra y título → texto → el botón crece desde una pastilla → ligas y la tira de logos en movimiento.
-2. **Portada `#hero`.** Título arriba a la izquierda en dos renglones, texto y botones abajo, paisaje de lomas grabadas con mucho cielo. **El scroll mueve un video**: la cámara vuela sobre el campo; el título se va en el primer 22 % (sube 70 px y se desvanece).
+2. **Portada `#hero`.** Título centrado en dos renglones, con el texto y los botones debajo, también al centro; paisaje de lomas grabadas con mucho cielo y la tira de logos abajo. **El scroll mueve un video**: la cámara vuela sobre el campo; el título se va en el primer 22 % (sube 70 px y se desvanece).
 3. **Frase `#metodo`.** Entre el 71 y el 89 % del vuelo se arma palabra por palabra sobre el cielo (sube .6em, escala .94 → 1, desenfoque 24 → 0, ventana de 7 palabras). Al final el paisaje ya salió de cuadro y queda cielo liso. Al subir, todo regresa exacto.
 4. **Hoja.** El papel sube con esquinas de 40 px, un poco más angosto que la pantalla, y se ensancha hasta llenarla.
 5. **Índice fijo `#que-hacemos`** (de 2150 a 5450). Título a la izquierda. Se queda fijo mientras cuatro opciones toman turno: la activa en tinta con su texto y «Ver más →», las demás apagadas. A la derecha, una tarjeta grande con paisaje y, encima, ventanas de aplicación animadas. En celular, cuatro tarjetas apiladas.
