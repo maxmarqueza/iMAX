@@ -75,7 +75,7 @@ Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Ú
 
 **Todo nuevo.** Max, 2026-12-24: «Y es importante no utilizar fotos ni dibujos que ya tenemos hechos. Para fotos prefiero crear fotos nuevas en Higgsfield.» Las genera el coordinador (Nano Banana 3, 8K) y llegan a `rediseno/recursos/` con estos nombres. Mientras llegan, deja un recuadro del color del sistema con la proporción exacta.
 
-- `paisajes/<inicio|renta|venta|construccion|parques>.webp` (16:10) y `-alto.webp` (9:16): un paisaje distinto por página, en el mundo de la referencia: cielo azul liso, nube de puntos, lomas grabadas en surcos finos, y una nave de IMAX distinta en cada uno.
+- `paisajes/<inicio|renta|venta|construccion|parques>.webp` (16:10), `-alto.webp` (9:16, celular) y, en los cuatro servicios, `-tab.webp` (1640 × 2360, tableta de pie): un paisaje distinto por página, en el mundo de la referencia: cielo azul liso, nube de puntos, lomas grabadas en surcos finos, y una nave de IMAX distinta en cada uno.
 - `industrias/<nombre>/heroe.webp` (2.43:1) y `detalle-1` a `detalle-3` (1.92:1): fotos con luz cálida y sombras profundas, para logistica, manufactura, almacenamiento, comercio-electronico, alimentos, automotriz, desarrollo y naves.
 - `etapas/etapa-1.webp` a `etapa-6.webp`: terreno, plataforma, cimentación, estructura, cubierta y muros, nave terminada. La misma obra, el mismo encuadre.
 - `nosotros/`, `proceso/` y lo demás: lo que pida cada agente en su entrega.
