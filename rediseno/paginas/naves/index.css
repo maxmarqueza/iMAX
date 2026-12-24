@@ -11,7 +11,7 @@
 .guia-va { display: flex; } .guia-va [hidden] { display: none; }
 .guia-panel { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 21 / 8; max-height: 18.5rem; border-radius: 18px; background: var(--papel); } .guia-panel > * { font-size: clamp(12px, 1.6cqw, 14px); }
 .guia-marco { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cielo); } .guia-marco > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-.guia-txt h2 { max-width: 28rem; } .guia .ind-caso-foto figcaption { white-space: nowrap; } .guia .ind-caso-plan > li > i { color: var(--tinta-2); }
+.guia-txt h2 { max-width: 28rem; } .guia .ind-caso-foto { font-size: clamp(11px, 1.6cqw, 14px); } .guia .ind-caso-foto figcaption { white-space: nowrap; } .guia .ind-caso-plan > li > i { color: var(--tinta-2); }
 .guia-op { grid-column: 3; grid-row: 1 / span 2; display: flex; gap: .4em; }
 .guia-op label { position: relative; cursor: pointer; } .guia-op label::before { content: ""; position: absolute; inset: -1.3em -.2em; }
 .guia-op input { position: absolute; width: 1px; height: 1px; opacity: 0; }
