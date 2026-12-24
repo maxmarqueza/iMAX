@@ -32,7 +32,7 @@
   .boton, .boton--claro::before, .boton-relleno { border-radius: calc(var(--r-control) * 1.8); corner-shape: var(--cuadrirredondo); }
   .boton-icono { border-radius: calc(var(--r-control) * 1.26); corner-shape: var(--cuadrirredondo); }
 }
-@media (hover: none) { .boton-relleno { display: none; } }
+@media (hover: none) { .boton-relleno { transition-duration: var(--base); } }   /* al tocar se llena más rápido: enseguida se abre la página o la ventana */
 
 /* ——— Ligas ——— */
 .subraya { position: relative; display: inline-flex; align-items: center; gap: 7px; }
