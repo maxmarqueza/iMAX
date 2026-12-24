@@ -28,13 +28,13 @@ const UNIDADES = [
 escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("l", d.l); } }); });
 
 const TOPES = [
-  { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 30, r: ["Altura libre", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
-  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 19, r: ["Altura libre", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
-  { h: "con rociadores", lb: "Al rociador", a: "11.5 m", b: "9.6 m", l: "Rociador", y: 24, r: ["Altura libre", "9.6 m"], n: "Y se deja aire debajo de cada uno", di: "Ejemplo: con rociadores a nueve metros sesenta, esa es la altura libre, y se deja aire debajo de cada uno." }
+  { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 18.7, piso: 72, r: ["Altura libre", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
+  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 25.4, piso: 67.6, r: ["Altura libre", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
+  { h: "con estiba", lb: "A la última tarima", a: "11.5 m", b: "8.0 m", l: "Última tarima", y: 28, piso: 72, r: ["Estiba hasta", "8.0 m"], n: "Queda un metro bajo la lámpara", di: "Ejemplo: con la lámpara a nueve metros, se estiba hasta ocho. Queda un metro libre debajo de la lámpara." }
 ];
 escena("#esc-altura", (E, i, primera) => {
   const d = TOPES[i]; E.clase(".medida", "ve", false);
-  mide(E, d, primera, { puntos: ["punta", "tope"], malo: "a", tarde: 500, pone: () => { E.ya("h", d.h); E.ya("lb", d.lb); E.ya("l1", d.l); E.ya("l2", d.b); E.$("[data-pt=tope]").style.setProperty("--y", d.y + "%"); const y = d.y * 9; E.$$(".medida").forEach((m, k) => m.setAttribute("d", k ? `M1198 792H1234M1198 ${y}H1234` : `M1216 792V${y}`)); } });
+  mide(E, d, primera, { puntos: ["punta", "tope"], malo: "a", tarde: 500, pone: () => { E.ya("h", d.h); E.ya("lb", d.lb); E.ya("l1", d.l); E.ya("l2", d.b); E.$("[data-pt=tope]").style.setProperty("--y", d.y + "%"); const y = d.y * 9, p = d.piso * 9; E.$$(".medida").forEach((m, k) => m.setAttribute("d", k ? `M798 ${p}H834M798 ${y}H834` : `M816 ${p}V${y}`)); } });
 });
 
 const VISITA = [
