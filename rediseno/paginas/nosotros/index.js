@@ -1,6 +1,6 @@
 // Nosotros: la entrada, el video que se abre, la foto que cambia con cada giro y la tira que avanza.
 import { $, $$, alVer, cuadro, bezier, quieto, espera, raiz } from "../../comun/guion/utiles.js";
-import { arma, cubre } from "../../comun/guion/cuadros.js";
+import { arma } from "../../comun/guion/cuadros.js";
 import { irA } from "../../comun/guion/rueda.js";
 import { pasoListo } from "../../comun/guion/paso.js";
 
@@ -12,8 +12,8 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
 /* ——— Video ancho ——— resumen en ciclo; al tocarlo crece a 16:9 y corre la obra completa con subtítulos */
 {
   const caja = $("#nos-video"), resumen = $(".nos-resumen", caja), obra = $(".nos-completo", caja), toca = $(".nos-toca", caja), rotulo = $("span", toca), sub = $(".nos-subtitulo", caja), sigue = $("#por-que");
-  const PAREJA = bezier(.65, 0, .35, 1), SALE = bezier(.5, 0, .2, 1), VER = rotulo.textContent, CERRAR = "Cerrar el video", JUEGA = "M8 5.5v13l11-6.5z", TACHE = "M6.7 5.3 12 10.6l5.3-5.3 1.4 1.4-5.3 5.3 5.3 5.3-1.4 1.4-5.3-5.3-5.3 5.3-1.4-1.4 5.3-5.3-5.3-5.3z";
-  const DICE = [[0, "Todo empieza en el terreno."], [1.8, "Llega el concreto y se cuela la base."], [5.8, "La estructura se levanta."], [7.63, "La bomba sube el concreto."], [11.69, "Adentro se cuela el entrepiso."], [13.79, "Una junto a otra, las naves toman forma."], [17.79, "La cubierta las cierra."], [22.89, "Escaleras y oficinas."], [24.39, "La nave queda lista."], [28.59, "La calle se llena de trabajo."], [33.09, "Y el parque, de industria."]];
+  const PAREJA = bezier(.65, 0, .35, 1), SALE = bezier(.5, 0, .2, 1), VER = rotulo.textContent, CERRAR = "Cerrar el video";
+  const DICE = [[0, "Todo empieza en el terreno."], [1.8, "Llega el concreto y se cuela la base."], [5.8, "La estructura se levanta."], [7.63, "La bomba sube el concreto."], [11.7, "Adentro se cuela el entrepiso."], [13.8, "Una junto a otra, las naves toman forma."], [17.2, "La cubierta las cierra."], [22.3, "Escaleras y oficinas."], [23.9, "La nave queda lista."], [26.83, "La calle se llena de trabajo."], [31.33, "Y el parque, de industria."]];
   let abierto = false, seVe = false, turno = 0;
   const ahorra = () => quieto() || navigator.connection?.saveData, corre = v => v.play()?.catch(() => {});
   const columna = () => { const p = caja.parentElement, s = getComputedStyle(p); return p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
@@ -21,18 +21,17 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   const pon = m => { caja.style.width = m.w + "px"; caja.style.height = m.h + "px"; caja.style.marginLeft = m.x + "px"; };
   const suelta = () => { caja.style.width = caja.style.height = caja.style.marginLeft = ""; };
   const ancla = v => { raiz.style.overflowAnchor = v; };                    // mientras cambia de alto, el navegador no corrige el scroll por su cuenta
-  const enCursor = () => $(".cursor-marco svg path")?.setAttribute("d", abierto ? TACHE : JUEGA);
   function mueve(si) {                                                      // de la medida que tiene ahora a la nueva, en 1 s
     const mio = ++turno, r = caja.getBoundingClientRect(), x = parseFloat(getComputedStyle(caja).marginLeft) || 0, m = medida(si), igual = Math.abs(r.height - m.h) < 2;
     if (igual && !si) { caja.classList.remove("se-mueve"); suelta(); ancla(""); return { m, r, igual }; } caja.classList.remove("se-mueve"); pon({ w: r.width, h: r.height, x }); void caja.offsetWidth; caja.classList.add("se-mueve"); ancla("none"); pon(m);
     espera(quieto() ? 0 : 1040).then(() => { if (mio !== turno) return; caja.classList.remove("se-mueve"); ancla(""); if (!si) suelta(); }); return { m, r, igual };
   }
   function abre() {
-    if (abierto) return; abierto = true; rotulo.textContent = CERRAR; enCursor(); caja.classList.add("abierto"); if (obra.readyState) obra.currentTime = 0; corre(obra);
+    if (abierto) return; abierto = true; rotulo.textContent = CERRAR; toca.dataset.cursorIcono = "cierra"; caja.classList.add("abierto"); if (obra.readyState) obra.currentTime = 0; corre(obra);
     const { m, r, igual } = mueve(true); if (!igual || r.top < 0 || r.bottom > innerHeight) irA(r.top + scrollY - (innerHeight - m.h) / 2 + 24, 1000, PAREJA); cuadro(lleva);
   }
   function cierra(motivo) {
-    if (!abierto) return; abierto = false; rotulo.textContent = VER; enCursor(); caja.classList.remove("abierto", "corre"); obra.pause(); caja.style.setProperty("--p", 0); sub.textContent = ""; if (seVe && !ahorra()) corre(resumen);
+    if (!abierto) return; abierto = false; rotulo.textContent = VER; delete toca.dataset.cursorIcono; caja.classList.remove("abierto", "corre"); obra.pause(); caja.style.setProperty("--p", 0); sub.textContent = ""; if (seVe && !ahorra()) corre(resumen);
     const { m, r } = mueve(false); if (motivo === "toca" || motivo === "fin") irA(sigue.getBoundingClientRect().top + scrollY - (r.height - m.h) - innerHeight * .55, 1000, SALE);
   }
   function lleva() {                                                        // línea de avance y subtítulo, por cuadro
@@ -40,7 +39,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   }
   obra.addEventListener("playing", () => { if (!abierto) return obra.pause(); caja.classList.add("corre"); resumen.pause(); });
   obra.addEventListener("ended", () => cierra("fin")); $$("source", obra).at(-1).addEventListener("error", () => cierra("falla"));
-  toca.addEventListener("click", () => abierto ? cierra("toca") : abre()); toca.addEventListener("pointerenter", enCursor);
+  toca.addEventListener("click", () => abierto ? cierra("toca") : abre());
   addEventListener("keydown", e => { if (e.key === "Escape") cierra("escape"); });
   addEventListener("resize", () => { if (abierto && !caja.classList.contains("se-mueve")) pon(medida(true)); });
   addEventListener("pageshow", e => { if (e.persisted && seVe && !abierto && !ahorra()) corre(resumen); });   // al regresar con «atrás»
@@ -52,8 +51,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   const lista = $(".nos-lista"), filas = [...lista.children], marco = $(".nos-foto"), fotos = $$(":scope > img", marco), lienzo = Object.assign(document.createElement("canvas"), { className: "cuadros" });
   let activa = -1, turno = 0, vista = false, raton = false;
   const lista_ = im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(ok => { im.loading = "eager"; for (const t of ["load", "error"]) im.addEventListener(t, ok, { once: true }); });
-  const pinta = im => (g, w, h) => { cubre(g, im, w * 1.15, h * 1.25); cubre(g, im, w, h); };   // la copia más grande de abajo tapa los cuadros incompletos de la orilla
-  const paso = (im, n) => arma(marco, { imagen: im, lienzo, desde: n, hasta: n, quita: false, pinta: pinta(im) });
+  const paso = (im, n) => arma(marco, { imagen: im, lienzo, desde: n, hasta: n, quita: false });
   const alFrente = n => fotos.forEach((f, i) => f.classList.toggle("va", i === n));
   async function cambia(n) {
     const mio = ++turno; if (quieto()) { alFrente(n); marco.classList.add("ya"); return; } await lista_(fotos[n]); if (mio !== turno) return; if (!fotos[n].naturalWidth) return;
