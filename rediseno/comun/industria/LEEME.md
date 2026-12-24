@@ -1,0 +1,183 @@
+# Plantilla de industria: cómo se usa
+
+La usan `/industrias/*`, `/parques/desarrollo/` y `/naves/`. La mantiene el agente 07. La forma de usarla ya no cambia: si algo se corrige, se corrige por dentro. El ejemplo completo es `rediseno/paginas/industrias/logistica/`.
+
+Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. La plantilla pone medidas, letra, entradas, cuadros de las fotos, pestañas, preguntas, cierres, celular, teclado y «reducir movimiento».
+
+## Los cuatro archivos de una página
+
+| Archivo | Qué lleva |
+| --- | --- |
+| `index.html` | El esqueleto de abajo con los textos |
+| `index.css` | `@import "../../../comun/industria/industria.css";` y lo propio de la página |
+| `index.js` | Los íconos y las demostraciones |
+| `iconos.js` | Tres dibujos de puntos (ver «Íconos») |
+
+`../../../` es desde `paginas/industrias/nombre/`. Desde `paginas/naves/` son dos: `../../comun/…`.
+
+## Esqueleto
+
+```html
+<!-- { "titulo": "… | IMAX", "descripcion": "…", "piso": "papel", "clase": "industria", "imagen": "/recursos/…/heroe.webp" } -->
+<div class="hoja ind">
+  <section class="ind-arriba caja" aria-label="Nombre de la página">
+    <h1 class="ind-titulo" data-palabras><span class="ind-nombre">Nombre</span> <span class="ind-lema">Frase apagada de una o dos líneas.</span></h1>
+    <div class="ind-lado">
+      <p class="ind-intro">Dos o tres renglones.</p>
+      <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
+    </div>
+    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:33%; --y:56%; --foco:50% 55%">
+      <img src="/recursos/…/heroe.webp" alt="Qué se ve" width="3400" height="1399" fetchpriority="high">
+      <span class="ind-punto" aria-hidden="true"></span>
+      <div class="ind-ficha" aria-hidden="true">
+        <p class="ind-ficha-t">Qué se señala</p>
+        <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
+        <div class="ind-ficha-r"><span>Rótulo</span><i class="ind-chapa ind-chapa--bien">En chapa</i></div>
+        <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
+      </div>
+      {{componente ilustrativa}}
+    </figure>
+  </section>
+
+  <section class="ind-idea caja" aria-label="…">
+    <p class="ind-frase">Una frase corta.</p>
+    <ol class="ind-tres">
+      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="uno"></canvas><h3>Título</h3><p>Texto.</p></li>
+      <!-- 02 y 03 igual, con sus íconos «dos» y «tres» -->
+    </ol>
+  </section>
+
+  <section class="ind-obra" id="resolvemos" aria-label="Lo que resolvemos en tu nave">
+    <h2>Lo que resolvemos en tu nave.</h2>
+    <div class="ind-renglones">
+      <article class="ind-demo" id="primera">
+        <div class="ind-marco" data-cuadros="mano" style="--fx:.6; --fx-m:.86">
+          <img src="/recursos/…/detalle-1.webp" alt="Qué se ve" width="2400" height="1250" loading="lazy">
+          <div class="ind-plano" aria-hidden="true">
+            <span class="ind-marca" data-marca="anden" style="--x:72%; --y:44%"><span class="ind-letrero"></span></span>
+          </div>
+          {{componente ilustrativa}}
+        </div>
+        <div class="ind-dice"><h3>Título</h3><p>Texto.</p></div>
+      </article>
+      <!-- las demás demostraciones: se alternan solas de lado -->
+    </div>
+    <div class="ind-tambien">
+      <h3 class="ind-chico">También cuidamos.</h3>
+      <ul class="ind-lista"><li>…</li></ul>
+    </div>
+  </section>
+
+  <section class="ind-dudas caja" aria-label="Preguntas frecuentes">
+    <h2 class="ind-chico">Preguntas frecuentes.</h2>
+    <ol class="ind-preguntas">
+      <li><button class="ind-pregunta" type="button"><span>¿Pregunta?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Respuesta.</p></div></div></li>
+    </ol>
+  </section>
+
+  <section class="ind-cierre caja" aria-label="Sigue por aquí">
+    <ol>
+      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Título</span><span class="ind-salida-t">Sección</span><span class="ind-salida-t">Descripción</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/contacto/" data-contacto data-asunto="De qué viene"><span class="ind-salida-n">Título</span><span class="ind-salida-t">Contacto</span><span class="ind-salida-t">Descripción</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+    </ol>
+  </section>
+</div>
+```
+
+```js
+import { industria } from "../../../comun/industria/industria.js";
+import * as iconos from "./iconos.js";
+industria({ iconos, demos: { "#primera": { estados: [ /* ver abajo */ ] } } });
+```
+
+Cada bloque funciona solo: una página puede quitar los que no use, o tener más o menos demostraciones, preguntas y cierres.
+
+- **Foto de arriba:** `--x` y `--y` son el lugar del punto dentro de lo que se ve; `--foco` es qué parte se ve al recortar y `--foco-m`, lo mismo en celular. La tarjeta sale 56 px a la derecha del punto y 40 arriba, y en celular no se ve.
+- **`data-recibe`** hace que la foto que viene del menú aterrice ahí.
+- **«Imagen ilustrativa»** va en toda foto generada. En las demostraciones toma sola la esquina que quede libre.
+
+## Demostraciones
+
+Todo lo que se escribe aquí es un ejemplo. No prometas medidas, plazos ni resultados de IMAX.
+
+```js
+"#primera": {
+  carta: "abajo llana cel-arriba",                       // dónde va la tarjeta y cómo se ve
+  pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige una unidad" },   // nombre: para quien usa lector de pantalla
+  inicia: 0,                                             // qué pestaña abre
+  sola: 0,                                               // milésimas para pasar sola a la siguiente; 0 = no. Para siempre en cuanto alguien toca
+  tiempos: { marca: 150, entre: 300, a: 750, b: 1050, resultado: 2000 },       // cuándo aparece cada cosa, desde que se ve la foto
+  estados: [ {
+    pestana: "Tráiler",                                  // con un solo estado no salen pestañas
+    titulo: "Tráiler de 53 pies", dato: "Ejemplo",
+    a: ["Largo", "22 m"], b: ["Patio al frente", "36 m", "aviso"],             // rótulo, valor y tono (opcional)
+    resultado: ["bien", "Entra", " en una maniobra"],    // tono, lo que va en color y lo que sigue
+    nota: "Carga en andén",                              // o ["aviso", "texto"] para darle color
+    marcas: { anden: { texto: "<span>Andén 5</span><b>Libre</b>" } },          // una por cada data-marca que se use
+  } ],
+}
+```
+
+**Tonos:** `bien`, `mal`, `aviso`, `acento` o vacío.
+
+**Tarjeta (`carta`)**, se combinan con espacios:
+
+| Lugar | Estilo |
+| --- | --- |
+| nada = arriba a la izquierda, `abajo`, `derecha` | nada = título en tinta y dato a la derecha |
+| En celular: `cel-arriba`, `cel-abajo`, `cel-sobre` (abajo, encima de las pestañas), `cel-ancha` | `llana` = rótulo gris, datos a la vista desde el principio y resultado en dos renglones |
+| | `suelta` = datos juntos · `aviso` = resultado grande y nota con banderita · `chapa` = resultado en chapa de color |
+
+**Pestañas (`pestanas.lado`):** nada = abajo a la izquierda en blanco; `derecha`, `arriba`, `papel`. En celular: `cel-ancho` (de lado a lado), `cel-arriba`, `cel-abajo`, `cel-izquierda`, `cel-centro`, `cel-chica`.
+
+**Lo que se señala sobre la foto** va dentro de `.ind-plano`, en porcentajes **de la foto completa**, no de lo que se alcanza a ver: así sigue pegado a su objeto en cualquier pantalla. `--fx` y `--fy` (0 a 1) dicen qué parte se ve cuando la foto se recorta; `--fx-m` y `--fy-m`, en celular.
+
+| Pieza | Cómo |
+| --- | --- |
+| Punto con letrero | `<span class="ind-marca" data-marca="x" style="--x:72%; --y:44%"><span class="ind-letrero"></span></span>`. Con `data-lado="derecha"`, `izquierda` o `abajo` cambia de lado |
+| Recuadro | `<span class="ind-cuadro" data-marca="x" style="--x:18%; --y:18%; --an:16%; --al:44%"><span class="ind-letrero"></span></span>` |
+| Punto con número | clase extra `ind-marca--numero` y `data-numero="1"`; el número se abre al agregarle la clase `contada` |
+| Que no salga en celular | clase `solo-ancho` |
+
+En cada estado una marca puede llevar: `texto` (vacío = solo el punto), `x`, `y`, `an`, `al`, `lado`, `numero`, `tono`, `elegida` y `a` (en qué milésima aparece). La marca que un estado no nombra se esconde. El letrero se recorre solo si se sale de la foto o topa con la tarjeta.
+
+**Más movimiento:**
+
+- `antes: { a: ["Mesas", "—"], resultado: ["", "Revisando", ""], nota: "Leyendo el plan" }`: la tarjeta empieza con esto y cambia a lo definitivo a su tiempo.
+- `pasos: [[900, ctx => …], …]`: funciones a cierta milésima.
+- `alPoner(estado, ctx, i)`: corre cada vez que se pone un caso, y puede devolver una función que lo limpie al cambiar. Con «reducir movimiento» solo corre `alPoner`, no los `pasos`: deja ahí el dibujo terminado.
+- `ctx` trae `pieza`, `marco`, `plano`, `carta`, `marcas`, `luego(ms, fn)` (se cancela al cambiar de caso), `di({ nota, a, b, resultado, titulo, dato })`, `enciende(marca, { tono, elegida })`, `$`, `$$`, `acomoda()` y `quieto`.
+- `foto: "/recursos/…"` y `foco: [.5, .5]`: el caso cambia de foto.
+
+**Dibujar acostado sobre la foto** (`comun/industria/perspectiva.js`):
+
+```js
+import { plano, trazo, acuesta } from "../../../comun/industria/industria.js";
+const piso = plano([[0, 0], [40, 0], [40, 20], [0, 20]], [[.31, .52], [.78, .50], [.95, .88], [.12, .93]]);   // cuatro esquinas en metros y las mismas en la foto (0 a 1)
+camino.setAttribute("d", trazo(piso, [[5, 18], [5, 6], [30, 6]], [1920, 1000]));                             // el viewBox del <svg> que va dentro de .ind-plano
+acuesta(hoja, ctx.plano, [[.2, .3], [.6, .25], [.7, .7], [.25, .8]]);                                        // un texto o una caja de HTML sobre cuatro esquinas de la foto
+```
+
+## Íconos
+
+Cada uno se dibuja con cuadritos en una retícula de 72 × 72. Aparece del centro hacia afuera en 1.45 s y luego repite su acción. En `iconos.js`:
+
+```js
+import { va, recto, punta } from "../../../comun/industria/iconos.js";
+export const uno = { dura: 6, dibuja(d, t) { d.linea(6, 60, 66, 60); const p = va(t, 1, 1.2); d.taza(10 + 30 * p, 40, 20, 20); } };
+```
+
+- `t` es el segundo de la repetición (0 a `dura`). En `t = 0` va la pose quieta, y al terminar conviene volver a ella para que no brinque.
+- `d` dibuja con `punto`, `linea`, `poli`, `caja`, `lleno`, `borra`, `taza` (caja que tapa lo de atrás), `circulo`, `arco`, `curva`, `bola`, `mueve(dx, dy, fn)` y `dentro(x, y, an, al, fn)` (recorta).
+- `va(t, inicio, dura)` da de 0 a 1 con frenado; `recto`, parejo; `punta`, un punto de una curva.
+- `desde: "abajo"` hace que aparezca de abajo hacia arriba.
+
+## Tarjeta de obra real (opcional)
+
+`.ind-caso`, entre la lista y las preguntas. Va solo con fotos reales y datos ciertos. Está en `logistica/index.html`.
+
+## Antes de entregar una página
+
+- Un solo `h1`, y `alt` en cada foto que diga qué se ve.
+- Los títulos de la tarjeta caben en celular hasta con 20 letras; los rótulos, hasta con 16.
+- Revisa cada pestaña en 390 y en 1440: que ningún letrero tape lo que señala.
