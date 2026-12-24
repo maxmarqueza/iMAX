@@ -3,7 +3,7 @@
 .sv-muestra { display: flex; flex-direction: column; gap: 12px; color: var(--tinta); }
 .sv-muestra > * { background: var(--blanco); }
 .sv-pastilla { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px; border-radius: var(--r-pildora); font: 400 var(--c-s)/1.5 var(--letra); }
-.sv-pastilla > b, .sv-pastilla > span { font-weight: 500; }
+.sv-pastilla b { font-weight: 500; }
 .sv-pastilla > b { overflow: hidden; font-size: .875rem; line-height: 1.5; white-space: nowrap; text-overflow: ellipsis; }
 .sv-mi { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--r-pildora); background: var(--papel); color: var(--cielo); }
 .sv-mi svg { width: 18px; height: 18px; }
