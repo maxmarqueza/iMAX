@@ -46,6 +46,7 @@
 
   /* ——— Granito del papel ——— */
   --grano: url(/recursos/textura/grano.png); --grano-fuerza: .42;
+  --cielo-palido: linear-gradient(to bottom, color-mix(in srgb, var(--cielo) 11%, var(--papel)), color-mix(in srgb, var(--cielo) 5%, var(--papel)) 55%, var(--papel)); --cielo-palido-alto: clamp(460px, 72vh, 760px);   /* arriba de Nosotros, Preguntas, Proceso y Contacto */
   --puntos: radial-gradient(circle, rgb(11 18 32 / .16) .9px, transparent 1.3px);
 }
 @media (min-width: 1200px) { :root { --margen: 40px; } }
