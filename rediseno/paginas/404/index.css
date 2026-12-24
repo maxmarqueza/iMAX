@@ -16,6 +16,7 @@
 
 .no-esta-texto { position: absolute; inset-inline: 0; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-inline: 24px; text-align: center; transition: opacity .2s; }
 .no-esta-texto h1 { max-width: 46em; font: 400 var(--c-g)/1.3 var(--letra); text-wrap: balance; }
+.no-esta-texto .boton:not(.lleno) { box-shadow: inset 0 0 0 1.5px var(--nube); }
 .no-esta-texto .boton svg { width: 1rem; height: 1rem; transition: translate var(--base) var(--curva); }
 .no-esta-texto .boton:hover svg { translate: 3px 0; }
 .no-esta-pista { position: absolute; inset-inline: 0; bottom: min(5vh, 48px); padding-inline: 20px; font-size: var(--c-s); line-height: 1.75; text-align: center; color: var(--nube-2); transition: opacity .2s; pointer-events: none; }

@@ -1,30 +1,30 @@
-// Página no encontrada. El número está hecho de cuadros: cada cifra flota sola y los cuadros se apartan del cursor.
+// Página no encontrada. El número está hecho de cuadros: una onda lo recorre despacio y los cuadros se apartan del cursor.
 // Con una tecla (o un toque) los cuadros caen, se vuelven el piso y se abre el patio de maniobras, que vive en juego.js.
 import { $, quieto, fino, cuadro, carga, acota, mezcla } from "../../comun/guion/utiles.js";
 import { arma } from "../../comun/guion/cuadros.js";
 import { estela } from "../../comun/guion/estela.js";
 const CUATRO = [".......#.", "......##.", ".....#.#.", "....#..#.", "...#...#.", "..#....#.", ".#.....#.", "#########", ".......#.", ".......#.", ".......#.", ".......#.", ".......#."];
 const CERO = ["..#####..", ".#.....#.", "#.......#", "#......##", "#.....#.#", "#....#..#", "#...#...#", "#..#....#", "#.#.....#", "##......#", "#.......#", ".#.....#.", "..#####.."];
-const BLANCO = "#f3f6fb", FASE = [1.78, .36, -1.64];
+const BLANCO = "#f3f6fb";
 
 const escena = $(".no-esta-escena"), lienzo = $(".no-esta-lienzo", escena), g = lienzo.getContext("2d"), texto = $(".no-esta-texto", escena), campo = $(".no-esta-campo", escena), aviso = $("[role=status]", escena), dedo = !fino();
-const mesa = { g, W: 0, H: 0, S: 18, piso: 0, dedo, blanco: BLANCO }, piezas = [CUATRO, CERO, CUATRO].flatMap((d, n) => d.flatMap((f, y) => [...f].map((c, x) => c === "#" ? { c: n * 12 + x, f: y, n, x: 0, y: 0, ex: 0, ey: 0 } : null).filter(Boolean)));
+const mesa = { g, W: 0, H: 0, S: 18, piso: 0, dedo, blanco: BLANCO }, piezas = [CUATRO, CERO, CUATRO].flatMap((d, n) => d.flatMap((f, y) => [...f].map((c, x) => c === "#" ? { c: n * 12 + x, f: y, x: 0, y: 0, ex: 0, ey: 0 } : null).filter(Boolean)));
 let estado = "quieta", raton = null, t0 = 0, juego = null, traido = null, listo = 0, fijo = quieto();
 const pon = e => { estado = e; escena.dataset.estado = e; };
 
 function mide() {
   const v = window.visualViewport, d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = Math.round(v && v.scale < 1.01 ? v.height : innerHeight); escena.style.height = H + "px"; escena.style.top = (v && v.scale < 1.01 ? v.offsetTop : 0) + "px"; mesa.W = W; mesa.H = H;
   lienzo.width = Math.round(W * d); lienzo.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
-  const S = mesa.S = Math.max(4, Math.round(W / 80)), alto = 13 * S + 40 + texto.offsetHeight, x0 = Math.round((W - 33 * S) / 2), y0 = Math.max(70, Math.round((H - alto) / 2)); texto.style.top = y0 + 13 * S + 40 + "px"; for (const p of piezas) { p.x = x0 + p.c * S; p.y = y0 + p.f * S; }
+  const px = mesa.px = x => Math.round(x * d) / d, S = mesa.S = Math.max(4, px(W * .42 / 33)), alto = 13 * S + 40 + texto.offsetHeight, x0 = px((W - 33 * S) / 2), y0 = Math.max(70, px((H - alto) / 2)); texto.style.top = y0 + 13 * S + 40 + "px"; for (const p of piezas) { p.x = x0 + p.c * S; p.y = y0 + p.f * S; }
   mesa.piso = Math.round(dedo ? H - 88 : H * .78); juego?.mide(); if (fijo) pinta(0, 16);
 }
 
-// en reposo: cada cifra sube y baja 5 px, a destiempo; cerca del cursor los cuadros se hacen a un lado
+// en reposo: una onda recorre el número (5 px, 3.5 s por vuelta); cerca del cursor los cuadros se hacen a un lado
 function pinta(t, dt) {
   const { W, H, S } = mesa, k = 1 - Math.exp(-dt / 110), R = 9.4 * S, M = 2.55 * S; g.clearRect(0, 0, W, H); g.fillStyle = BLANCO;
   for (const p of piezas) {
-    const o = fijo ? 0 : .29 * S * Math.sin(t * .00178 + FASE[p.n]); let ex = 0, ey = 0; if (raton) { const dx = p.x + S / 2 - raton.x, dy = p.y + o + S / 2 - raton.y, d = Math.hypot(dx, dy); if (d < R) { const f = M * (1 - d / R) ** 2; ex = d ? dx / d * f : 0; ey = d ? dy / d * f : f; } }
-    p.ex += (ex - p.ex) * k; p.ey += (ey - p.ey) * k; p.px = Math.round(p.x + p.ex); p.py = Math.round(p.y + o + p.ey); g.fillRect(p.px, p.py, S, S);
+    const o = fijo ? 0 : .29 * S * Math.sin(t * .00178 - p.c * .142 + 2.77); let ex = 0, ey = 0; if (raton) { const dx = p.x + S / 2 - raton.x, dy = p.y + o + S / 2 - raton.y, d = Math.hypot(dx, dy); if (d < R) { const f = M * (1 - d / R) ** 2; ex = d ? dx / d * f : 0; ey = d ? dy / d * f : f; } }
+    p.ex += (ex - p.ex) * k; p.ey += (ey - p.ey) * k; p.px = mesa.px(p.x + p.ex); p.py = mesa.px(p.y + o + p.ey); g.fillRect(p.px, p.py, S, S);
   }
 }
 // al caer: cada cuadro sale a su tiempo, se apila en el piso y luego todos se estiran hasta volverse una línea
