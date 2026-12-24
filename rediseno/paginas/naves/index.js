@@ -16,7 +16,7 @@ trazos({
 });
 
 /* ——— Las tres escenas: se miden dos cosas y se dice qué pasa ——— */
-const resultado = (E, d) => { const n = E.$("[data-g=r]"), i = document.createElement("i"); i.textContent = d.r[0]; if (d.mal) i.dataset.e = "mal"; n.replaceChildren(i, " " + d.r[1]); };
+const resultado = (E, d) => { const n = E.$("[data-g=r]"), i = document.createElement("i"); i.textContent = d.r[0]; if (d.mal) i.dataset.e = "mal"; n.replaceChildren(i, ": " + d.r[1]); };
 const DATOS = ["a", "b", "r", "n"];
 function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
   const q = primera ? 0 : 209; for (const g of DATOS) E.$(`[data-g=${g}]`).classList.add("fuera"); E.$$(".pt").forEach(p => { E.letrero(p, false); p.classList.remove("ve", "mal", "bien"); });
@@ -30,16 +30,16 @@ function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
 }
 
 const UNIDADES = [
-  { h: "Tráiler", a: "1.40 m", b: "1.40 m", l: "sin escalón", r: ["Al ras:", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
-  { h: "Torton", a: "1.40 m", b: "1.25 m", l: "baja 15 cm", r: ["La niveladora alcanza:", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
-  { h: "Camioneta", a: "1.40 m", b: "0.80 m", l: "no alcanza", r: ["Quedan muy lejos:", "60 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda sesenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
+  { h: "Tráiler", a: "1.40 m", b: "1.40 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
+  { h: "Torton", a: "1.40 m", b: "1.25 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
+  { h: "Camioneta", a: "1.40 m", b: "0.80 m", l: "no alcanza", r: ["Quedan muy lejos", "60 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda sesenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
 ];
 escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("l", d.l); } }); });
 
 const TOPES = [
-  { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 30, r: ["Altura libre:", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
-  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 19, r: ["Altura libre:", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
-  { h: "con rociadores", lb: "Al rociador", a: "11.5 m", b: "9.6 m", l: "Rociador", y: 24, r: ["Altura libre:", "9.6 m"], n: "Y se deja aire debajo de cada uno", di: "Ejemplo: con rociadores a nueve metros sesenta, esa es la altura libre, y se deja aire debajo de cada uno." }
+  { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 30, r: ["Altura libre", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
+  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 19, r: ["Altura libre", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
+  { h: "con rociadores", lb: "Al rociador", a: "11.5 m", b: "9.6 m", l: "Rociador", y: 24, r: ["Altura libre", "9.6 m"], n: "Y se deja aire debajo de cada uno", di: "Ejemplo: con rociadores a nueve metros sesenta, esa es la altura libre, y se deja aire debajo de cada uno." }
 ];
 escena("#esc-altura", (E, i, primera) => {
   const d = TOPES[i]; E.clase(".medida", "ve", false);
@@ -47,9 +47,9 @@ escena("#esc-altura", (E, i, primera) => {
 });
 
 const VISITA = [
-  { h: "Piso", a: "6 t/m²", b: "4 t/m²", r: ["Faltan:", "2 t/m²"], n: "Se refuerza antes de entrar", mal: true, di: "Ejemplo de piso: necesitas seis toneladas por metro cuadrado y hoy aguanta cuatro. Se refuerza antes de entrar, no después." },
-  { h: "Energía", a: "500 kVA", b: "150 kVA", r: ["Faltan:", "350 kVA"], n: "Pedirlos suele ser lo que más tarda", mal: true, di: "Ejemplo de energía: necesitas quinientos kVA y hoy hay ciento cincuenta contratados. Pedir el resto suele ser lo que más tarda." },
-  { h: "Oficinas", a: "60 lugares", b: "25 lugares", r: ["Faltan:", "35 lugares"], n: "Cuenta también baños por turno", mal: true, di: "Ejemplo de oficinas: necesitas sesenta lugares y hay veinticinco. Cuenta también los baños de cada turno." }
+  { h: "Piso", a: "6 t/m²", b: "4 t/m²", r: ["Faltan", "2 t/m²"], n: "Se refuerza antes de entrar", mal: true, di: "Ejemplo de piso: necesitas seis toneladas por metro cuadrado y hoy aguanta cuatro. Se refuerza antes de entrar, no después." },
+  { h: "Energía", a: "500 kVA", b: "150 kVA", r: ["Faltan", "350 kVA"], n: "Pedirlos suele ser lo que más tarda", mal: true, di: "Ejemplo de energía: necesitas quinientos kVA y hoy hay ciento cincuenta contratados. Pedir el resto suele ser lo que más tarda." },
+  { h: "Oficinas", a: "60 lugares", b: "25 lugares", r: ["Faltan", "35 lugares"], n: "Cuenta también baños por turno", mal: true, di: "Ejemplo de oficinas: necesitas sesenta lugares y hay veinticinco. Cuenta también los baños de cada turno." }
 ];
 escena("#esc-visita", (E, i, primera) => { const d = VISITA[i]; mide(E, d, primera, { puntos: ["v" + i], malo: "b", pone: () => E.ya("h", d.h) }); });
 

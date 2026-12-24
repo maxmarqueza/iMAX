@@ -47,7 +47,7 @@ escena("#esc-anden", E => {
     CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement("span"); s.className = "pt"; s.dataset.c = i; s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
   }
   escena("#esc-caminos", (E, i, primera) => {
-    const c = CAMINOS[i], q = primera ? 930 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("elegido", "listo", "con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.$(`[data-pt=c${i}]`).classList.add("elegido"); E.letrero("c" + i); E.di(c.di); };
+    const c = CAMINOS[i], q = primera ? 930 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.letrero("c" + i); E.di(c.di); };
     if (primera) E.$$(".pt").forEach((p, j) => E.en(j * 35, () => p.classList.add("ve")));
     else { E.pon("t", c.t); E.pon("la", i === 2 ? "Salen de" : "Entra por"); E.pon("lb", c.lb); E.pon("a", "—", "falta"); E.pon("b", "—", "falta"); E.pon("v", "Revisando"); E.pon("n", "Contra los otros dos caminos"); }
     E.en(q, elige);
