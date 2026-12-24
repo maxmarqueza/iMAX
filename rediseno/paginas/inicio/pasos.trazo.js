@@ -13,7 +13,12 @@ export class Pluma {
   limpia() { this.c.fill(0); }
   pon(i, j) { if (i >= 0 && j >= 0 && i < N && j < N) this.c[j * N + i] = 1; }
   punto(x, y, t = 3) { const a = Math.round(x - t / 2), b = Math.round(y - t / 2); for (let j = 0; j < t; j++) for (let i = 0; i < t; i++) this.pon(a + i, b + j); }
-  linea([x0, y0], [x1, y1]) { x0 = Math.floor(x0); y0 = Math.floor(y0); x1 = Math.floor(x1); y1 = Math.floor(y1); const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy; for (;;) { this.pon(x0, y0); if (x0 === x1 && y0 === y1) break; const q = 2 * e; if (q >= dy) { e += dy; x0 += sx; } if (q <= dx) { e += dx; y0 += sy; } } }
+  // prende todos los cuadritos por los que pasa la raya, también en las diagonales
+  linea([x0, y0], [x1, y1]) {
+    let i = Math.floor(x0), j = Math.floor(y0); const dx = x1 - x0, dy = y1 - y0, sx = Math.sign(dx), sy = Math.sign(dy), px = Math.abs(1 / dx), py = Math.abs(1 / dy);
+    let tx = dx ? (sx > 0 ? i + 1 - x0 : x0 - i) * px : Infinity, ty = dy ? (sy > 0 ? j + 1 - y0 : y0 - j) * py : Infinity;
+    this.pon(i, j); for (let n = Math.abs(Math.floor(x1) - i) + Math.abs(Math.floor(y1) - j); n > 0; n--) { if (tx < ty) { tx += px; i += sx; } else { ty += py; j += sy; } this.pon(i, j); }
+  }
   sigue(P, cierra) { for (let k = 1; k < P.length; k++) this.linea(P[k - 1], P[k]); if (cierra) this.linea(P[P.length - 1], P[0]); }
   puntea(a, b, cada = 4) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d <= l; d += cada) this.pon(Math.floor(a[0] + (b[0] - a[0]) * d / (l || 1)), Math.floor(a[1] + (b[1] - a[1]) * d / (l || 1))); }
 }
