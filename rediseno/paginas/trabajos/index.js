@@ -61,7 +61,9 @@ const cifras = $(".tr-cifras"); alEntrar(cifras, () => { if (!quieto()) for (con
     await espera(700); if (mio === pedida) for (const v of $$(".tr-visor-toma:not(.aqui) > video", visor)) v.remove();   // la toma que ya no se ve suelta su video
   });
   const uno = $(".tr-visor-toma", visor), tira = $(".tr-pestanas", visor), b0 = sel.B[sel.i]; tira.scrollLeft = b0.offsetLeft - (tira.clientWidth - b0.offsetWidth) / 2;   // en celular la tira empieza donde está la elegida
-  alVer(visor, () => arma(uno).then(() => { viva = true; g.pon(); }), { umbral: .35 });
+  let armada = false; alVer(visor, (_, ve) => {                            // al bajar se arma con la tercera parte a la vista; si se llega desde abajo, en cuanto asoma
+    const r = visor.getBoundingClientRect(); if (!ve || armada || (r.top > 0 && innerHeight - r.top < r.height * .34)) return; armada = true; arma(uno).then(() => { viva = true; g.pon(); });
+  }, { umbral: [0, .35], una: false });
 }
 
 alVer(vistos.keys(), e => { e.classList.add("ya"); vistos.get(e)(); }); alVer($$(".tr-capitulo").filter(c => !vistos.has(c)), e => e.classList.add("ya"));
