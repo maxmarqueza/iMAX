@@ -1,1 +1,104 @@
-/* La ventana de contacto la construye el agente 12 en esta carpeta. */
+/* ——— Ventana de contacto ———  nace del botón que se tocó, se acomoda a la derecha y regresa a él. En celular es una hoja que sube. */
+.contacto { --mal-campo: #b54861; --chica: rgb(11 18 32 / .62); --curva-abre: cubic-bezier(.2, .9, .25, 1.05); --curva-cierra: cubic-bezier(.7, 0, .25, 1); position: fixed; inset: 0; z-index: 25; overflow: hidden; color: var(--tinta); pointer-events: none; }
+.contacto-velo { position: absolute; inset: 0; background: rgb(11 18 32 / .38); opacity: 0; transition: opacity var(--base) var(--curva); touch-action: none; }
+.contacto.abierta .contacto-velo { opacity: 1; pointer-events: auto; }
+.contacto-ventana { position: absolute; inset: 12px 12px 12px auto; display: flex; flex-direction: column; width: min(36rem, 100vw - 24px); height: fit-content; max-height: calc(100% - 24px); margin-block: auto; padding: 0 7px 7px; overflow: hidden; border-radius: var(--r-ventana); background: #eeeff2; box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .7), 0 0 0 .5px rgb(0 0 0 / .14); translate: var(--dx, 0px) var(--dy, 0px); scale: var(--de, .1); opacity: 0; visibility: hidden;
+  transition: translate var(--lento) var(--curva-cierra), scale var(--lento) var(--curva-cierra), opacity var(--base) var(--curva) .1s, visibility 0s .55s, width var(--lento) var(--curva); }
+.contacto.abierta .contacto-ventana { translate: 0px 0px; scale: 1; opacity: 1; visibility: visible; pointer-events: auto; transition: translate var(--lento) var(--curva-abre), scale var(--lento) var(--curva-abre), opacity var(--rapido) var(--curva), visibility 0s, width var(--lento) var(--curva); }
+.contacto.mide .contacto-ventana { transition: none; }
+.contacto.ancha .contacto-ventana { width: min(60rem, 100vw - 24px); }
+.contacto-ventana.sacude { animation: contacto-sacude .4s var(--curva); }
+@keyframes contacto-sacude { 20% { translate: -8px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; } }
+
+.contacto-barra { position: relative; display: flex; align-items: center; flex: none; height: 2rem; padding: 0 6px; }
+.contacto .ventana-puntos > * { position: relative; cursor: pointer; }
+.contacto .ventana-puntos > *::after { content: ""; position: absolute; inset: -8px -3.5px; }
+.contacto .ventana-puntos :focus-visible { outline-offset: 2px; border-radius: 50%; }
+.contacto .ventana-titulo { color: var(--chica); }
+.contacto-cerrar { display: none; }
+.contacto-cuerpo { position: relative; flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: var(--r-escena); background: var(--blanco); box-shadow: 0 0 0 .5px rgb(0 0 0 / .1); }
+
+.contacto-forma { display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 24px); padding: clamp(20px, 3.6vh, 36px) clamp(20px, 3vw, 36px); }
+.contacto-titulo { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 var(--letra); letter-spacing: -.03em; outline: none; }
+.contacto-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.8vh, 16px) 14px; }
+.contacto-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0; translate: 0 14px; }
+.contacto.abierta .contacto-campo { opacity: 1; translate: 0 0; transition: opacity var(--base) var(--curva), translate var(--lento) var(--curva); transition-delay: calc(.28s + var(--i) * 45ms); }
+.contacto-campo.ancho { grid-column: 1 / -1; }
+.contacto.ancha .contacto-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.contacto.ancha .contacto-campo.ancho { grid-column: span 2; }
+.contacto-campo > :is(label, legend) { padding: 0; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.contacto-campo legend { float: left; width: 100%; margin-bottom: 0; }
+.contacto-campo :is(label, legend) > i { font-style: normal; color: var(--acento); }
+.contacto-campo small { margin-left: 4px; font-size: 11.5px; font-weight: 400; color: var(--chica); }
+.contacto-campo :is(input[type="text"], textarea), .contacto-opciones label { width: 100%; padding: clamp(9px, 1.4vh, 12px) 13px; border: 0; border-radius: 12px; background: var(--papel); font: 400 15px/1.5 var(--letra); color: var(--tinta); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow var(--base) var(--curva), background-color var(--base); }
+.contacto-campo textarea[name] { display: block; min-height: clamp(4.2rem, 11vh, 6.5rem); line-height: 1.45; resize: none; }
+.contacto-campo ::placeholder { color: rgb(11 18 32 / .38); opacity: 1; }
+.contacto-campo :is(input[type="text"], textarea):hover, .contacto-opciones label:hover { background: #eceef1; }
+.contacto-campo :is(input[type="text"], textarea):focus, .contacto-opciones input:focus { outline: none; background-color: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--acento), 0 0 0 4px rgb(2 109 204 / .12); }
+/* las cuatro respuestas de «¿Qué necesitas?»: pastillas con punto, en la misma retícula de los campos */
+.contacto-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; clear: both; }
+.contacto-opciones label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.contacto-opciones input { flex: none; appearance: none; width: 13px; height: 13px; margin: 0; border-radius: 50%; background: var(--blanco); box-shadow: inset 0 0 0 1.5px rgb(11 18 32 / .3); cursor: inherit; transition: box-shadow var(--rapido) var(--curva-ui); }
+.contacto-opciones input:checked { background: radial-gradient(closest-side, var(--tinta) 58%, transparent 66%) var(--blanco); }
+.contacto-opciones input:checked:not(:focus) { box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.contacto-opciones label:has(:checked) { background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.contacto-campo.falla :is(input[type="text"], textarea, .contacto-opciones label) { box-shadow: inset 0 0 0 1.5px var(--mal-campo); }
+.contacto-error { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--mal-campo); }
+.contacto-error:empty { display: none; }
+.contacto-mas { display: none; }
+
+.contacto-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 2px; }
+.contacto-nota { max-width: 19rem; font-size: 13px; line-height: 1.4; color: var(--chica); text-wrap: pretty; }   /* un poco más oscura que --tinta-2: es letra chica */
+.contacto-envio { flex: none; margin-left: auto; }
+/* aquí el cuadrito de la flecha va del mismo color que el botón y se enciende al pasar */
+.contacto .boton--tinta:not(:hover, :focus-visible) .boton-icono { background: var(--tinta); }
+.contacto .boton--linea:not(:hover, :focus-visible) { background: none; }
+.contacto.envia .boton--tinta { pointer-events: none; }
+.contacto.envia .boton--tinta .boton-icono { animation: contacto-vuela .9s cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes contacto-vuela { 40% { translate: -3px 3px; } 100% { translate: 40px -40px; opacity: 0; } }
+
+/* lo que sigue después de enviar */
+.contacto-final { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 40px); padding-bottom: calc(4.5rem + clamp(24px, 4vw, 40px)); overflow: auto; opacity: 0; visibility: hidden; translate: 0 -20px; transition: opacity var(--base), translate var(--lento) var(--curva), visibility 0s .4s; }
+.contacto.enviada .contacto-forma { opacity: 0; translate: 0 -24px; pointer-events: none; transition: opacity var(--base), translate var(--lento) var(--curva); }
+.contacto.enviada .contacto-final { opacity: 1; visibility: visible; translate: 0 0; transition: opacity var(--base) .2s, translate var(--lento) var(--curva) .2s, visibility 0s; }
+.contacto-final ol { display: flex; flex-direction: column; margin-top: 32px; border-top: 1px solid var(--tinta-3); }
+.contacto-final li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 2px 12px; padding: 16px 0; border-bottom: 1px solid var(--tinta-3); opacity: 0; translate: 0 10px; }
+.contacto.enviada .contacto-final li { opacity: 1; translate: 0 0; transition: opacity var(--base), translate var(--lento) var(--curva); }
+.contacto.enviada .contacto-final li:nth-child(1) { transition-delay: .55s; } .contacto.enviada .contacto-final li:nth-child(2) { transition-delay: 1.15s; } .contacto.enviada .contacto-final li:nth-child(3) { transition-delay: 1.75s; }
+.contacto-final li > i { grid-row: span 2; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--papel); font: 600 11px/1 var(--letra); color: var(--tinta-2); }
+.contacto-final li > i.lista { background: var(--bien-fondo); color: var(--bien); }
+.contacto-final li svg { width: 12px; height: 12px; }
+.contacto-final b { font-weight: 500; }
+.contacto-final li span { font-size: var(--c-s); color: var(--tinta-2); }
+.contacto-final .contacto-pie { position: absolute; left: clamp(24px, 4vw, 40px); right: clamp(24px, 4vw, 40px); bottom: clamp(24px, 4vw, 40px); margin: 0; }
+.contacto-final .liga { color: var(--tinta); }
+
+@media (max-width: 640px) {
+  .contacto-ventana { inset: max(10px, env(safe-area-inset-top, 0px)) 0 var(--teclado, 0px); width: auto; height: auto; max-height: none; margin: 0; padding: 0; border-radius: 24px 24px 0 0; background: var(--blanco); box-shadow: none; translate: 0 105%; scale: 1; opacity: 1; transition: translate var(--lento) var(--curva), bottom .25s var(--curva-ui), visibility 0s .6s; }
+  .contacto.abierta .contacto-ventana { transition: translate var(--lento) var(--curva), bottom .25s var(--curva-ui), visibility 0s; }
+  .contacto.ancha .contacto-ventana { width: auto; }
+  .contacto-barra { justify-content: center; height: 52px; padding: 0 16px; touch-action: none; }
+  .contacto-barra::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--tinta-3); }
+  .contacto-barra :is(.ventana-puntos, .ventana-titulo) { display: none; }
+  .contacto-cerrar { display: block; position: absolute; top: 14px; right: 12px; padding: 6px 8px; border: 0; background: none; font: 500 var(--c-s)/1 var(--letra); color: var(--tinta); }
+  .contacto-cuerpo { flex: 1; scroll-padding-bottom: 96px; border-radius: 0; box-shadow: none; }
+  .contacto-forma { min-height: 100%; padding: 8px 20px 0; }
+  .contacto-campos, .contacto.ancha .contacto-campos { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .contacto.ancha .contacto-campo.ancho { grid-column: 1 / -1; }
+  .contacto-campo > :is(label, legend) { font-size: var(--c-s); }
+  .contacto-campo :is(input[type="text"], textarea) { min-height: 48px; padding: 12px 14px; font-size: 16px; }
+  .contacto-campo textarea[name] { min-height: clamp(4.2rem, 11vh, 6.5rem); }
+  .contacto-resto { display: none; }
+  .contacto-opciones { gap: 8px; }
+  .contacto-opciones label { min-height: 48px; padding: 6px 12px; line-height: 1.25; }
+  .contacto:not(.completa) .contacto-campo.extra { display: none; }
+  .contacto:not(.completa) .contacto-mas { display: block; align-self: flex-start; margin-top: -4px; padding: 6px 0; border: 0; background: none; font: 500 var(--c-s)/1.3 var(--letra); color: var(--acento); }
+  .contacto-forma .contacto-pie { display: contents; }
+  .contacto-nota { max-width: none; }
+  .contacto-forma .contacto-envio { position: sticky; bottom: 0; z-index: 2; margin: 0 -20px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--blanco); box-shadow: 0 -1px 0 var(--raya); }
+  .contacto-forma .boton { justify-content: center; width: 100%; height: 52px; }
+  .contacto-final { justify-content: flex-start; padding: 8px 20px 24px; }
+  .contacto-final .contacto-pie { position: static; flex-wrap: wrap; margin-top: 28px; }
+}
+@media (pointer: coarse) { html.fija, html.fija body { overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) { .contacto *, .contacto *::before, .contacto *::after { transition: none !important; animation: none !important; } }
