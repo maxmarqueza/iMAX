@@ -4,13 +4,13 @@ import { maqueta, BASE } from "./index.maqueta.js";
 
 /* El plano vivo: el mismo modelo, visto como lo pide cada texto. Las medidas son de ejemplo. */
 const obra = { az: 32, el: 31, planta: 0, cotas: 0, ejes: 0, dx: -.02, dy: .01, esc: .0108, estr: 1, techo: 1, muros: 1, color: 1, corte: 0, camiones: 4 };
-const PLANTA = { ...BASE, traza: 1, esc: .0102, dx: -.02, dy: .02 }, grande = { largo: 72, andenes: 6 };
+const PLANTA = { ...BASE, traza: 1, esc: .0098, dx: -.02, dy: .03 }, grande = { largo: 72, andenes: 6 };
 const VISTAS = {
   plano: PLANTA, medido: PLANTA,
   estructura: { ...BASE, ...obra, techo: 0, muros: 0, color: 0, niveles: 0, puertas: 0, camiones: 0 },
   nave: { ...BASE, ...obra }, real: { ...BASE, ...obra },
   uso: { ...BASE, ...obra, muros: .5, corte: 1, techo: 0, racks: 1, taller: 1, camiones: 0 },
-  medidas: { ...PLANTA, ...grande, esc: .0092, dy: .002 },
+  medidas: { ...PLANTA, ...grande, esc: .0090, dy: .008 },
   altura: { ...BASE, ...obra, ...grande, az: 22, el: 12, dx: .035, dy: .12, esc: .0112, corte: 1, techo: 0, racks: 1, alto: 12, cota: 1, camiones: 0 },
   andenes: { ...BASE, ...obra, ...grande, az: 26, el: 27, esc: .0115, dx: -.12, dy: -.12, camiones: 6 },
   piso: { ...BASE, ...obra, ...grande, el: 36, esc: .0098, dx: -.03, estr: 0, techo: 0, muros: 0, niveles: 0, puertas: 0, camiones: 0, piso: 1, capas: 1, dy: -.05 },

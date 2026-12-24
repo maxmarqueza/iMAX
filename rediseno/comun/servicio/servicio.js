@@ -1,8 +1,8 @@
 // Plantilla de servicio: la hoja que entra de lado, la vista fija con sus escenas y el cierre de cuatro formas.
 //   import { servicio } from "../../comun/servicio/servicio.js";
-//   servicio({ cuadros, pasos, portada, linea })            cómo se escribe cada cosa: docs/entregas/05.md, «Cómo se usa»
+//   servicio({ cuadros, pasos, portada, linea })            cómo se escribe cada cosa: LEEME.md
 import { $, $$, raiz, quieto, acota, anima, curva, espera } from "../guion/utiles.js";
-import { irA } from "../guion/rueda.js"; import { pasoListo, llegada } from "../guion/paso.js"; import { barraLista } from "../guion/barra.js";
+import { irA } from "../guion/rueda.js"; import { pasoListo, llegada } from "../guion/paso.js"; import { barraLista } from "../guion/barra.js"; import { estela } from "../guion/estela.js";
 const CEL = matchMedia("(max-width: 900px)"), lista = t => (t || "").trim().split(/\s+/);
 
 // un número que cambia a la vista: cuenta(el, 150000, 132000)
@@ -50,10 +50,10 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
   const ligas = $$(".barra .pestana, .barra .barra-contacto, .barra .barra-wa");
   function mide() {
     pide = 0; const h = innerHeight, r = S.getBoundingClientRect(), y = -r.top, cel = CEL.matches; ve = r.bottom > 0 && r.top < h;
-    if (cel) { S.classList.toggle("enciende", vista.getBoundingClientRect().top < .485 * h); frenteVe = y < h * .8; }
+    if (cel) { const si = y >= h / 2; S.classList.toggle("enciende", si); if (si) S.classList.add("ya"); frenteVe = !si; }
     else {
       const t = acota((y / h - .2) / .75); frenteVe = t < .19;
-      if (t !== T) { T = t; const p = (1 - Math.cos(Math.PI * t)) / 2; S.style.setProperty("--t", t.toFixed(4)); S.style.setProperty("--abre", p.toFixed(5)); S.classList.toggle("media", p > .46); const orilla = r.width * (1 - p / 2); for (const a of ligas) { const q = t > 0 && t < .6 ? a.getBoundingClientRect() : null; a.classList.toggle("sobre-papel", !!q && q.left + q.width / 2 > orilla); } }
+      if (t !== T) { T = t; const p = (1 - Math.cos(Math.PI * t)) / 2; S.style.setProperty("--t", t.toFixed(4)); S.style.setProperty("--abre", p.toFixed(5)); S.classList.toggle("media", p > .4545); const orilla = r.width * (1 - p / 2); for (const a of ligas) { const q = t > 0 && t < .6 ? a.getBoundingClientRect() : null; a.classList.toggle("sobre-papel", !!q && q.left + q.width / 2 > orilla); } }
     }
     if (!B.length) return; const L = h * (cel ? .832 : linea), A = B.map((b, i) => b.getBoundingClientRect().top + (relleno[i] || 0)); let i = 0; for (let k = 1; k < B.length; k++) if (A[k] <= L) i = k;
     const P = B[i].dataset.paso; let a = i, z = i + 1; while (a > 0 && B[a - 1].dataset.paso === P) a--; while (z < B.length && B[z].dataset.paso === P) z++;
@@ -70,11 +70,21 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
   function rueda(k) { cara(k); M.luego(k ? tiempos[k - 1] : 700, () => rueda(k < tiempos.length && k ? k + 1 : k ? 0 : 1)); }
   $(".sv-baja", S)?.addEventListener("click", () => irA(CEL.matches ? frente.offsetHeight + S.getBoundingClientRect().top + scrollY : .95 * innerHeight, 960));
 
+  /* ——— Estela del cursor: solo sobre lo azul del paisaje y mientras se ve el título ——— */
+  const foto = $(".sv-fondo img", vista);
+  if (foto && !quieto() && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const L = document.createElement("canvas"); L.className = "estela sv-estela"; L.setAttribute("aria-hidden", "true"); foto.closest(".sv-fondo").after(L);
+    let azul, an = 0, al = 0, q = {}, tq = -99;      // copia chica de la foto: 1 donde es cielo o agua
+    const lee = () => { an = 192; al = Math.round(an * foto.naturalHeight / foto.naturalWidth); const c = document.createElement("canvas"); c.width = an; c.height = al; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(foto, 0, 0, an, al); const D = g.getImageData(0, 0, an, al).data; azul = new Uint8Array(an * al); for (let i = 0; i < azul.length; i++) { const r = D[4 * i], v = D[4 * i + 1], b = D[4 * i + 2]; azul[i] = b > 90 && b - r > 60 && b - v > 22 ? 1 : 0; } };
+    const caja = () => { const t = performance.now(); if (t - tq > 14) { tq = t; const r = foto.getBoundingClientRect(), k = Math.max(r.width / foto.naturalWidth, r.height / foto.naturalHeight), [a, b] = getComputedStyle(foto).objectPosition.split(" ").map(v => parseFloat(v) / 100), w = foto.naturalWidth * k, h = foto.naturalHeight * k; q = { x: r.left + (r.width - w) * a, y: r.top + (r.height - h) * b, w, h }; } return q; };
+    (foto.complete && foto.naturalWidth ? Promise.resolve() : new Promise(f => foto.addEventListener("load", f, { once: true }))).then(() => { lee(); estela(L, { activa: () => !CEL.matches && !S.classList.contains("media"), cabe: (x, y) => { const c = caja(), i = Math.floor((x - c.x) / c.w * an), j = Math.floor((y - c.y) / c.h * al); return i >= 0 && j >= 0 && i < an && j < al ? azul[j * an + i] : 0; } }); }).catch(() => {});
+  }
+
   /* ——— Entrada.  Si se llega de otra página, el paisaje ya viene puesto: título, tarjetas y al final la barra ——— */
   const viene = raiz.classList.contains("llega") && !!llegada?.imagen; if (viene) document.body.setAttribute("data-barra-espera", "");
   pasoListo.then(async () => { if (viene) await espera(380); S.classList.add("entra"); if (muestra) { if (quieto()) cara(tiempos.length); else setTimeout(() => rueda(1), viene ? 540 : 280); } if (viene) { await espera(850); barraLista(); } });
 
   /* ——— Cierre: la frase se llena palabra por palabra ——— */
-  $$(".sv-cierre-frase").forEach(f => { const t = f.textContent.trim().split(/\s+/); f.replaceChildren(...t.flatMap((w, i) => { const s = document.createElement("span"); s.textContent = w; s.style.setProperty("--w", i); return i ? [" ", s] : [s]; })); });
+  $$(".sv-cierre-frase").forEach(f => { const t = f.textContent.trim().split(/[ \n\t]+/); f.replaceChildren(...t.flatMap((w, i) => { const s = document.createElement("span"); s.textContent = w; s.style.setProperty("--w", i); return i ? [" ", s] : [s]; })); });
   S.servicio = E; return E;
 }

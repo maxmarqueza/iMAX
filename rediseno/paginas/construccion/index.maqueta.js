@@ -89,8 +89,8 @@ export function maqueta(lienzo, inicio = {}) {
     // energía: transformador, acometida y tablero
     if (e.luz > 0 && e.muros > .3) { const k = tramo(e.luz, .15, .7), x = -a - 7, y = b - 9; caja(x - 1.6, y - 1.6, 0, x + 1.6, y + 1.6, 3 * k, [120, 158, 120], k); raya([[x + 1.6, y, .05], [-a, y, .05], [-a, y, 3]], css(AMB, 1), 2.4, tramo(e.luz, .4, 1)); }
     // cotas
-    if (e.cotas > 0) { const k = e.cotas * tramo(tr, .7, 1); if (k > 0) { cota([-a, b + 9], [a, b + 9], `${e.largo.toFixed(2)} m`, k, .5); cota([a + 6.5, -b], [a + 6.5, b], `${e.ancho.toFixed(2)} m`, k, .5); } }
-    if (e.cota > 0) { cota([-a - 3.4, -b, 0], [-a - 3.4, -b, alto], `${alto.toFixed(1)} m`, e.cota, .5, true); }
+    if (e.cotas > 0) { const k = e.cotas * tramo(tr, .7, 1); if (k > 0) { cota([-a, b + 10.2], [a, b + 10.2], `${e.largo.toFixed(2)} m`, k, .5); cota([a + 8.5, -b], [a + 8.5, b], `${e.ancho.toFixed(2)} m`, k, .5); } }
+    if (e.cota > 0) { cota([-a - 3.4, -b, 0], [-a - 3.4, -b, alto], `${+alto.toFixed(1)} m`, e.cota, .5, true); }
   }
   function cota(p, q, t, k, f, fuerte) { const A = P(...p), Z = P(...q), dx = Z[0] - A[0], dy = Z[1] - A[1], L = hypot(dx, dy) || 1, ux = -dy / L, uy = dx / L, r = W / 100 * .9, c = fuerte ? AZ : T; g.globalAlpha = k; raya([p, q], css(c, fuerte ? .9 : .5), fuerte ? 1.5 : .9); for (const [x, y] of [A, Z]) { g.beginPath(); g.moveTo(x - (ux + dx / L) * r, y - (uy + dy / L) * r); g.lineTo(x + (ux + dx / L) * r, y + (uy + dy / L) * r); g.lineWidth = fino() * 1.3; g.strokeStyle = css(c, .8); g.stroke(); } letra(t, A[0] + dx * f, A[1] + dy * f, 2.5, fuerte ? css(B) : css(T), fuerte ? css(AZ) : css(B)); g.globalAlpha = 1; }
   function estante(x, y0, y1, h, mod, nv, al) { const w = 2.2, dy = (y1 - y0) / mod, plano = cos(e.el * G) < .03; if (plano || h < .3) { cara([[x - w / 2, y0, h], [x + w / 2, y0, h], [x + w / 2, y1, h], [x - w / 2, y1, h]], css([214, 228, 243], al), css(AZ, .5 * al), .8); for (let j = 1; j < mod; j++) raya([[x - w / 2, y0 + j * dy, h], [x + w / 2, y0 + j * dy, h]], css(AZ, .4 * al), .7); return; }
