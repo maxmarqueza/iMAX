@@ -156,6 +156,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 .tr-sigue:hover .tr-ir svg { translate: 4px 0; }
 .tr-sigue--cielo { background: var(--cielo); color: var(--nube); box-shadow: none; }
 .tr-sigue--cielo:hover { box-shadow: none; }
+.tr-sigue--cielo:focus-visible { outline-color: var(--acento); }   /* el contorno cae fuera de la tarjeta, sobre el papel */
 .tr-sigue--cielo > b + span { color: var(--nube-2); }
 .tr-boton { align-self: flex-start; margin-top: auto; background: var(--nube); color: var(--tinta); }
 .tr-boton .boton-icono { background: var(--tinta); color: var(--blanco); }
