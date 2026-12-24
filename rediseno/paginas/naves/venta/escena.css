@@ -7,8 +7,9 @@
 /* entran .22 s después y, cuando se reparten, de una en una */
 .vt .sv-pieza.va { transition-delay: calc(.22s + var(--dl, 0ms)), calc(.22s + var(--dl, 0ms)), var(--dl, 0ms), var(--dl, 0ms), var(--dl, 0ms), var(--dl, 0ms), 0s; }
 .vt .sv-pieza.seca { translate: var(--ox, 0) var(--oy, .6em); }
-.vt:is([data-cuadro="modelo"], [data-cuadro="conecta"], [data-cuadro="sueltos"]) { :is([data-pieza="accesos"], [data-pieza="c1"]) { --dl: 60ms; } :is([data-pieza="nave"], [data-pieza="c2"], [data-pieza="r2"]) { --dl: 120ms; } :is([data-pieza="patio"], [data-pieza="c3"]) { --dl: 180ms; } :is([data-pieza="oficinas"], [data-pieza="c4"], [data-pieza="r3"]) { --dl: 240ms; } [data-pieza="c5"] { --dl: 300ms; } }
+.vt:is([data-cuadro="modelo"], [data-cuadro="conecta"], [data-cuadro="sueltos"]) { :is([data-pieza="accesos"], [data-pieza="c1"]) { --dl: 60ms; } :is([data-pieza="nave"], [data-pieza="c2"]) { --dl: 120ms; } :is([data-pieza="patio"], [data-pieza="c3"]) { --dl: 180ms; } :is([data-pieza="oficinas"], [data-pieza="c4"]) { --dl: 240ms; } [data-pieza="c5"] { --dl: 300ms; } }
 .vt :is([data-pieza="l2"], [data-pieza="m2"]) { --dl: 60ms; }
+.vt [data-pieza="r1"] { --dl: -80ms; } .vt [data-pieza="r2"] { --dl: 40ms; } .vt [data-pieza="r3"] { --dl: 160ms; }
 
 .vt-anillos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .3s var(--curva-ui); }
 .vt svg.vt-anillos { stroke: var(--blanco); }
@@ -49,7 +50,7 @@
 .vt-suelto b { display: block; font-size: max(var(--minima), .76em); white-space: nowrap; }
 .vt-cambia { display: grid; margin-top: .15em; font-size: var(--l); white-space: nowrap; color: var(--gris); }
 .vt-cambia > span { grid-area: 1 / 1; } .vt-cambia > span:last-child { color: var(--acento); opacity: 0; }
-.va .vt-cambia > span { opacity: 1; transition: opacity .25s var(--curva-ui) .85s; } .va .vt-cambia > span:first-child { opacity: 0; }
+.va .vt-cambia > span { opacity: 1; transition: opacity .25s var(--curva-ui) .72s; } .va .vt-cambia > span:first-child { opacity: 0; }
 
 /* fichas */
 .vt [data-tono] { --tono: #2563eb; } .vt [data-tono="terreno"] { --tono: #16a34a; } .vt [data-tono="oficinas"] { --tono: #7c3aed; } .vt [data-tono="accesos"] { --tono: #d97706; } .vt [data-tono="patio"] { --tono: #0d9488; }
