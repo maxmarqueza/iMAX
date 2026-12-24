@@ -92,7 +92,7 @@ industria({ iconos, demos: { "#primera": { estados: [ /* ver abajo */ ] } } });
 
 Cada bloque funciona solo: una página puede quitar los que no use, o tener más o menos demostraciones, preguntas y cierres.
 
-- **Foto de arriba:** `--x` y `--y` son el lugar del punto dentro de lo que se ve; `--foco` es qué parte se ve al recortar y `--foco-m`, lo mismo en celular. La tarjeta sale 56 px a la derecha del punto y 40 arriba, y en celular no se ve.
+- **Foto de arriba:** `--x` y `--y` son el lugar del punto dentro de lo que se ve; `--foco` es qué parte se ve al recortar y `--foco-m`, lo mismo en celular. La tarjeta sale 56 px a la derecha del punto y 40 arriba; si no cabe, se angosta hasta quedar a 16 de la orilla, y en celular no se ve.
 - **`data-recibe`** hace que la foto que viene del menú aterrice ahí.
 - **«Imagen ilustrativa»** va en toda foto generada. En las demostraciones toma sola la esquina que quede libre.
 
