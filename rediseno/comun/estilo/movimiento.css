@@ -1,5 +1,5 @@
 /* ——— Entradas al bajar ———  data-entra: aparece una vez y sube 28 px.  --i: turno (90 ms cada uno) */
-html.js [data-entra] { opacity: 0; translate: 0 28px; }
+html.js [data-entra] { opacity: 0; translate: 0 28px; overflow-anchor: none; }   /* sin esto, al volver con «atrás» la página queda 28 px corrida */
 html.js [data-entra].ya { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui), translate var(--entrada) var(--curva); transition-delay: calc(var(--i, 0) * 90ms); }
 /* palabras del título que suben una por una detrás de una máscara */
 .palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
