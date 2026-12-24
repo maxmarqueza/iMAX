@@ -66,7 +66,9 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
 
   /* ——— Portada: las tarjetas corren solas ——— */
   const M = reloj(() => frenteVe && !document.hidden), tiempos = lista(muestra?.dataset.tiempos || "2600 1700 1600 3900").map(Number);
-  function cara(k) { muestra.dataset.cuadro = k; $$("[data-desde]", muestra).forEach(e => e.classList.toggle("va", k > 0 && k >= +e.dataset.desde)); $$("[data-en]", muestra).forEach(e => e.classList.toggle("va", k > 0 && lista(e.dataset.en).includes(String(k)))); $$("[data-resalta]", muestra).forEach(e => e.classList.toggle("va", lista(e.dataset.resalta).includes(String(k)))); alCuadro?.(k, muestra, E); }
+  // en celular, si una tarjeta toma el lugar de otra, la columna no brinca: se acomoda en .8 s
+  const primera = muestra?.firstElementChild, acomoda = y0 => { const d = y0 - primera.offsetTop; if (d && y0 && primera.offsetParent && CEL.matches && !quieto()) muestra.animate({ translate: [`0 ${d}px`, "0 0"] }, { duration: 800, easing: "cubic-bezier(.16, 1, .3, 1)" }); };
+  function cara(k) { const y0 = primera.offsetTop; muestra.dataset.cuadro = k; $$("[data-desde]", muestra).forEach(e => e.classList.toggle("va", k > 0 && k >= +e.dataset.desde)); $$("[data-en]", muestra).forEach(e => e.classList.toggle("va", k > 0 && lista(e.dataset.en).includes(String(k)))); $$("[data-resalta]", muestra).forEach(e => e.classList.toggle("va", lista(e.dataset.resalta).includes(String(k)))); acomoda(y0); alCuadro?.(k, muestra, E); }
   function rueda(k) { cara(k); M.luego(k ? tiempos[k - 1] : 700, () => rueda(k < tiempos.length && k ? k + 1 : k ? 0 : 1)); }
   $(".sv-baja", S)?.addEventListener("click", () => irA(CEL.matches ? frente.offsetHeight + S.getBoundingClientRect().top + scrollY : .95 * innerHeight, 960));
 
