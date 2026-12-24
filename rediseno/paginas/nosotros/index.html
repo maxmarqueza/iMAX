@@ -1,0 +1,89 @@
+<!-- { "titulo": "Nosotros: inmobiliaria, desarrolladora y constructora de naves | IMAX", "descripcion": "IMAX renta, vende y construye naves industriales y desarrolla parques. Un solo equipo responde del terreno a la entrega.", "piso": "papel", "clase": "nosotros", "imagen": "/recursos/nosotros/resumen.webp" } -->
+<div class="hoja nos">
+
+  <section class="nos-entrada" aria-labelledby="nos-titulo">
+    <div class="caja">
+      <div class="nos-cabeza">
+        <h1 class="titulo-portada nos-titulo" id="nos-titulo"><span class="nos-renglon" style="--i:0"><span>Hacemos el lugar donde</span></span> <span class="nos-renglon" style="--i:1"><span>trabaja la industria.</span></span></h1>
+        <p class="texto-g nos-texto">Rentamos, vendemos y construimos naves y parques industriales. Un solo equipo responde del terreno a la entrega.</p>
+      </div>
+      <div class="nos-video" id="nos-video">
+        <video class="nos-resumen" muted loop playsinline preload="auto" poster="/recursos/nosotros/resumen.webp" width="1600" height="900" aria-hidden="true" tabindex="-1">
+          <source media="(max-width: 900px)" src="/recursos/nosotros/resumen-m.mp4" type="video/mp4">
+          <source src="/recursos/nosotros/resumen.mp4" type="video/mp4">
+        </video>
+        <video class="nos-completo" muted playsinline preload="none" width="1600" height="900" aria-hidden="true" tabindex="-1">
+          <source media="(max-width: 900px)" src="/recursos/nosotros/obra-m.mp4" type="video/mp4">
+          <source src="/recursos/nosotros/obra.mp4" type="video/mp4">
+        </video>
+        <p class="nos-subtitulo" aria-hidden="true"></p>
+        <i class="nos-avance" aria-hidden="true"></i>
+        <button class="nos-toca" type="button" aria-pressed="false" aria-describedby="nos-que-se-ve" data-cursor="juega" data-cursor-texto=" "><span class="solo-lector">Ver el recorrido de una obra, de principio a fin</span></button>
+      </div>
+      <p class="solo-lector" id="nos-que-se-ve">Video sin sonido con tomas reales de obra: el terreno, el colado de la base, la estructura, la bomba de concreto, el entrepiso, la cubierta, la escalera a oficinas, la nave terminada, la calle y el parque visto desde arriba.</p>
+    </div>
+  </section>
+
+  <section class="nos-porque caja" id="por-que" aria-labelledby="nos-porque-t">
+    <div class="nos-fijo"><h2 class="nos-t" id="nos-porque-t">¿Por qué IMAX?</h2></div>
+    <div class="nos-razones">
+      <p class="nos-clave">Una nave suele pasar por muchas manos: uno consigue el terreno, otro la proyecta, otro la construye y otro la renta o la vende. En cada cambio se pierde información, y lo que nadie avisó aparece cuando ya estás operando.</p>
+      <p>En IMAX todo eso lo hace el mismo equipo. Quien te renta o te vende la nave también sabe construirla, y quien la construye sabe desde el principio qué vas a mover, cuánto tiene que cargar el piso y dónde va cada andén.</p>
+      <p>Construimos a la medida, en tu terreno o en uno nuestro, y cuidamos lo que no se ve desde la calle. Mira <a class="liga" href="/trabajos/">nuestros trabajos</a> o <a class="liga" href="/contacto/" data-contacto>cuéntanos qué necesitas</a>.</p>
+      <ul class="nos-cuida" aria-label="Lo que cuidamos y no se ve desde la calle">
+        <li>{{incluye iconos/piso.svg}}<span>Piso</span></li>
+        <li>{{incluye iconos/andenes.svg}}<span>Andenes</span></li>
+        <li>{{incluye iconos/luz.svg}}<span>Luz natural</span></li>
+        <li>{{incluye iconos/estructura.svg}}<span>Estructura</span></li>
+        <li>{{incluye iconos/drenaje.svg}}<span>Drenaje</span></li>
+        <li>{{incluye iconos/energia.svg}}<span>Energía</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="nos-giros caja" id="giros" aria-labelledby="nos-giros-t">
+    <h2 class="nos-t" id="nos-giros-t">Una inmobiliaria, una desarrolladora y una constructora en la misma mesa.</h2>
+    <div class="nos-giros-dos">
+      <figure class="nos-foto" data-cuadros="mano">
+        <img class="va" src="/recursos/nosotros/real-obra.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Hilera de naves en obra, con muros de block y techo de lámina, frente a un patio con arena y una revolvedora">
+        <img src="/recursos/nosotros/real-nave.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Nave terminada de lámina blanca sobre rodapié de ladrillo">
+        <img src="/recursos/nosotros/real-parque.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Parque industrial visto desde arriba: techos blancos a los dos lados de la calle">
+        <img src="/recursos/nosotros/real-constructora.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cuadrilla con casco y chaleco colando el entrepiso dentro de una nave">
+        {{componente ilustrativa}}
+      </figure>
+      <ol class="nos-lista">
+        <li><h3><button type="button" aria-expanded="false" aria-controls="giro-1"><span class="nos-nombre">Inmobiliaria</span><span class="nos-puesto">Renta y venta</span></button></h3>
+          <ul id="giro-1"><li>Entiende qué necesita tu operación</li><li>Te renta o te vende la nave y lleva el contrato</li><li>Te atiende mientras la ocupas</li></ul></li>
+        <li><h3><button type="button" aria-expanded="false" aria-controls="giro-2"><span class="nos-nombre">Desarrolladora</span><span class="nos-puesto">Parques</span></button></h3>
+          <ul id="giro-2"><li>Revisa uso de suelo, acceso y servicios</li><li>Traza calles, redes y lotes</li><li>Lleva los permisos del predio y los del parque</li></ul></li>
+        <li><h3><button type="button" aria-expanded="false" aria-controls="giro-3"><span class="nos-nombre">Constructora</span><span class="nos-puesto">Obra</span></button></h3>
+          <ul id="giro-3"><li>Calcula cimentación, estructura, piso y energía</li><li>Prepara la licencia de construcción</li><li>Levanta la nave y hace las adecuaciones</li></ul></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="nos-numeros caja" aria-label="IMAX en tres datos">
+    <dl>
+      <div><dt>Un responsable</dt><dd>del terreno a la entrega de tu nave</dd></div>
+      <div><dt>3 giros</dt><dd>en la misma empresa: inmobiliaria, desarrolladora y constructora</dd></div>
+      <div><dt>6 etapas</dt><dd>de obra con el mismo equipo, desde preparar el terreno hasta entregar</dd></div>
+    </dl>
+  </section>
+
+  <section class="nos-tipos" aria-labelledby="nos-tipos-t">
+    <p class="nos-tipos-t" id="nos-tipos-t">Naves para todo tipo de operación</p>
+    <div class="nos-tira">
+      <ul aria-labelledby="nos-tipos-t">
+        <li>{{incluye iconos/almacen.svg}}<span>Almacén</span></li>
+        <li>{{incluye iconos/milla.svg}}<span>Última milla</span></li>
+        <li>{{incluye iconos/ensamble.svg}}<span>Ensamble</span></li>
+        <li>{{incluye iconos/frio.svg}}<span>Cuarto frío</span></li>
+        <li>{{incluye iconos/refacciones.svg}}<span>Refacciones</span></li>
+        <li>{{incluye iconos/alimentos.svg}}<span>Alimentos</span></li>
+        <li>{{incluye iconos/paquete.svg}}<span>Comercio electrónico</span></li>
+        <li>{{incluye iconos/auto.svg}}<span>Automotriz</span></li>
+      </ul>
+    </div>
+  </section>
+
+</div>
