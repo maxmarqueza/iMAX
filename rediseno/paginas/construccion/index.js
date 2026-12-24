@@ -1,16 +1,16 @@
-import { $, $$, alVer } from "../../comun/guion/utiles.js";
+import { $, $$ } from "../../comun/guion/utiles.js";
 import { servicio, cuenta } from "../../comun/servicio/servicio.js";
 import { maqueta, BASE } from "./index.maqueta.js";
 
 /* El plano vivo: el mismo modelo, visto como lo pide cada texto. Las medidas son de ejemplo. */
 const obra = { az: 32, el: 31, planta: 0, cotas: 0, ejes: 0, dx: -.02, dy: .01, esc: .0108, estr: 1, techo: 1, muros: 1, color: 1, corte: 0, camiones: 4 };
-const PLANTA = { ...BASE, traza: 1, esc: .0102, dx: -.02, dy: .02 }, grande = { largo: 72, andenes: 6 };
+const PLANTA = { ...BASE, traza: 1, esc: .0098, dx: -.02, dy: .03 }, grande = { largo: 72, andenes: 6 };
 const VISTAS = {
   plano: PLANTA, medido: PLANTA,
   estructura: { ...BASE, ...obra, techo: 0, muros: 0, color: 0, niveles: 0, puertas: 0, camiones: 0 },
   nave: { ...BASE, ...obra }, real: { ...BASE, ...obra },
   uso: { ...BASE, ...obra, muros: .5, corte: 1, techo: 0, racks: 1, taller: 1, camiones: 0 },
-  medidas: { ...PLANTA, ...grande, esc: .0092, dy: .002 },
+  medidas: { ...PLANTA, ...grande, esc: .0090, dy: .008 },
   altura: { ...BASE, ...obra, ...grande, az: 22, el: 12, dx: .035, dy: .12, esc: .0112, corte: 1, techo: 0, racks: 1, alto: 12, cota: 1, camiones: 0 },
   andenes: { ...BASE, ...obra, ...grande, az: 26, el: 27, esc: .0115, dx: -.12, dy: -.12, camiones: 6 },
   piso: { ...BASE, ...obra, ...grande, el: 36, esc: .0098, dx: -.03, estr: 0, techo: 0, muros: 0, niveles: 0, puertas: 0, camiones: 0, piso: 1, capas: 1, dy: -.05 },
@@ -67,5 +67,6 @@ servicio({
   portada(k, c) { const a = $(".cn-andenes", c), s = $(".cn-superficie", c); if (k === 1) { a.textContent = "4"; s.textContent = "2,400"; } if (k === 4) { a.textContent = "6"; cuenta(s, 2400, 2880); } }
 });
 
-// las fotos de las etapas se piden cuando la escena ya está cerca
-alVer($(".sv-texto"), () => $$(".cn-foto img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); }), { umbral: 0, margen: "0px 0px 60% 0px" });
+// las fotos de las etapas se piden cuando la persona empieza a bajar
+const trae = () => $$(".cn-foto img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+if (scrollY > 40) trae(); else addEventListener("scroll", trae, { once: true, passive: true });

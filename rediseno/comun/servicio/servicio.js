@@ -50,7 +50,7 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
   const ligas = $$(".barra .pestana, .barra .barra-contacto, .barra .barra-wa");
   function mide() {
     pide = 0; const h = innerHeight, r = S.getBoundingClientRect(), y = -r.top, cel = CEL.matches; ve = r.bottom > 0 && r.top < h;
-    if (cel) { const si = y >= h / 2; S.classList.toggle("enciende", si); if (si) S.classList.add("ya"); frenteVe = !si; }
+    if (cel) { const si = frente.offsetHeight - y <= h / 2; S.classList.toggle("enciende", si); if (si) S.classList.add("ya"); frenteVe = !si; }
     else {
       const t = acota((y / h - .2) / .75); frenteVe = t < .19;
       if (t !== T) { T = t; const p = (1 - Math.cos(Math.PI * t)) / 2; S.style.setProperty("--t", t.toFixed(4)); S.style.setProperty("--abre", p.toFixed(5)); S.classList.toggle("media", p > .4545); const orilla = r.width * (1 - p / 2); for (const a of ligas) { const q = t > 0 && t < .6 ? a.getBoundingClientRect() : null; a.classList.toggle("sobre-papel", !!q && q.left + q.width / 2 > orilla); } }
@@ -82,7 +82,7 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
 
   /* ——— Entrada.  Si se llega de otra página, el paisaje ya viene puesto: título, tarjetas y al final la barra ——— */
   const viene = raiz.classList.contains("llega") && !!llegada?.imagen; if (viene) document.body.setAttribute("data-barra-espera", "");
-  pasoListo.then(async () => { if (viene) await espera(380); S.classList.add("entra"); if (muestra) { if (quieto()) cara(tiempos.length); else setTimeout(() => rueda(1), viene ? 540 : 280); } if (viene) { await espera(850); barraLista(); } });
+  pasoListo.then(async () => { if (viene) { S.classList.add("luz"); await espera(170); } S.classList.add("entra"); if (muestra) { if (quieto()) cara(tiempos.length); else setTimeout(() => rueda(1), viene ? 450 : 280); } if (viene) { await espera(850); barraLista(); } });
 
   /* ——— Cierre: la frase se llena palabra por palabra ——— */
   $$(".sv-cierre-frase").forEach(f => { const t = f.textContent.trim().split(/[ \n\t]+/); f.replaceChildren(...t.flatMap((w, i) => { const s = document.createElement("span"); s.textContent = w; s.style.setProperty("--w", i); return i ? [" ", s] : [s]; })); });

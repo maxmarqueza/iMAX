@@ -69,7 +69,7 @@ servicio({
 
 ## Tarjetas de la portada
 
-`.sv-muestra` corre sola por cuadros: `data-tiempos="2600 1700 1600 3900"` (cuántos números, tantos cuadros). `data-desde="2"` hace entrar una tarjeta en el cuadro 2; `data-en="1 3"` enseña un dato solo en esos; `data-resalta="2 3"` marca un renglón. Hechas: `.sv-pastilla` con `.sv-dice`, `.sv-tarjeta` con `.sv-tarjeta-cab`, `.sv-datos` y `.sv-total`, y `.sv-tarjeta--fila`. `.sv-solo-compu` se quita en celular. Para un número que cambia: `cuenta(elemento, 1200, 1500)`. Escribe en el HTML los valores **del último cuadro**: es lo que se ve sin JavaScript; los del primero los pones en `portada(1)`.
+`.sv-muestra` corre sola por cuadros: `data-tiempos="2600 1700 1600 3900"` (cuántos números, tantos cuadros). `data-desde="2"` hace entrar una tarjeta en el cuadro 2; `data-en="1 3"` enseña un dato solo en esos; `data-resalta="2 3"` marca un renglón. Hechas: `.sv-pastilla` con `.sv-dice`, `.sv-tarjeta` con `.sv-tarjeta-cab`, `.sv-datos` y `.sv-total`, y `.sv-tarjeta--fila`. `.sv-solo-compu` se quita en celular; con `data-releva`, una tarjeta entra en celular en el lugar de la que está justo antes (así cambia la referencia la comparación por el resultado). Para un número que cambia: `cuenta(elemento, 1200, 1500)`. Escribe en el HTML los valores **del último cuadro**: es lo que se ve sin JavaScript; los del primero los pones en `portada(1)`.
 
 ## Piezas y textos ya hechos
 
@@ -83,7 +83,7 @@ servicio({
 
 ## Al llegar desde otra página
 
-No pongas `data-recibe`: aquí el paisaje que viene ya ocupa toda la pantalla y la plantilla acomoda los tiempos (título .6 s, tarjetas 1.1 s, barra 1.5 s).
+No pongas `data-recibe`: aquí el paisaje que viene ya ocupa toda la pantalla y la plantilla acomoda los tiempos (título .4 s, tarjetas .95 s, barra 1.25 s después de abrir).
 
 ## Para revisar
 
