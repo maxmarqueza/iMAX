@@ -3,7 +3,7 @@
   "menu": [
     { "id": "servicios", "titulo": "Servicios", "ligas": [
       { "ruta": "/naves/renta/", "titulo": "Renta de naves", "escena": "/recursos/paisajes/renta.webp", "foco": "62% 50%" },
-      { "ruta": "/naves/venta/", "titulo": "Venta de naves", "escena": "/recursos/paisajes/venta.webp", "foco": "22% 50%" },
+      { "ruta": "/naves/venta/", "titulo": "Venta de naves", "escena": "/recursos/paisajes/venta.webp", "foco": "12% 50%" },
       { "ruta": "/construccion/", "titulo": "Construcción a la medida", "escena": "/recursos/paisajes/construccion.webp", "foco": "60% 50%" },
       { "ruta": "/parques/", "titulo": "Parques industriales", "escena": "/recursos/paisajes/parques.webp", "foco": "60% 50%" }
     ] },
@@ -49,7 +49,7 @@
     ] },
     { "titulo": "Contacto", "ligas": [
       { "accion": "contacto", "titulo": "Contáctanos" },
-      { "ruta": "https://wa.me/523314671188", "titulo": "WhatsApp 33 1467 1188" }
+      { "ruta": "https://wa.me/523314671188", "titulo": "WhatsApp 33 1467 1188" }
     ] }
   ]
 }
