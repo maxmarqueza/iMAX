@@ -11,7 +11,7 @@
 .lista-cabeza--tres { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 40px); align-items: center; }
 .lista-cabeza--tres .texto-g { max-width: 34rem; line-height: 1.55; }
 .proceso-marca { width: clamp(64px, 6vw, 96px); }
-.proceso-marca svg { width: 100%; height: auto; }
+.proceso-marca svg { width: auto; height: clamp(73px, 6.85vw, 109.5px); }
 .lista-pie { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 48px); }
 .lista-pie:not(:has(> :not([hidden]))) { display: none; }
 /* este botón no se llena de tinta: solo se marca su orilla */
