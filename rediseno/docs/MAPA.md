@@ -45,7 +45,7 @@ Qué página nuestra se construye con cuál de la referencia, con qué informaci
 - La nave se construye a la medida, en el terreno del cliente o en uno de IMAX. Un solo responsable del terreno a la entrega.
 - Sus naves: lámina blanca, techo en diente de sierra con luz natural, rodapié de ladrillo, columnas blancas. Andenes techados con rampa que baja, para que la caja quede al ras del piso.
 - Etapas de una obra: terreno, plataforma, cimentación, estructura, cubierta y muros, acabados y entrega.
-- Hay videos reales de obra (terreno, colado, bomba, escalera, estructura, tomas de dron, nave, calle y parque) en `rediseno/recursos/reales/`.
+- Las fotos y los videos reales de obra que ya había **no se usan** ni sirven de base para dibujar (Max, 2026-12-24).
 - WhatsApp 33 1467 1188.
 - **No se sabe, y no se escribe:** años de experiencia, metros construidos, número de naves o parques, ciudades, clientes, certificaciones, precios, plazos, inventario disponible, razón social, domicilio, correo ni nombres del equipo.
 
@@ -57,7 +57,7 @@ Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Ú
 |---|---|
 | Tira de logos de clientes | Tira de tipos de operación con ícono blanco chico (almacén, ensamble, última milla, frío, refacciones…) |
 | Cifras de resultados | Un número cierto (seis etapas, un solo responsable) o una medida de un plano de ejemplo |
-| Caso de éxito | Obra real con video y fotos reales, contada por etapas |
+| Caso de éxito | Cómo se levanta una nave, contada por etapas, con imágenes nuevas y su etiqueta |
 | Inversionistas y prensa | Guías y preguntas que ayudan a decidir |
 | Fundadores | Las tres caras de la empresa: inmobiliaria, desarrolladora y constructora |
 | Pantallas de su producto | Escenas de interfaz con lo nuestro: plano de la nave, recorrido de un tráiler, avance de obra, trazo del parque, mensaje de WhatsApp |
@@ -79,6 +79,6 @@ Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Ú
 - `industrias/<nombre>/heroe.webp` (2.43:1) y `detalle-1` a `detalle-3` (1.92:1): fotos con luz cálida y sombras profundas, para logistica, manufactura, almacenamiento, comercio-electronico, alimentos, automotriz, desarrollo y naves.
 - `etapas/etapa-1.webp` a `etapa-6.webp`: terreno, plataforma, cimentación, estructura, cubierta y muros, nave terminada. La misma obra, el mismo encuadre.
 - `nosotros/`, `proceso/` y lo demás: lo que pida cada agente en su entrega.
-- `reales/`: videos y fotos reales de obra, para Trabajos y Nosotros. Sin etiqueta. Es lo único que ya existía y se usa.
+- `obra/`: la misma nave en obra, vista a pie de terreno (topógrafos, colado, bomba, estructura, lámina, frente en obra y terminado, por dentro), para Trabajos, Proceso, Nosotros, Inicio y Logística. Todas nuevas, con «Imagen ilustrativa».
 
 Los dibujos, planos, íconos y escenas de interfaz también son nuevos: los construye cada agente.
