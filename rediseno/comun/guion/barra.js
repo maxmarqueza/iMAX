@@ -51,7 +51,7 @@ export function inicia() {
   caja.addEventListener("pointerleave", () => { clearTimeout(tAbre); if (modo === "pasa") tCierra = setTimeout(cierra, 180); }); caja.addEventListener("pointerenter", () => modo === "pasa" && clearTimeout(tCierra));
   velo.addEventListener("click", cierra); velo.addEventListener("pointerenter", () => { if (modo === "pasa") { clearTimeout(tCierra); tCierra = setTimeout(cierra, 180); } });
   boton.addEventListener("click", () => modo === "clic" ? cierra() : abre("todos", "clic"));
-  panel.addEventListener("click", e => { const s = e.target.closest("[data-abre]"), a = e.target.closest(".panel-atras"); if (s) { e.preventDefault(); abre(s.dataset.abre, "clic"); } else if (a) { modo = null; abre("todos", "clic"); } });
+  panel.addEventListener("click", e => { const s = e.target.closest("button[data-abre]"), a = e.target.closest(".panel-atras"); if (s) { e.preventDefault(); abre(s.dataset.abre, "clic"); } else if (a) { modo = null; abre("todos", "clic"); } });
   for (const a of $$(".panel-liga[data-escena]")) { a.addEventListener("pointerenter", e => { if (!hayRaton || e.pointerType !== "mouse") return; clearTimeout(tEscena); ponEscena(a.dataset.escena, a.dataset.foco)?.then(() => { if (a.matches(":hover")) enciendeEscena(true); }); }); a.addEventListener("pointerleave", () => { if (!escena.classList.contains("se-va")) tEscena = setTimeout(() => enciendeEscena(false), 120); }); }
   addEventListener("keydown", e => { if (e.key !== "Escape" || !abierto) return; const f = modo === "clic" ? boton : pestanas.find(t => t.dataset.abre === abierto); cierra(); f?.focus(); });
   barra.addEventListener("focusout", e => { if (abierto && modo === "pasa" && e.relatedTarget && !barra.contains(e.relatedTarget)) cierra(); });
