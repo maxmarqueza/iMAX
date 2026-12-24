@@ -14,7 +14,7 @@ industria({
     "#piso": {
       carta: "llana abajo cel-sobre", pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige qué va encima del piso" }, tiempos, inicia: 2,
       estados: [
-        { pestana: "Ensamble", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Con las juntas fuera de las mesas", marcas: { ensamble: { tono: "bien" } } },
+        { pestana: "Mesas", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Con las juntas fuera de las mesas", marcas: { ensamble: { tono: "bien" } } },
         { pestana: "Maquinado", titulo: "Centro de maquinado, ejemplo", a: ["Peso", "8 t"], b: ["Piso", "20 cm"], resultado: ["bien", "Se refuerza esa zona", ""], nota: "A nivel, para no perder medida", marcas: { maquinado: { tono: "bien" } } },
         { pestana: "Prensa", titulo: "Prensa de 200 toneladas, ejemplo", a: ["Peso", "25 t"], b: ["Piso", "Aparte", "aviso"], resultado: ["aviso", "No va sobre el firme", ""], nota: "Lleva su propio cimiento, aislado", marcas: { prensa: { tono: "aviso" } } },
         { pestana: "Pasillo", titulo: "Paso de montacargas, ejemplo", a: ["Con carga", "6.5 t"], b: ["Piso", "18 cm"], resultado: ["bien", "Endurecido en el paso", ""], nota: "Ahí se gastan antes las juntas", marcas: { pasillo: { texto: "<b>Paso diario</b>" } } },
