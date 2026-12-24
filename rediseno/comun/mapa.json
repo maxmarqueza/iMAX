@@ -8,13 +8,13 @@
       { "ruta": "/parques/", "titulo": "Parques industriales", "escena": "/recursos/paisajes/parques.webp", "foco": "60% 50%" }
     ] },
     { "id": "industrias", "titulo": "Industrias", "ligas": [
-      { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución", "escena": "/recursos/industrias/logistica/heroe.webp" },
-      { "ruta": "/industrias/manufactura/", "titulo": "Manufactura", "escena": "/recursos/industrias/manufactura/heroe.webp" },
-      { "ruta": "/industrias/almacenamiento/", "titulo": "Almacenamiento", "escena": "/recursos/industrias/almacenamiento/heroe.webp" },
-      { "ruta": "/industrias/comercio-electronico/", "titulo": "Comercio electrónico", "escena": "/recursos/industrias/comercio-electronico/heroe.webp" },
-      { "ruta": "/industrias/alimentos/", "titulo": "Alimentos y bebidas", "escena": "/recursos/industrias/alimentos/heroe.webp" },
-      { "ruta": "/industrias/automotriz/", "titulo": "Automotriz", "escena": "/recursos/industrias/automotriz/heroe.webp" },
-      { "ruta": "/parques/desarrollo/", "titulo": "Dueños de tierra", "escena": "/recursos/industrias/desarrollo/heroe.webp" }
+      { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución", "escena": "/recursos/industrias/logistica/heroe.webp", "foco": "50% 70%" },
+      { "ruta": "/industrias/manufactura/", "titulo": "Manufactura", "escena": "/recursos/industrias/manufactura/heroe.webp", "foco": "50% 28%" },
+      { "ruta": "/industrias/almacenamiento/", "titulo": "Almacenamiento", "escena": "/recursos/industrias/almacenamiento/heroe.webp", "foco": "50% 35%" },
+      { "ruta": "/industrias/comercio-electronico/", "titulo": "Comercio electrónico", "escena": "/recursos/industrias/comercio-electronico/heroe.webp", "foco": "50% 60%" },
+      { "ruta": "/industrias/alimentos/", "titulo": "Alimentos y bebidas", "escena": "/recursos/industrias/alimentos/heroe.webp", "foco": "80% 50%" },
+      { "ruta": "/industrias/automotriz/", "titulo": "Automotriz", "escena": "/recursos/industrias/automotriz/heroe.webp", "foco": "66% 50%" },
+      { "ruta": "/parques/desarrollo/", "titulo": "Dueños de tierra", "escena": "/recursos/industrias/desarrollo/heroe.webp", "foco": "72% 50%" }
     ] },
     { "id": "compania", "titulo": "Compañía", "ligas": [
       { "ruta": "/nosotros/", "titulo": "Nosotros" },
