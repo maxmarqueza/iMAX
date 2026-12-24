@@ -2,3 +2,5 @@
 .reticula { font-family: var(--letra); } .pr__texto p { font-weight: var(--peso-texto); }
 /* celular acostado: el título empieza donde empieza el logo */
 @media (max-height: 480px) and (min-aspect-ratio: 4/3) { #inicio.natural .pr__texto { left: var(--margen); } }
+/* ligas viejas (grupoimax.mx/#parque y demás): marcan el lugar sin ocupar espacio */
+.vieja { position: absolute; }
