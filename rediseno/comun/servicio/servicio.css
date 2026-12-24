@@ -131,9 +131,9 @@ body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-
   .sv-pasos { margin-top: 24px; } .sv-pasos > li { padding-bottom: 12svh; } .sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 22px 0 26px; }
 }
 @media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(36rem * (var(--z1) - var(--z0)) + 84px); } }
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .sv-dos > li, .sv-dos--toca button { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
-  .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 /* ——— Cierre: las cuatro formas ——— */
