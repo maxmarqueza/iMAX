@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#005fc6">
 <style>html{background:#005fc6}</style>
 <!-- lo que hace falta para la primera imagen se pide desde el primer renglón -->
-<script>(function(){var b=new URL("../../historia/",location.href).href,v="c-"+(innerWidth/innerHeight<1.02?"alta":"ancha"),q=window.__pide={};[["natural/"+v+".json?v=4","high"],["entrada/"+v+"-f.webp?v=1","high"],["natural/"+v+"-n.webp?v=4","high"],["entrada/"+v+"-q.webp?v=1","low"],["natural/moviles.json?v=4","low"],["natural/moviles.bin?v=4","low"]].forEach(function(u){q[b+u[0]]=fetch(b+u[0],{priority:u[1]})})})()</script>
-<link rel="modulepreload" href="../../historia/carga.js?v=1" fetchpriority="high">
+<script>(function(){var b=new URL("../../historia/",location.href).href,v="c-"+(innerWidth/innerHeight<1.02?"alta":"ancha"),q=window.__pide={};[["natural/"+v+".json?v=4","high"],["entrada/"+v+"-q.webp?v=1","high"],["natural/"+v+"-n.webp?v=4","high"],["entrada/"+v+"-f.webp?v=1","high"],["natural/moviles.json?v=4","low"],["natural/moviles.bin?v=4","low"]].forEach(function(u){q[b+u[0]]=fetch(b+u[0],{priority:u[1]})})})()</script>
+<link rel="modulepreload" href="../../historia/carga.js?v=2" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icono-32.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..600&display=swap">
@@ -41,7 +41,7 @@ body{margin:0;-webkit-font-smoothing:antialiased;color:#0c2249;font-family:"Hank
   </div>
   <button class="otra" type="button" data-otra>Repetir</button>
 </section>
-<script type="module" src="../../historia/carga.js?v=1" onerror="sin3d()"></script>
+<script type="module" src="../../historia/carga.js?v=2" onerror="sin3d()"></script>
 <script nomodule>sin3d()</script>
 </body>
 </html>

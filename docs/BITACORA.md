@@ -611,3 +611,10 @@ Max pidió cuatro cambios sobre esa portada:
 - **Vista previa `/opciones/portada-entrada-2/`, una sola:** se midió el video cuadro por cuadro y se copió el efecto: azul parejo, en medio segundo sale la portada completa en cuadritos finísimos, luego menú y título, la frase y el botón que crece desde un punto. La nave ya sale terminada.
 - También carga más rápido: en computadora hay que esperar menos de medio segundo de azul.
 - El sitio no cambia hasta que Max la apruebe.
+
+## 2026-12-23 — «y el efecto?»: que el dibujo en puntos se quede a la vista
+
+- Max, al ver la portada al cargar: «y el efecto?». Los puntos eran iguales a los de su video, pero pasaban tan rápido que parecían un fundido.
+- Se volvió a medir su primera grabación: ahí el paisaje se queda casi medio segundo dibujado solo en puntos. Ahora aquí también (0.6 s) y luego se llena; los puntos, un poco más grandes. En total, un segundo.
+- Además los puntos empiezan mucho antes: el azul liso pasa de 0.4 a 0.15 s en computadora y de 0.9 a 0.4 s en celular. Con internet lento el paisaje espera en puntos, no en azul.
+- Sigue por aprobar en `/opciones/portada-entrada-2/`; el sitio no ha cambiado.
