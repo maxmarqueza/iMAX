@@ -54,7 +54,18 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 | Nº | Chat | Entorno comprobado | Razonamiento comprobado | Etapa | Evidencias | Observaciones | Correcciones pendientes | Verificaciones | Aprobación del coordinador |
 |---|---|---|---|---|---|---|---|---|---|
 | 00 | este chat | Sí, nube | Sí, MAX | 1–3 terminadas; 4 en curso | `docs/REFERENCIA.md` | — | — | — | — |
-| 01–12 | Por crear | — | — | — | — | — | — | — | — |
+| 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 04 | `session_01AbPSw8RvFCQSYN37Vy8qjs` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 05 | `session_01AbPSw8X2L3DHiDkWf5w17r` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 06 | `session_01AbPSw7KrbPyv7zuLsvcB23` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 07 | `session_01AbPSw5vsD6ntb3Cfmrrang` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 08 | `session_01AbPSw8Rn4y7dPK6bEYjxEo` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 09 | `session_01AbPSwAPgNFB2LwDbopJDwx` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 10 | `session_01AbPSw7sjFAV9WJqr6mRYMZ` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 11 | `session_01AbPSw6RA41W6i4kPm5b8Xh` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
+| 12 | `session_01AbPSw7NxceisoaVAj3xdNc` | Sí, nube (iMAX sitio web) | Sí, MAX | 1 en curso | — | — | — | — | — |
 
 ## Orden de arranque
 
@@ -69,3 +80,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-24. Max autorizó los créditos: «Y sí autorizo que uses créditos en Higgsfield. De preferencia Nano Banana 3, 8K, máxima calidad. Quiero lo mejor de lo mejor en este sitio web, sección por sección.» Las fotos las genera solo el coordinador, para que todas compartan luz y estilo y se lleve una sola cuenta del gasto. El video sigue necesitando un permiso aparte.
 - 2026-12-24. Se le propuso a Max un repositorio privado para el rediseño, porque el actual es público. Contestó: «Usa el actual». El trabajo va en ramas aparte, sin tocar lo publicado.
 - 2026-12-24. Max: «Y es importante no utilizar fotos ni dibujos que ya tenemos hechos. Para fotos prefiero crear fotos nuevas en Higgsfield.» Toda la imagen del sitio se hace de nuevo, portada incluida. Solo se conservan los videos y fotos reales de obra, para Trabajos y Nosotros.
+- 2026-12-24, 11:33 (hora de México). Se crearon los doce chats a la vez. En los doce se comprobó con `get_session`: entorno en la nube, razonamiento MAX y su rama propia.
