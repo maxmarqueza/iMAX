@@ -21,8 +21,8 @@
 /* la foto ocupa siempre todo su marco; --foco es lo que no se debe perder al recortar */
 :is(.tr-foto, .tr-toma, .tr-marco, .tr-visor-toma) img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
 .tr-visor-toma { --foco: 50% 50%; }
-[data-toma="topografos"] { --foco: 12% 62%; } [data-toma="plataforma"] { --foco: 27% 45%; } [data-toma="bomba"] { --foco: 46% 28%; } [data-toma="colado"] { --foco: 50% 78%; }
-[data-toma="grua"] { --foco: 43% 10%; } [data-toma="lamina"] { --foco: 61% 84%; } [data-toma="entrega"] { --foco: 45% 60%; } [data-toma="parque"] { --foco: 48% 78%; }
+[data-toma="topografos"] { --foco: 12% 62%; } [data-toma="plataforma"] { --foco: 27% 45%; } [data-toma="bomba"] { --foco: 35% 37%; } [data-toma="colado"] { --foco: 50% 78%; }
+[data-toma="grua"] { --foco: 43% 92%; } [data-toma="lamina"] { --foco: 20% 84%; } [data-toma="entrega"] { --foco: 45% 60%; } [data-toma="parque"] { --foco: 48% 78%; }
 
 /* entrada: el marco se abre, la foto se asienta; luego el texto y los datos, uno por uno */
 html.js .tr-foto { clip-path: inset(8% round var(--r-escena)); animation: tr-hueco .3s .8s both; }   /* el gris de espera solo sale si la foto de verdad tarda */
@@ -187,7 +187,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
   .tr-par { grid-template-columns: minmax(0, 1fr); }
   .tr-marco { aspect-ratio: 16 / 9; }
   .tr-visor { aspect-ratio: auto; height: 432px; }
-  [data-toma="bomba"] { --foco: 58% 50%; } [data-toma="grua"] { --foco: 78% 50%; }   /* para que la gente de la que habla el texto no quede fuera */
+  [data-toma="bomba"] { --foco: 58% 50%; } [data-toma="grua"] { --foco: 42% 50%; } [data-toma="lamina"] { --foco: 13% 50%; }   /* para que la gente de la que habla el texto no quede fuera */
   .tr-ficha { left: 14px; top: 14px; width: 224px; padding: 10px 12px 11px; }
 }
 
