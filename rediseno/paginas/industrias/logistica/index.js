@@ -2,10 +2,12 @@
 import { industria, plano, recorrido, lugar } from "../../../comun/industria/industria.js";
 import * as iconos from "./iconos.js";
 
-// El patio y el piso de la nave, en metros, y sus cuatro esquinas en cada foto (de 0 a 1)
-const patio = plano([[0, 0], [60, 0], [60, 40], [0, 40]], [[.33, .47], [.94, .42], [1.1, .96], [-.04, 1]]);
-const nave = plano([[0, 0], [80, 0], [80, 40], [0, 40]], [[.17, .54], [.83, .5], [1.04, .92], [-.07, .97]]);
-const va = puntos => ({ puntos: recorrido(patio, puntos, 9) }), pasa = (puntos, a = 500, dura = 1300) => ({ puntos: recorrido(nave, puntos, 6), a, dura, punta: true });
+// El patio y el piso de la nave, en metros, y cuatro lugares de cada uno medidos en su foto (de 0 a 1).
+// En el patio, «y» se cuenta desde la pared de andenes (el portón queda a 38 m) y los andenes van a cada 4 m, del 1 en x 0 al 6 en x 20.
+const patio = plano([[2, 0], [18, 0], [18, 15], [2, 15]], [[.61, .508], [.742, .586], [.645, .696], [.507, .58]]);
+const nave = plano([[0, 0], [40, 0], [40, 82], [0, 82]], [[.053, .79], [.949, .788], [.62, .54], [.38, .54]]);
+const va = (puntos, a, dura, punta = false) => ({ puntos: recorrido(patio, puntos, 9), a, dura, punta });
+const pasa = (puntos, a = 500, dura = 1300, punta = true, vuelta = 6) => ({ puntos: recorrido(nave, puntos, vuelta), a, dura, punta });
 
 industria({
   iconos,
@@ -13,25 +15,25 @@ industria({
     "#patio": {
       pestanas: { nombre: "Elige una unidad" },
       estados: [
-        { pestana: "Camioneta", titulo: "Camioneta de 3.5 t", dato: "Ejemplo", a: ["Largo", "7 m"], b: ["Patio al frente", "15 m"], resultado: ["bien", "Entra directo", ": una maniobra"], nota: "Puede salir a piso, sin andén", trazos: [{ ...va([[3, 35], [16, 28], [30, 12], [30, 2]]), a: 300, dura: 1300, punta: true }], marcas: { anden: { ...lugar(patio, 30, 1), texto: "<span>Andén 2</span><b>Llega en una vuelta</b>" } } },
-        { pestana: "Torton", titulo: "Torton de tres ejes", dato: "Ejemplo", a: ["Largo", "12 m"], b: ["Patio al frente", "24 m"], resultado: ["bien", "Entra bien", ": una maniobra"], nota: "Carga en andén, por atrás", trazos: [{ ...va([[3, 35], [26, 32], [47, 20]]), a: 300, dura: 900 }, { ...va([[47, 20], [38, 17], [38, 2]]), a: 1300, dura: 700, punta: true }], marcas: { anden: { ...lugar(patio, 38, 1), texto: "<span>Andén 4</span><b>Llega de reversa</b>" } } },
-        { pestana: "Tráiler", titulo: "Tráiler de 53 pies", dato: "Ejemplo", a: ["Largo", "22 m"], b: ["Patio al frente", "36 m"], resultado: ["aviso", "Pide patio completo", ""], nota: "Es la unidad que decide el tamaño", trazos: [{ ...va([[3, 35], [32, 36], [57, 25]]), a: 300, dura: 1000 }, { ...va([[57, 25], [44, 24], [44, 2]]), a: 1400, dura: 900, punta: true }], marcas: { anden: { ...lugar(patio, 44, 1), texto: "<span>Andén 5</span><b>Se pasa, quiebra y entra</b>" } } },
+        { pestana: "Camioneta", titulo: "Camioneta de 3.5 t", dato: "Ejemplo", a: ["Largo", "7 m"], b: ["Patio al frente", "15 m"], resultado: ["bien", "Entra directo", ": una maniobra"], nota: "Puede salir a piso, sin andén", trazos: [va([[1.3, 43], [1.3, 28], [-.3, 14], [-.3, 3.2]], 300, 1300, true)], marcas: { anden: { x: 59.2, y: 46, texto: "<span>Andén 1</span><b>Llega derecho</b>" } } },
+        { pestana: "Torton", titulo: "Torton de tres ejes", dato: "Ejemplo", a: ["Largo", "12 m"], b: ["Patio al frente", "24 m"], resultado: ["bien", "Entra bien", ": una maniobra"], nota: "Carga en andén, por atrás", trazos: [va([[1.3, 43], [1.3, 20], [21, 22]], 300, 900), va([[21, 22], [8, 18], [8, 3]], 1300, 700, true)], marcas: { anden: { x: 65.2, y: 49.6, texto: "<span>Andén 3</span><b>Llega de reversa</b>" } } },
+        { pestana: "Tráiler", titulo: "Tráiler de 53 pies", dato: "Ejemplo", a: ["Largo", "22 m"], b: ["Patio al frente", "36 m"], resultado: ["aviso", "Pide patio completo", ""], nota: "Es la unidad que decide el tamaño", trazos: [va([[1.3, 43], [1.3, 21], [29, 23]], 300, 1000), va([[29, 23], [16, 19.5], [16, 3]], 1400, 900, true)], marcas: { anden: { x: 72.6, y: 54, texto: "<span>Andén 5</span><b>Se pasa, quiebra y entra</b>" } } },
       ],
     },
     "#andenes": {
       pestanas: { nombre: "Elige cómo se carga" },
       estados: [
-        { pestana: "Con tarimas", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "40 min"], b: ["Andenes", "8"], resultado: ["bien", "Nadie espera", " en el patio"], nota: "Con montacargas, directo a la caja", marcas: { libre: { texto: "<span>Andén 6</span><b>Libre en 10 min</b>" }, ocupado: { texto: "<span>Andén 3</span><b>Cargando</b>", a: 450 } } },
-        { pestana: "A mano", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "2 h"], b: ["Andenes", "24", "aviso"], resultado: ["aviso", "El triple de puertas", ""], nota: "O se reparten las citas en el día", marcas: { libre: { texto: "<span>Andén 6</span><b>Libre en 90 min</b>" }, ocupado: { texto: "<span>En el patio</span><b>4 esperando</b>", a: 450 } } },
-        { pestana: "Mitad y mitad", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["En promedio", "80 min"], b: ["Andenes", "16"], resultado: ["bien", "Dos zonas", ": tarimas y a mano"], nota: "Las puertas rápidas quedan al centro", marcas: { libre: { texto: "<span>Andén 6</span><b>Libre en 25 min</b>" }, ocupado: { texto: "<span>Andén 3</span><b>Cargando a mano</b>", a: 450 } } },
+        { pestana: "Con tarimas", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "40 min"], b: ["Andenes", "8"], resultado: ["bien", "Nadie espera", " en el patio"], nota: "Con montacargas, directo a la caja", marcas: { libre: { x: 59.3, y: 58, texto: "<span>Andén 5</span><b>Libre</b>" }, ocupado: { x: 40, y: 67, texto: "<span>Andén 3</span><b>Cargando</b>", a: 450 } } },
+        { pestana: "A mano", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["Cada uno tarda", "2 h"], b: ["Andenes", "24", "aviso"], resultado: ["aviso", "El triple de puertas", ""], nota: "O se reparten las citas en el día", marcas: { libre: { x: 71, y: 57.4, texto: "<span>Andén 6</span><b>Libre en 90 min</b>" }, ocupado: { x: 40, y: 67, texto: "<span>Andén 3</span><b>Cargando a mano</b>", a: 450 } } },
+        { pestana: "Mitad y mitad", titulo: "12 camiones por hora", dato: "Ejemplo", a: ["En promedio", "80 min"], b: ["Andenes", "16"], resultado: ["bien", "Dos zonas", ": tarimas y a mano"], nota: "Las puertas rápidas quedan al centro", marcas: { libre: { x: 59.3, y: 58, texto: "<span>Andén 5</span><b>Con tarimas</b>" }, ocupado: { x: 28.4, y: 67, texto: "<span>Andén 2</span><b>Carga a mano</b>", a: 450 } } },
       ],
     },
     "#cruce": {
       pestanas: { nombre: "Elige la forma" },
-      estados: [
-        { pestana: "Recto", titulo: "Terreno a dos calles", dato: "Ejemplo", a: ["Lados con andén", "2"], b: ["Recorrido", "60 m"], resultado: ["bien", "Nadie se cruza", ""], nota: "Entra por un lado y sale por el otro", trazos: [pasa([[1, 20], [79, 20]])], marcas: { punto: { ...lugar(nave, 48, 20), texto: "<span>Al centro</span><b>Paso libre</b>" } } },
-        { pestana: "En U", titulo: "Terreno a una calle", dato: "Ejemplo", a: ["Lados con andén", "1"], b: ["Recorrido", "95 m"], resultado: ["bien", "Un solo patio", ""], nota: "Recibo de un lado, embarque del otro", trazos: [pasa([[1, 10], [58, 10], [58, 30], [1, 30]], 500, 1600)], marcas: { punto: { ...lugar(nave, 58, 20), texto: "<span>Al fondo</span><b>Aquí da la vuelta</b>" } } },
-        { pestana: "En L", titulo: "Terreno en esquina", dato: "Ejemplo", a: ["Lados con andén", "2"], b: ["Recorrido", "75 m"], resultado: ["aviso", "Un cruce por cuidar", ""], nota: "Se separa con pasillo y horario", trazos: [pasa([[1, 24], [54, 24], [54, 2]], 500, 1100), pasa([[1, 12], [72, 12]], 900, 1000)], marcas: { punto: { ...lugar(nave, 54, 12), texto: "<span>En la esquina</span><b>Un cruce</b>" } } },
+      estados: [   // las líneas van sobre el piso: se cortan donde las tapan la columna del centro y el montacargas
+        { pestana: "Recto", titulo: "Terreno a dos calles", dato: "Ejemplo", a: ["Lados con andén", "2"], b: ["Recorrido", "60 m"], resultado: ["bien", "Nadie se cruza", ""], nota: "Entra por un lado y sale por el otro", trazos: [pasa([[35.3, 3.4], [31.3, 3.4]], 500, 220, false), pasa([[23.3, 3.4], [20.5, 3.4]], 880, 180, false), pasa([[19.5, 3.4], [5, 3.4]], 1060, 740)], marcas: { punto: { ...lugar(nave, 12.5, 3.4), lado: "", texto: "<span>Al centro</span><b>Paso libre</b>" } } },
+        { pestana: "En U", titulo: "Terreno a una calle", dato: "Ejemplo", a: ["Lados con andén", "1"], b: ["Recorrido", "95 m"], resultado: ["bien", "Un solo patio", ""], nota: "Recibo de un lado, embarque del otro", trazos: [pasa([[5, 3.5], [16.8, 3.5], [16.8, 16], [5.6, 16]], 500, 1600)], marcas: { punto: { ...lugar(nave, 16.8, 8.7), lado: "izquierda", texto: "<span>Al centro</span><b>Da la vuelta</b>" } } },
+        { pestana: "En L", titulo: "Terreno en esquina", dato: "Ejemplo", a: ["Lados con andén", "2"], b: ["Recorrido", "75 m"], resultado: ["aviso", "Un cruce por cuidar", ""], nota: "Se separa con pasillo y horario", trazos: [pasa([[5, 3.5], [17.6, 3.5], [17.6, 52]], 500, 1100, true, 3), pasa([[27.2, 10], [20.5, 10]], 900, 320, false), pasa([[19.5, 10], [5, 10]], 1230, 670)], marcas: { punto: { ...lugar(nave, 17.6, 10), lado: "abajo", texto: "<span>En la esquina</span><b>Un cruce</b>" } } },
       ],
     },
   },
