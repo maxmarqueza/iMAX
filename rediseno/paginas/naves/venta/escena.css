@@ -1,7 +1,7 @@
 /* La escena de venta. El tablero, las piezas y sus tiempos son de la plantilla; aquí va cómo se ve cada pieza. 1em = 1/40 del tablero.
-   En celular la escena se encoge completa, pero ninguna letra baja de --minima. */
+   En celular la escena se encoge completa, pero ninguna letra baja de --minima: 8 px, o lo mismo en proporción si el teléfono es más chico. */
 .vt-iconos { position: absolute; }
-.vt { --minima: 8px; --gris: rgb(11 18 32 / .5); --l: max(var(--minima), .7em); }
+.vt { --minima: min(8px, calc(2.2 * var(--u))); --gris: rgb(11 18 32 / .5); --l: max(var(--minima), .7em); }
 .vt svg:not(.sv-lineas) { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; max-width: none; }
 .vt :is(b, strong) { font-weight: 600; } .vt :is(i, em) { font-style: normal; } .vt .sv-pieza { line-height: 1.3; }
 /* entran .22 s después y, cuando se reparten, de una en una */
@@ -158,7 +158,7 @@
 .vt .vt-canal svg { width: 1.25em; height: 1.25em; fill: #1fa855; stroke: none; }
 .vt-quien { display: grid; place-items: center; flex: none; width: 2.1em; height: 2.1em; border-radius: .55em; background: var(--area-tierra-fondo); color: var(--area-tierra); } .vt-quien svg { width: 1.3em; height: 1.3em; }
 .vt-quien--imax { background: var(--cielo); color: var(--blanco); } .vt .vt-quien--imax svg { width: auto; height: 1.15em; fill: currentColor; stroke: none; }
-.vt-de { display: flex; align-items: center; gap: .5em; font-size: max(var(--minima), .74em); } .vt-de span { color: var(--gris); font-size: .95em; } .vt-de i { padding: .1em .4em; border-radius: .3em; background: rgb(11 18 32 / .07); font-size: .78em; font-weight: 500; color: rgb(11 18 32 / .6); }
+.vt-de { display: flex; align-items: center; gap: .5em; font-size: max(var(--minima), .74em); } .vt-de span { color: var(--gris); font-size: max(var(--minima), .95em); } .vt-de i { padding: .1em .4em; border-radius: .3em; background: rgb(11 18 32 / .07); font-size: max(var(--minima), .78em); font-weight: 500; color: rgb(11 18 32 / .6); }
 .vt-texto { margin-top: .2em; font-size: max(var(--minima), .76em); line-height: 1.55; text-wrap: pretty; }
 .vt-texto mark { white-space: nowrap; padding: .08em .3em; margin: 0 -.08em; border-radius: .35em; background: color-mix(in srgb, var(--acento) 10%, var(--blanco)); color: var(--acento); font-weight: 500; }
 .vt-mensaje--imax > div { padding-top: 1em; }
