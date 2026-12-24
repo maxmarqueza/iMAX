@@ -1,7 +1,7 @@
 // Los cuatro servicios: qué opción tiene el turno, cómo se llega a ella al tocarla y cuándo corre cada escena.
-import { $, $$, bezier, quieto } from "../../comun/guion/utiles.js";
+import { $, $$, bezier, foco, quieto } from "../../comun/guion/utiles.js";
 import { irA } from "../../comun/guion/rueda.js";
-import { arma } from "../../comun/guion/cuadros.js";
+import { arma, cubre } from "../../comun/guion/cuadros.js";
 
 const LINEA = .55, CARGA = { renta: () => import("../../recursos/inicio/servicios/renta.js"), venta: () => import("../../recursos/inicio/servicios/venta.js"), construccion: () => import("../../recursos/inicio/servicios/construccion.js"), parques: () => import("../../recursos/inicio/servicios/parques.js") };
 const desliza = bezier(.4, 0, 0, 1);
@@ -23,7 +23,7 @@ export function inicia() {
   }
 
   // ——— cuándo se ve ———
-  const paisajes = escenas.map(e => $(".sv-paisaje", e)), pinta = async i => { const p = paisajes[i]; if (!p || p.dataset.va) return; p.dataset.va = ""; if (quieto() || (fijo && i !== actual)) { p.classList.add("ya"); return; } await arma(p); p.classList.add("ya"); };
+  const paisajes = escenas.map(e => $(".sv-paisaje", e)), pinta = async i => { const p = paisajes[i]; if (!p || p.dataset.va) return; p.dataset.va = ""; if (quieto() || (fijo && i !== actual)) { p.classList.add("ya"); return; } const im = $("img", p); await arma(p, { pinta: g => { g.save(); g.translate(im.offsetLeft, im.offsetTop); cubre(g, im, im.offsetWidth, im.offsetHeight, foco(getComputedStyle(im).objectPosition)); g.restore(); } }); p.classList.add("ya"); };   // los cuadros respetan el encuadre de cada paisaje
   const ojo = new IntersectionObserver(L => { for (const e of L) { const i = escenas.indexOf(e.target), r = e.intersectionRatio, v = e.isIntersecting; if (e.target === escenario) { if (!fijo) continue; asomaTodo = v; if (r >= .4) seVe = true; else if (!v) seVe = false; if (r >= .35) escenas.forEach((_, k) => pinta(k)); } else if (!fijo) { asoma[i] = v; if (r >= .35) pinta(i); if (r >= .4) visibles[i] = true; else if (!v) visibles[i] = false; } } reparte(); }, { threshold: [0, .35, .4] });
 
   // ——— escenas ———

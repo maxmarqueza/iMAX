@@ -1,6 +1,5 @@
 /* ——— Industrias: nombres grandes separados por diagonales y una tarjeta con la foto del que se señala ——— */
 .industrias { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding-block: clamp(64px, 10vh, 120px); }
-.industrias :focus-visible { outline-color: var(--acento); }
 .ind-frase { margin-bottom: 18px; font: 500 var(--c)/var(--alto-cuerpo) var(--letra); color: var(--tinta-2); }
 .ind-nombres { font: 500 clamp(1.9rem, 3.4vw, 3.1rem)/1.12 var(--letra); letter-spacing: -.035em; text-wrap: balance; }
 .ind-nombres li { display: inline; }

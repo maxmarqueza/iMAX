@@ -29,7 +29,7 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
   }
 
   // ——— Textos ———
-  const pon = { a: v => { D.ak.textContent = v[0] ?? ""; D.a.textContent = v[1] ?? ""; D.a.dataset.tono = v[2] ?? ""; tono(D.a, ""); }, b: v => { D.bk.textContent = v[0] ?? ""; D.b.textContent = v[1] ?? ""; D.b.dataset.tono = v[2] ?? ""; tono(D.b, ""); },
+  const pon = { a: v => { D.ak.textContent = v[0] ?? ""; D.a.textContent = v[1] ?? ""; D.a.dataset.tono = v[2] ?? ""; D.a.classList.toggle("vacio", v[1] === "—"); tono(D.a, ""); }, b: v => { D.bk.textContent = v[0] ?? ""; D.b.textContent = v[1] ?? ""; D.b.dataset.tono = v[2] ?? ""; D.b.classList.toggle("vacio", v[1] === "—"); tono(D.b, ""); },
     resultado: v => { D.r.textContent = v[1] ?? ""; D.rs.textContent = v[2] ?? ""; tono(D.r, v[0]); }, nota: v => { const [t, x] = Array.isArray(v) ? v : ["", v ?? ""]; D.nota.textContent = x; tono(D.nota.parentElement, t); }, titulo: v => { D.titulo.textContent = v ?? ""; }, dato: v => { D.dato.textContent = v ?? ""; } };
   const piezas = { a: [D.a], b: [D.b], resultado: [voz], nota: [D.nota.parentElement], titulo: [D.titulo], dato: [D.dato] };
   /** Cambia textos de la tarjeta con un desvanecido:  di({ nota: "Sumando…", b: ["Mesas", "12"] }) */

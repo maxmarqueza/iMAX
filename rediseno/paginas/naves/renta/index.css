@@ -1,6 +1,9 @@
 /* Renta de naves. La hoja, la portada y el cierre son de la plantilla de servicio; aquí va lo propio de esta página */
 @import "../../../comun/servicio/servicio.css";
 
+/* En celular parado el paisaje es el alto y va centrado, igual que en la cortina con la que se llega */
+@media (max-width: 640px) and (orientation: portrait) { .rt { --foco-cel: 50%; } }
+
 /* Término y explicación en dos columnas */
 .rt-pares { display: grid; gap: 12px; margin-top: 22px; }
 .rt-pares > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 16px; font: 400 var(--c-g)/1.45 var(--letra); }
@@ -24,5 +27,3 @@
   .rt .sv-bloque:nth-child(2) { padding-top: 12svh; }
   .rt-pares > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
 }
-/* en tableta el tablero mide 34.5rem */
-@media (min-width: 641px) and (max-width: 900px) { .rt .sv-vista { height: calc(34.5rem * (var(--z1) - var(--z0)) + 84px); } }

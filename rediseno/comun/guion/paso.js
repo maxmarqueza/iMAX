@@ -7,7 +7,7 @@ const baja = s => { const y = s.getBoundingClientRect().top + scrollY - 96; retu
 let yendo = false; const traidas = new Map();
 const trae = ruta => { if (!traidas.has(ruta)) traidas.set(ruta, fetch(ruta, { credentials: "same-origin" }).then(r => r.ok).catch(() => false)); return traidas.get(ruta); };  // la siguiente página ya viene en camino
 // en el celular parado, cada paisaje tiene su versión alta: es la que trae puesta la página a la que vas
-const vertical = d => d?.imagen && matchMedia("(max-width: 900px) and (orientation: portrait)").matches && /\/paisajes\/(renta|venta|construccion|parques)\.webp$/.test(d.imagen) ? { imagen: d.imagen.replace(".webp", "-alto.webp"), foco: "50% 0%" } : d;
+const vertical = d => d?.imagen && matchMedia("(max-width: 640px) and (orientation: portrait)").matches && /\/paisajes\/(renta|venta|construccion|parques)\.webp$/.test(d.imagen) ? { imagen: d.imagen.replace(".webp", "-alto.webp"), foco: "50% 0%" } : d;
 const inicio = () => { const r = innerWidth / innerHeight, m = $("meta[name=imax-inicio]")?.content || "/recursos/paisajes/inicio.webp"; return r < .62 ? { imagen: m.replace(".webp", "-alto.webp"), foco: "50% 50%" } : { imagen: m, foco: r <= 1.1 ? "70% 50%" : "50% 50%" }; };
 const escenaDe = ruta => { const a = $$(".panel-liga[data-escena]").find(x => igual(new URL(x.href).pathname, ruta)); return a ? { imagen: a.dataset.escena, foco: a.dataset.foco || "center 75%" } : null; };
 
