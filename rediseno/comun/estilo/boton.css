@@ -24,7 +24,7 @@
 .boton-relleno .boton-icono { background: var(--nube); color: var(--tinta); }
 /* el de línea, sin relleno: solo se entinta un poco */
 .boton.sin-relleno .boton-relleno { display: none; }
-.boton.sin-relleno:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--sobre) 5%, transparent); box-shadow: inset 0 0 0 1px var(--sobre); }
+.boton.sin-relleno:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--sobre) 4%, transparent); box-shadow: inset 0 0 0 1px var(--sobre); }
 .boton.lleno .boton-relleno { clip-path: circle(var(--rr, 300px) at var(--x, 50%) var(--y, 50%)); }
 .boton--linea .boton-relleno { background: var(--reves); color: var(--reves-letra); }
 .boton--linea .boton-relleno .boton-icono { background: var(--reves-letra); color: var(--reves); }
