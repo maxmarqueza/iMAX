@@ -3,7 +3,7 @@
 ## Para retomar — 2026-12-23
 
 - **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A»), con su entrada al cargar en puntos blancos («Mejor as[í] ya publica»), y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno ni por `/opciones/portada-azul/`, `-entrada/`, `-entrada-2/` o `-nave/` (pasó por alto la nave en puntos y en grabado). Falta verla en un iPhone físico.
-- **Pidió después (2026-12-23): 2 opciones con la nave hecha de partículas finas en azul marino** («del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino»). La publicada sigue igual hasta que elija.
+- **Falta que Max elija (2026-12-23): la nave en partículas finas azul marino, 1 o 2,** en `/opciones/portada-marino/` («del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino»; «se mantiene tood el fondo, el jardin, cielo y nubes»). La publicada sigue igual hasta que elija. Cómo ponerla en el sitio: `docs/PORTADA-3D.md`, sección 00000000000000.
 - **Tipografía:** pidió «las opciones limpias e intitucionales de tipografia»; sustituyen a las de `/opciones/tipografia/`, que nunca eligió.
 - **Falta que Max apruebe el orden de las secciones** (Portada, Qué hacemos, Parques, Cómo construimos, Preguntas, Contacto; ver el final de `docs/BITACORA.md`). Después: opciones nuevas de «Cómo construimos», sin nubes y sin la nave de la portada. Ya no preguntar por `de-polvo-a-nave` a `-8`.
 - **Después, las demás secciones igual:** gris liso sin puntos y fotos de Higgsfield (Nano Banana 3, 8K). Receta en `docs/FOTOS-SECCIONES.md`.

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Junta la portada 3D en un solo archivo. Uso: node tools/build-historia.mjs [carga | entrada | natural | azul | dibujo | color | insti | sobria | obra | servicios | portada | particulas | reticula | parque | capas | toma | viva | trama | recorrido] [--ver]
+// Junta la portada 3D en un solo archivo. Uso: node tools/build-historia.mjs [marino | carga | entrada | natural | azul | dibujo | color | insti | sobria | obra | servicios | portada | particulas | reticula | parque | capas | toma | viva | trama | recorrido] [--ver]
+//   marino: historia/src/marino → historia/marino.js, la portada con la nave hecha de partículas azul marino (antes, si cambió la escena: node tools/particulas-marino.mjs)
 //   entrada: historia/src/entrada → historia/entrada.js, la portada con lo que se ve mientras carga (antes, si cambió la escena: node tools/ligera-entrada.mjs y node tools/plano-entrada.mjs)
 //   carga: historia/src/carga → historia/carga.js, la portada que sale completa del azul en puntos muy finos, con su hilo aparte dentro (antes, si cambió la escena: node tools/ligera-entrada.mjs)
 //   natural: historia/src/natural → historia/natural.js, la portada con colores reales (antes, si cambió la escena: node tools/hornea-natural.mjs)
@@ -26,7 +27,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // la portada con su entrada: el código del hilo aparte va dentro del mismo archivo, para no pedir otro
-const conHilo = { entrada: "Portada IMAX con su entrada", carga: "Portada IMAX: sale completa del azul al cargar" }, cual = Object.keys(conHilo).find((k) => process.argv.includes(k));
+const conHilo = { entrada: "Portada IMAX con su entrada", carga: "Portada IMAX: sale completa del azul al cargar", marino: "Portada IMAX con la nave en partículas azul marino" }, cual = Object.keys(conHilo).find((k) => process.argv.includes(k));
 if (cual) {
   const o = { bundle: true, minify: true, target: ["es2020", "safari15"], legalComments: "none", logLevel: "info" }, h = await esbuild.build({ ...o, entryPoints: [path.join(raiz, `historia/src/${cual}/obrero.js`)], format: "iife", write: false }), outfile = path.join(raiz, `historia/${cual}.js`);
   await esbuild.build({ ...o, entryPoints: [path.join(raiz, `historia/src/${cual}/app.js`)], format: "esm", define: { OBRERO: JSON.stringify(h.outputFiles[0].text) }, outfile, banner: { js: `/* ${conHilo[cual]}. Se genera con tools/build-historia.mjs ${cual} */` } }); process.exit(0);

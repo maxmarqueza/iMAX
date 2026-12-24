@@ -1,4 +1,4 @@
-// El tiempo de la portada natural: las partículas construyen la nave, el patio trabaja y, al final de cada vuelta, todo se deshace en partículas y se vuelve a construir. Cada vuelta enseña otra parte de las maniobras
+// El tiempo de la portada natural: las partículas construyen la nave, el patio trabaja y, al final de cada vuelta, todo se deshace en partículas y se vuelve a construir. Cada vuelta enseña otra parte de las maniobras. Con S.fija la nave no se deshace y el patio trabaja sin cortes (la portada en partículas azul marino)
 import { mat } from "../reticula/modelo.js"; import { rampaZ } from "../reticula/nave.js"; import { SEP, EJE } from "../portada/maniobra.js"; import { patio, CICLO } from "./rutas.js"; import { lim, suave, mez } from "../util.js"; import { mat4, H0 } from "../insti/motor.js"; import { O } from "./opciones.js";
 const PI = Math.PI, RUE = 4.14; export const VUELTA = CICLO / 3, TOTAL = CICLO, ARMA = 6.2, SALE = 2.4, ETAPAS = [[.35, 2.2, 1.3, .16], [2.3, 2.9, 1.3, .16]];          // [empieza, dura, vuelo, cuánto espera la partícula a que se vea la pieza]
 export function crearVida(X) {
@@ -16,8 +16,8 @@ export function crearVida(X) {
     return { m: m ? "persona2" : "persona", H, ver, M: mat4(mat(mez(x0, x1, u), mez(y0, y1, u), .012 * Math.abs(Math.sin(p)) * (an ? 1 : 0), g)) };
   };
   return Object.assign(S, { avanza(dt) { S.t += dt; }, pinta() {
-    const R = ((S.t % TOTAL) + TOTAL) % TOTAL, L = R % VUELTA, fin = VUELTA - L, T = fin < SALE ? ARMA * fin / SALE : L, [E, F] = ETAPAS, ver = suave(lim((T - 4.9) / .8)), tr = ver > 0 ? patio(R).map((q) => trailer(q, ver)) : [];
-    X.dibuja({ T, av: T > ARMA ? [2, 2] : [(T - E[0]) / E[1] + .01, (T - F[0]) / F[1] + .01], etapas: ETAPAS, polvo: T < ARMA + .3, reloj: R, vuelta: S.corta ? L / VUELTA : S.t / TOTAL, deriva: S.corta ? 1 / 3 : 1, buril: S.corta ? 1 : lim(S.t / 1.8),          // corta: una sola vuelta que empata con su principio, para grabarla en video
+    const R = ((S.t % TOTAL) + TOTAL) % TOTAL, L = R % VUELTA, fin = VUELTA - L, T = S.fija ? 1e3 : fin < SALE ? ARMA * fin / SALE : L, [E, F] = ETAPAS, ver = suave(lim((T - 4.9) / .8)), tr = ver > 0 ? patio(R).map((q) => trailer(q, ver)) : [];
+    X.dibuja({ T, av: T > ARMA ? [2, 2] : [(T - E[0]) / E[1] + .01, (T - F[0]) / F[1] + .01], etapas: ETAPAS, polvo: T < ARMA + .3, reloj: S.fija ? S.t : R, vuelta: S.corta ? L / VUELTA : S.t / TOTAL, deriva: S.corta ? 1 / 3 : 1, buril: S.corta ? 1 : lim(S.t / 1.8),          // corta: una sola vuelta que empata con su principio, para grabarla en video
       listo: suave(lim((T - 5.4) / .8)), trailers: tr, gente: T > 5.2 ? O.gente.map((g) => gente(g, R, lim((T - 5.2) / .7))) : [], banderas: suave(lim((T - 4.9) / 1.2)) });
   } });
 }

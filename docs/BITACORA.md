@@ -655,3 +655,11 @@ Max pidió cuatro cambios sobre esa portada:
 - El menú, el logo y «Cotizar» entran junto con el título, como en la referencia; el botón crece desde un punto. Si se entra directo a otra sección, el menú se ve desde el principio.
 - **Al abrir la página solo trabaja la portada:** «Qué hacemos» se prepara en cuanto empiezan a bajar, porque hacerlo antes trababa la entrada.
 - Enseguida pidió: «quiero que me des ahora 2 opciones donde el dibujo de la nave industrial aparezca hecha de particulas finas del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino».
+
+## 2026-12-23 (noche) · La nave en partículas finas azul marino, dos opciones
+
+- Mientras se preparaban, Max precisó: «se mantiene tood el fondo, el jardin, cielo y nubes». Una de las dos iba toda en azul marino sobre gris: se cambió.
+- **Vista previa `/opciones/portada-marino/`:** **1** partículas con contornos muy delgados; **2** partículas ultrafinas, sin contornos, que dan todas las sombras. Marino profundo `#0c2249`. Cielo, nubes, jardín y lomas, idénticos a los de la portada publicada. Misma entrada que ya aprobó. Sin créditos.
+- Ya formada la nave no hay flujo de partículas: se mueven el patio, el agua, las banderas y las nubes.
+- Probadas en Chrome, en el motor de Safari y en un iPhone simulado, sin cuadros perdidos. Falta un iPhone físico.
+- El sitio no cambia hasta que elija.
