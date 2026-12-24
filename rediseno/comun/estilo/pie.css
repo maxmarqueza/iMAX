@@ -1,7 +1,8 @@
 /* ——— Pie: el cielo de la portada vuelve, plano hacia abajo ——— */
 .pie { --pie-r: max(calc(var(--r-hoja) + 8px), clamp(28px, 3vw, 48px)); position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh + var(--pie-r)); margin-top: calc(-1 * var(--pie-r)); padding-top: var(--pie-r); overflow: hidden; color: var(--nube); background: var(--cielo-pie); }
-.pie-cielo { position: absolute; inset: 0 0 auto; z-index: 0; height: calc(100% + 50vh); pointer-events: none; translate: 0 var(--pie-y, 0px); background: var(--cielo-pie); }
-.pie.cerca .pie-cielo { background: linear-gradient(to bottom, rgb(0 101 204 / 0) 0 24vw, #0065cc 31vw), var(--pie-imagen, url(/recursos/paisajes/pie.webp)) center -6vw / 100% auto no-repeat, var(--cielo-pie); }
+.pie-cielo { --alza: max(0px, 27vw - 420px); position: absolute; inset: 0 0 auto; z-index: 0; height: calc(100% + 50vh); pointer-events: none; translate: 0 var(--pie-y, 0px); background: var(--cielo-pie); }
+/* Arriba de 1555 px el texto deja de bajar (420 px) y la nube sigue creciendo: se sube lo mismo para que no se encime. */
+.pie.cerca .pie-cielo { background: linear-gradient(to bottom, rgb(0 101 204 / 0) 0 calc(24vw - var(--alza)), #0065cc calc(31vw - var(--alza))), var(--pie-imagen, url(/recursos/paisajes/pie.webp)) center calc(-6vw - var(--alza)) / 100% auto no-repeat, var(--cielo-pie); }
 .pie-cuadros { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; max-width: none; pointer-events: none; translate: 0 var(--pie-y, 0px); image-rendering: pixelated; }
 .pie .estela { z-index: 2; }
 .pie-dentro { position: relative; z-index: 4; width: 100%; max-width: calc(var(--max) + 2 * var(--margen)); margin: 0 auto; padding: clamp(180px, 27vw, 420px) var(--margen) clamp(20px, 3vh, 32px); translate: 0 var(--pie-y, 0px); }
