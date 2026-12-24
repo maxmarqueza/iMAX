@@ -48,7 +48,7 @@ function termina() { pon("quieta"); escena.classList.remove("con-campo"); campo.
 mide(); addEventListener("resize", mide); window.visualViewport?.addEventListener("resize", mide); window.visualViewport?.addEventListener("scroll", mide); document.fonts?.ready.then(mide);
 { // el cielo: primero en cuadros grandes, luego completo, como en el pie
   const cielo = $(".no-esta-cielo", escena), src = "/recursos/paisajes/pie.webp"; cielo.dataset.tono = "no";
-  carga(src).then(img => arma(cielo, { imagen: img, paso: 75, pinta: (c, w) => { c.fillStyle = "#0065cc"; c.fillRect(0, 0, w, cielo.offsetHeight); c.drawImage(img, 0, -.06 * w, w, w * img.naturalHeight / img.naturalWidth); } })).catch(() => {});
+  carga(src).then(img => arma(cielo, { imagen: img, paso: 75, pinta: (c, w) => { c.fillStyle = "#0065cc"; c.fillRect(0, 0, w, cielo.offsetHeight); const h = w * img.naturalHeight / img.naturalWidth; for (const [x, y, a, b, o] of [[-.12, -.142, 0, .43, 1], [.1, -.072, .71, 1, .55]]) { c.save(); c.beginPath(); c.rect(a * w, 0, (b - a) * w, h); c.clip(); c.globalAlpha = o; c.drawImage(img, x * w, y * w, w, h); c.restore(); } } })).catch(() => {});
 }
 if (fijo) $(".no-esta-pista", escena).remove(); else {
   $(".no-esta-pista", escena).hidden = false; const es = document.createElement("canvas"); es.className = "estela"; es.setAttribute("aria-hidden", "true"); lienzo.before(es); estela(es, { activa: () => estado === "quieta" }); cuadro(paso);

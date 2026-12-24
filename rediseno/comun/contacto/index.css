@@ -50,9 +50,6 @@
 .contacto-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 2px; }
 .contacto-nota { max-width: 19rem; font-size: 13px; line-height: 1.4; color: var(--chica); text-wrap: pretty; }   /* un poco más oscura que --tinta-2: es letra chica */
 .contacto-envio { flex: none; margin-left: auto; }
-/* aquí el cuadrito de la flecha va del mismo color que el botón y se enciende al pasar */
-.contacto .boton--tinta:not(:hover, :focus-visible) .boton-icono { background: var(--tinta); }
-.contacto .boton--linea:not(:hover, :focus-visible) { background: none; }
 .contacto.envia .boton--tinta { pointer-events: none; }
 .contacto.envia .boton--tinta .boton-icono { animation: contacto-vuela .9s cubic-bezier(.6, 0, .3, 1) both; }
 @keyframes contacto-vuela { 40% { translate: -3px 3px; } 100% { translate: 40px -40px; opacity: 0; } }
