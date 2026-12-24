@@ -705,3 +705,7 @@ Max pidió cuatro cambios sobre esa portada:
 - Max: **«Publícalo».** El sitio nuevo sustituye a la página anterior en grupoimax.mx, con mapa para Google; las ligas viejas llegan a su sección.
 - **Sin aviso de privacidad por ahora:** faltan razón social, domicilio, correo y quién atiende los datos. No se publica ni se liga hasta tenerlos.
 - La página anterior se conserva en `/opciones/sitio-anterior/`.
+
+## 2026-12-24 · Repaso sección por sección
+
+- Max: **«quiero que repasemos seccion x seccion».** Con el sitio ya publicado, se le enseña una sección a la vez, con lo que conviene mejorar, y no se pasa a la siguiente hasta que él diga. La portada ya está aprobada; se empieza por «Qué hacemos».
