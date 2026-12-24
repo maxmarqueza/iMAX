@@ -22,6 +22,8 @@
 .guia-otra { padding: .4em 1em; border: 0; border-radius: var(--r-pildora); background: none; color: var(--acento); font: 600 1em/1.4 var(--letra); } @media (hover: hover) { .guia-otra:hover { background: #e6f0fa; } } .guia-otra:focus-visible { border-radius: var(--r-pildora); outline-offset: 0; }
 .guia-fin { visibility: hidden; } .guia[data-va="fin"] .guia-fin { visibility: visible; transition-delay: .2s; } .guia[data-va="fin"] .guia-fin > * { transition-delay: calc(.3s + var(--i) * .22s); }
 .guia[data-va="fin"] .guia-filas { visibility: hidden; transition: opacity .2s var(--curva-ui), visibility 0s .2s; }
+@container (max-width: 570px) { .guia-fin { gap: 6px; } .guia-op { gap: .3em; } .guia-op em { padding-inline: .6em; } }
+@container (max-width: 540px) { .guia-filas > li { gap: .1em .5em; padding: 4px 9px; } .guia-op em { padding-inline: .55em; } }
 @media (max-width: 900px) { .guia-txt h2 { max-width: none; } .guia-panel { order: -1; aspect-ratio: 3; max-height: none; } }
 @media (max-width: 640px) {
   .guia-panel { aspect-ratio: 10 / 9; } .guia-panel > * { font-size: max(11px, 3.5cqw); }
@@ -31,4 +33,6 @@
   .guia .ind-caso-plan > li { grid-template-columns: 2.1em minmax(0, 1fr) auto; padding: 7px 12px; } .guia .ind-caso-plan > li > i { width: 2.1em; height: 2.1em; }
   .guia .ind-caso-num b { font-size: 17cqw; }
 }
-@media (max-width: 380px) { .guia .ind-caso-plan > li { gap: 0 .6em; padding: 4px 9px; } .guia .ind-caso-fin { gap: 5px; } .guia-op em { padding-inline: .65em; } }
+@media (max-width: 640px) { .guia .guia-op { gap: .4em; } .guia .guia-op em { padding-inline: .8em; } }
+@media (max-width: 380px) { .guia .ind-caso-plan > li { gap: 0 .6em; padding: 4px 9px; } .guia .ind-caso-fin { gap: 5px; } .guia .guia-op em { padding-inline: .65em; } }
+@media (max-width: 340px) { .guia-panel { aspect-ratio: 1 / 1.05; } .guia .ind-caso-plan > li { grid-template-columns: 0 minmax(0, 1fr) auto; } .guia .ind-caso-plan > li > i { display: none; } .guia .ind-caso-plan b { grid-column: 2; } .guia .guia-op em { padding-inline: .55em; } .guia .ind-caso-num b { font-size: 15cqw; } }
