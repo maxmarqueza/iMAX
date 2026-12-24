@@ -45,10 +45,9 @@ html.se-va .cursor-marco { opacity: 0; }
 html.va-escena .barra, html.va-escena .barra [data-piso] { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
 html.va-papel .barra, html.va-papel .barra [data-piso] { --sobre: var(--tinta); --sobre-2: var(--tinta-2); --sobre-3: var(--tinta-3); --sobre-fondo: var(--papel); }
 html.se-va .barra::before { opacity: 0 !important; transition: opacity .2s var(--curva-ui) !important; }
-/* al salir, la barra se desvanece antes de que suba la cortina; en el celular la cortina sube por encima del menú abierto */
-html.se-va .barra:not(.con-paso) { opacity: 0; translate: 0 -14px; pointer-events: none; transition: opacity .2s var(--curva-ui), translate .3s cubic-bezier(.4, 0, 1, 1); }
-html.se-va .barra:not(.con-paso) > * { pointer-events: none; }
-.barra > .paso { z-index: 0; pointer-events: none; }
+/* al salir, la barra se desvanece mientras empieza a subir la cortina; en el celular se va con ella el menú abierto */
+html.se-va .barra { opacity: 0; translate: 0 -14px; pointer-events: none; transition: opacity .2s var(--curva-ui), translate .3s cubic-bezier(.4, 0, 1, 1); }
+html.se-va .barra > * { pointer-events: none; }
 /* al llegar: la imagen que traía la otra página ya está pintada desde el primer cuadro */
 html.llega body::after { content: ""; position: fixed; inset: 0; height: var(--paso-alto, auto); z-index: 19; pointer-events: none; background-color: var(--paso-tono, var(--cielo)); background-image: var(--paso-imagen, none); background-position: var(--paso-foco, center); background-size: cover; background-repeat: no-repeat; }
 html.llega-lista body::after { display: none; }

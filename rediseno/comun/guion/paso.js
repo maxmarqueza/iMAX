@@ -18,9 +18,10 @@ function ve(url, ms, listo) { const ruta = url.pathname + url.search, fin = Prom
 
 // cortina que sube desde abajo, con la foto de la página que sigue o con el papel
 export async function cortina(url, d) {
-  if (yendo) return; yendo = true; const p = document.createElement("div"), i = document.createElement("i"); p.className = "paso"; p.append(i); let g;
-  if (d?.imagen) { g = guarda(url, d); await Promise.race([carga(d.imagen).then(() => { i.style.backgroundImage = `url("${d.imagen}")`; i.style.backgroundPosition = d.foco || "center 75%"; i.style.backgroundColor = "var(--cielo)"; if (d.alto) i.style.height = d.alto; }).catch(() => {}), espera(250)]); } else g = guarda(url);
-  const enMenu = barra.dataset.modo === "clic"; if (enMenu) barra.classList.add("con-paso"); raiz.classList.add("se-va"); (enMenu ? barra : document.body).append(p); void p.offsetWidth; p.classList.add("sube"); setTimeout(() => raiz.classList.add(d?.imagen ? "va-escena" : "va-papel"), 420); setTimeout(cierra, 560); ve(url, 770, g);
+  if (yendo) return; yendo = true; const p = document.createElement("div"), i = document.createElement("i"), g = guarda(url, d || {}); p.className = "paso"; p.append(i);
+  raiz.classList.add("se-va");   // desde el clic se desvanece la barra, y en el celular el menú abierto con ella: la cortina sube sobre la página en la que estabas
+  if (d?.imagen) { i.style.backgroundColor = "var(--cielo)"; i.style.backgroundPosition = d.foco || "center 75%"; if (d.alto) i.style.height = d.alto; await Promise.race([carga(d.imagen).then(() => { i.style.backgroundImage = `url("${d.imagen}")`; }).catch(() => {}), espera(250)]); }
+  document.body.append(p); void p.offsetWidth; p.classList.add("sube"); setTimeout(() => raiz.classList.add(d?.imagen ? "va-escena" : "va-papel"), 420); setTimeout(cierra, 560); ve(url, 770, g);
 }
 // copia de un texto con su letra ya resuelta, para que no cambie al salir de su tarjeta
 const LETRA = ["display", "font", "letterSpacing", "lineHeight", "color", "textAlign", "textTransform", "textShadow", "gap", "padding", "flexDirection", "alignItems", "justifyContent"];
@@ -47,6 +48,7 @@ function fin() { avisa(); raiz.classList.remove("llega", "llega-lista"); if (!do
 export function inicia() {
   history.scrollRestoration = "auto";
   addEventListener("pointerover", e => { const a = e.target.closest?.("a[href]"); if (a && a.origin === location.origin && !a.hash && !igual(a.pathname, location.pathname) && !/\.\w+$/.test(a.pathname)) trae(a.pathname); }, { passive: true });
+  if (!navigator.connection?.saveData) $("#barra-menu")?.addEventListener("click", () => $$(".panel-liga[data-escena]").forEach(a => fetch(vertical({ imagen: a.dataset.escena }).imagen, { priority: "low" }).catch(() => {})), { once: true });   // al abrir el menú del celular ya vienen en camino las imágenes de las páginas que ofrece
   document.addEventListener("click", e => {
     const a = e.target.closest?.("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-contacto") || a.hasAttribute("data-directo") || a.origin !== location.origin || /^(mailto|tel|javascript):/i.test(a.getAttribute("href"))) return;
     const url = new URL(a.href); if (igual(url.pathname, location.pathname)) { if (url.hash) { const s = document.getElementById(url.hash.slice(1)); if (!s) return; e.preventDefault(); baja(s); history.pushState(null, "", url.hash); } else { e.preventDefault(); irA(0, 700); } cierra(); return; }
@@ -55,6 +57,6 @@ export function inicia() {
     const foto = a.hasAttribute("data-crece") && ($("[data-crece-foto].ve", a) || $("[data-crece-foto]", a) || $("img", a)); if (foto?.naturalWidth) return crece(url, a, foto, $("[data-crece-texto]", a));
     cortina(url, vertical(a.dataset.escena ? { imagen: a.dataset.escena, foco: a.dataset.foco } : igual(url.pathname, "/") ? inicio() : escenaDe(url.pathname)));
   });
-  addEventListener("pageshow", e => { if (!e.persisted) return; yendo = false; $$(".paso, .paso-foto, .paso-llega").forEach(n => n.remove()); laEscena()?.classList.remove("puesta", "se-va"); barra.classList.remove("se-va", "con-escena", "con-paso"); raiz.classList.remove("se-va", "va-escena", "va-papel", "llega", "barra-espera"); });
+  addEventListener("pageshow", e => { if (!e.persisted) return; yendo = false; $$(".paso, .paso-foto, .paso-llega").forEach(n => n.remove()); laEscena()?.classList.remove("puesta", "se-va"); barra.classList.remove("se-va", "con-escena"); raiz.classList.remove("se-va", "va-escena", "va-papel", "llega", "barra-espera"); });
   const m = $("[data-recibe]"); if (raiz.classList.contains("llega")) { if (m) recibe(m); else if (!document.body.hasAttribute("data-llega-propio")) Promise.race([carga(llegada.imagen).catch(() => {}), espera(1200)]).then(() => espera(120)).then(async () => { avisa(); raiz.classList.add("suelta"); await espera(360); raiz.classList.remove("suelta"); fin(); }); } else fin();
 }
