@@ -136,8 +136,12 @@ body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-
   .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
-/* ——— Cierre: las cuatro formas ——— */
-.sv-cierre { --r-hoja: 0px; margin-top: -1px; padding: calc(clamp(80px, 16svh, 180px) + 1px) var(--orilla) clamp(120px, 24svh, 280px); }
+/* celular acostado: la escena baja con la página, para que el texto se pueda leer */
+@media (max-width: 900px) and (max-height: 480px) { .sv-vista { position: relative; top: 0; } }
+.sv-texto :focus-visible, .sv-cierre :focus-visible { outline-color: var(--acento); }
+
+/* ——— Cierre: las cuatro formas; el pie pasa por encima de sus últimos 48 px ——— */
+.sv-cierre { --r-hoja: 0px; z-index: 2; margin-top: -1px; padding: calc(clamp(80px, 16svh, 180px) + 1px) var(--orilla) clamp(120px, 24svh, 280px); }
 .sv-cierre h2 { max-width: 8.6em; margin-bottom: clamp(48px, 6vw, 88px); font: 400 var(--t-g)/1.08 var(--letra); letter-spacing: -.02em; }
 .sv-cierre nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px var(--col); max-width: var(--max); }
 .sv-cierre a { display: grid; grid-template-rows: 1fr auto; gap: 20px; transition: opacity .25s var(--curva-ui); }
