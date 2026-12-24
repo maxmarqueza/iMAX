@@ -13,6 +13,7 @@ export const curva = p => { const q = p.map(([x, y]) => [x * 1600, y * 900]), r 
 export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = false } = {}) {
   const raiz = typeof donde === "string" ? $(donde) : donde; if (!raiz) return;
   const botones = $$(".pes button", raiz), voz = $("[aria-live]", raiz), relojes = new Set(), cambios = new Map(), conteos = new Map();
+  const sello = $(":scope > .ilustrativa", raiz.closest(".marco-escena") || raiz);
   let elegida = 0, tocada = false, visible = false, empezo = false, cola = null;
   const nodo = g => typeof g === "string" ? $(`[data-g="${g}"]`, raiz) : g;
   const luego = (ms, fn) => { const id = setTimeout(() => { relojes.delete(id); fn(); }, ms); relojes.add(id); return id; };
@@ -45,14 +46,19 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
     letrero(p, si = true) { const n = typeof p === "string" ? $(`[data-pt="${p}"]`, raiz) : p, l = $(".let", n); if (si) { n.classList.add("ve"); acomoda(n, l); } n.classList.toggle("con", si); },
     di: texto => { if (voz && tocada) voz.textContent = texto; }
   };
-  function acomoda(n, l) {                                   // el letrero no se sale del marco ni se encima en la tarjeta
-    if (!l) return; const m = raiz.getBoundingClientRect(), chico = m.width <= 480, lado = n.matches(".pt--der, .pt--izq") && !(chico && n.matches(".pt--m-abajo")); if (lado) return;
-    const q = n.getBoundingClientRect(), t = $(".tj", raiz)?.getBoundingClientRect(), c = q.left + q.width / 2 - m.left, w = l.offsetWidth / 2, orilla = 10, abajo = n.matches(".pt--abajo") || (chico && n.matches(".pt--m-abajo")), y = abajo ? q.bottom + 18 : q.top - 18 - l.offsetHeight;
-    let dx = Math.max(orilla - (c - w), 0) - Math.max(c + w - (m.width - orilla), 0);
-    if (t && y < t.bottom + 6 && y + l.offsetHeight > t.top - 6 && c + dx + w > t.left - m.left - 8 && c + dx - w < t.right - m.left + 8) { const der = t.right - m.left + 4 - (c - w), izq = t.left - m.left - 4 - (c + w), cabe = d => Math.abs(d) <= w - 10 && c + d - w >= 4 && c + d + w <= m.width - 4; dx = cabe(der) ? der : cabe(izq) ? izq : dx; }
-    l.style.setProperty("--dx", `${Math.round(dx)}px`);
+  // El letrero no se sale del marco ni se encima en la tarjeta, las pestañas o el sello: primero se recorre; si no cabe se voltea; y si tampoco, se aleja hacia abajo
+  function acomoda(n, l) {
+    if (!l) return; const m = raiz.getBoundingClientRect(), chico = m.width <= 480, cel = chico && n.matches(".pt--m-abajo"); if (n.matches(".pt--der, .pt--izq") && !cel) return;
+    n.dataset.abajo ??= n.matches(".pt--abajo") ? "si" : ""; const natural = cel || !!n.dataset.abajo, q = n.getBoundingClientRect(), c = q.left + q.width / 2, w = l.offsetWidth / 2, alto = l.offsetHeight, topes = [...$$(".tj, .pes", raiz), sello].filter(Boolean).map(x => x.getBoundingClientRect());
+    const prueba = (abajo, lejos = 18) => {
+      const y1 = abajo ? q.bottom + lejos : q.top - lejos - alto, y2 = y1 + alto; let dx = Math.max(m.left + 10 - (c - w), 0) - Math.max(c + w - (m.right - 10), 0), choca = null; const cabe = d => Math.abs(d) <= w - 10 && c + d - w >= m.left + 4 && c + d + w <= m.right - 4;
+      for (const t of topes) { if (y2 < t.top - 4 || y1 > t.bottom + 4 || c + dx - w > t.right + 3 || c + dx + w < t.left - 3) continue; const der = t.right + 4 - (c - w), izq = t.left - 4 - (c + w); if (cabe(der)) dx = der; else if (cabe(izq)) dx = izq; else choca = t; }
+      return { dx, abajo, lejos, choca, bien: !choca && y1 >= m.top + 4 && y2 <= m.bottom - 4 };
+    };
+    let r = prueba(natural); if (!r.bien && !cel) { const s = prueba(!natural); if (s.bien) r = s; }
+    for (let k = 0, lejos = 18; k < 4 && !r.bien; k++) { const s = prueba(true, lejos); if (s.bien) r = s; else if (s.choca) lejos = s.choca.bottom + 8 - q.bottom; else break; }
+    if (!cel) n.classList.toggle("pt--abajo", r.abajo); l.style.setProperty("--dx", `${Math.round(r.dx)}px`); n.style.setProperty("--baja", `${Math.round(r.lejos)}px`);
   }
-  const sello = $(":scope > .ilustrativa", raiz.closest(".marco-escena") || raiz);
   function esquina() {                                       // «Imagen ilustrativa» toma la primera esquina que dejan libre la tarjeta y las pestañas
     if (!sello) return; const m = raiz.getBoundingClientRect(), a = sello.offsetWidth, h = sello.offsetHeight, o = 10, T = $$(".tj, .pes", raiz).map(n => n.getBoundingClientRect()), der = m.right - o - a, izq = m.left + o, arr = m.top + o, aba = m.bottom - o - h, libre = ([x, y]) => T.every(t => x > t.right + 8 || x + a < t.left - 8 || y > t.bottom + 8 || y + h < t.top - 8);
     const [x, y] = [[der, aba], [der, arr], [izq, aba], [izq, arr], ...T.flatMap(t => [[der, t.top - 8 - h - 1], [der, t.bottom + 9]])].find(p => p[1] >= arr && p[1] <= aba && libre(p)) || [der, aba]; Object.assign(sello.style, { left: `${x - m.left}px`, top: `${y - m.top}px`, right: "auto", bottom: "auto" });
