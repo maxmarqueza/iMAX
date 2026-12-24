@@ -15,9 +15,10 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 - **Hacer, no instruir.** Max quiere que el agente haga el trabajo (editar, publicar, verificar), no que le dé pasos.
   Solo pedirle algo cuando sea imposible para el agente (escribir sus contraseñas, CAPTCHA, iniciar sesión, pagar).
 - **Siempre cerrar con el siguiente paso.**
-- **Trabajar sección por sección.** Cuando Max pide cambiar una sección, se le prepara una página de vista previa
-  *solo con esa sección* y 2–3 opciones (A/B/C) una debajo de otra; él elige una letra y se aplica al sitio.
-  Ver «Cómo se hacen las opciones» en `docs/PROYECTO.md`.
+- **El sitio completo se hace con un chat por sección (Max, 2026-12-24):** «Quiero que hagas un un plan para todas las paginas, sub paginas y menus del sitio web […] Y quiero que deleges a
+  distintos agentes/chats secciones del sitio web. Cada agente/chat para cada seccion debe trabajar con razonamiento Extra. Y no debe parar hasta terminar a la perfeccion todo. Se tienen que auto analizar la
+  seccion y si hay algo que corregir y mejorar lo hacen hasta dejarlo perfecto. Quiero que sean diseños sumamente limpios con diseño/formato institucional . Se tiene que ver muy avanzado, profesional e impactante.»
+  Plan, menús y reparto: `docs/SITIO.md`. Reglas, piezas y revisión para esos chats: `sitio/GUIA.md` (donde difiera de este archivo, manda la guía). Sustituye a «sección por sección» y a las opciones A/B/C, salvo que Max pida opciones de algo.
 - Ir anotando en `docs/` cada decisión nueva (bitácora y pendientes) sin que lo pida.
 - **Créditos:** nunca generar video (ni gastos grandes en Higgsfield) sin que Max lo autorice explícitamente;
   decirle antes el costo en créditos. Un «listo» al mandar material no es autorización.
@@ -48,7 +49,7 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
    #0b254f para los diseños y textos. Crear secciones impactantes y sobre todo muy finas e institucionales en cuanto a su diseño . Cada seccion
    tiene que ser muy relevante coherente y razon de ser.» Sin amarillo ni secciones oscuras (sustituye el tema «Concreto»; donde otra regla diga
    «amarillo», ahora es azul marino). Vive en `fx/marino.css`, que se carga al final. Entre sección y sección quiere «una transicion coordinada e
-   impactante»: corre sola al aparecer, nunca ligada al scroll. Tipografía «ultra fina e institucional», y el 2026-12-23 «limpias e intitucionales»: por elegir en `/opciones/tipografia-2/` (A Geist, B IBM Plex Sans, C Newsreader con Geist); las de `/opciones/tipografia/` nunca las eligió.
+   impactante»: corre sola al aparecer, nunca ligada al scroll. Tipografía «ultra fina e institucional», y el 2026-12-23 «limpias e intitucionales»: **eligió la A, Geist (2026-12-24)**, ya en todo el sitio (`/opciones/tipografia-2/`).
    **Lo último (Max, 2026-12-23, noche, al ver los dibujos de `/opciones/de-polvo-a-nave-4/`):** «Prefiero que si utilicemos los diseños que tú construiste, que tú dibujaste. Lo único que sí es importante es mantener el fondo gris que estábamos utilizando. Sin los puntos reticulados. Lo que sí es importante es darle nueva estructura y orden a la sección para que se vea genuinamente seria claro e institucional.» **Regla: gris `#f0f3f4` liso, sin puntos; los dibujos propios (los de `historia/orden/`), sin polvo; y estructura ordenada, seria, clara e institucional.** Sustituye a las fotos de Higgsfield y al «sin construir con código» del párrafo siguiente.
    **Después (misma noche), sobre esos dibujos:** «Ya no tiene que haber nubes. Y creo que se puede mejorar bastante el diseño.» y «No me gusta que la opción sea repetitivo sobre la misma nave industrial de la portada. Tenemos que re esttructura y mejoar toda la seccion.» **Regla: en las secciones, sin nubes y sin repetir la nave de la portada.** El orden de las secciones está por aprobar (ver el final de `docs/BITACORA.md`).
    Antes (ese mismo día): gris `#f0f3f4` liso, SIN puntos, y fotos generadas en lugar de dibujos.** «Para esta y las demás secciones quiero que utilicemos el fondo gris que estamos utilizando, pero sin los puntos reticulados. […] que ya no sean con dibujos, que mejor generemos imágenes, que lo hagamos con Hexfield para no estar tardando tanto […] Así que quiero que uses Nano Banana 3, 8K, máxima calidad». Se hacen en Higgsfield (Nano Banana 3, 8K; 6.25 créditos cada una, 0.5 la prueba en 1K). Las fotos llevan la etiqueta «Imágenes ilustrativas» y el logo oficial puesto encima, no el que dibuja la IA. Receta en `docs/FOTOS-SECCIONES.md`. **En las secciones, sin efectos de polvo y sin construir la nave con código** (Max, mismo día: «No quiero que hagas efectos de polvo ya, ni que construyas la bodega con código. Para eso son las fotos que se tomaron, que se generaron en Higgsfield para avanzar más rápido.»). Sustituye a lo que sigue sobre puntos, dibujos y partículas en las secciones.
@@ -113,6 +114,8 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 
 ## Mapa rápido del código
 
+- **`sitio/` — el sitio nuevo, con sus páginas y subpáginas (en preparación, 2026-12-24).** `node sitio/arma.mjs` lo junta en `nuevo/` (vista previa sin buscadores, no se edita a mano). `sitio/mapa.json` = menú, pie y rutas;
+  `sitio/comun/` = colores, letra, menú, láminas y líneas de terreno; `sitio/hornea.mjs` = los dibujos; `sitio/revisa.mjs` = fotos y revisión. Lo de abajo es lo que sigue publicado en la raíz.
 - `index.html` — todo el contenido (secciones: `#inicio`, `#servicios`, `#anatomia`, `#parque`, `#proceso`, `#contacto` + pie).
 - `styles.css` — estilos base y de cada sección (tokens en `:root`).
 - `scrollcraft.js` / `scrollcraft.css` — motor heredado (ya no se usa para scroll; aún monta los textos `data-sc-cue`
@@ -124,7 +127,7 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 - `fx/barra.css` (menú sobre la portada), `fx/portada.js` (portada anterior; solo la usan las páginas de `opciones/landing/`), `fx/replanteo.js`, `fx/cielo.js`, `fx/tiempos.js`, `fx/escala.js`, `fx/kinetic.js`, `fx/salida.js` — efectos por sección.
 - `fx/sin-scroll.css` — deja cada escena de una pantalla y quita lo ligado al scroll.
 - `fx/variantes.js/.css` — solo para las páginas de opciones (vista previa); sin `?v=` no cambian nada.
-- `fx/letra.css` — **las letras por elegir** (`opciones/tipografia-2/`): con `?v=letra-a`, `-b` o `-c` se ve todo el sitio con esa letra; sin eso, `index.html` no carga nada de ellas. Las fotos quietas de la portada que usa esa página salen de `node tools/foto-carga.mjs real` (y `marino`). La imagen que sale al compartir el sitio: `node tools/og-portada.mjs`.
+- `fx/letra.css` — las letras que se compararon (`opciones/tipografia-2/`; ganó la A, que vive en `fx/marino.css`): con `?v=letra-b` o `-c` se ve el sitio publicado con las otras. Las fotos quietas de la portada que usa esa página salen de `node tools/foto-carga.mjs real` (y `marino`). La imagen que sale al compartir el sitio: `node tools/og-portada.mjs`.
 - `script.js` — `CONFIG` de contacto (vacío), menú, formulario → WhatsApp.
 - `historia/` — portada 3D: el código va en `historia/src/` (lo de la portada viva en `historia/src/viva/`) y se junta en
   `historia/viva.js` con `node tools/build-historia.mjs` (**no editar `parque.js`, `capas.js`, `viva.js`, `toma.js` ni `historia.js` a mano**). El parque en partículas: `historia/src/parque/`,

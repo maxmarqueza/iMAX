@@ -1,0 +1,36 @@
+<!--{
+  "ruta": "/muestra/", "titulo": "Muestra de estilo | IMAX", "corto": "Muestra", "soloPrevia": true,
+  "descripcion": "Página interna: enseña cómo se ven y cómo se usan las piezas comunes del sitio."
+}-->
+<section class="cabeza cabeza--frente" data-escena>
+  <div class="marco cabeza__texto">
+    <h1 class="t1" data-entra>Una nave lista para operar.</h1>
+    <p class="entrada" data-entra>Andenes en rampa, patio de maniobras y oficinas: lo que tu operación necesita desde el primer día.</p>
+    <p class="botones" data-entra><a class="boton" href="~/contacto/">Cotizar</a><a class="ir" href="~/naves/renta/">Ver renta de naves</a></p>
+  </div>
+  {{lamina comun/muestra/nave alt="Nave industrial con techo de diente de sierra, cinco andenes en rampa, oficinas al frente y patio de maniobras" etiqueta}}
+    <span class="nota" punto="40,39,11.7" style="--alto:58px;--alto-m:42px;--i:0"><span>Techo en diente de sierra, con luz natural</span></span>
+    <span class="nota nota--izq-m" punto="57,-3,5.6" style="--alto:120px;--alto-m:96px;--i:1"><span>Andenes bajo marquesina</span></span>
+  {{/lamina}}
+</section>
+<section class="seccion" data-escena data-corte="anden">
+  <div class="marco">
+    <div class="titular titular--lado"><h2 class="t2" data-entra>Cada pieza tiene su razón de ser.</h2><p class="entrada" data-entra>Así se ve una sección con título a un lado y texto al otro.</p></div>
+    <div class="tarjetas" style="--cols:3">
+      <a class="tarjeta" href="~/naves/renta/"><div class="tarjeta__texto"><h3 class="t3">Renta</h3><p>Naves terminadas, listas para instalar tu operación.</p><span class="ir">Ver renta</span></div></a>
+      <a class="tarjeta" href="~/naves/venta/"><div class="tarjeta__texto"><h3 class="t3">Venta</h3><p>Patrimonio propio para tu empresa o para invertir.</p><span class="ir">Ver venta</span></div></a>
+      <a class="tarjeta" href="~/construccion/"><div class="tarjeta__texto"><h3 class="t3">A la medida</h3><p>Tu nave, en tu terreno o en uno de los nuestros.</p><span class="ir">Ver construcción</span></div></a>
+    </div>
+  </div>
+</section>
+<section class="seccion" data-escena data-corte="redes" data-desde="der">
+  <div class="marco rejilla">
+    <div class="c5" data-entra><h2 class="t2">Ficha y preguntas</h2></div>
+    <div class="c6 desde7"><dl class="ficha" data-entra><div><dt>Andenes</dt><dd>Con rampa hacia abajo, para que la caja quede al ras del piso.</dd></div><div><dt>Patio</dt><dd>Espacio para que el tráiler entre, gire y atraque.</dd></div></dl>
+      <div data-entra style="margin-top:48px"><details class="pregunta" open><summary>¿Cómo se cotiza una nave?</summary><p>Con la superficie, la zona y lo que va a hacer tu operación adentro.</p></details><details class="pregunta"><summary>¿Qué es un andén?</summary><p>El lugar donde se carga y descarga el tráiler.</p></details></div></div>
+  </div>
+</section>
+<section class="seccion" data-escena data-corte="cimientos">
+  <div class="marco rejilla"><div class="c4" data-entra><h2 class="t2">Formulario</h2></div>
+    <form class="c7 desde7" data-entra style="display:grid;gap:20px"><p class="campo"><label for="m-n">Nombre</label><input id="m-n" placeholder="Tu nombre"></p><p class="campo"><label for="m-i">Me interesa</label><select id="m-i"><option>Rentar una nave</option><option>Comprar una nave</option></select></p><p><button class="boton" type="button">Continuar</button></p></form></div>
+</section>
