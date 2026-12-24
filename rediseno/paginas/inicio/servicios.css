@@ -20,9 +20,8 @@
   .sv-lado { grid-area: 1 / 1 / 2 / 5; align-self: start; position: sticky; top: var(--sv-arriba, 24vh); z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: var(--sv-alto, 0); }
   .sv-entrada { margin-bottom: min(4vh, 40px); } .sv-entrada br { display: inline; }
   .sv-escenario { display: block; grid-area: 1 / 5 / 2 / 13; align-self: start; justify-self: end; position: sticky; top: var(--sv-arriba, 24vh); width: calc(min(100%, 1070px) * .93); aspect-ratio: 16 / 9; max-height: calc(100vh - 300px); }
-  .sv-tramos { grid-area: 1 / 5 / 2 / 13; pointer-events: none; }
-  .sv-tramo { height: min(96vh, 900px); }
-  html.js .sv-tramo > * { display: none; }
+  .sv-tramos { grid-area: 1 / 5 / 2 / 13; }
+  html.js .sv-tramos { pointer-events: none; } html.js .sv-tramo { height: min(96vh, 900px); } html.js .sv-tramo > * { display: none; }
   .sv-indice { display: block; }
   .sv-opcion { display: inline-block; padding: 6px 0; border: 0; background: none; text-align: left; white-space: nowrap; font: 400 var(--t-g)/1.15 var(--letra); letter-spacing: -.025em; color: var(--tinta-quieta); transition: color var(--base) var(--curva); }
   .sv-opcion:hover { color: var(--tinta-2); }
@@ -35,6 +34,9 @@
   .sv-indice li.va p { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui) .18s, translate var(--lento) var(--curva-ui) .18s; }
   .sv-indice li.va .sv-liga { opacity: 1; transition: opacity var(--base) var(--curva-ui) .24s; }
 }
+
+/* sin guion se ven las cuatro tarjetas, una abajo de otra */
+html:not(.js) :is(.sv-indice, .sv-escenario) { display: none; }
 
 /* ——— La tarjeta con su paisaje ——— */
 .sv-escena { position: relative; overflow: hidden; aspect-ratio: 8 / 5; border-radius: var(--r-escena); background: var(--cielo); color: var(--tinta); isolation: isolate; }

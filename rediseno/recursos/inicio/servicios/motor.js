@@ -39,7 +39,7 @@ function recorrido(L, W, H, base) {
    guion = { fin, otra, cubre (cuánto puede acercarse de más si la tarjeta es más alta que 16:9), camara: [[t, z, x, y, dura]…], cursor: [[t, x, y, dura]…], cursorVe: [[entra, sale]…], toques: [t…], alta: { …lo mismo para 4:5 }, arma(mundo, alta) → pinta(t, vida) } */
 export function pelicula(escena, guion) {
   const peli = nodo('<div class="sv-peli"><div class="sv-mundo"></div><button class="sv-otra" type="button" aria-label="Ver la escena de nuevo" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.2A8 8 0 1 1 4 12"/><path d="M4.2 4.6v4.8H9"/></svg></button></div>', escena), mundo = peli.firstElementChild, otra = peli.lastElementChild;
-  let W = 0, H = 0, alta = null, g = guion, cam, pinta, cur, t = 0, corre = false, suelta, ido = 0;
+  let W = 0, H = 0, alta = null, g = guion, cam, pinta, cur, t = 0, corre = false, suelta, ido = 0, puesta = false;
   const mide = () => {
     const w = escena.offsetWidth, h = escena.offsetHeight; if (!w || !h) return false; const a = h > w; if (w === W && h === H && a === alta) return true; W = w; H = h;
     if (a !== alta) { alta = a; g = a && guion.alta ? { ...guion, ...guion.alta } : guion; mundo.replaceChildren(); pinta = guion.arma(mundo, a); cur = nodo(`<i class="sv-cur" aria-hidden="true">${FLECHA}</i>`, mundo); }
@@ -56,9 +56,10 @@ export function pelicula(escena, guion) {
   const api = {
     peli, mundo, get t() { return t; }, get corre() { return corre; }, get guion() { return g; },
     salta(x) { if (mide()) { t = x; cuadroEn(x); } },                                                                // para revisar un momento exacto
-    empieza() { if (!mide()) return; api.para(); suelto?.cierra(); if (quieto()) return api.termina(); const n = ++ido; t = 0; cuadroEn(0); peli.classList.add("ya", "seca"); peli.classList.remove("va"); void peli.offsetWidth; peli.classList.remove("seca"); requestAnimationFrame(() => { if (n !== ido) return; peli.classList.add("va"); api.sigue(); }); },
+    muestra() { if (!mide()) return; api.para(); suelto?.cierra(); if (quieto()) return api.termina(); t = 0; cuadroEn(0); peli.classList.add("seca", "ya", "va"); void peli.offsetWidth; peli.classList.remove("seca"); puesta = true; },   // la ventana ya está, sin correr
+    empieza() { if (!mide()) return; if (puesta && t === 0) { puesta = false; return api.sigue(); } api.para(); suelto?.cierra(); if (quieto()) return api.termina(); const n = ++ido; t = 0; cuadroEn(0); peli.classList.add("ya", "seca"); peli.classList.remove("va"); void peli.offsetWidth; peli.classList.remove("seca"); requestAnimationFrame(() => { if (n !== ido) return; peli.classList.add("va"); api.sigue(); }); },
     sigue() { if (corre || quieto() || !pinta) return; corre = true; suelta = cuadro(anda); },
-    para() { ido++; corre = false; suelta?.(); },
+    para() { ido++; puesta = corre = false; suelta?.(); },
     termina() { if (!mide()) return; api.para(); t = g.fin + 1500; cuadroEn(t); peli.classList.add("ya", "va"); },
     esconde() { api.para(); suelto?.cierra(); peli.classList.remove("va"); },
     mide() { const antes = alta; suelto?.mide(); if (!mide()) return; if (antes !== null) { cuadroEn(t); } },

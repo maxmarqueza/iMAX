@@ -54,7 +54,7 @@ export const renta = {
       const m = P(t, 60, 1000, C.camara); muro.forEach(e => pon(e, "strokeDashoffset", (1 - m).toFixed(4))); cols.forEach((e, i) => pon(e, "opacity", P(t, 420 + i * 34, 300).toFixed(2))); finos.forEach((e, i) => pon(e, "opacity", P(t, 260 + i * 70, 500).toFixed(2)));
       const saca = P(t, 5300, 900), baja = P(t, 1760, 500) * (1 - saca), luz = i => P(t, ENCIENDE[i], 420);
       PARTES.forEach(([a], i) => { pon(areas[a], "opacity", (luz(i) * mezcla(1, a === "piso" || a === "oficinas" ? .55 : .8, baja)).toFixed(3)); clase(rows[i], "va", t >= ENCIENDE[i]); }); pon(partida, "opacity", P(t, ENCIENDE[3] + 200, 400).toFixed(2));
-      ver(rec, P(t, 0, 200) * (1 - P(t, 1700, 380)), 0);
+      ver(rec, 1 - P(t, 1700, 380), 0);
       // el tráiler de esta historia: llega por la calle, se endereza y entra de reversa
       const av = t < 2800 ? M.corte * C.sale(acota((t - 1500) / 1300)) : M.corte + (M.total - M.corte) * C.camara(acota((t - 2800) / 1760)); llevaTrailer(mio, enRuta(M.P, av)); pon(mio, "opacity", P(t, 1500, 200).toFixed(2));
       // letreros unidos por una línea, uno tras otro
