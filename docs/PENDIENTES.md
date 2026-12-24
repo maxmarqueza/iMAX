@@ -6,7 +6,9 @@
   - **Falta el aviso de privacidad:** está escrito, pero no se publica hasta que Max dé razón social, domicilio, correo y quién atiende los datos personales (y lo vea su abogado). Se llena en `sitio/privacidad/index.html` y se quita `/privacidad/` de `pendientes` en `sitio/mapa.json`.
   - La página anterior completa sigue en `/opciones/sitio-anterior/`.
 - **Cómo se hizo:** plan, menús y reparto en `docs/SITIO.md`; reglas de los chats en `sitio/GUIA.md`.
-  - Chats: «Inicio: Qué hacemos y transiciones», «Naves: renta y venta», «Construcción y proceso de obra», «Parques industriales y desarrollo», «Trabajos: material real de obra», «Nosotros, preguntas y glosario», «Contacto, cotización y legales». Todos con razonamiento Extra y cada uno solo en su carpeta de `sitio/`. **Ya terminaron los siete.** Para corregir algo de una sección, se le escribe a su mismo chat.
+  - Chats: «Inicio: Qué hacemos y transiciones», «Naves: renta y venta», «Construcción y proceso de obra», «Parques industriales y desarrollo», «Trabajos: material real de obra», «Nosotros, preguntas y glosario», «Contacto, cotización y legales». Todos con razonamiento Extra y cada uno solo en su carpeta de `sitio/`. **Ya terminaron los siete y Max pidió borrarlos (2026-12-24).** Las correcciones de cualquier sección se hacen en el chat que siga abierto, en su carpeta de `sitio/`.
+- **El trabajo sigue en la nube** (Max, 2026-12-24: «quiero continuar esta sesion en la nube mejor»). Solo en su Mac: `material-real/`, `Material/`, `scrollcraft/`, el simulador de iPhone y unas pruebas sueltas que el sitio no usa.
+- **Falta ver el sitio en un iPhone de verdad** (se probó en simulador).
 - **Tipografía elegida: la A, Geist** (Max: «A»), ya publicada en todo el sitio. No volver a preguntar.
 - **Portada y logo: listos y publicados.** No volver a preguntar por ellos ni por las opciones de `/opciones/portada-*`, `/opciones/tipografia*` o `/opciones/de-polvo-a-nave*`.
 - El orden de secciones que se había propuesto y las opciones de «De polvo a nave» quedan sustituidos por el plan nuevo. El chat «imax (fork)» ya no tiene pendientes.

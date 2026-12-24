@@ -35,7 +35,7 @@ En computadora cada uno abre un panel con sus páginas y un dibujo; en celular, 
 
 ## Quién hace qué
 
-Un chat por sección, todos con razonamiento Extra, en la misma carpeta y cada uno solo en la suya. El coordinador (chat «imax») cuida la portada, lo común (`sitio/comun/`), el menú, el pie, la revisión final y publicar.
+**Así se hizo; los siete chats ya terminaron y se borraron a petición de Max (2026-12-24).** Los cambios se hacen ahora en el chat que siga abierto. Era un chat por sección, todos con razonamiento Extra, en la misma carpeta y cada uno solo en la suya. El coordinador (chat «imax») cuidaba la portada, lo común (`sitio/comun/`), el menú, el pie, la revisión final y publicar.
 
 | Chat | Carpeta |
 |---|---|
@@ -51,7 +51,7 @@ Reglas de diseño, piezas y revisión: `sitio/GUIA.md`.
 
 ## Cómo se arma y se publica
 
-`node sitio/arma.mjs` junta todo en `nuevo/` (vista previa, solo en la Mac). **Publicado el 2026-12-24.** Para publicar un cambio: `node sitio/arma.mjs --final` (arma las páginas en la raíz, `sitemap.xml` y `robots.txt`), guardar y subir. Lo que está en `pendientes` de `sitio/mapa.json` no se publica ni se liga.
+`node sitio/arma.mjs` junta todo en `nuevo/` (vista previa, no se sube). **Publicado el 2026-12-24.** Para publicar un cambio: `node sitio/arma.mjs --final` (arma las páginas en la raíz, `sitemap.xml` y `robots.txt`), guardar y subir. Lo que está en `pendientes` de `sitio/mapa.json` no se publica ni se liga.
 
 ## Lo que solo Max puede dar
 
