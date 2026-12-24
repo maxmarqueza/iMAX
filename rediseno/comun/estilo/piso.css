@@ -13,6 +13,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 ::selection { background: rgb(2 109 204 / .22); }
 :focus-visible { outline: 2px solid var(--sobre-foco); outline-offset: 4px; border-radius: 4px; }
+a[data-piso="cielo"]:focus-visible { outline-color: var(--acento); }   /* tarjeta azul que es liga: su contorno cae por fuera, sobre el papel */
 [hidden] { display: none !important; }
 .salta { position: fixed; left: 12px; top: -60px; z-index: 90; padding: 12px 18px; border-radius: var(--r-control); background: var(--tinta); color: var(--nube); font: 600 var(--c-s)/1 var(--letra); }
 .salta:focus-visible { top: 12px; }
