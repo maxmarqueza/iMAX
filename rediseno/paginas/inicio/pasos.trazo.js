@@ -49,7 +49,7 @@ export const dibujos = {
     for (const R of [12.2, 6.4]) { const q = Math.max(1.4, R * Math.abs(Math.cos(a * .9))); p.sigue(arco(40, 0, TAU, b => [53 + R * Math.cos(b), y + q * Math.sin(b)])); }
   } },
   // un solo equipo: el casco de obra
-  casco: { frente: "sube", dura: 1590, pinta(p, t) {
+  casco: { frente: "sube", dura: 1640, pinta(p, t) {
     const g = gira(vaiven(t, 24) - 1.12, .27, 51), R = 21, H = 24, W = 16.5;
     p.sigue(arco(52, 0, TAU, a => { const z = Math.sin(a); return g(Math.cos(a) * W * 1.16, 0, z * R * (z > 0 ? 1.5 : 1.12)); }));
     p.sigue(arco(44, 0, TAU, a => g(Math.cos(a) * W, 3, Math.sin(a) * R)));
@@ -63,14 +63,14 @@ export const dibujos = {
     const y = B - 8.5, m = [[-X, Z], [X, Z], [X, -Z]]; p.sigue(m.map(([x, z]) => g(x, y, z))); for (const [x, z] of m) p.linea(g(x, y + 2.5, z), g(x, y - 2.5, z));
   } },
   // andén a ras de piso: la rampa baja y la caja del tráiler queda al nivel de la nave
-  anden: { frente: "avanza", dura: 1590, pinta(p, t) {
+  anden: { frente: "avanza", dura: 1540, pinta(p, t) {
     const g = gira(vaiven(t, 32), .14, C + 2), q = (x, y) => g(x, y, 0), rueda = (x, y, r) => p.sigue(arco(14, 0, TAU, a => q(x + r * Math.cos(a), y + r * Math.sin(a))));
     p.sigue([q(-30, -5), q(-15, -5), q(-15, -15.5), q(30, -11)]); p.sigue([q(-15, 13), q(-15, 21), q(-1, 21)]); p.linea(q(-30, 21), q(-15, 21));
     p.sigue([q(-13, -5), q(15, -5), q(15, 14), q(-13, 14)], true); p.sigue([q(18, -8), q(29, -8), q(29, 0), q(26, 8), q(18, 8)], true); p.sigue([q(21, 0), q(28, 0)]); p.linea(q(15, -6), q(18, -6));
     rueda(-7, -10.2, 3.6); rueda(1, -9.4, 3.6); rueda(23, -7.6, 3.6);
   } },
   // luz natural: el techo en diente de sierra y los rayos que entran por sus vidrios
-  sierra: { frente: "sube", dura: 1400, pinta(p, t) {
+  sierra: { frente: "sube", dura: 1300, pinta(p, t) {
     const g = gira(vaiven(t, 28) - .24, .2, 46), X = 25, Z = 8, D = 3, w = 2 * X / D, perfil = z => { const P = []; for (let i = 0; i < D; i++) P.push(g(-X + i * w, 12, z), g(-X + i * w, 24, z)); P.push(g(X, 12, z)); return P; };
     const a = perfil(Z), b = perfil(-Z); p.sigue(a); p.sigue(b); for (let i = 0; i < a.length; i++) p.linea(a[i], b[i]);
     p.sigue([g(-X, 12, Z), g(-X, -13, Z), g(X, -13, Z), g(X, 12, Z)]);
@@ -79,7 +79,7 @@ export const dibujos = {
 };
 
 export function traza(lienzo, nombre, { espera = 0 } = {}) {
-  const d = dibujos[nombre], p = new Pluma(), f = FRENTE[d.frente], g = lienzo.getContext("2d"), orden = new Float32Array(N * N); let reloj = -espera, antes = 0, pinto = -1e9, ultimo = "", S = 0;
+  const d = dibujos[nombre], p = new Pluma(), f = FRENTE[d.frente], g = lienzo.getContext("2d"), orden = new Float32Array(N * N); let reloj = -1, inicio = 0, pinto = -1e9, ultimo = "", S = 0;
   // cuándo prende cada cuadrito: su lugar en el barrido, de la primera a la última raya del dibujo, con una orilla despareja
   d.pinta(p, 0); let de = 9, a = -9; for (let k = 0; k < orden.length; k++) if (p.c[k]) { const v = f(k % N, k / N | 0); de = Math.min(de, v); a = Math.max(a, v); }
   for (let k = 0; k < orden.length; k++) { const i = k % N, j = k / N | 0; orden[k] = (f(i, j) - de) / (a - de) * .9 + ruido(i, j) * .1; }
@@ -92,8 +92,9 @@ export function traza(lienzo, nombre, { espera = 0 } = {}) {
   const completo = () => dibuja(0, 1); new ResizeObserver(() => { const antes = S; if (mide() && S !== antes && reloj > 0) dibuja(Math.max(0, reloj - PAUSA) / 1000, reloj / d.dura); else if (quieto()) completo(); }).observe(lienzo);
   if (quieto()) { mide(); completo(); return { listo: true }; }
   let para = null, visto = false, arrancado = false;
-  const paso = ahora => { reloj += Math.min(250, ahora - antes); antes = ahora; if (ahora - pinto < CADA - 4 || reloj < 0) return; pinto = ahora; const formado = Math.min(1, reloj / d.dura), t = Math.max(0, reloj - PAUSA) / 1000, clave = formado < 1 ? "f" + reloj : t > 0 ? "t" + t : "quieto"; if (clave === ultimo) return; ultimo = clave; dibuja(t, formado); };
-  const revisa = () => { if (visto && arrancado && !para) { mide(); antes = performance.now(); para = cuadro(paso); } else if (!visto && para) { para(); para = null; } };
+  // el tiempo corre desde que se activa, aunque no se vea: si aparece tarde, aparece avanzado
+  const paso = ahora => { reloj = ahora - inicio; if (ahora - pinto < CADA - 4 || reloj < 0) return; pinto = ahora; const formado = Math.min(1, reloj / d.dura), t = Math.max(0, reloj - PAUSA) / 1000, clave = formado < 1 ? "f" + reloj : t > 0 ? "t" + t : "quieto"; if (clave === ultimo) return; ultimo = clave; dibuja(t, formado); };
+  const revisa = () => { if (visto && arrancado && !para) { mide(); para = cuadro(paso); } else if (!visto && para) { para(); para = null; } };
   alVer(lienzo, (_, ve) => { visto = ve; revisa(); }, { una: false, umbral: 0 });
-  return { arranca() { arrancado = true; revisa(); } };
+  return { arranca() { inicio = performance.now() + espera; arrancado = true; revisa(); } };
 }
