@@ -83,7 +83,7 @@ import { recibe, pasoListo, llegada } from "../../../comun/guion/paso.js";
 - `pasoListo`: promesa que se cumple cuando la foto que venía de la otra página ya empezó a acomodarse. Lo que entra al abrir espera a eso.
 - `llegada`: trae `imagen` y `foco` si se viene de otra página del sitio; `null` si se abrió directo.
 
-Páginas de servicio (03 a 06): `data-recibe` va en su columna visual; el texto y la ventana entran después de `pasoListo`.
+Páginas de servicio (03 a 06): no llevan `data-recibe`. La plantilla (`comun/servicio/`) recibe el paisaje a pantalla completa y mete el texto y las tarjetas después de `pasoListo`.
 
 Para celular y para quien pide menos movimiento: `quieto()` es verdadero con «reducir movimiento» (enseña todo ya en su lugar) y `fino()` solo con ratón.
 
