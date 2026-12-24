@@ -74,6 +74,9 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-marco.corre > img, .ind-marco.corre > picture > img { transition: object-position .5s var(--curva); } .ind-marco.corre > .ind-plano { transition: left .5s var(--curva), top .5s var(--curva); }   /* la foto y lo que lleva encima se corren juntos (focoCel) */
 .ind-marco > .ilustrativa { transition: opacity .2s var(--curva-ui); } .ind-marco > .ilustrativa.sobre-claro { color: rgb(255 255 255 / .92); text-shadow: 0 0 2px rgb(11 18 32 / .75), 0 0 7px rgb(11 18 32 / .6); }
 
+/* Lo que va impreso sobre la foto (un letrero, una hoja) llega con ella, no antes; si el código no carga, no sale */
+.ind-impreso { transition: opacity .2s var(--curva-ui); } html.js .ind-marco:not(.ya) .ind-impreso { opacity: 0; } html:not(.js) .ind-impreso { display: none; }
+
 /* Trazo que se dibuja solo */
 .ind-plano > .ind-trazos { transition: opacity .15s var(--curva-ui); filter: drop-shadow(0 0 2px rgb(11 18 32 / .55)); } .ind-demo.cambia .ind-trazos { opacity: 0; }
 .ind-trazos * { vector-effect: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -159,6 +162,7 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-pestanas { position: absolute; left: var(--aire); bottom: var(--aire); z-index: 3; display: flex; gap: 2px; max-width: calc(100% - 2 * var(--aire)); padding: 3px; border-radius: 18px; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
 .ind-pestanas--velo { background: rgb(255 255 255 / .92); } .ind-pestanas--papel { background: var(--papel); } .ind-pestanas--papel button[aria-pressed="false"]:hover { background: var(--blanco); }
 .ind-pestanas--derecha { left: auto; right: var(--aire); } .ind-pestanas--arriba { bottom: auto; top: var(--aire); }
+@container (max-width: 720px) { .ind-pestanas--sube { bottom: auto; top: var(--aire); } }   /* pestañas largas: suben cuando ya no caben junto a la tarjeta */
 .ind-pestanas button { padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); white-space: nowrap; transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
 .ind-pestanas button[aria-pressed="true"] { background: var(--tinta); color: var(--nube); }
 .ind-pestanas button[aria-pressed="false"]:hover { background: var(--papel); }
@@ -265,7 +269,7 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
   .ind-pestanas--cel-chica button { padding: 6px 7px; font-size: 11.5px; }
 }
 
-/* ——— Opcional: tarjeta de obra real, entre la lista y las preguntas ——— */
+/* ——— Opcional: tarjeta de obra (cómo se levanta una nave), entre la lista y las preguntas ——— */
 .ind-caso { padding-bottom: clamp(96px, 12vw, 170px); }
 .ind-caso-caja { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); align-items: center; gap: 24px var(--hueco-columna); padding: clamp(16px, 2.4vw, 32px); border-radius: var(--r-tarjeta); background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
 .ind-caso-dice { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -276,7 +280,8 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
 .ind-caso-vista { container-type: inline-size; position: relative; aspect-ratio: 21 / 8; max-height: 18.5rem; width: 100%; overflow: hidden; border-radius: 18px; background: var(--papel); }
 .ind-caso-vista > * { font-size: clamp(11px, 1.6cqw, 14px); }
 .ind-caso-foto { position: absolute; left: 4%; top: 50%; width: 33%; translate: 0 -50%; overflow: hidden; border-radius: 18px; background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); }
-.ind-caso-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ind-caso-toma { position: relative; } .ind-caso-foto img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ind-caso-toma > .ilustrativa { right: 8px; bottom: 8px; font-size: .625rem; color: rgb(11 18 32 / .74); text-shadow: 0 0 5px rgb(255 255 255 / .55); }   /* aquí la foto es clara: la etiqueta va en tinta */
 .ind-caso-foto figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: clamp(8px, 1.4cqw, 12px) clamp(10px, 1.6cqw, 14px); line-height: 1.5; }
 .ind-caso-foto b { font-weight: 600; } .ind-caso-foto span { color: var(--tinta-2); }
 .ind-caso-plan, .ind-caso-fin { position: absolute; left: 41%; top: 8%; display: flex; flex-direction: column; justify-content: center; width: 55%; height: 84%; opacity: 0; transition: opacity .2s var(--curva-ui); }
@@ -300,7 +305,7 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
 @media (max-width: 640px) {
   .ind-caso-vista { aspect-ratio: 10 / 9; } .ind-caso-vista > * { font-size: min(3.5cqw, 16px); }
   .ind-caso-vista > .ind-caso-foto { left: 5%; top: 5%; display: flex; width: 90%; height: 29%; translate: none; font-size: min(4cqw, 17px); }
-  .ind-caso-foto img { width: 52%; height: 100%; aspect-ratio: auto; } .ind-caso-foto figcaption { flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; }
+  .ind-caso-toma { flex: none; width: 52%; height: 100%; } .ind-caso-toma > .ilustrativa { right: 6px; bottom: 6px; } .ind-caso-foto img { height: 100%; aspect-ratio: auto; } .ind-caso-foto figcaption { flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; }
   .ind-caso-plan, .ind-caso-fin { left: 5%; top: 37%; width: 90%; height: 59%; } .ind-caso-plan { gap: 6px; }
   .ind-caso-plan > li { grid-template-columns: 2.1em minmax(0, 1fr) auto; padding: 7px 12px; } .ind-caso-plan > li > i { width: 2.1em; height: 2.1em; }
   .ind-caso-num b { font-size: min(17cqw, 88px); } .ind-caso-num span { font-size: min(4.2cqw, 18px); } .ind-caso-dice { padding: 0 4px; } .ind-caso-dice h2 { font-size: 1.25rem; }

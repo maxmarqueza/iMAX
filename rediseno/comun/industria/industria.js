@@ -17,7 +17,7 @@ function arriba() {
   if (foto) { let pide = 0; const mueve = () => { pide = 0; const y = scrollY; if (y < innerHeight * 2) foto.style.translate = `0 ${(y * .05).toFixed(1)}px`; }; addEventListener("scroll", () => { pide ||= requestAnimationFrame(mueve); }, { passive: true }); pasoListo.then(() => espera(viene ? 1000 : 0)).then(mueve); }
 }
 
-// Las fotos esperan en cuadros grandes y azules; cuando se ve una tercera parte, se arman
+// Las fotos esperan en cuadros grandes y azules; cuando se ve una cuarta parte, se arman
 const fotoDe = m => $(":scope > img, :scope > picture > img", m);   // la foto va sola, o en un <picture> con su versión ligera para el celular
 function lienzoDe(m) { let c = $(":scope > canvas.cuadros", m); if (!c) { c = document.createElement("canvas"); c.className = "cuadros"; const i = fotoDe(m); (i.closest("picture") || i).after(c); } return c; }
 async function armaFoto(m, desde = 0) { const c = lienzoDe(m); await arma(m, { lienzo: c, desde }); m.classList.add("ya"); c.remove(); }
@@ -26,11 +26,11 @@ function fotos() {
   for (const m of M) { m.setAttribute("data-cuadros", "mano"); mide(m); } $$(".ind-foto:has(> .ind-plano)").forEach(mide);
   if (quieto()) { M.forEach(m => m.classList.add("ya")); return; } const lista = new WeakMap();
   const previa = m => { if (!lista.has(m)) { fotoDe(m).loading = "eager"; lista.set(m, arma(m, { lienzo: lienzoDe(m), hasta: 0, quita: false })); } return lista.get(m); };
-  alVer(M, previa, { umbral: 0, margen: "0px 0px 90% 0px" }); alVer(M, m => previa(m).then(() => armaFoto(m, 1)), { umbral: .35 });
+  alVer(M, previa, { umbral: 0, margen: "0px 0px 90% 0px" }); alVer(M, m => previa(m).then(() => armaFoto(m, 1)), { umbral: .25 });
 }
 
-// Las tres columnas entran una tras otra
-function columnas() { const t = $(".ind-tres"); if (!t) return; if (quieto()) return t.classList.add("ya"); alVer(innerWidth > 900 ? t : $$(":scope > li", t), e => e.classList.add("ya"), { umbral: .15 }); }
+// Las tres columnas entran una tras otra en cuanto se ve una quinta parte de su sección
+function columnas() { const t = $(".ind-tres"); if (!t) return; if (quieto()) return t.classList.add("ya"); alVer(t.closest("section") || t, () => t.classList.add("ya"), { umbral: .2 }); }
 
 // Preguntas: cada una abre y cierra por su cuenta
 function dudas() {
@@ -40,10 +40,10 @@ function dudas() {
   }));
 }
 
-// La tarjeta de obra real: tres etapas, luego el resultado, y vuelve a empezar mientras se ve
+// La tarjeta de obra: tres etapas, luego el resumen, y vuelve a empezar mientras se ve
 function caso() {
   const v = $(".ind-caso-vista"); if (!v) return; if (quieto()) { v.dataset.va = "plan"; return; } let reloj = 0; const pon = (e, ms, sigue) => { v.dataset.va = e; reloj = setTimeout(sigue, ms); }, plan = () => pon("plan", 3000, fin), fin = () => pon("fin", 3700, () => pon("", 300, plan));
-  alVer(v, (_, ve) => { clearTimeout(reloj); if (ve) plan(); }, { una: false, umbral: .4 });
+  alVer(v, (_, ve) => { clearTimeout(reloj); if (ve) plan(); }, { una: false, umbral: .5 });
 }
 
 export function industria({ iconos: mapa = {}, demos = {} } = {}) {

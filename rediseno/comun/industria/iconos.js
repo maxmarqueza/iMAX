@@ -40,6 +40,6 @@ export function icono(lienzo, dibuja, { dura = 7, desde = "centro", color = [11,
   if (quieto()) { dibuja(d.limpia(), 0); pinta(g, foto, d.m, null); return; }
   let t0 = 0, corre = false, listo = false, lleva = 0, ult = -1; const RMAX = 40;
   const paso = (ahora, dt) => { if (!corre) return false; lleva += dt; if (!listo) { const p = acota(lleva / APARECE); if (ult !== -2) { dibuja(d.limpia(), 0); ult = -2; } pinta(g, foto, d.m, RMAX * p ** .8, desde); if (p >= 1) { listo = true; lleva = -PAUSA; pinta(g, foto, d.m, null); } return; } const n = Math.floor(lleva / 50); if (lleva < 0 || n === ult) return; ult = n; dibuja(d.limpia(), (lleva / 1000) % dura); pinta(g, foto, d.m, null); };
-  alVer(lienzo, (e, ve) => { if (ve && !corre) { corre = true; cuadro(paso); } else if (!ve) corre = false; }, { una: false, umbral: .3 });
+  alVer(lienzo, (e, ve) => { if (ve && !corre) { corre = true; cuadro(paso); } else if (!ve) corre = false; }, { una: false, umbral: .4 });
 }
 export const iconos = (mapa, raiz = document) => $$("canvas[data-icono]", raiz).forEach(c => { const f = mapa[c.dataset.icono]; if (!f) return console.warn("falta el ícono", c.dataset.icono); typeof f === "function" ? icono(c, f) : icono(c, f.dibuja, f); });
