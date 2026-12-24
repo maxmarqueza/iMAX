@@ -1,0 +1,71 @@
+/* Documento con índice fijo, buscador y pestañas (glosario, privacidad). Cómo se usa: LEEME.md, en esta carpeta.
+   Medido contra las páginas de seguridad y legales de la referencia. */
+.documento { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: clamp(32px, 6vw, 112px); align-items: start; padding-top: calc(8vh + min(18vh, 180px)); padding-bottom: calc(8vh + var(--y-seccion)); }
+
+/* ——— Lado: pestañas, buscador, cuenta e índice ——— */
+.documento-lado { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: none; }
+.documento-lado::-webkit-scrollbar { display: none; }
+.documento-lado > * { flex: none; }
+
+.documento-temas { position: relative; isolation: isolate; display: flex; padding: 3px; border-radius: var(--r-control); background: #eee; }
+.documento-temas::before { content: ""; position: absolute; z-index: -1; inset: 3px auto 3px 3px; width: calc((100% - 6px) / var(--temas, 2)); border-radius: calc(var(--r-control) - 3px); background: var(--blanco); translate: calc(100% * var(--tema, 0)) 0; }
+.documento-temas.listo::before { transition: translate var(--base) var(--curva); }
+.documento-temas > a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 7px 10px; border-radius: calc(var(--r-control) - 3px); font: 500 var(--c-s)/1.5 var(--letra); color: var(--tinta-2); white-space: nowrap; transition: color var(--rapido) var(--curva-ui); }
+.documento-temas > a:is(:hover, [aria-selected="true"], [aria-current="page"]) { color: var(--tinta); }
+
+.documento-busca { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: var(--r-control); background: var(--blanco); color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--raya); cursor: text; transition: box-shadow var(--rapido) var(--curva-ui); }
+.documento-busca:focus-within { box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.documento-busca svg { flex: none; width: 16px; height: 16px; }
+.documento-busca input { flex: 1; min-width: 0; height: 100%; padding: 0 2px; border: 0; outline: 0; background: none; font: 400 var(--c-s)/1 var(--letra); color: var(--tinta); appearance: none; -webkit-appearance: none; }
+.documento-busca input::placeholder { color: #757575; opacity: 1; }
+.documento-busca input::-webkit-search-cancel-button { display: none; }
+@media (hover: none) { .documento-busca input { font-size: 16px; } }  /* con menos, el iPhone acerca la pantalla al tocar */
+
+.documento-cuenta { min-height: 1.2em; margin: -4px 0 0; font: 400 .78125rem/1.2 var(--letra); color: var(--tinta-2); }
+
+.documento-indice { display: flex; flex-direction: column; gap: 1px; }
+.documento-indice a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font: 400 var(--c-s)/1.35 var(--letra); color: var(--tinta-2); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui), opacity var(--rapido) var(--curva-ui); }
+.documento-indice a.aqui { background: var(--blanco); color: var(--tinta); }
+.documento-indice a:focus-visible { outline-offset: -2px; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) { .documento-indice a:not(.aqui):hover { background: #eee; color: var(--tinta); } }
+.documento.buscando .documento-indice a:not(.con) { opacity: .4; }
+.documento-n { flex: none; min-width: 1.5em; padding: 0 6px; border-radius: var(--r-pildora); background: #eff8ff; color: #1556ad; font: 600 .6875rem/1.65 var(--letra); text-align: center; }
+
+/* ——— Texto ——— */
+.documento-tema { scroll-margin-top: 1200px; }  /* al abrir con la pestaña en la dirección, la página queda hasta arriba */
+.documento-texto { max-width: 44rem; font: 400 var(--c-g)/1.7 var(--letra); color: var(--tinta-2); }
+.documento-fecha { margin-bottom: 14px; font-size: var(--c-s); }
+.documento-texto :is(h1, .documento-titulo) { margin-bottom: 20px; font: 400 var(--t-g)/var(--alto-titulo) var(--letra); letter-spacing: -.025em; color: var(--tinta); }
+.documento-entrada { margin-bottom: 18px; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--tinta); }
+.documento-texto section { position: relative; padding-top: clamp(36px, 4.5vw, 56px); scroll-margin-top: 104px; }
+.documento-texto h2:not(.documento-titulo) { margin-bottom: 12px; font: 500 var(--t-m)/1.25 var(--letra); letter-spacing: -.01em; color: var(--tinta); }
+.documento-texto h3 { margin: 18px 0 6px; font: 600 var(--c-g)/1.5 var(--letra); color: var(--tinta); }
+.documento-texto p:not([class]) { margin-bottom: 14px; }
+.documento-entrada ~ p:not([class]) { margin: 1em 0; }
+.documento-texto :is(b, strong) { font-weight: 600; color: var(--tinta); }
+.documento-texto :is(ul, ol):not([class]) { margin-bottom: 14px; padding-left: 1.5em; }
+.documento-texto ul:not([class]) { list-style: disc; }
+.documento-texto ol:not([class]) { list-style: lower-alpha; }
+.documento-texto ol:not([class]) ol { margin-top: 8px; list-style: lower-roman; }
+.documento-texto li { margin-bottom: 8px; }
+.documento-tabla { margin: 4px 0 18px; overflow-x: auto; }
+.documento-tabla table { width: 100%; border-collapse: collapse; font-size: var(--c); line-height: 1.55; text-align: left; }
+.documento-tabla :is(th, td) { padding: 12px 14px; border: 1px solid var(--tinta-3); vertical-align: top; }
+.documento-tabla th { background: var(--blanco); font-weight: 600; color: var(--tinta); }
+.documento-tabla li { margin-bottom: 4px; }
+
+/* lo encontrado */
+.documento mark { margin: 0 -1px; padding: 0 1px; border-radius: 3px; background: var(--aviso-fondo); color: var(--tinta); }
+.documento mark.este { background: #dff0ff; box-shadow: 0 0 0 2px #dff0ff; }
+
+/* cambio de pestaña: el índice y el texto se van y vuelven */
+.documento :is(.documento-indice, .documento-tema, .documento-texto) { transition: opacity var(--rapido) var(--curva-ui); }
+.documento.cambia :is(.documento-indice, .documento-tema), .documento.se-va :is(.documento-indice, .documento-texto) { opacity: 0; }
+
+@media (max-width: 900px) {
+  .documento { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding-top: calc(8vh + 104px); }
+  .documento-lado { position: static; max-height: none; overflow: visible; }
+  .documento-indice { display: none; }
+  .documento-texto section { scroll-margin-top: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .documento, .documento * { transition: none !important; } }

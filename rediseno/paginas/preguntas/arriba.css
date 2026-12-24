@@ -1,0 +1,9 @@
+/* Lo que comparten Preguntas y Proceso de obra: el cielo pálido de arriba, el título y el subtítulo de sus listas */
+.consulta { padding-block: 8vh; background: linear-gradient(#d8e4f2, #e7edf4 55%, var(--papel)) 0 0 / 100% 72vh no-repeat var(--papel); }
+.consulta::before, .consulta::after { clip-path: inset(72vh 0 0); }  /* sobre el cielo pálido no hay granito ni puntos */
+.consulta-titulo { font: 400 clamp(2.6rem, 5vw, 6rem)/.98 var(--letra); letter-spacing: -.045em; }
+@media (max-width: 900px) { .consulta-titulo { text-wrap: balance; } .consulta-titulo br { display: none; } }
+.consulta-subtitulo { font: 400 clamp(2.2rem, 4.2vw, 4rem)/1.02 var(--letra); letter-spacing: -.035em; }
+/* botón con la flecha suelta, sin cuadrito */
+.consulta .boton > svg { flex: none; width: 1rem; height: 1rem; transition: rotate var(--base) var(--curva); }
+.consulta .boton:is(:hover, :focus-visible) > svg { rotate: 45deg; }

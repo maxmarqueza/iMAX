@@ -1,0 +1,21 @@
+@import "../../../comun/documento/index.css";
+
+/* Un dibujo chico por palabra: en computadora vive en el margen, a la altura de su título; en lo demás, debajo del texto */
+.glosa { width: min(100%, 24rem); margin-top: 24px; }
+.glosa svg { width: 100%; height: auto; overflow: hidden; }
+.glosa path { fill: none; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.glosa .l { stroke: rgb(11 18 32 / .6); }
+.glosa .s { stroke: rgb(11 18 32 / .2); }
+.glosa .d { stroke: rgb(11 18 32 / .45); stroke-dasharray: 3 4; }
+.glosa .b { fill: var(--papel); }
+.glosa .p { stroke: var(--acento); stroke-width: 1.4px; }
+.glosa .f { fill: rgb(2 109 204 / .12); }
+/* la pieza se pinta de azul de izquierda a derecha la primera vez que se ve */
+html.js .glosa:not(.ya) :is(.p, .f) { clip-path: inset(-4px 100% -4px -4px); }
+html.js .glosa.ya :is(.p, .f) { clip-path: inset(-4px); transition: clip-path var(--entrada) var(--curva) .15s; }
+
+@media (min-width: 1430px) {
+  .glosa { position: absolute; left: calc(100% + 3.8rem); top: calc(clamp(36px, 4.5vw, 56px) + 2px); width: 16.5rem; margin: 0; }
+}
+@media (max-width: 900px) { .glosa { margin-top: 18px; } }
+@media (prefers-reduced-motion: reduce) { html.js .glosa :is(.p, .f) { clip-path: none !important; } }
