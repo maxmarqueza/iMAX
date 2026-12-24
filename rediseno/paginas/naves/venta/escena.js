@@ -32,7 +32,7 @@ export const pasos = {
   papeles: [...seis("p", 420), 1300, ...seis("q", 1500), { repite: 1500, desde: "q0", quieto: "p5" }],
   lecturas: ["lt", 3000, "la", 3000, "lp", 3000, "lo", { repite: 3000, desde: "lt", quieto: "lt" }],
   corte: ["cAltura", 3000, "cPiso", 3000, "cLuz", { repite: 3000, desde: "cAltura", quieto: "cTodo" }],
-  lista: { cuadros: ["lista"], entra: E => marca(E), avance: (p, E) => marca(E) },
+  lista: { cuadros: ["lista"], entra: E => marca(E), avance: (p, E) => marca(E), sale: E => marca(E) },
   pregunta: ["mensaje", 1150, "contesta"],
 };
 

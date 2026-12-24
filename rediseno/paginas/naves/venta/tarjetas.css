@@ -20,6 +20,7 @@ html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"], [da
 .vt-una > p { font: 400 var(--c-s)/1.5 var(--letra); text-wrap: pretty; } .vt-una { min-height: 65px; padding-right: 20px; gap: 12px; } .vt-una b { font-weight: 500; } .vt-una .sv-mi { background: #e0ecfa; }
 @media (max-width: 900px) {
   .vt-mapa { padding: 14px; } .vt-red { max-width: 24.125rem; gap: 28px; }
-  .vt-nodo { gap: 8px; padding: 8px 10px 8px 8px; } .vt-nodo .sv-mi { width: 28px; height: 28px; } .vt-nodo b { font-size: .8125rem; } .vt-nodo p { font-size: .75rem; }
-  .vt-union:nth-of-type(1), .vt-union:nth-of-type(3) { left: calc(50% - 14px); width: 28px; } .vt-union:nth-of-type(2) { top: calc(50% - 14px); height: 28px; }
+  .vt-nodo { gap: 8px; padding: 8px 10px 8px 8px; } .vt-nodo .sv-mi { width: 28px; height: 28px; } .vt-nodo .sv-mi svg { width: 15px; height: 15px; } .vt-nodo b { font-size: .8125rem; } .vt-nodo p { font-size: .75rem; }
+  .vt-union:nth-of-type(1), .vt-union:nth-of-type(3) { left: calc(50% - 14px); width: 28px; } .vt-union:nth-of-type(1) { top: 28px; } .vt-union:nth-of-type(3) { bottom: 28px; } .vt-union:nth-of-type(2) { top: calc(50% - 14px); height: 28px; }
 }
+@media (max-width: 480px) { .vt-nodo { min-height: 74px; } .vt-union:nth-of-type(1) { top: 37px; } .vt-union:nth-of-type(3) { bottom: 37px; } }

@@ -17,4 +17,6 @@ function escribe() {
   liga.href = `${f.getAttribute("action")}?text=${encodeURIComponent(`Hola, quiero comprar una nave en ${zona || "una zona por definir"}${m2 ? ` de unos ${m2} m²` : ""}. Es para ${uso}.`)}`;
 }
 f.addEventListener("input", escribe); f.addEventListener("submit", e => { e.preventDefault(); liga.click(); });
+// Enter pasa de la zona a la superficie y de ahí abre WhatsApp
+f.addEventListener("keydown", e => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); if (e.target.name === "zona") campo("superficie").focus(); else liga.click(); });
 campo("superficie").addEventListener("blur", e => { e.target.value = cifra(e.target.value); escribe(); }); escribe();
