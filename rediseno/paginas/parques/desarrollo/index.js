@@ -20,10 +20,15 @@ escena("#esc-redes", (E, i, primera) => {
 
 /* ——— 2 · El terreno que se vuelve lotes ——— */
 {
-  const ESQUINAS = [[400, 424], [1180, 424], [1392, 770], [206, 770]];            // las cuatro esquinas del terreno en la foto (1600×900)
+  const ESQUINAS = [[40, 494], [875, 308], [1542, 421], [791, 866]];               // las esquinas del predio en la foto (1600×900): izquierda, fondo, derecha y frente
+  const CURVAS = [[.07, .16], [.14, .24], [.11, .07], [.1, .15]];                  // lo que redondea la banqueta en cada una, en fracción del predio
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = ESQUINAS, dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, det = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / det, h = (dx1 * sy - sx * dy1) / det;
   const enFoto = (u, v) => { const w = g * u + h * v + 1; return `${(((x1 - x0 + g * x1) * u + (x3 - x0 + h * x3) * v + x0) / w).toFixed(1)} ${(((y1 - y0 + g * y1) * u + (y3 - y0 + h * y3) * v + y0) / w).toFixed(1)}`; };
-  const cuadro = (a, b, c, d) => `M${enFoto(a, b)}L${enFoto(c, b)}L${enFoto(c, d)}L${enFoto(a, d)}Z`, n = (h, ...r) => ({ ...r[0], d: cuadro(...h) });
+  // un rectángulo del predio visto en la foto; donde toca una esquina del predio sigue la curva de la banqueta
+  const cuadro = (a, b, c, d) => "M" + [[a, b], [c, b], [c, d], [a, d]].flatMap(([u, v], k) => {
+    const der = k === 1 || k === 2, aba = k > 1, du = der ? 1 - u : u, dv = aba ? 1 - v : v; if (du > .05 || dv > .05) return enFoto(u, v); const [ru, rv] = CURVAS[k];
+    return Array.from({ length: 9 }, (_, i) => { const t = i / 8 * Math.PI / 2, [p, q] = k % 2 ? [Math.sin(t), Math.cos(t)] : [Math.cos(t), Math.sin(t)]; return enFoto(u + (der ? -1 : 1) * (ru - du) * (1 - p), v + (aba ? -1 : 1) * (rv - dv) * (1 - q)); });
+  }).join("L") + "Z", n = (h, ...r) => ({ ...r[0], d: cuadro(...h) });
   const listo = (k, ha, m) => ({ t: `Lote ${k}, de ejemplo`, la: "Superficie", a: `${ha} ha`, lb: "Frente a la calle", b: `${m} m`, v: "Listo para una nave", e: "bien", n: "Calle y redes hasta su lindero" });
   const PIEZAS = [
     n([0, 0, 1, 1], { paso: 0, t: "Terreno de ejemplo", la: "Superficie", a: "12 ha", lb: "Frente a carretera", b: "400 m", v: "Una sola pieza", e: "aviso", n: "Todavía sin calles ni redes" }),

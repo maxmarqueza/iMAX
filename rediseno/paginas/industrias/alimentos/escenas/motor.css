@@ -6,7 +6,7 @@
 .marco-escena > img, .marco-escena > .esc > .esc-plano { --px: var(--fx, .5); --py: var(--fy, .5); }
 @container marco (max-aspect-ratio: 16/9) { .marco-escena > img, .marco-escena > .esc > .esc-plano { --px: var(--fx-m, var(--fx, .5)); } }
 .marco-escena > img { object-position: calc(var(--px) * 100%) calc(var(--py) * 100%); }
-.marco-escena > .ilustrativa { transition: none; }
+.marco-escena > .ilustrativa { text-shadow: 0 1px 4px rgb(0 0 0 / .5); transition: none; }
 
 .esc { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; color: var(--tinta); font: 400 12.5px/1.35 var(--letra); --aire: clamp(14px, 2vw, 24px); }
 .esc-plano { position: absolute; --an: max(100cqw, 100cqh * var(--r)); --al: calc(var(--an) / var(--r)); width: var(--an); height: var(--al); left: calc((100cqw - var(--an)) * var(--px)); top: calc((100cqh - var(--al)) * var(--py)); }
