@@ -2,9 +2,11 @@
 
 ## Para retomar — 2026-12-24
 
-- **El sitio completo está en marcha con un chat por sección** (Max, 2026-12-24). Plan, menús y reparto: `docs/SITIO.md`; reglas de esos chats: `sitio/GUIA.md`. Se arma en `/nuevo/` (vista previa); la página publicada no cambia hasta que Max lo diga.
-  - Chats: «Inicio: Qué hacemos y transiciones», «Naves: renta y venta», «Construcción y proceso de obra», «Parques industriales y desarrollo», «Trabajos: material real de obra», «Nosotros, preguntas y glosario», «Contacto, cotización y legales». Todos con razonamiento Extra y cada uno solo en su carpeta de `sitio/`.
-  - Al terminar cada uno: el coordinador revisa sus páginas (fotos en computadora, celular y Safari), pide correcciones, junta todo, publica `/nuevo/` y se lo enseña a Max.
+- **El sitio completo está terminado y revisado; falta que Max lo vea y diga si se publica** (2026-12-24). Son catorce páginas, hechas por siete chats y revisadas por el coordinador en computadora, pantalla ancha, tableta, celular, Safari y iPhone simulado. Se ven en `/nuevo/` en su Mac (`node sitio/arma.mjs` y el servidor local). La página publicada no cambia hasta que él lo diga.
+  - **Los cambios están guardados solo en su Mac:** desde el 2026-12-24 la app no dejó mandarlos a GitHub sin su visto bueno. Al publicar se mandan todos.
+  - La página publicada también recibe un arreglo al subir: en iPhone con iOS 18 sus títulos se parten mal (`fx/marino.css`).
+- **Cómo se hizo:** plan, menús y reparto en `docs/SITIO.md`; reglas de los chats en `sitio/GUIA.md`.
+  - Chats: «Inicio: Qué hacemos y transiciones», «Naves: renta y venta», «Construcción y proceso de obra», «Parques industriales y desarrollo», «Trabajos: material real de obra», «Nosotros, preguntas y glosario», «Contacto, cotización y legales». Todos con razonamiento Extra y cada uno solo en su carpeta de `sitio/`. **Ya terminaron los siete.** Para corregir algo de una sección, se le escribe a su mismo chat.
   - Cuando Max diga que se publica: `node sitio/arma.mjs --final`, mapa del sitio para Google, revisar que las ligas viejas sigan sirviendo y retirar `/nuevo/`.
 - **Tipografía elegida: la A, Geist** (Max: «A»), ya publicada en todo el sitio. No volver a preguntar.
 - **Portada y logo: listos y publicados.** No volver a preguntar por ellos ni por las opciones de `/opciones/portada-*`, `/opciones/tipografia*` o `/opciones/de-polvo-a-nave*`.

@@ -114,8 +114,8 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 
 ## Mapa rápido del código
 
-- **`sitio/` — el sitio nuevo, con sus páginas y subpáginas (en preparación, 2026-12-24).** `node sitio/arma.mjs` lo junta en `nuevo/` (vista previa sin buscadores, no se edita a mano). `sitio/mapa.json` = menú, pie y rutas;
-  `sitio/comun/` = colores, letra, menú, láminas y líneas de terreno; `sitio/hornea.mjs` = los dibujos; `sitio/revisa.mjs` = fotos y revisión. Lo de abajo es lo que sigue publicado en la raíz.
+- **`sitio/` — el sitio nuevo, con sus páginas y subpáginas (terminado el 2026-12-24; se publica cuando Max lo diga).** `node sitio/arma.mjs` lo junta en `nuevo/` (vista previa sin buscadores, no se edita a mano). `sitio/mapa.json` = menú, pie y rutas;
+  `sitio/comun/` = colores, letra, menú, láminas y líneas de terreno; `sitio/hornea.mjs` = los dibujos; `sitio/revisa.mjs` = fotos y revisión; `sitio/encimados.mjs` = textos encimados en ocho medidas; `sitio/iphone.mjs` = el Safari del iPhone simulado. Lo de abajo es lo que sigue publicado en la raíz.
 - `index.html` — todo el contenido (secciones: `#inicio`, `#servicios`, `#anatomia`, `#parque`, `#proceso`, `#contacto` + pie).
 - `styles.css` — estilos base y de cada sección (tokens en `:root`).
 - `scrollcraft.js` / `scrollcraft.css` — motor heredado (ya no se usa para scroll; aún monta los textos `data-sc-cue`

@@ -84,7 +84,14 @@ FOTOS=<…> node sitio/revisa.mjs / seccion=#naves                          # tu
 
 Corrige todo lo que marque con ×. Pero lo automático no ve si algo es feo: **abre las fotos y míralas de verdad**, completas, y critícalas en tres papeles: Max (¿impacta?, ¿se ve fino e institucional?, ¿se nota el efecto?, ¿parece plantilla?), un director de arte (jerarquía, alineaciones, aire, ritmo, textos encimados o cortados, dibujos coherentes) y un gerente que busca nave desde su celular (¿entiendo qué ofrecen y qué hago ahora?). Apunta los defectos, corrígelos y vuelve a mirar. **Mínimo tres vueltas completas por página; no termines mientras encuentres algo que mejorar.**
 
-Lista final, en 1440×900, 390×844 y `chico` (402×678), y una pasada en `medida=1920x1080`:
+```bash
+node sitio/encimados.mjs /naves/renta/                    # textos encimados o que se salen, en ocho medidas
+FOTOS=<…> node sitio/iphone.mjs /naves/renta/             # el Safari de verdad del iPhone simulado
+```
+
+Lista final, en 1440×900, 390×844 y `chico` (402×678), y una pasada en `medida=1920x1080`, 1024×768, 820×1180 y el iPhone simulado:
+- Lo que solo falla en el iPhone: nada de `word-spacing` en los títulos (con `text-wrap: balance`, iOS 18 los parte en tres o cuatro renglones), lo que no debe partirse lleva `white-space: nowrap`, y un dibujo en vivo no puede depender de que la tarjeta gráfica compare sombras (`sampler2DShadow` devuelve cero ahí; ver `sitio/contacto/plano/motor.js`).
+- En pantallas anchas (más de 1740) los títulos siguen alineados con el logo: `max(var(--margen), (100% - var(--ancho)) / 2)`.
 - Sin × en `revisa.mjs`; nada encimado, cortado ni desalineado; ningún hueco vacío raro.
 - La primera pantalla enseña título completo, un botón y dibujo; el dibujo principal es memorable y se entiende.
 - Cada sección tiene su propia forma (no tres cuadrículas iguales seguidas) y su razón de ser; si se puede quitar sin perder nada, se quita.

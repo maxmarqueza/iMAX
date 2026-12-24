@@ -689,3 +689,13 @@ Max pidió cuatro cambios sobre esa portada:
 - **Decisiones mías:** dibujos en vista axonométrica (la portada es la única escena realista), para no repetir su nave; material real solo en «Trabajos»; sin cifras en ninguna página; el listado de naves disponibles queda listo pero vacío, y mientras invita a preguntar.
 - **Se lanzaron siete chats** con razonamiento Extra, cada uno solo en su carpeta. No publican ni gastan créditos; el coordinador revisa, junta y publica.
 
+## 2026-12-24 (madrugada) · El sitio completo, terminado y revisado; falta publicarlo
+
+- **Los siete chats terminaron** y el coordinador juntó y revisó todo: catorce páginas, más la de «no existe». Cada una tiene un dibujo propio que se arma al aparecer: la nave cortada por dentro (Naves), el tráiler que llega (Renta), las cinco cosas que se compran (Venta), la nave pieza por pieza (Construcción), el mismo predio en cinco pasos (Proceso), el parque completo y lo que va bajo la calle (Parques), de la parcela al parque (Desarrollo), once tomas reales ubicadas en el dibujo (Trabajos), los tres oficios en una mesa (Nosotros), veinticuatro palabras dibujadas (Glosario) y la nave que cambia con lo que contestas (Cotizar).
+- **Cotizar** arma un mensaje de WhatsApp con lo que la persona contestó; nada se guarda ni se manda solo.
+- **Revisión:** computadora, pantalla ancha, tableta, celular, motor de Safari y el Safari de un iPhone simulado con iOS 18; teclado, sin movimiento y sin programa. Todas las ligas y todas las piezas que se tocan.
+- **Lo que solo se vio en el iPhone y ya se corrigió:** los títulos se partían en tres o cuatro renglones (pasa también en la página publicada; el arreglo ya está listo para la siguiente publicación) y el dibujo de Cotizar salía como una mancha oscura.
+- **Corregido también:** etiquetas encimadas en tableta y a 1024, el punto que quedaba solo en la frase de Renta, y títulos que en pantallas anchas no se alineaban con el logo.
+- En las tomas reales de Trabajos no se distingue ninguna cara ni placa.
+- El aviso de privacidad está escrito, con corchetes en lo que solo Max sabe. Falta que lo vea su abogado.
+- **No se ha publicado.** Se le enseña a Max y él decide.
