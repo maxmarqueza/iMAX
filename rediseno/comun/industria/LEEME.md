@@ -40,9 +40,9 @@ Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. L
   </section>
 
   <section class="ind-idea caja" aria-label="…">
-    <p class="ind-frase">Una frase corta.</p>
+    <h2 class="ind-frase">Una frase corta.</h2>
     <ol class="ind-tres">
-      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="uno"></canvas><h3>Título</h3><p>Texto.</p></li>
+      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="uno"></canvas> <h3>Título</h3><p>Texto.</p></li>
       <!-- 02 y 03 igual, con sus íconos «dos» y «tres» -->
     </ol>
   </section>
@@ -77,8 +77,8 @@ Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. L
 
   <section class="ind-cierre caja" aria-label="Sigue por aquí">
     <ol>
-      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Título</span><span class="ind-salida-t">Sección</span><span class="ind-salida-t">Descripción</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
-      <li><a class="ind-salida" href="/contacto/" data-contacto data-asunto="De qué viene"><span class="ind-salida-n">Título</span><span class="ind-salida-t">Contacto</span><span class="ind-salida-t">Descripción</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Título</span> <span class="ind-salida-t">Sección</span> <span class="ind-salida-t">Descripción</span> <span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/contacto/" data-contacto data-asunto="De qué viene"><span class="ind-salida-n">Título</span> <span class="ind-salida-t">Contacto</span> <span class="ind-salida-t">Descripción</span> <span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
     </ol>
   </section>
 </div>

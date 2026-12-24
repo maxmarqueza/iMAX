@@ -230,7 +230,7 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
   .ind-obra { padding: 40px 16px 48px; }
   .ind-marco { height: 27rem; --fx: var(--fx-m, .5); --fy: var(--fy-m, .5); }
   .ind-demo:nth-child(even) .ind-marco { order: 0; }
-  .ind-dice p { max-width: 20.4em; }
+  .ind-demo { gap: 24px; } .ind-dice p { max-width: 20.4em; }
   .ind-lista { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -287,14 +287,14 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 [data-va="fin"] .ind-caso-fin > :nth-child(2) { transition-delay: .45s; }
 [data-va="plan"] .ind-caso-foto { animation: ind-late .9s var(--curva-ui); }
 @keyframes ind-late { 40% { scale: 1.02; } }
-@media (max-width: 900px) { .ind-caso-caja { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ind-caso-vista { order: -1; aspect-ratio: 3; max-height: none; } }
+@media (max-width: 900px) { .ind-caso-caja { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; } .ind-caso-dice h2 { margin: 4px 0 8px; } .ind-caso-dice p { max-width: 24em; font-size: var(--c-s); } .ind-caso-dice .boton { margin-top: 14px; } .ind-caso-vista { order: -1; aspect-ratio: 3; max-height: none; } }
 @media (max-width: 600px) {
   .ind-caso-vista { aspect-ratio: 10 / 9; } .ind-caso-vista > * { font-size: 3.5cqw; }
   .ind-caso-foto { left: 5%; top: 5%; display: flex; width: 90%; height: 29%; translate: none; }
   .ind-caso-foto img { width: 46%; height: 100%; aspect-ratio: auto; } .ind-caso-foto figcaption { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
   .ind-caso-plan, .ind-caso-fin { left: 5%; top: 37%; width: 90%; height: 59%; } .ind-caso-plan { gap: 6px; }
   .ind-caso-plan > li { grid-template-columns: 2.1em minmax(0, 1fr) auto; padding: 7px 12px; } .ind-caso-plan > li > i { width: 2.1em; height: 2.1em; }
-  .ind-caso-num b { font-size: 15cqw; } .ind-caso-dice { padding: 0 4px; }
+  .ind-caso-num b { font-size: 15cqw; } .ind-caso-dice { padding: 0 4px; } .ind-caso-dice h2 { font-size: 1.25rem; }
 }
 
 /* Con «reducir movimiento» todo está en su lugar desde el principio: sin esperas escalonadas ni animaciones */
