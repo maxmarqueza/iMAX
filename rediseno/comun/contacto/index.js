@@ -45,7 +45,7 @@ const HTML = `
         <li><i aria-hidden="true">2</i><b>Tú lo mandas</b><span>Revísalo y envíalo. Mientras no lo hagas, no nos llega nada.</span></li>
         <li><i aria-hidden="true">3</i><b>Te contestamos ahí mismo</b><span>En esa conversación, desde el 33 1467 1188.</span></li>
       </ol>
-      <div class="contacto-pie"><p class="contacto-nota">¿No se abrió? <a class="liga" target="_blank" rel="noopener">Ábrelo otra vez</a></p><div class="contacto-envio"><button class="boton boton--linea" type="button" data-hace="cierra"><span class="boton-texto">Volver al sitio</span></button></div></div>
+      <div class="contacto-pie"><p class="contacto-nota">¿No se abrió? <a class="liga" target="_blank" rel="noopener">Ábrelo otra vez</a></p><div class="contacto-envio"><button class="boton boton--linea sin-relleno" type="button" data-hace="cierra"><span class="boton-texto">Volver al sitio</span></button></div></div>
     </div>
   </div>
 </section>`;

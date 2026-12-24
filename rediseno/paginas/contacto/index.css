@@ -30,7 +30,7 @@
 .escribenos-texto :is(ul, ol) { display: flex; flex-direction: column; gap: 10px; padding-left: 1.25em; list-style: disc; }
 .escribenos-texto ol { list-style: decimal; }
 .escribenos-texto :is(ul, ol) + p { margin-top: 14px; }
-.escribenos-texto ul li::marker { color: rgb(11 18 32 / .28); }
+.escribenos-texto ul li::marker { color: var(--tinta-3); }
 .escribenos-texto .liga { color: var(--tinta); }
 .escribenos-junto { white-space: nowrap; }
 
