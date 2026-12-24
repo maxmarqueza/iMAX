@@ -1,8 +1,7 @@
-// Proceso de obra: la foto ancha, las dos listas con su miniatura, los renglones que se abren, «Mostrar más» y la ventana de las tomas.
+// Proceso de obra: la foto ancha, las dos listas con su miniatura, los renglones que se abren, «Mostrar más» y la ventana de fotos y video.
 import { $, $$, quieto, fino, cuadro, alVer, carga, espera, raiz, siguiente } from "../../../comun/guion/utiles.js";
 import { arma } from "../../../comun/guion/cuadros.js";
 import { pasoListo, llegada } from "../../../comun/guion/paso.js";
-import { VIDEOS } from "../../trabajos/tomas.js";
 
 // ——— Foto ancha: llega en cuadros y baja un poco menos que la página (5 % de lo recorrido)
 const ancha = $(".proceso-ancha");
@@ -49,26 +48,31 @@ for (const b of $$("[data-mas]")) {
   });
 }
 
-// ——— Ventana de las tomas: crece desde donde se tocó, se cierra con Escape y regresa el foco
-// Cada toma trae [grande AV1, grande H.264, chica AV1, chica H.264], corre pareja y cierra en ciclo. Los archivos van escritos completos para que arma.mjs los copie.
-const TOMAS = { ...VIDEOS, recorrido: ["/recursos/nosotros/obra-av1.mp4", "/recursos/nosotros/obra.mp4", "/recursos/nosotros/obra-m-av1.mp4", "/recursos/nosotros/obra-m.mp4"] };
+// ——— Ventana: enseña la foto de cada escena, o el recorrido en video. Crece desde donde se tocó, se cierra con Escape y regresa el foco
+// El recorrido: [grande AV1, grande H.264, chica AV1, chica H.264]. Van escritos completos para que arma.mjs los copie.
+const RECORRIDO = ["/recursos/nosotros/obra-av1.mp4", "/recursos/nosotros/obra.mp4", "/recursos/nosotros/obra-m-av1.mp4", "/recursos/nosotros/obra-m.mp4"];
 const fuente = (src, codec) => Object.assign(document.createElement("source"), { src, type: `video/mp4; codecs="${codec}"` });
 let visor, de, video, avanza = false;
 function haz() {
-  visor = document.createElement("div"); visor.className = "visor"; visor.innerHTML = `<div class="visor-velo"></div><section class="ventana" role="dialog" aria-modal="true"><div class="ventana-barra"><span class="ventana-puntos"><button type="button" aria-label="Cerrar"></button><i></i><i></i></span><span class="ventana-titulo"></span></div><div class="ventana-vista"><video playsinline muted loop></video><button class="visor-pausa" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg></button><i class="visor-avance"></i></div></section>`;
+  visor = document.createElement("div"); visor.className = "visor"; visor.innerHTML = `<div class="visor-velo"></div><section class="ventana" role="dialog" aria-modal="true"><div class="ventana-barra"><span class="ventana-puntos"><button type="button" aria-label="Cerrar"></button><i></i><i></i></span><span class="ventana-titulo"></span></div><div class="ventana-vista"><div class="visor-foto"></div><video playsinline muted loop preload="none"></video><button class="visor-pausa" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><i class="visor-avance"></i><span class="ilustrativa ilustrativa--foto">Imagen ilustrativa</span></div></section>`;
   document.body.append(visor); video = $("video", visor); video.muted = true; const pausa = $(".visor-pausa", visor), marca = () => { visor.classList.toggle("en-pausa", video.paused); pausa.setAttribute("aria-label", video.paused ? "Reproducir" : "Pausar"); }, cambia = () => video.paused ? video.play().catch(() => {}) : video.pause();
   video.addEventListener("play", marca); video.addEventListener("pause", marca); video.addEventListener("click", cambia); pausa.addEventListener("click", cambia); $(".ventana-puntos button", visor).addEventListener("click", cierra); $(".visor-velo", visor).addEventListener("click", cierra);
-  visor.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); cierra(); } else if (e.key === "Tab") { const B = $$("button", visor), i = B.indexOf(document.activeElement); e.preventDefault(); B[(i + (e.shiftKey ? -1 : 1) + B.length) % B.length].focus(); } });
+  visor.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); cierra(); } else if (e.key === "Tab") { const B = $$("button", visor).filter(b => b.offsetParent), i = B.indexOf(document.activeElement); e.preventDefault(); B[(i + (e.shiftKey ? -1 : 1) + B.length) % B.length].focus(); } });
 }
 const otros = () => [...document.body.children].filter(e => e !== visor && !/^(SCRIPT|STYLE)$/.test(e.tagName));
+function foto(liga) {   // cada foto trae su propio marco, para que nunca se asome la anterior
+  const m = document.createElement("div"), i = new Image(); m.className = "visor-foto"; m.dataset.cuadros = "mano"; i.alt = liga.dataset.alt; i.sizes = "(min-width: 1112px) 1080px, calc(100vw - 32px)"; i.srcset = liga.dataset.fotos; i.src = liga.getAttribute("href"); m.append(i); $(".visor-foto", visor).replaceWith(m); return m;
+}
+function pelicula(liga, ancho) {
+  const chica = ancho * Math.min(2, devicePixelRatio || 1) <= 1000, lote = chica ? "chica" : "grande"; if (video.dataset.lote === lote) { video.currentTime = 0; return; }
+  const [av1, h264] = RECORRIDO.slice(chica ? 2 : 0); video.dataset.lote = lote; video.poster = liga.dataset.espera; video.replaceChildren(fuente(av1, chica ? "av01.0.04M.10" : "av01.0.08M.10"), fuente(h264, "avc1.640028")); video.load();
+}
 async function muestra(liga, e) {
-  if (!visor) haz(); de = liga; const v = $(".ventana", visor), t = liga.dataset.toma; v.setAttribute("aria-label", t); $(".ventana-titulo", visor).textContent = "IMAX: " + t;
-  v.style.left = v.style.top = v.style.margin = ""; const r = liga.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, W = v.offsetWidth, H = v.offsetHeight; visor.style.setProperty("--vx", `${x - (innerWidth - W) / 2}px`); visor.style.setProperty("--vy", `${y - (innerHeight - H) / 2}px`);
-  const chica = W * Math.min(2, devicePixelRatio || 1) <= 1000, lote = liga.dataset.video + (chica ? "-m" : "");
-  if (video.dataset.lote === lote) video.currentTime = 0;
-  else { const [av1, h264] = TOMAS[liga.dataset.video].slice(chica ? 2 : 0); video.dataset.lote = lote; video.poster = liga.dataset.espera; video.replaceChildren(fuente(av1, chica ? "av01.0.04M.10" : "av01.0.08M.10"), fuente(h264, "avc1.640028")); video.load(); }
-  await siguiente(); visor.classList.add("abierto"); raiz.classList.add("fija"); otros().forEach(o => { o.inert = true; }); $(".ventana-puntos button", visor).focus({ preventScroll: true }); video.play().catch(() => {});
+  if (!visor) haz(); de = liga; const v = $(".ventana", visor), t = liga.dataset.visor, peli = "video" in liga.dataset; visor.classList.toggle("con-video", peli); v.setAttribute("aria-label", t); $(".ventana-titulo", visor).textContent = t;
+  const r = liga.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, W = v.offsetWidth, H = v.offsetHeight; visor.style.setProperty("--vx", `${x - (innerWidth - W) / 2}px`); visor.style.setProperty("--vy", `${y - (innerHeight - H) / 2}px`);
+  const marco = peli ? pelicula(liga, W) : foto(liga);
+  await siguiente(); visor.classList.add("abierto"); raiz.classList.add("fija"); otros().forEach(o => { o.inert = true; }); $(".ventana-puntos button", visor).focus({ preventScroll: true }); if (marco) { arma(marco, { paso: 86 }); return; } video.play().catch(() => {});
   if (!avanza) { avanza = true; const linea = $(".visor-avance", visor); cuadro(() => { if (!visor.classList.contains("abierto")) { avanza = false; return false; } linea.style.transform = `scaleX(${video.duration ? video.currentTime / video.duration : 0})`; }); }
 }
 function cierra() { visor.classList.remove("abierto"); raiz.classList.remove("fija"); otros().forEach(o => { o.inert = false; }); video.pause(); de?.focus({ preventScroll: true }); }
-for (const a of $$("[data-toma]")) a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); muestra(a, e); });
+for (const a of $$("[data-visor]")) a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); muestra(a, e); });
