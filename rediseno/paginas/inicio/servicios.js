@@ -18,7 +18,7 @@ export function inicia() {
     tops = tramos.map(t => { let y = 0; for (let e = t; e; e = e.offsetParent) y += e.offsetTop; return y; }); pelis.forEach(p => p?.mide());
   }
   function acomoda() {
-    const f = ancho.matches; if (fijo !== f) { fijo = f; escenas.forEach((e, i) => f ? escenario.append(e) : tramos[i].prepend(e)); estado.fill("nada"); visibles.fill(false); asoma.fill(false); pelis.forEach(p => p?.esconde()); ojo.disconnect(); [escenario, ...escenas].forEach(e => ojo.observe(e)); escenas.forEach((e, i) => { e.classList.toggle("va", f && i === actual); e.classList.remove("antes"); }); opciones.forEach((o, i) => { $(".sv-abre", o).inert = f && i !== actual; }); }
+    const f = ancho.matches; if (fijo !== f) { fijo = f; f ? tramos[0].parentNode.setAttribute("aria-hidden", "true") : tramos[0].parentNode.removeAttribute("aria-hidden"); escenas.forEach((e, i) => f ? escenario.append(e) : tramos[i].prepend(e)); estado.fill("nada"); visibles.fill(false); asoma.fill(false); pelis.forEach(p => p?.esconde()); ojo.disconnect(); [escenario, ...escenas].forEach(e => ojo.observe(e)); escenas.forEach((e, i) => { e.classList.toggle("va", f && i === actual); e.classList.remove("antes"); }); opciones.forEach((o, i) => { $(".sv-abre", o).inert = f && i !== actual; }); }
     mide(); turno(true);
   }
 

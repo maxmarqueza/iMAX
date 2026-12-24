@@ -67,9 +67,9 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-nombre { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 500 17px/1.5 var(--letra); color: var(--tinta-2); }
 .sv-cur { position: absolute; left: 0; top: 0; z-index: 30; width: 46px; height: 46px; opacity: 0; transform-origin: 9px 8px; pointer-events: none; }
 .sv-cur svg { width: 100%; height: 100%; }
-.sv-otra { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--nube); opacity: 0; pointer-events: none; transition: opacity var(--rapido) var(--curva-ui); }
+.sv-otra { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--nube); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--rapido) var(--curva-ui), visibility var(--rapido); }
 .sv-otra svg { width: 19px; height: 19px; }
-.sv-peli.fin .sv-otra { opacity: .85; pointer-events: auto; } .sv-peli.fin .sv-otra:is(:hover, :focus-visible) { opacity: 1; }
+.sv-peli.fin .sv-otra { opacity: .85; visibility: visible; pointer-events: auto; } .sv-peli.fin .sv-otra:is(:hover, :focus-visible) { opacity: 1; }
 .sv-ficha { position: absolute; border-radius: 20px; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .09); }
 .sv-ficha ul { margin: 0; }
 
