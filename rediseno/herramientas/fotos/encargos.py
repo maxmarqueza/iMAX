@@ -1,6 +1,7 @@
 # Los encargos de todas las fotos del sitio, para Nano Banana 3 en Higgsfield. Salen de lo que pidió cada sección en docs/entregas/.
 #   python3 encargos.py            escribe encargos.json
-# Solo los genera el coordinador (AGENTS.md, regla 7). Primero una prueba en 2K, se escoge, y la definitiva en 8K con esa prueba de referencia.
+# Solo los genera el coordinador (AGENTS.md, regla 7). Así se hicieron las primeras: una prueba en 2K y la definitiva en 8K con esa prueba de referencia.
+# Ya no se hace así: Max pidió no gastar en pruebas. Lo nuevo va directo en 8K, con el encargo revisado antes contra NAVE.md (como en obra.py).
 # Después de ver las pruebas se rehicieron seis: lo que cambió está en arreglos.py, y cómo se saca la definitiva, en finales.py.
 import json, os
 NAVE = "The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections."

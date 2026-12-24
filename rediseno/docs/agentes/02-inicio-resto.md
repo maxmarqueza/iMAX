@@ -1,5 +1,7 @@
 # 02 · Inicio: acompañamiento, industrias, obra, confianza y guías
 
+> **Cambió el 24 de diciembre.** Max pidió no usar ninguna foto ni video anterior, tampoco las tomas reales de obra. Donde este encargo habla de obra real, de tomas reales o de `recursos/reales/`, ya no aplica: esa carpeta se borró, y en su lugar van las fotos nuevas de `recursos/obra/` y la película que se arma con ellas (`herramientas/pelicula/`), con «Imagen ilustrativa» y sin presentarse como trabajo hecho por IMAX.
+
 **Rama:** `rediseno/02-inicio-resto` · **Entrega:** `rediseno/docs/entregas/02.md`
 **Referencia:** https://primero.com/?lang=es, secciones `#como`, `#industrias`, `#caso`, `.trust` y «En la prensa» (de 5700 px hasta el pie).
 **Nuestra:** `/`, desde las tres tarjetas hasta antes del pie.
