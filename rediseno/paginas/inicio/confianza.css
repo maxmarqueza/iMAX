@@ -41,7 +41,7 @@ html.js .conf-titulo.ya .conf-cifra > span { transition: translate 1.5s cubic-be
 .conf-boton[aria-expanded="true"] svg { rotate: 180deg; }
 
 .conf-abre { position: relative; margin-top: 14px; }
-.conf-detalles { position: absolute; right: -14px; bottom: calc(100% + 14px); z-index: 5; width: min(22rem, 80vw); padding: 18px 20px 20px; border-radius: var(--r-control); background: var(--blanco); color: var(--tinta); box-shadow: 0 0 0 1px var(--raya); opacity: 0; visibility: hidden; translate: 0 8px; scale: .96; transform-origin: 70% 100%; transition: opacity .25s var(--curva-ui), translate .45s var(--curva), scale .45s var(--curva), visibility 0s .45s; }
+.conf-detalles { position: absolute; right: -12px; bottom: calc(100% + 14px); z-index: 5; width: min(22rem, 80vw); padding: 18px 20px 20px; border-radius: var(--r-control); background: var(--blanco); color: var(--tinta); box-shadow: 0 0 0 1px var(--raya); opacity: 0; visibility: hidden; translate: 0 8px; scale: .96; transform-origin: calc(100% - 28px) 100%; transition: opacity .25s var(--curva-ui), translate .45s var(--curva), scale .45s var(--curva), visibility 0s .45s; }
 .conf-detalles.abierta { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition-delay: 0s; }
 .conf-detalles li { display: flex; flex-direction: column; gap: 3px; padding: 12px 0; opacity: 0; translate: 0 8px; transition: opacity .3s var(--curva-ui), translate .45s var(--curva); }
 .conf-detalles li + li { border-top: 1px solid var(--tinta-3); }
@@ -55,8 +55,9 @@ html.js .conf-titulo.ya .conf-cifra > span { transition: translate 1.5s cubic-be
   .confianza { padding-top: var(--y-seccion); }
   .conf-panel { grid-template-columns: minmax(0, 1fr); padding: 36px 22px; }
   .conf-lado, .conf-puntos { grid-column: 1; }
+  .conf-titulo { font-size: min(var(--t-g), (100vw - 84px) / 9.9); }   /* en celulares angostos el renglón más largo sigue cabiendo */
   .conf-puntos { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .conf-puntos > div { padding-top: 22px; border-top: 1px solid var(--nube-raya); }
-  .conf-detalles { right: auto; left: 0; transform-origin: 30% 100%; }
+  .conf-detalles { right: auto; left: -30px; }
 }
 @media (prefers-reduced-motion: reduce) { html.js .conf-titulo .conf-cifra > span { translate: 0 calc(-100% * var(--n) / (var(--n) + 1)) !important; transition: none !important; } .conf-detalles, .conf-detalles li { transition: none; } }

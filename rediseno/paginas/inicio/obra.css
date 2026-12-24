@@ -15,7 +15,7 @@
 .obra-texto .boton:is(:hover, :focus-visible) svg { translate: 3px 0; }
 
 /* todo lo de adentro se mide contra el ancho del recuadro */
-.obra-escena { position: relative; width: 100%; aspect-ratio: 21 / 8; max-height: min(18.5rem, 42vh); overflow: hidden; container-type: size; border-radius: var(--r-control); background: var(--papel); }
+.obra-escena { position: relative; width: 100%; aspect-ratio: 21 / 8; min-height: 13.5rem; max-height: min(18.5rem, 42vh); overflow: hidden; container-type: size; border-radius: var(--r-control); background: var(--papel); }
 .obra-toma { position: absolute; left: 4cqw; top: 50%; width: 33cqw; translate: 0 -50%; overflow: hidden; border-radius: var(--r-control); background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); }
 .obra-toma img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 30% 60%; }
 .obra-toma figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: clamp(8px, 1.4cqw, 12px) clamp(10px, 1.6cqw, 14px); font-size: clamp(11px, 1.6cqw, 14px); line-height: 1.5; white-space: nowrap; }
@@ -51,7 +51,7 @@
 @media (max-width: 900px) {
   .obra { padding-block: clamp(32px, 5vh, 56px) clamp(56px, 8vh, 88px); }
   .obra-tarjeta { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
-  .obra-escena { order: -1; aspect-ratio: 3 / 1; }
+  .obra-escena { order: -1; aspect-ratio: 3 / 1; min-height: 13.75rem; }
   .obra-texto h3 { margin: 4px 0 8px; }
   .obra-texto p { max-width: 22.5rem; font-size: var(--c-s); }
   .obra-texto .boton { margin-top: 14px; }
@@ -59,7 +59,7 @@
 @media (max-width: 640px) {
   .obra-texto { padding-inline: 4px; }
   .obra-texto h3 { font-size: 1.25rem; }
-  .obra-escena { aspect-ratio: 10 / 9; max-height: none; }
+  .obra-escena { aspect-ratio: 10 / 9; min-height: 17.75rem; max-height: none; }
   .obra-toma { left: 5cqw; top: 5%; width: 90cqw; height: 29%; translate: none; display: flex; }
   .obra-toma img { flex: 0 0 52%; width: 52%; height: 100%; aspect-ratio: auto; object-position: 50% 92%; }
   .obra-toma figcaption { flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; font-size: clamp(12px, 4cqw, 15px); }
