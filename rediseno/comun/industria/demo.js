@@ -56,23 +56,24 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
     const [x, y] = [[der, aba], [der, arr], [izq, aba], [izq, arr], ...topes.flatMap(t => [[der, t.bottom + 10], [der, t.top - 10 - h]])].find(p => p[1] >= arr && p[1] <= aba && !choca(p)) || [der, aba]; Object.assign(sello.style, { left: x - R.left + "px", top: y - R.top + "px", right: "auto", bottom: "auto" });
   }
 
-  // ——— El letrero nunca se sale de la foto ni queda debajo de la tarjeta: se recorre, y si no cabe de un lado se pasa al otro ———
+  // ——— El letrero nunca se sale de la foto ni tapa la tarjeta, las pestañas u otro letrero: se recorre, y si no cabe de un lado prueba los demás ———
+  const OTRO = { derecha: "izquierda", izquierda: "derecha", abajo: "", "": "abajo" }, topa = (r, q, m) => r.l < q.right + m && r.l + r.an > q.left - m && r.t < q.bottom + 6 && r.t + r.alto > q.top - 6;
   function acomoda() {
-    const R = marco.getBoundingClientRect(), aire = 12; if (!R.width) return; const topes = [c, grupo].filter(Boolean).map(e => e.getBoundingClientRect()); esquina(R, topes); mideTrazos();
+    const R = marco.getBoundingClientRect(), aire = 12; if (!R.width) return; const topes = [c, grupo].filter(Boolean).map(e => e.getBoundingClientRect()), puestos = []; esquina(R, topes); mideTrazos();
     for (const m of Object.values(marcas)) {
-      const l = $(".ind-letrero", m); if (!l || m.classList.contains("no-va")) continue; const cuadro = m.classList.contains("ind-cuadro"), p = m.getBoundingClientRect(), cx = p.left + p.width / 2, cy = p.top + p.height / 2, an = l.offsetWidth, alto = l.offsetHeight; let lado = m.dataset.lado || "";
+      const l = $(".ind-letrero", m); if (!l || m.classList.contains("no-va")) continue; const cuadro = m.classList.contains("ind-cuadro"), p = m.getBoundingClientRect(), cx = p.left + p.width / 2, cy = p.top + p.height / 2, an = l.offsetWidth, alto = l.offsetHeight, pide = m.dataset.lado || "";
       m.classList.toggle("fuera", cuadro ? Math.min(p.right, R.right) - Math.max(p.left, R.left) < p.width * .3 : cx < R.left + 6 || cx > R.right - 6 || cy < R.top + 6 || cy > R.bottom - 6);
-      if (lado === "derecha" && cx + 19 + an > R.right - aire && cx - 19 - an > R.left + aire) lado = "izquierda"; else if (lado === "izquierda" && cx - 19 - an < R.left + aire && cx + 19 + an < R.right - aire) lado = "derecha";
-      if ((lado === "derecha" && cx + 19 + an > R.right - aire) || (lado === "izquierda" && cx - 19 - an < R.left + aire)) lado = "";   // de lado no cabe: va arriba
-      for (const x of ["derecha", "izquierda", "abajo"]) m.classList.toggle("ind-marca--" + x, lado === x); l.style.removeProperty("--dx"); if (lado === "derecha" || lado === "izquierda") continue;
-      const izq = cuadro ? p.left : cx - an / 2, prueba = abajo => {
-        const y1 = abajo ? cy + 21 : cuadro ? p.top - 5 - alto : cy - 21 - alto, y2 = y1 + alto; let dx = Math.max(R.left + aire - izq, Math.min(0, R.right - aire - izq - an)), cabe = y1 > R.top + 6 && y2 < R.bottom - 6;
-        for (const t of topes) if (y2 > t.top - 6 && y1 < t.bottom + 6 && izq + dx < t.right + 8 && izq + dx + an > t.left - 8) { const der = t.right + 8 - izq, iz = t.left - 8 - an - izq; if (der <= an / 2 - 8 && izq + der + an <= R.right - aire) dx = der; else if (-iz <= an / 2 - 8 && izq + iz >= R.left + aire) dx = iz; else cabe = false; }
-        return { dx, cabe };
+      const libre = r => r.l >= R.left + aire - 1 && r.l + an <= R.right - aire + 1 && r.t > R.top + 6 && r.t + alto < R.bottom - 6 && ![...topes, ...puestos].some(q => topa(r, q, 6));
+      const prueba = lado => {
+        if (lado === "derecha" || lado === "izquierda") { const r = { l: lado === "derecha" ? cx + 19 : cx - 19 - an, t: cy - alto / 2, an, alto, dx: 0, lado }; r.cabe = libre(r); return r; }
+        const izq = cuadro ? p.left : cx - an / 2, r = { t: lado === "abajo" ? cy + 21 : cuadro ? p.top - 5 - alto : cy - 21 - alto, an, alto, lado, dx: Math.max(R.left + aire - izq, Math.min(0, R.right - aire - izq - an)) }; r.l = izq + r.dx;
+        for (const q of [...topes, ...puestos]) if (topa(r, q, 8)) for (const dx of [q.right + 8 - izq, q.left - 8 - an - izq]) if (Math.abs(dx) <= an / 2 - 8 && izq + dx >= R.left + aire && izq + dx + an <= R.right - aire) { r.dx = dx; r.l = izq + dx; break; }
+        r.cabe = libre(r); return r;
       };
-      let r = prueba(lado === "abajo"); if (!r.cabe && !cuadro) { const s = prueba(lado !== "abajo"); if (s.cabe) { r = s; m.classList.toggle("ind-marca--abajo", lado !== "abajo"); } }   // si arriba topa con la tarjeta, se pasa abajo
-      if (cuadro) { m.classList.toggle("dentro", !r.cabe); if (!r.cabe) r.dx = Math.max(R.left + aire - p.left - 6, Math.min(0, R.right - aire - p.left - 6 - an)); }   // la etiqueta de un recuadro que no cabe arriba se mete en él
-      l.style.setProperty("--dx", r.dx.toFixed(1) + "px");
+      const orden = cuadro ? [""] : pide === "derecha" || pide === "izquierda" ? [pide, OTRO[pide], "", "abajo"] : [pide, OTRO[pide]], hechas = orden.map(prueba), r = hechas.find(x => x.cabe) || hechas.find(x => x.lado === "") || hechas[0];
+      for (const x of ["derecha", "izquierda", "abajo"]) m.classList.toggle("ind-marca--" + x, !cuadro && r.lado === x);
+      if (cuadro) { m.classList.toggle("dentro", !r.cabe); if (!r.cabe) { r.dx = Math.max(R.left + aire - p.left - 6, Math.min(0, R.right - aire - p.left - 6 - an)); r.l = p.left + 5 + r.dx; r.t = p.top + 5; } }   // la etiqueta de un recuadro que no cabe arriba se mete en él
+      l.style.setProperty("--dx", r.dx.toFixed(1) + "px"); if (!m.matches(".fuera, .muda") && getComputedStyle(m).display !== "none") puestos.push({ left: r.l, right: r.l + an, top: r.t, bottom: r.t + alto });
     }
   }
 
@@ -96,7 +97,7 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
   const trazosDe = e => (e.trazos || []).map((t, i) => ({ t, l: () => trazos[i]?.l.classList.add("ve"), p: t.punta && (() => trazos[i]?.p.classList.add("ve")) }));   // el trazo se busca al momento: al cambiar de caso se vuelven a crear
   function corre(e, d0) {
     let i = 0; for (const [k, m] of Object.entries(marcas)) { const v = e.marcas?.[k]; if (v) { luego(d0 + (v.a ?? T.marca + T.entre * i), () => enciende(m, { ...v, elegida: false })); if (v.elegida) luego(d0 + (v.elegida === true ? T.resultado : v.elegida), () => m.classList.add("elegida")); i++; } }
-    if (e.antes) { P.a.classList.add("ve"); P.b.classList.add("ve"); for (const k of ["a", "b"]) if (e.antes[k] && e[k]) luego(d0 + T[k], () => di({ [k]: e[k] })); luego(d0 + T.resultado, () => { di({ resultado: e.resultado, nota: e.nota, ...(e.antes.titulo ? { titulo: e.titulo } : {}) }); for (const k of Object.keys(e.antes.letreros || {})) letrero(k, e.marcas[k].texto); luego(160, () => c.classList.add("resuelta")); }); }
+    if (e.antes) { P.a.classList.add("ve"); P.b.classList.add("ve"); for (const k of ["a", "b"]) if (e.antes[k] && e[k] && String(e.antes[k]) !== String(e[k])) luego(d0 + T[k], () => di({ [k]: e[k] })); luego(d0 + T.resultado, () => { di({ resultado: e.resultado, nota: e.nota, ...(e.antes.titulo ? { titulo: e.titulo } : {}) }); for (const k of Object.keys(e.antes.letreros || {})) letrero(k, e.marcas[k].texto); luego(160, () => c.classList.add("resuelta")); }); }
     else { luego(d0 + T.a, () => dato("a")); luego(d0 + T.b, () => dato("b")); luego(d0 + T.resultado, () => c.classList.add("resuelta")); }
     for (const { t, l, p } of trazosDe(e)) { luego(d0 + (t.a ?? 400), () => l()); if (p) luego(d0 + (t.a ?? 400) + (t.dura ?? 1100) * .82, p); }
     for (const [ms, fn] of e.pasos || []) luego(d0 + ms, () => fn(ctx)); luego(d0, () => { limpia = alPoner?.(e, ctx, estados.indexOf(e)) || null; });
@@ -109,7 +110,7 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
     if (!empezo && !tocada) return escribe(e);                               // antes de verse solo se escribe el primer caso
     empezo = true; pieza.classList.add("cambia"); if ((e.foto || base) !== ahora) { img.style.opacity = 0; luego(160, () => ponFoto(e)); } luego(CAMBIO, () => { escribe(e); pieza.classList.remove("cambia"); }); corre(e, CAMBIO);
   }
-  elige(inicia); const mira = new ResizeObserver(acomoda); [marco, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando termina de cargar la letra
+  elige(inicia); const mira = new ResizeObserver(acomoda); [marco, hoja, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando terminan de cargar la letra o la foto
   if (!quieto()) alVer(marco, (_, ve) => { vista = ve; if (!ve) return; if (!empezo) { empezo = true; corre(estados[puesto], 0); } else if (sola && !tocada && !relojes.length) luego(sola / 3, () => vista && !tocada && elige((puesto + 1) % estados.length)); }, { una: false, umbral: .35 });
   return { elige, ctx };
 }
