@@ -3,16 +3,17 @@ export const lim = (v) => Math.min(1, Math.max(0, v)), azarDe = (q) => () => ((q
 // reparte las partículas según cuánta tinta hay en cada lugar (difusión del error)
 export function siembra(d, W, Al, azar, o = []) { let ac = azar(); for (let y = 0; y < Al; y++) for (let k = 0; k < W; k++) { const x = y & 1 ? W - 1 - k : k; ac += d[y * W + x]; if (ac >= 1) { ac -= 1; o.push(x + azar(), Math.min(Al - .01, Math.max(0, y + azar() * 6 - 3))); } } return o; }
 // cada partícula se va al centro de lo que le toca: así quedan todas parejas, como en un grabado fino
-export function acomoda(d, W, Al, n, puntos) {
+// solo: da nada más esa pasada de las n (para repartirlas en ratos libres; queda idéntico a darlas de un jalón)
+export function acomoda(d, W, Al, n, puntos, solo = -1) {
   const P = Float32Array.from(puntos), M = P.length / 2, L = new Int32Array(W * Al), sx = new Float64Array(M), sy = new Float64Array(M), sw = new Float64Array(M), toca = (x, y, i, j) => { const b = L[j]; if (b < 0) return; const a = L[i]; if (a === b) return; if (a < 0) { L[i] = b; return; } const bx = P[b * 2] - x - .5, by = P[b * 2 + 1] - y - .5, ax = P[a * 2] - x - .5, ay = P[a * 2 + 1] - y - .5; if (bx * bx + by * by < ax * ax + ay * ay) L[i] = b; };
-  for (let v = 0; v < n; v++) {
+  for (let v = Math.max(0, solo); v < (solo < 0 ? n : solo + 1); v++) {
     L.fill(-1); for (let k = 0; k < M; k++) L[Math.min(Al - 1, Math.max(0, P[k * 2 + 1] | 0)) * W + Math.min(W - 1, Math.max(0, P[k * 2] | 0))] = k;
     for (let y = 0; y < Al; y++) { const f = y * W; for (let x = 0; x < W; x++) { const i = f + x; if (x) toca(x, y, i, i - 1); if (y) { toca(x, y, i, i - W); if (x) toca(x, y, i, i - W - 1); if (x < W - 1) toca(x, y, i, i - W + 1); } } for (let x = W - 2; x >= 0; x--) toca(x, y, f + x, f + x + 1); }
     for (let y = Al - 1; y >= 0; y--) { const f = y * W; for (let x = W - 1; x >= 0; x--) { const i = f + x; if (x < W - 1) toca(x, y, i, i + 1); if (y < Al - 1) { toca(x, y, i, i + W); if (x) toca(x, y, i, i + W - 1); if (x < W - 1) toca(x, y, i, i + W + 1); } } for (let x = 1; x < W; x++) toca(x, y, f + x, f + x - 1); }
     sx.fill(0); sy.fill(0); sw.fill(0); for (let y = 0, i = 0; y < Al; y++) for (let x = 0; x < W; x++, i++) { const w = d[i]; if (!w) continue; const k = L[i]; if (k < 0) continue; sx[k] += w * (x + .5); sy[k] += w * (y + .5); sw[k] += w; }
     const b = v < n - 2 ? 1.4 : 1; for (let k = 0; k < M; k++) if (sw[k] > 0) { P[k * 2] += (sx[k] / sw[k] - P[k * 2]) * b; P[k * 2 + 1] += (sy[k] / sw[k] - P[k * 2 + 1]) * b; }
   }
-  const o = []; for (let k = 0; k < M; k++) if (sw[k] > 0) o.push(P[k * 2], P[k * 2 + 1]); return o;
+  if (solo >= 0 && solo < n - 1) return P; const o = []; for (let k = 0; k < M; k++) if (sw[k] > 0) o.push(P[k * 2], P[k * 2 + 1]); return o;
 }
 // de una imagen de luz a partículas. D: tinta de cada lugar (0 a 1) · g: grueso · devuelve [x, y…] solo dentro de lo que lleva tinta
 export const radio = (c, g) => (.94 + .54 * c) * g;
