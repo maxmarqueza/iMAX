@@ -110,7 +110,7 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
     if (!empezo && !tocada) return escribe(e);                               // antes de verse solo se escribe el primer caso
     empezo = true; pieza.classList.add("cambia"); if ((e.foto || base) !== ahora) { img.style.opacity = 0; luego(160, () => ponFoto(e)); } luego(CAMBIO, () => { escribe(e); pieza.classList.remove("cambia"); }); corre(e, CAMBIO);
   }
-  elige(inicia); const mira = new ResizeObserver(acomoda); [marco, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando termina de cargar la letra
+  elige(inicia); const mira = new ResizeObserver(acomoda); [marco, hoja, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando terminan de cargar la letra o la foto
   if (!quieto()) alVer(marco, (_, ve) => { vista = ve; if (!ve) return; if (!empezo) { empezo = true; corre(estados[puesto], 0); } else if (sola && !tocada && !relojes.length) luego(sola / 3, () => vista && !tocada && elige((puesto + 1) % estados.length)); }, { una: false, umbral: .35 });
   return { elige, ctx };
 }
