@@ -1,5 +1,37 @@
-.prov { position: relative; height: 100vh; background: #0a78d8; }
-.prov-lado { position: absolute; left: 1%; top: 12%; width: 48%; height: 76%; display: grid; place-items: center; container-type: size; }
-.prov-caja { width: 100cqmin; height: 100cqmin; font-size: 2.5cqmin; }
-.prov-caja .rt-tablero { width: 100%; height: 100%; }
-.prov-j { position: absolute; left: 75%; top: 50%; translate: -50% -46%; }
+/* PROVISIONAL: acomodo de la página mientras llega la plantilla de servicio (05). Se cambia al integrarla. */
+.pv { display: grid; grid-template-columns: 1fr 1fr; clip-path: none; }
+.pv-vista { position: sticky; top: 0; z-index: 3; width: 100vw; height: 100vh; overflow: hidden; background: var(--cielo); }
+.pv-paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.pv-jornada { position: absolute; left: 25vw; top: 50%; translate: -50% -46%; }
+.pv-abre { position: absolute; left: calc(50vw + min(5vw, 88px)); width: calc(50vw - min(5vw, 88px) - var(--margen)); inset-block: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 40px; color: var(--nube); }
+.pv-abre p { margin-bottom: 8px; font: 500 1rem/1 var(--letra); opacity: .85; }
+.pv-abre h1 { max-width: 12ch; font: 500 var(--t-portada-2)/1 var(--letra); letter-spacing: -.035em; text-wrap: balance; }
+.pv-baja { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); overflow: hidden; }
+.pv-baja svg { grid-area: 1 / 1; width: 20px; height: 20px; }
+.pv-baja svg + svg { translate: 0 -46px; }
+.pv-escena { position: absolute; left: 1vw; width: 48vw; top: 12%; height: 76%; display: grid; place-items: center; container-type: size; opacity: 0; transition: opacity .2s var(--curva-ui); }
+.pv-cuadro { width: 100cqmin; height: 100cqmin; font-size: 2.5cqmin; }
+.pv-cuadro .rt-tablero { width: 100%; height: 100%; }
+.pv-texto { grid-column: 2; padding: 0 var(--margen) 0 min(5vw, 88px); position: relative; }
+.pv-texto::before { content: ""; position: sticky; top: 0; z-index: 2; display: block; height: 96px; margin-bottom: -96px; background: linear-gradient(var(--papel) 40%, rgb(243 244 246 / 0)); pointer-events: none; }
+.pv-hueco { height: 110vh; }
+.pv-bloque { max-width: 34rem; margin-top: min(8vh, 88px); padding-top: min(8vh, 88px); border-top: 1px solid var(--tinta-3); }
+.pv-bloque--uno { margin: 0; padding-top: min(calc(12vh + 20px), 148px); border: 0; }
+.pv-bloque--ultimo { padding-bottom: 80px; }
+.pv-bloque h2 { font: 400 clamp(1.5rem, 2.2vw, 2.125rem)/1.12 var(--letra); letter-spacing: -.022em; text-wrap: balance; }
+.pv-entrada { max-width: 30rem; margin-top: 18px; font: 400 1.0625rem/1.55 var(--letra); color: var(--tinta-2); text-wrap: pretty; }
+.pv-pasos { margin-top: 36px; }
+.pv-pasos li { padding: 26px 0 30px; border-top: 1px solid var(--tinta-3); }
+.pv-pasos h3 { font: 500 1.25rem/1.25 var(--letra); letter-spacing: -.01em; }
+.pv-pasos p { max-width: 28rem; margin-top: 6px; font: 400 1.0625rem/1.55 var(--letra); color: var(--tinta-2); text-wrap: pretty; }
+.pv-pares { display: grid; gap: 12px; margin-top: 22px; }
+.pv-pares li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; font: 400 1.0625rem/1.45 var(--letra); }
+.pv-pares b { font-weight: 500; }
+.pv-pares span { color: var(--tinta-2); text-wrap: pretty; }
+.pv-lista { display: grid; gap: 18px; max-width: 30rem; margin-top: 26px; }
+.pv-lista li { display: grid; gap: 4px; }
+.pv-lista b { font: 500 1.25rem/1.25 var(--letra); letter-spacing: -.01em; }
+.pv-lista span { font: 400 .9375rem/1.5 var(--letra); color: var(--tinta-2); text-wrap: pretty; }
+.rt-frase { margin-top: 26px; }
+.rt-ninguna { margin-top: 34px; font: 400 1.0625rem/1.5 var(--letra); color: var(--tinta-2); }
+.rt-ninguna a { color: var(--tinta); font-weight: 500; }
