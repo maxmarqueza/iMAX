@@ -1,17 +1,28 @@
-<!-- { "titulo": "Parques industriales | IMAX", "descripcion": "Un parque industrial completo: acceso controlado, vialidades de concreto, redes hasta tu lote, patios de maniobras, naves y áreas verdes.", "piso": "cielo", "clase": "servicio parques", "imagen": "/recursos/paisajes/parques.webp" } -->
-<!-- ANDAMIO: la portada, la hoja y el cierre son provisionales mientras llega la plantilla de servicio (comun/servicio, agente 05) -->
-<section class="sv-celular" data-piso="cielo" aria-hidden="true"><img src="/recursos/paisajes/parques-alto.webp" alt=""><p class="sv-c-rotulo">Parques industriales</p><p class="sv-c-titulo">Un parque completo, hecho para tu operación.</p><div class="sv-c-hueco"></div><button class="sv-baja" type="button" tabindex="-1">{{icono abajo}}{{icono abajo}}</button></section>
-<div class="sv">
-  <div class="sv-vista" data-piso="cielo"><div class="sv-escena"><img class="sv-paisaje" src="/recursos/paisajes/parques.webp" alt="" width="2400" height="1500" fetchpriority="high">
-    <div class="sv-pelicula">{{incluye index.pelicula.html}}</div>
-    <div class="sv-abre"><div class="sv-abre-t"><span>Parques industriales</span><h1>Un parque completo, hecho para tu operación.</h1></div><button class="sv-baja" type="button" aria-label="Bajar al contenido">{{icono abajo}}{{icono abajo}}</button></div>
-    <div class="sv-zona">{{incluye index.escena.html}}</div></div></div>
+<!-- { "titulo": "Parques industriales | IMAX", "descripcion": "Un parque industrial completo: acceso controlado, vialidades de concreto, redes hasta tu lote, patios de maniobras, naves y áreas verdes.", "piso": "cielo", "clase": "servicio parques", "paisaje": "parques", "imagen": "/recursos/paisajes/parques.webp" } -->
+<div class="hoja sv" style="--foco: 60%; --z0: .107; --z1: .92">
+  {{incluye ../../comun/servicio/arranque.html}}
+  <header class="sv-portada" data-piso="cielo">
+    {{incluye ../../comun/servicio/fondo.html}}
+    <div class="sv-titular">
+      <div class="sv-dicho"><p class="sv-rotulo">Parques industriales</p><h1 class="sv-titulo">Un parque completo, hecho para tu operación.</h1></div>
+      {{incluye ../../comun/servicio/baja.html}}
+    </div>
+    {{incluye index.portada.html}}
+  </header>
+
+  <div class="sv-vista" data-piso="cielo">
+    {{incluye ../../comun/servicio/fondo.html}}
+    <div class="sv-escena"><div class="sv-tablero" role="img" aria-label="Plano de ejemplo de un parque industrial. Se encienden, por turnos, el acceso, la vialidad, las redes, los patios, la nave y las áreas verdes; después, el recorrido de quien maneja, de quien trabaja y de quien visita; al final, el lote listo para operar.">
+      {{incluye index.escena.html}}
+    </div></div>
+  </div>
+
   <div class="sv-texto">
-    <div class="sv-aire" data-paso="piezas"></div>
+    <div class="sv-hueco" data-paso="piezas" aria-hidden="true"></div>
     <section class="sv-bloque" data-paso="piezas">
       <h2>Una pieza para cada función.</h2>
-      <p class="sv-p">Un parque sirve cuando cada parte hace lo suyo y ninguna le estorba a las demás.</p>
-      <ul class="sv-lista">
+      <p>Un parque sirve cuando cada parte hace lo suyo y ninguna le estorba a las demás.</p>
+      <ul class="pq-lista">
         <li><b>Acceso y vialidad</b><span>Un solo acceso controlado, con carriles para carga y para personal. Adentro, calles de concreto trazadas para tractocamión.</span></li>
         <li><b>Redes y patios</b><span>Agua, drenaje, energía y datos pasan frente a cada lote. El patio deja maniobrar sin ocupar la calle.</span></li>
         <li><b>Naves y áreas verdes</b><span>Naves listas o hechas a la medida, con su frente, su estacionamiento y su área verde.</span></li>
@@ -20,31 +31,27 @@
     <section class="sv-bloque">
       <div data-paso="personas">
         <h2>Se adapta a quien llega. No al revés.</h2>
-        <p class="sv-p">Cada persona entra por una razón distinta. El trazo del parque le da a cada una su camino.</p>
-        <ul class="sv-pares">
+        <p>Cada persona entra por una razón distinta. El trazo del parque le da a cada una su camino.</p>
+        <ul class="sv-dos pq-pares">
           <li><b>Carga aparte</b><span>El tráiler entra, maniobra y sale sin cruzarse con quien va a pie.</span></li>
           <li><b>Todo señalado</b><span>Desde la caseta se sabe por dónde ir.</span></li>
         </ul>
       </div>
-      <div class="sv-junto">
-        <h3>Una ruta por persona.</h3>
-        <p class="sv-p">El tráiler al andén, tu gente a la nave y tu visita a la oficina.</p>
-      </div>
+      <h3 class="sv-sub">Una ruta por persona.</h3>
+      <p>El tráiler al andén, tu gente a la nave y tu visita a la oficina.</p>
     </section>
     <section class="sv-bloque">
       <div data-paso="opera">
         <h2>El parque prepara. Tú operas.</h2>
-        <p class="sv-p">Lo que rodea a tu nave está resuelto cuando llegas. Lo que pasa adentro lo decides tú.</p>
-        <ul class="sv-renglones">
+        <p>Lo que rodea a tu nave está resuelto cuando llegas. Lo que pasa adentro lo decides tú.</p>
+        <ul class="sv-renglones pq-renglones">
           <li><div><b>El parque prepara</b><span>Caseta, barda, calles, alumbrado y redes, antes de que llegue tu operación.</span></div><span>Listo al llegar</span></li>
-          <li><div><b>Tú decides</b><span>El tamaño de tu nave, sus andenes, su piso y sus oficinas.</span></div><span class="es-bien">A tu medida</span></li>
+          <li><div><b>Tú decides</b><span>El tamaño de tu nave, sus andenes, su piso y sus oficinas.</span></div><span class="bien">A tu medida</span></li>
           <li><div><b>Lo común se cuida</b><span>Una administración mantiene lo que comparten todos.</span></div><span>Con reglamento</span></li>
         </ul>
-        <p class="sv-liga"><a class="liga" href="/parques/desarrollo/">¿Tienes un terreno? Puede ser un parque</a></p>
+        <p class="pq-terreno"><a class="liga" href="/parques/desarrollo/">¿Tienes un terreno? Puede ser un parque</a></p>
       </div>
     </section>
   </div>
 </div>
-<section class="sv-cierre"><h2>IMAX tiene cuatro formas de darte una nave.</h2>
-  <nav aria-label="Los otros servicios"><a href="/naves/renta/"><span>Llegas, te instalas y operas.</span><b>Renta de naves <i>{{icono sube-derecha}}</i></b></a><a href="/naves/venta/"><span>Qué compras cuando compras una nave.</span><b>Venta de naves <i>{{icono sube-derecha}}</i></b></a><a href="/construccion/"><span>Tu nave, pieza por pieza.</span><b>Construcción a la medida <i>{{icono sube-derecha}}</i></b></a></nav>
-</section>
+{{incluye ../../comun/servicio/cierre/parques.html}}
