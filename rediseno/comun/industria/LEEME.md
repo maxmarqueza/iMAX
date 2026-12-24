@@ -26,14 +26,19 @@ Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. L
       <p class="ind-intro">Dos o tres renglones.</p>
       <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
     </div>
-    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:33%; --y:56%; --foco:50% 55%">
-      <img src="/recursos/…/heroe.webp" alt="Qué se ve" width="3400" height="1399" fetchpriority="high">
-      <span class="ind-punto" aria-hidden="true"></span>
-      <div class="ind-ficha" aria-hidden="true">
-        <p class="ind-ficha-t">Qué se señala</p>
-        <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
-        <div class="ind-ficha-r"><span>Rótulo</span><i class="ind-chapa ind-chapa--bien">En chapa</i></div>
-        <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
+    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:29%; --y:66.3%; --fy:.7; --fx-m:.2">
+      <picture>
+        <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/…/heroe-ch.webp" width="1600" height="900">
+        <img src="/recursos/…/heroe.webp" alt="Qué se ve" width="3840" height="2160" fetchpriority="high">
+      </picture>
+      <div class="ind-plano" aria-hidden="true">
+        <span class="ind-punto"></span>
+        <div class="ind-ficha">
+          <p class="ind-ficha-t">Qué se señala</p>
+          <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
+          <div class="ind-ficha-r"><span>Rótulo</span><i class="ind-chapa ind-chapa--bien">En chapa</i></div>
+          <div class="ind-ficha-r"><span>Rótulo</span><b>Valor</b></div>
+        </div>
       </div>
       {{componente ilustrativa}}
     </figure>
@@ -52,7 +57,10 @@ Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. L
     <div class="ind-renglones">
       <article class="ind-demo" id="primera">
         <div class="ind-marco" data-cuadros="mano" style="--fx:.6; --fx-m:.86">
-          <img src="/recursos/…/detalle-1.webp" alt="Qué se ve" width="2400" height="1250" loading="lazy">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/…/detalle-1-ch.webp" width="1600" height="900">
+            <img src="/recursos/…/detalle-1.webp" alt="Qué se ve" width="2400" height="1350" loading="lazy">
+          </picture>
           <div class="ind-plano" aria-hidden="true">
             <span class="ind-marca" data-marca="anden" style="--x:72%; --y:44%"><span class="ind-letrero"></span></span>
           </div>
@@ -92,9 +100,10 @@ industria({ iconos, demos: { "#primera": { estados: [ /* ver abajo */ ] } } });
 
 Cada bloque funciona solo: una página puede quitar los que no use, o tener más o menos demostraciones, preguntas y cierres.
 
-- **Foto de arriba:** `--x` y `--y` son el lugar del punto dentro de lo que se ve; `--foco` es qué parte se ve al recortar y `--foco-m`, lo mismo en celular. La tarjeta sale 56 px a la derecha del punto y 40 arriba; si no cabe, se angosta hasta quedar a 16 de la orilla, y en celular no se ve.
+- **Fotos en dos medidas:** cada foto lleva su versión ligera para el celular (`…-ch.webp`) dentro de un `<picture>`. La condición del `<source>` se copia tal cual: es la misma con la que el menú trae la foto, y así no se baja dos veces. La plantilla también acepta la `<img>` sola. La de arriba lleva `fetchpriority="high"`: la base la adelanta desde el clic.
+- **Foto de arriba:** con el punto y su tarjeta dentro de `.ind-plano`, `--x` y `--y` son del punto **en la foto completa**, así que no se despega de su objeto en ninguna pantalla; `--fx` y `--fy` (0 a 1) dicen qué parte se ve al recortar y `--fx-m` y `--fy-m`, lo mismo en celular. Sin `.ind-plano` sigue valiendo la forma anterior: `--x` y `--y` dentro de lo que se ve, con `--foco` y `--foco-m`. La tarjeta sale 56 px a la derecha del punto y 40 arriba; si no cabe, se angosta hasta quedar a 16 de la orilla, y en celular no se ve. Pon el punto donde la foto no sea blanca, porque es blanco.
 - **`data-recibe`** hace que la foto que viene del menú aterrice ahí.
-- **«Imagen ilustrativa»** va en toda foto generada. En las demostraciones toma sola la esquina que quede libre.
+- **«Imagen ilustrativa»** va en toda foto generada. En las demostraciones toma sola una esquina libre de tarjeta, pestañas y letreros, y si ahí la foto es clara se cambia a la más oscura.
 
 ## Demostraciones
 
@@ -149,7 +158,8 @@ En cada estado una marca puede llevar: `texto` (vacío = solo el punto; `avisa("
 - `pasos: [[900, ctx => …], …]`: funciones a cierta milésima.
 - `alPoner(estado, ctx, i)`: corre cada vez que se pone un caso, y puede devolver una función que lo limpie al cambiar. Con «reducir movimiento» solo corre `alPoner`, no los `pasos`: deja ahí el dibujo terminado.
 - `ctx` trae `pieza`, `marco`, `plano`, `carta`, `marcas`, `luego(ms, fn)` (se cancela al cambiar de caso), `di({ nota, a, b, resultado, titulo, dato })`, `letrero(marca, html)`, `enciende(marca, { tono, elegida })`, `$`, `$$`, `acomoda()` y `quieto`.
-- `foto: "/recursos/…"` y `foco: [.5, .5]`: el caso cambia de foto.
+- `focoCel: [.1]` (x, y de 0 a 1): en celular la foto se corre con ese caso para enseñar lo que señala, y regresa con los demás. `foco` hace lo mismo en pantalla ancha.
+- `foto: "/recursos/….webp"` con `fotoCel: "/recursos/…-ch.webp"`: el caso cambia de foto.
 
 **Dibujar acostado sobre la foto** (`comun/industria/perspectiva.js`):
 

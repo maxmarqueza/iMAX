@@ -4,9 +4,9 @@ import * as iconos from "./iconos.js";
 
 const tiempos = { marca: 195, entre: 300, a: 846, b: 846, resultado: 1291 };
 
-// El pasillo central, en metros (40 de ancho por 90 de largo), y sus cuatro esquinas en la foto (de 0 a 1)
-const pasillo = plano([[0, 0], [40, 0], [40, 90], [0, 90]], [[.45, .41], [.59, .41], [.88, 1.04], [.14, 1.04]]);
-const linea = (puntos, a = 350, dura = 1000, punta = true) => ({ puntos: recorrido(pasillo, puntos, 8), a, dura, punta });
+// El pasillo central, en metros: «x» se cuenta desde el centro, «y» desde quien mira. Las cuatro esquinas son las dos juntas del piso, de cerca y al fondo (de 0 a 1 en la foto)
+const pasillo = plano([[-3, 0], [3, 0], [3, 50], [-3, 50]], [[.387, .963], [.615, .963], [.531, .536], [.472, .536]]);
+const linea = (puntos, a = 350, dura = 1000, punta = true) => ({ puntos: recorrido(pasillo, puntos, 3), a, dura, punta });
 
 industria({
   iconos,
@@ -14,8 +14,8 @@ industria({
     "#piso": {
       carta: "llana abajo cel-sobre", pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige qué va encima del piso" }, tiempos, inicia: 2,
       estados: [
-        { pestana: "Mesas", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Con las juntas fuera de las mesas", marcas: { ensamble: { tono: "bien" } } },
-        { pestana: "Maquinado", titulo: "Centro de maquinado, ejemplo", a: ["Peso", "8 t"], b: ["Piso", "20 cm"], resultado: ["bien", "Se refuerza esa zona", ""], nota: "A nivel, para no perder medida", marcas: { maquinado: { tono: "bien" } } },
+        { pestana: "Mesas", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Con las juntas fuera de las mesas", focoCel: [0], marcas: { ensamble: { tono: "bien" } } },
+        { pestana: "Maquinado", titulo: "Centro de maquinado, ejemplo", a: ["Peso", "8 t"], b: ["Piso", "20 cm"], resultado: ["bien", "Se refuerza esa zona", ""], nota: "A nivel, para no perder medida", focoCel: [.55], marcas: { maquinado: { tono: "bien" } } },
         { pestana: "Prensa", titulo: "Prensa de 200 toneladas, ejemplo", a: ["Peso", "25 t"], b: ["Piso", "Aparte", "aviso"], resultado: ["aviso", "No va sobre el firme", ""], nota: "Lleva su propio cimiento, aislado", marcas: { prensa: { tono: "aviso" } } },
         { pestana: "Pasillo", titulo: "Paso de montacargas, ejemplo", a: ["Con carga", "6.5 t"], b: ["Piso", "18 cm"], resultado: ["bien", "Endurecido en el paso", ""], nota: "Ahí se gastan antes las juntas", marcas: { pasillo: { texto: "<b>Paso diario</b>" } } },
       ],
@@ -31,9 +31,9 @@ industria({
     "#lineas": {
       carta: "llana", pestanas: { lado: "papel cel-ancho", nombre: "Elige un acomodo" }, tiempos,
       estados: [
-        { pestana: "En línea", titulo: "Una línea recta, ejemplo", a: ["Largo de nave", "90 m"], b: ["Pasillos", "2"], resultado: ["bien", "El producto no regresa", ""], nota: "Entra y sale en lados opuestos", trazos: [linea([[20, 88], [20, 4]])], marcas: { punto: { ...lugar(pasillo, 20, 3), texto: "<b>Embarque</b><span>Al otro extremo</span>" } } },
-        { pestana: "En U", titulo: "Una línea en U, ejemplo", a: ["Largo de nave", "50 m"], b: ["Pasillos", "3"], resultado: ["bien", "Una sola zona de andenes", ""], nota: "Recibo y embarque quedan juntos", trazos: [linea([[9, 88], [9, 22], [31, 22], [31, 84]], 350, 1300)], marcas: { punto: { ...lugar(pasillo, 20, 22), texto: "<b>Vuelta</b><span>A media nave</span>" } } },
-        { pestana: "En celdas", titulo: "Celdas de trabajo, ejemplo", a: ["Largo de nave", "60 m"], b: ["Pasillos", "5", "aviso"], resultado: ["aviso", "Más flexible, más pasillo", ""], nota: "Cada celda arma una pieza", trazos: [linea([[20, 88], [20, 14]], 350, 900, false), linea([[20, 74], [37, 74]], 700, 350), linea([[20, 52], [3, 52]], 850, 350), linea([[20, 30], [37, 30]], 1000, 350)], marcas: { punto: { ...lugar(pasillo, 20, 13), texto: "<b>Surtido</b><span>Por el centro</span>" } } },
+        { pestana: "En línea", titulo: "Una línea recta, ejemplo", a: ["Largo de nave", "90 m"], b: ["Pasillos", "2"], resultado: ["bien", "El producto no regresa", ""], nota: "Entra y sale en lados opuestos", trazos: [linea([[0, 2], [0, 47]])], marcas: { punto: { ...lugar(pasillo, 0, 49), texto: "<b>Embarque</b><span>Al otro extremo</span>" } } },
+        { pestana: "En U", titulo: "Una línea en U, ejemplo", a: ["Largo de nave", "50 m"], b: ["Pasillos", "3"], resultado: ["bien", "Una sola zona de andenes", ""], nota: "Recibo y embarque quedan juntos", trazos: [linea([[-3.2, 2], [-3.2, 22], [3.2, 22], [3.2, 2.5]], 350, 1300)], marcas: { punto: { ...lugar(pasillo, 0, 22), texto: "<b>Vuelta</b><span>A media nave</span>" } } },
+        { pestana: "En celdas", titulo: "Celdas de trabajo, ejemplo", a: ["Largo de nave", "60 m"], b: ["Pasillos", "5", "aviso"], resultado: ["aviso", "Más flexible, más pasillo", ""], nota: "Cada celda arma una pieza", trazos: [linea([[0, 2], [0, 36]], 350, 900, false), linea([[0, 6], [4.6, 6]], 700, 350), linea([[0, 14], [-4.6, 14]], 850, 350), linea([[0, 24], [4.6, 24]], 1000, 350)], marcas: { punto: { ...lugar(pasillo, 0, 37), texto: "<b>Surtido</b><span>Por el centro</span>" } } },
       ],
     },
   },

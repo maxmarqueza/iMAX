@@ -4,12 +4,12 @@ import * as iconos from "./iconos.js";
 
 const tiempos = { marca: 260, entre: 110, a: 1057, b: 1745, resultado: 3245 }, SOLA = 7940;
 
-// El rack de la foto: va de x 58 a x 90 %; el piso queda en y 92 % y cada nivel mide lo mismo
-const RACK = { x: 58, an: 32, piso: 92, nivel: 12.6 };
+// El rack de la foto: de su primer poste (x 36.5 %) al último que se ve completo (x 88.9 %); el piso queda en y 87 % y cada nivel mide lo mismo
+const RACK = { x: 36.5, an: 52.4, piso: 87, nivel: 12.4 };
 const niveles = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [`n${i + 1}`, { x: RACK.x, an: RACK.an, y: +(RACK.piso - RACK.nivel * (i + 1)).toFixed(1), al: RACK.nivel, texto: i === n - 1 ? `<b>Nivel ${n}</b><span>Hasta aquí llega</span>` : "", elegida: i === n - 1 }]));
 
 // El letrero de lámina: sus cuatro esquinas en la foto, de 0 a 1
-const LETRERO = [[.56, .16], [.79, .12], [.79, .44], [.56, .46]];
+const LETRERO = [[.535, .17], [.7675, .17], [.77, .3765], [.5355, .3775]];
 let puesto = false;
 
 industria({
@@ -35,9 +35,9 @@ industria({
     "#rociadores": {
       carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige qué guardas" }, tiempos, sola: SOLA,
       estados: [
-        { pestana: "Abarrotes", titulo: "Lata y vidrio en caja", dato: "Ejemplo", a: ["Rociador", "Normal"], b: ["Aire libre abajo", "45 cm"], resultado: ["bien", "Basta la línea de techo", ""], nota: "Poco empaque, arde despacio", marcas: { punto: { x: 48, y: 26, texto: "<b>Línea 1</b><span>En el techo</span>" } } },
-        { pestana: "Cartón", titulo: "Papel y cartón", dato: "Ejemplo", a: ["Rociador", "Gota grande"], b: ["Aire libre abajo", "90 cm"], resultado: ["bien", "Más agua desde el techo", ""], nota: "Cisterna y bomba se calculan juntas", marcas: { punto: { x: 63, y: 18, texto: "<b>Línea 2</b><span>En el techo</span>" } } },
-        { pestana: "Plástico", titulo: "Plástico y espuma", dato: "Ejemplo", a: ["Rociador", "Techo y rack"], b: ["Aire libre abajo", "90 cm"], resultado: ["aviso", "También va dentro del rack", ""], nota: "Es de lo que arde más rápido", marcas: { punto: { x: 80, y: 30, texto: "<b>Rack 7</b><span>Entre niveles</span>" } } },
+        { pestana: "Abarrotes", titulo: "Lata y vidrio en caja", dato: "Ejemplo", a: ["Rociador", "Normal"], b: ["Aire libre abajo", "45 cm"], resultado: ["bien", "Basta la línea de techo", ""], nota: "Poco empaque, arde despacio", marcas: { punto: { x: 42.7, y: 29.5, texto: "<b>Línea 1</b><span>En el techo</span>" } } },
+        { pestana: "Cartón", titulo: "Papel y cartón", dato: "Ejemplo", a: ["Rociador", "Gota grande"], b: ["Aire libre abajo", "90 cm"], resultado: ["bien", "Más agua desde el techo", ""], nota: "Cisterna y bomba se calculan juntas", marcas: { punto: { x: 56.2, y: 37.8, texto: "<b>Línea 2</b><span>En el techo</span>" } } },
+        { pestana: "Plástico", titulo: "Plástico y espuma", dato: "Ejemplo", a: ["Rociador", "Techo y rack"], b: ["Aire libre abajo", "90 cm"], resultado: ["aviso", "También va dentro del rack", ""], nota: "Es de lo que arde más rápido", marcas: { punto: { x: 82, y: 30, texto: "<b>Rack 7</b><span>Entre niveles</span>" } } },
       ],
     },
   },
