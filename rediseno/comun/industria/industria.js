@@ -18,12 +18,14 @@ function arriba() {
 }
 
 // Las fotos esperan en cuadros grandes y azules; cuando se ve una tercera parte, se arman
-function lienzoDe(m) { let c = $(":scope > canvas.cuadros", m); if (!c) { c = document.createElement("canvas"); c.className = "cuadros"; $("img", m).after(c); } return c; }
+const fotoDe = m => $(":scope > img, :scope > picture > img", m);   // la foto va sola, o en un <picture> con su versión ligera para el celular
+function lienzoDe(m) { let c = $(":scope > canvas.cuadros", m); if (!c) { c = document.createElement("canvas"); c.className = "cuadros"; const i = fotoDe(m); (i.closest("picture") || i).after(c); } return c; }
 async function armaFoto(m, desde = 0) { const c = lienzoDe(m); await arma(m, { lienzo: c, desde }); m.classList.add("ya"); c.remove(); }
 function fotos() {
-  const M = $$(".ind-marco"); for (const m of M) { const im = $(":scope > img", m), mide = () => im.naturalWidth && m.style.setProperty("--r", (im.naturalWidth / im.naturalHeight).toFixed(4)); m.setAttribute("data-cuadros", "mano"); im?.addEventListener("load", mide); mide(); }   // el plano toma la proporción real de la foto
+  const M = $$(".ind-marco"), mide = m => { const im = fotoDe(m), pon = () => im.naturalWidth && m.style.setProperty("--r", (im.naturalWidth / im.naturalHeight).toFixed(4)); if (im) { im.addEventListener("load", pon); pon(); } };   // el plano toma la proporción real de la foto
+  for (const m of M) { m.setAttribute("data-cuadros", "mano"); mide(m); } $$(".ind-foto:has(> .ind-plano)").forEach(mide);
   if (quieto()) { M.forEach(m => m.classList.add("ya")); return; } const lista = new WeakMap();
-  const previa = m => { if (!lista.has(m)) { const im = $("img", m); im.loading = "eager"; lista.set(m, arma(m, { lienzo: lienzoDe(m), hasta: 0, quita: false })); } return lista.get(m); };
+  const previa = m => { if (!lista.has(m)) { fotoDe(m).loading = "eager"; lista.set(m, arma(m, { lienzo: lienzoDe(m), hasta: 0, quita: false })); } return lista.get(m); };
   alVer(M, previa, { umbral: 0, margen: "0px 0px 90% 0px" }); alVer(M, m => previa(m).then(() => armaFoto(m, 1)), { umbral: .35 });
 }
 

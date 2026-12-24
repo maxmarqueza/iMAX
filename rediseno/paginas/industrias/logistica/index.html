@@ -6,14 +6,19 @@
       <p class="ind-intro">Cada camión que espera en el patio cuesta tiempo y dinero. Una nave de distribución se decide por cuántas unidades atiende a la vez, cómo dan la vuelta y qué tan derecho pasa la carga del andén de recibo al de embarque.</p>
       <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
     </div>
-    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:33%; --y:42%; --foco:50% 55%; --foco-m:36% 55%">
-      <img src="/recursos/industrias/logistica/heroe.webp" alt="Interior de una nave de distribución con dos cajas de tráiler atracadas al ras del piso y un montacargas en movimiento" width="3400" height="1399" fetchpriority="high">
-      <span class="ind-punto" aria-hidden="true"></span>
-      <div class="ind-ficha" aria-hidden="true">
-        <p class="ind-ficha-t">Andén en rampa</p>
-        <div class="ind-ficha-r"><span>Unidad</span><b>Caja de 53 pies</b></div>
-        <div class="ind-ficha-r"><span>Piso de la caja</span><i class="ind-chapa ind-chapa--bien">Al ras de la nave</i></div>
-        <div class="ind-ficha-r"><span>Montacargas</span><b>Pasa derecho</b></div>
+    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:29%; --y:66.3%; --fy:.7; --fx-m:.2">
+      <picture>
+        <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/logistica/heroe-ch.webp" width="1600" height="900">
+        <img src="/recursos/industrias/logistica/heroe.webp" alt="Interior de una nave de distribución al atardecer, con la caja de un tráiler atracada al ras del piso y un montacargas en movimiento" width="3840" height="2160" fetchpriority="high">
+      </picture>
+      <div class="ind-plano" aria-hidden="true">
+        <span class="ind-punto"></span>
+        <div class="ind-ficha">
+          <p class="ind-ficha-t">Andén en rampa</p>
+          <div class="ind-ficha-r"><span>Unidad</span><b>Caja de 53 pies</b></div>
+          <div class="ind-ficha-r"><span>Piso de la caja</span><i class="ind-chapa ind-chapa--bien">Al ras de la nave</i></div>
+          <div class="ind-ficha-r"><span>Montacargas</span><b>Pasa derecho</b></div>
+        </div>
       </div>
       {{componente ilustrativa}}
     </figure>
@@ -32,10 +37,13 @@
     <h2>Lo que resolvemos en tu nave.</h2>
     <div class="ind-renglones">
       <article class="ind-demo" id="patio">
-        <div class="ind-marco" data-cuadros="mano" style="--fx:.6; --fx-m:.86">
-          <img src="/recursos/industrias/logistica/detalle-1.webp" alt="Patio de maniobras visto desde arriba, con los andenes de la nave al fondo" width="2400" height="1250" loading="lazy">
+        <div class="ind-marco" data-cuadros="mano" style="--fx:.7; --fx-m:.64">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/logistica/detalle-1-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/logistica/detalle-1.webp" alt="Patio de maniobras visto desde arriba, con la entrada de la calle a un lado y seis andenes en rampa junto a la nave" width="2400" height="1350" loading="lazy">
+          </picture>
           <div class="ind-plano" aria-hidden="true">
-            <span class="ind-marca" data-marca="anden" style="--x:72%; --y:44%"><span class="ind-letrero"></span></span>
+            <span class="ind-marca" data-marca="anden" style="--x:59.2%; --y:46%"><span class="ind-letrero"></span></span>
           </div>
           {{componente ilustrativa}}
         </div>
@@ -43,20 +51,26 @@
       </article>
       <article class="ind-demo" id="andenes">
         <div class="ind-marco" data-cuadros="mano" style="--fx:.6; --fx-m:.6">
-          <img src="/recursos/industrias/logistica/detalle-2.webp" alt="Pared de andenes al anochecer, con tres cajas de tráiler atracadas" width="2400" height="1250" loading="lazy">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/logistica/detalle-2-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/logistica/detalle-2.webp" alt="Fachada con ocho andenes al anochecer: tres tienen caja de tráiler y el quinto está abierto, con la luz prendida" width="2400" height="1350" loading="lazy">
+          </picture>
           <div class="ind-plano" aria-hidden="true">
-            <span class="ind-marca" data-marca="libre" data-lado="derecha" style="--x:66%; --y:56%"><span class="ind-letrero"></span></span>
-            <span class="ind-marca solo-ancho" data-marca="ocupado" data-lado="izquierda" style="--x:40%; --y:56%"><span class="ind-letrero"></span></span>
+            <span class="ind-marca" data-marca="libre" style="--x:59.3%; --y:58%"><span class="ind-letrero"></span></span>
+            <span class="ind-marca solo-ancho" data-marca="ocupado" data-lado="abajo" style="--x:40%; --y:67%"><span class="ind-letrero"></span></span>
           </div>
           {{componente ilustrativa}}
         </div>
         <div class="ind-dice"><h3>Las puertas que hacen falta</h3><p>Contamos los camiones que llegan juntos y lo que tarda cada uno. De ahí sale cuántas puertas abrir hoy y cuáles dejar preparadas en el muro para cuando crezcas. También se decide qué andenes llevan nivelador, hasta dónde llega la marquesina y por dónde camina tu gente sin cruzarse con los montacargas.</p></div>
       </article>
       <article class="ind-demo" id="cruce">
-        <div class="ind-marco" data-cuadros="mano" style="--fx:.6; --fx-m:.8">
-          <img src="/recursos/industrias/logistica/detalle-3.webp" alt="Interior de la nave desde un entrepiso, con andenes en los dos lados y el piso despejado al centro" width="2400" height="1250" loading="lazy">
+        <div class="ind-marco" data-cuadros="mano" style="--fx:.5; --fx-m:.45">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/logistica/detalle-3-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/logistica/detalle-3.webp" alt="Interior de la nave a lo largo, con andenes en los dos lados, tarimas al fondo y un montacargas que cruza el piso despejado" width="2400" height="1350" loading="lazy">
+          </picture>
           <div class="ind-plano" aria-hidden="true">
-            <span class="ind-marca" data-marca="punto" style="--x:60%; --y:60%"><span class="ind-letrero"></span></span>
+            <span class="ind-marca" data-marca="punto" style="--x:35%; --y:75.4%"><span class="ind-letrero"></span></span>
           </div>
           {{componente ilustrativa}}
         </div>

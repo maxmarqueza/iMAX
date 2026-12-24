@@ -5,11 +5,11 @@
 .alm-nivel.elegida { border-color: rgb(255 255 255 / .95); background: rgb(255 255 255 / .12); }
 
 /* Letrero del pasillo: el texto va impreso en la lámina, en perspectiva */
-.alm-letrero { position: absolute; left: 0; top: 0; width: 640px; height: 490px; color: #1c1c1e; filter: blur(.35px); }
+.alm-letrero { position: absolute; left: 0; top: 0; width: 640px; height: 320px; color: #1c1c1e; filter: blur(.35px); }
 .alm-letrero > * { position: absolute; white-space: nowrap; }
-.alm-letrero-k { left: 56px; top: 52px; font: 500 56px/1 var(--letra); letter-spacing: -.01em; }
-.alm-letrero hr { left: 56px; right: 56px; top: 148px; height: 4px; margin: 0; border: 0; background: #1c1c1e; }
-.alm-letrero-n { left: 56px; top: 196px; display: flex; align-items: flex-start; }
-.alm-letrero-n b { font: 800 210px/.8 var(--letra); letter-spacing: -.05em; }
-.alm-letrero-n sup { margin: 4px 0 0 18px; font: 600 76px/1 var(--letra); letter-spacing: -.02em; }
+.alm-letrero-k { left: 40px; top: 32px; font: 500 46px/1 var(--letra); letter-spacing: -.01em; }
+.alm-letrero hr { left: 40px; right: 40px; top: 96px; height: 4px; margin: 0; border: 0; background: #1c1c1e; }
+.alm-letrero-n { left: 40px; top: 130px; display: flex; align-items: flex-start; }
+.alm-letrero-n b { font: 800 196px/.8 var(--letra); letter-spacing: -.05em; }
+.alm-letrero-n sup { margin: 4px 0 0 16px; font: 600 72px/1 var(--letra); letter-spacing: -.02em; }
 .alm-letrero [data-l] { transition: opacity .15s var(--curva-ui); } .ind-demo.cambia .alm-letrero [data-l] { opacity: 0; }
