@@ -1,5 +1,7 @@
 # Fotos de las secciones (Higgsfield, Nano Banana 3)
 
+**En «De polvo a nave» ya no van las fotos** (Max, 2026-12-23, noche): prefirió los dibujos propios. Ver `AGENTS.md`, regla 8.
+
 Max, 2026-12-23: «Para esta y las demás secciones quiero que utilicemos el fondo gris que estamos utilizando, pero sin los puntos reticulados. […] que ya no sean con dibujos, que mejor generemos imágenes, que lo hagamos con Hexfield para no estar tardando tanto […] Así que quiero que uses Nano Banana 3, 8K, máxima calidad». Vale para todas las secciones menos la portada.
 
 **Las fotos van tal cual:** sin efectos de polvo ni nave hecha con código. Max: «No quiero que hagas efectos de polvo ya, ni que construyas la bodega con código. Para eso son las fotos que se tomaron, que se generaron en Higgsfield para avanzar más rápido.» Lo atractivo sale del acomodo y de transiciones sencillas.

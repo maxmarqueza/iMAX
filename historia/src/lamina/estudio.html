@@ -2,5 +2,5 @@
 <script type="module">
 import { crearMotor } from "./motor.js"; import { crearLinea, TOMAS } from "./linea.js";
 const q = new URLSearchParams(location.search), toma = q.get("toma") || "mayor", Q = TOMAS[toma], [W, H] = Q.a, c = document.querySelector("canvas"); c.style.width = W + "px"; c.style.height = H + "px";
-const X = await crearMotor(c, { ruta: "../../../", horno: "/horno/", toma, W, H, dpr: Q.v / W, cielo: q.get("cielo") || "gris", verde: Q.verde, nube: Q.nube, nubes: Q.nubes, corta: Q.corta, cuantas: Q.n, tam: Q.tam }), S = crearLinea(X, Q); window.__la = { X, S, Q, a: (t) => S.pinta(t), saca: (t, k = .96) => { S.pinta(t); return c.toDataURL("image/jpeg", k).slice(23); } }; S.pinta(+q.get("t") || 0);
+const X = await crearMotor(c, { ruta: "../../../", horno: "/horno/", toma, W, H, dpr: (+q.get("v") || Q.v) / W, cielo: q.get("cielo") || "gris", verde: Q.verde, nube: Q.nube, nubes: Q.nubes, corta: Q.corta, cuantas: q.has("sinpolvo") ? 1 : Q.n, tam: Q.tam }), S = crearLinea(X, Q); window.__la = { X, S, Q, a: (t) => S.pinta(t), saca: (t, k = .96) => { S.pinta(t); return c.toDataURL("image/jpeg", k).slice(23); } }; S.pinta(+q.get("t") || 0);
 </script>

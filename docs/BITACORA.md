@@ -626,3 +626,9 @@ Max pidió cuatro cambios sobre esa portada:
 - Se grabó primero.com cuadro por cuadro y se copió el orden y el tamaño: retícula en el cielo; nubes, nave, patio y lomas en puntos blancos; un instante quieta, y el color sale entre los puntos. Los puntos ahora son más finos que en la anterior.
 - Con internet lento la pantalla ya no espera en azul liso: enseguida sale la retícula.
 - Sigue por aprobar en `/opciones/portada-entrada-2/`; el sitio no ha cambiado.
+
+## 2026-12-23 — «De polvo a nave»: regresan los dibujos propios, con estructura nueva
+
+- Max, con una captura de `/opciones/de-polvo-a-nave-4/`: «Prefiero que si utilicemos los diseños que tú construiste, que tú dibujaste. Lo único que sí es importante es mantener el fondo gris que estábamos utilizando. Sin los puntos reticulados. Lo que sí es importante es darle nueva estructura y orden a la sección para que se vea genuinamente seria claro e institucional.»
+- Opciones en `/opciones/de-polvo-a-nave-7/`: **A** índice de etapas a la izquierda y un dibujo grande a la derecha; **B** tres fases (Preparación, Obra, Nave) con dos tarjetones cada una; **C** la nave completa sale del gris y debajo va una tabla de seis etapas.
+- Los dibujos se volvieron a sacar más nítidos y sin partículas (sigue en pie que no quiere polvo). Una etapa descubre a la siguiente de izquierda a derecha; en Entrega los tráileres se mueven. Sin créditos.
