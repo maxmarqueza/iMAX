@@ -44,6 +44,7 @@ async function arma() {
     for (const x of h.matchAll(/\{\{[^}]*\}\}/g)) console.warn("sin resolver en", ruta, x[0]);
   }
   for (const r of [js, css]) for (const f of Object.keys(r.metafile.outputs)) if (hay(path.resolve(f))) apunta(lee(path.resolve(f)));
+  for (const u of [...usados]) if (/\/industrias\/[\w-]+\/heroe\.webp$/.test(u) && hay(path.join(raiz, u.replace(".webp", "-ch.webp")))) usados.add(u.replace(".webp", "-ch.webp"));   // en el celular, el paso entre páginas pide la versión ligera (comun/guion/paso.js)
   let peso = 0; const porLlegar = []; for (const u of usados) { const a = path.join(raiz, u), b = path.join(sal, u); if (!hay(a) || fs.statSync(a).isDirectory()) { if (!/\.\w+$/.test(u)) continue; const prov = !FINAL && /\.(webp|jpe?g|avif|png)$/.test(u) && path.join(raiz, "herramientas/provisional", /industrias|nosotros|etapas|proceso/.test(u) ? "industria.webp" : "paisaje.webp"); if (prov) { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(prov, b); porLlegar.push(u); } else console.warn("falta el recurso", u); continue; } fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); peso += fs.statSync(a).size; }
   if (porLlegar.length) console.log("con foto provisional, mientras llega la buena:", porLlegar.join(" "));   // una foto que aún no existe se ve como un paisaje de prueba
   const rutas = new Set(L.map(rutaDe)); for (const x of ligas(M)) if (!rutas.has(x)) faltan.add(x);
