@@ -1,7 +1,7 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-**La publicada es la natural, vista `c`** (Max, 2026-12-23), en `index.html`: sección 00000000000. Antes estuvieron la portada en partículas (sección 0000) y «Monumental», en puntos reticulados (sección 00). El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
+**La publicada es la natural, vista `c`** (Max, 2026-12-23), en `index.html`: sección 00000000000, **con la entrada al cargar** de la sección 0000000000000 (el archivo que corre es `historia/carga.js`, no `natural.js`). Antes estuvieron la portada en partículas (sección 0000) y «Monumental», en puntos reticulados (sección 00). El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
 Páginas de vista previa:
 
 - **El parque en partículas** (anterior, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
@@ -11,7 +11,9 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 0000000000000. La portada al cargar, y la nave en puntos o en grabado (vista previa, 2026-12-23)
+# 0000000000000. La portada al cargar (publicada el 2026-12-23), y la nave en puntos o en grabado (vista previa, no fueron)
+
+**En `index.html`:** `#inicio` con `data-carga`, sin `data-repite` ni `data-estilo`. Lo de la primera imagen se pide en el primer renglón del `<head>` (`window.__pide`); la letra no detiene la página (`data-letra`). `<html>` trae `cg` desde el principio: mientras no llegue `cg--texto`, el menú espera (`fx/barra.css`), salvo que ya vayan bajando; se quita solo a los 5 s si algo falla. Sin JavaScript manda `historia/natural-fija.css`. «Qué hacemos» (`historia/src/servicios/app.js`) se prepara hasta que empiezan a bajar: armarla junto con la portada la trababa.
 
 Páginas: `/opciones/portada-nave/` (**1** en puntos, **2** en grabado; `?solo=1|2` deja una sola) y `/opciones/portada-entrada-2/` (la misma entrada con la nave realista; `?estilo=puntos|grabado`). En las dos: se repite sola; `?una` corre una vez, como en el sitio; `?video` enseña el respaldo; `__cg.fijo(ms, conTexto, t)` la detiene para capturas: `ms` desde que empiezan los puntos y `t`, el segundo de la portada (antes de ver la obra, detenerla una vez en `t` = 8). Con dos opciones en la página, `__cgs` las trae todas y solo corre la que más se ve.
 
@@ -32,7 +34,7 @@ Páginas: `/opciones/portada-nave/` (**1** en puntos, **2** en grabado; `?solo=1
 
 - **Max usa Safari y Chrome en la Mac:** probarla en los dos.
 - Juntar: `node tools/build-historia.mjs carga`.
-- **Para ponerla en el sitio:** en `#inicio`, `data-carga` y `data-estilo="puntos"` o `"grabado"` (sin `data-repite`); `carga.css` después de `natural.css` y `carga.js` en lugar de `natural.js`; en el `<head>`, `--lado`, `window.__pide` y la letra sin detener la página (`data-letra`), como en la vista previa; que el menú fijo (`.top.sobre-azul`) espere a `cg--texto` (también se pone en `<html>`), con el «Cotizar» en un `<span>`; dejar el texto a la vista (y quitar la retícula) sin JavaScript; y grabar el video de respaldo con esa nave (como `tools/graba-natural.mjs`) y ponerlo en `enVideo()`.
+- **Para cambiar la nave del sitio por otro estilo:** en `#inicio`, `data-estilo="…"`; pedir sus archivos en el primer renglón del `<head>` (`archivos()` en `motor.js` dice cuáles) y grabar el video de respaldo con esa nave (como `tools/graba-natural.mjs`) y ponerlo en `enVideo()`.
 
 # 000000000000. La entrada: lo que se ve mientras carga la portada (A/B/C, no gustaron, 2026-12-23)
 

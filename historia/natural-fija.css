@@ -1,3 +1,3 @@
-/* Sin JavaScript: la portada natural (vista c), quieta */
-.natural .pr__lienzo { display: none; } .natural { background: #0264cb url("natural/c-ancha.webp?v=4") 50% 100% / cover no-repeat; }
-@media (max-aspect-ratio: 51/50) { .natural { background: #0264cb url("natural/c-alta.webp?v=4") 0 50% / cover no-repeat; } }
+/* Sin JavaScript: la portada natural (vista c), quieta y con el título a la vista */
+.natural .pr__lienzo, .natural.natural[data-carga]::before { display: none; } .natural.natural.natural[data-carga] { background: #0264cb url("natural/c-ancha.webp?v=4") 50% 100% / cover no-repeat; } .natural.natural.natural[data-carga] .pr__texto :is(h1, p) { opacity: 1; }
+@media (max-aspect-ratio: 51/50) { .natural.natural.natural[data-carga] { background: #0264cb url("natural/c-alta.webp?v=4") 0 50% / cover no-repeat; } }

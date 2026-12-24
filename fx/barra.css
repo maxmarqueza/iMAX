@@ -19,3 +19,6 @@
 .top.sobre-azul:not(.is-solid, .is-open) :is(a, button):focus-visible { outline-color: #fff; }
 /* celular acostado: el título empieza donde empieza el logo */
 @media (max-height: 480px) and (min-aspect-ratio: 4/3) { #inicio.natural .pr__texto { left: clamp(20px, 4.6vw, 76px); } }
+/* al abrir la página el menú entra junto con el título, y al final el botón, que crece desde un punto (las animaciones están en historia/carga.css). «cg» la pone y la quita la portada; si ya van bajando, el menú se ve siempre */
+.cg:not(.cg--texto) .top.sobre-azul:not(.is-solid, .is-open) .top__bar { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .cg.cg--texto .top.sobre-azul :is(.brand, .nav, .menu-btn) { animation: cg-ve .45s backwards; } .cg.cg--texto .top.sobre-azul .top__cta { animation: cg-abre .55s .45s cubic-bezier(.45, .05, .2, 1) backwards; } .cg.cg--texto .top.sobre-azul .top__cta > span { animation: cg-nitida .26s .78s backwards; } }

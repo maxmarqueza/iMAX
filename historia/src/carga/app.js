@@ -10,8 +10,9 @@ const q = new URLSearchParams(location.search), poco = matchMedia("(prefers-redu
 const dibujo = (t, abre, mezcla = 1, r0 = 0) => ({ blanco: lim(t / PUNTOS), color: abre ? lim((t - abre) / LLENA) : 0, mezcla, reticula: Math.min(1, r0 + t / 300) });
 
 function crea(raiz, num) {
+// el menú del sitio va fuera de la portada (index.html): por eso, si solo hay una, sus clases se ponen también en <html>. Mientras <html> traiga «cg», el menú espera al título (fx/barra.css)
 const lienzo = raiz.querySelector(".pr__lienzo"), texto = raiz.querySelector(".pr__texto"), base = raiz.dataset.base || "", op = raiz.dataset.op || "c", estilo = q.get("estilo") || raiz.dataset.estilo || "", repite = q.has("una") || poco ? 0 : +raiz.dataset.repite * 1000 || 0, cual = () => op + (raiz.clientWidth / raiz.clientHeight < 1.02 ? "-alta" : "-ancha");
-const s = { estado: "azul", t: 0, k: 0, media: 14, cuenta: -200, ver: 0, visto: !varias, hitos: {} }, pon = (k, v) => { raiz.classList.toggle(k, v); if (!varias) document.documentElement.classList.toggle(k, v); }, hito = (k) => { s.hitos[k] ??= Math.round(performance.now()); }; let X, V, puntos, trama;
+const s = { estado: "azul", t: 0, k: 0, media: 14, cuenta: -200, ver: 0, visto: !varias, hitos: {} }, pon = (k, v) => { if (raiz.classList.contains(k) === v) return; raiz.classList.toggle(k, v); if (varias) return; const c = document.documentElement.classList; c.toggle(k, v); if (k === "cg--texto" && v && c.contains("cg")) setTimeout(() => c.remove("cg"), scrollY > 40 ? 0 : 1700); }, hito = (k) => { s.hitos[k] ??= Math.round(performance.now()); }; let X, V, puntos, trama;
 
 // los puntos se reparten según la luz de lo que ya está pintado: la toma en vivo o, sin aceleración gráfica, el video o su foto
 const mira = () => { if (X) { puntos.talla(s.punto, X.E.dpr); if (X.redondos) { X.liso = true; V.pinta(); puntos.copia(); puntos.mira(); X.liso = false; V.pinta(); return puntos.copia(); } V.pinta(); puntos.copia(); return puntos.mira(); } const v = s.video, f = v?.readyState > 1 ? v : s.foto, w = f?.videoWidth || f?.naturalWidth, h = f?.videoHeight || f?.naturalHeight; if (!w) return; const W = raiz.clientWidth, H = raiz.clientHeight, r = Math.max(W / w, H / h), [a, b] = getComputedStyle(v).objectPosition.split(" ").map(parseFloat); trama.mira(f, [(w - W / r) * a / 100, (h - H / r) * b / 100, W / r, H / r]); };
@@ -78,5 +79,5 @@ const yo = { s, revisa, entra, baja, PUNTOS, ABRE, LLENA, ARMA, TOTAL, VUELTA, g
 return yo;
 }
 for (const [i, r] of raices.entries()) todas.push(crea(r, i)); window.__cg = todas[0]; window.__cgs = todas;
-// la que ya se ve al abrir la página empieza de inmediato
-for (const [i, o] of todas.entries()) { const r = raices[i].getBoundingClientRect(); if (!varias || (r.top < innerHeight && r.bottom > 0)) { o.s.ver = Math.max(.001, (Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / r.height); o.entra(); } }
+// la que ya se ve al abrir la página empieza de inmediato; si se entra directo a otra sección, espera a que lleguen a ella
+for (const [i, o] of todas.entries()) { const r = raices[i].getBoundingClientRect(); if (r.width && r.top < innerHeight && r.bottom > 0) { o.s.ver = Math.max(.001, (Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / r.height); o.entra(); } }

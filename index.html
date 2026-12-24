@@ -20,21 +20,32 @@
   <link rel="canonical" href="https://grupoimax.mx/">
   <script>(function () { var m = location.search.match(/[?&]v=([^&]+)/); if (m) decodeURIComponent(m[1]).split(",").forEach(function (p) { var k = p.split("-"); if (k[1]) document.documentElement.setAttribute("data-v-" + k[0], k[1]); }); })();</script>
   <script>(function () { var m = location.search.match(/[?&]solo=([a-z]+)/); if (!m) return; document.documentElement.setAttribute("data-solo", m[1]); document.write("<style>main > :not(#" + m[1] + "), .top, .skip, [data-sc-progress] { display: none !important; } html { scroll-padding-top: 0; }</style>"); })();</script>
+  <!-- La portada al cargar (historia/src/carga/): lo de la primera imagen se pide desde aquí. «cg» en <html>: el menú espera al título (fx/barra.css); si algo falla, se quita solo -->
+  <script>(function () {
+    var d = devicePixelRatio || 1, E = document.documentElement, b = new URL("historia/", location.href).href, v = "c-" + (innerWidth / innerHeight < 1.02 ? "alta" : "ancha"), q = window.__pide = {};
+    E.style.setProperty("--lado", Math.max(1, Math.round((innerWidth < 2250 ? 1 : 1.5) * d)) / d + "px");
+    if (E.hasAttribute("data-solo") && E.getAttribute("data-solo") !== "inicio") return;
+    E.classList.add("cg"); setTimeout(function () { var i = document.getElementById("inicio"); if (i && !i.classList.contains("cg--texto")) { i.classList.add("cg--texto"); E.classList.remove("cg"); } }, 5000);
+    if (location.hash.length > 1 && location.hash !== "#inicio") return;
+    [["natural/" + v + ".json?v=4", "high"], ["entrada/" + v + "-q.webp?v=1", "high"], ["natural/" + v + "-n.webp?v=4", "high"], ["entrada/" + v + "-f.webp?v=1", "high"], ["natural/moviles.json?v=4", "low"], ["natural/moviles.bin?v=4", "low"]].forEach(function (u) { q[b + u[0]] = fetch(b + u[0], { priority: u[1] }); });
+  })();</script>
   <script>if (location.protocol === "http:" && location.hostname.endsWith("grupoimax.mx")) location.replace("https://grupoimax.mx" + location.pathname + location.hash);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..600&display=swap" media="print" onload="this.media='all'" data-letra>
   <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="img/icono-64.png?v=2">
   <link rel="icon" type="image/svg+xml" href="img/icono.svg?v=2">
   <link rel="apple-touch-icon" href="img/icono-180.png?v=2">
-  <link rel="modulepreload" href="historia/natural.js?v=4">
+  <link rel="modulepreload" href="historia/carga.js?v=7" fetchpriority="high">
   <link rel="stylesheet" href="scrollcraft.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="historia/reticula.css?v=10">
   <link rel="stylesheet" href="historia/sobria.css?v=1">
   <link rel="stylesheet" href="historia/natural.css?v=4">
-  <link rel="stylesheet" href="fx/barra.css?v=4">
+  <link rel="stylesheet" href="historia/carga.css?v=3">
+  <link rel="stylesheet" href="fx/barra.css?v=5">
   <link rel="stylesheet" href="fx/replanteo.css">
   <link rel="stylesheet" href="fx/cielo.css">
   <link rel="stylesheet" href="fx/tiempos.css">
@@ -45,8 +56,8 @@
   <link rel="stylesheet" href="fx/marino.css?v=3">
   <link rel="stylesheet" href="historia/servicios.css?v=6">
   <link rel="stylesheet" href="fx/gris.css?v=2">
-  <noscript><style>.sv :is(h2 span,.sv__cab p),.sv .sv__item .sv__txt{opacity:1!important;transform:none!important}[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="historia/natural-fija.css?v=1"></noscript>
-  <script>window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); };
+  <noscript><style>.sv :is(h2 span,.sv__cab p),.sv .sv__item .sv__txt{opacity:1!important;transform:none!important}[data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Hanken+Grotesk:wght@200..600&display=swap"><link rel="stylesheet" href="historia/natural-fija.css?v=2"></noscript>
+  <script>window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); document.documentElement.classList.remove("cg"); };
   window.sinMaquetas = function () { document.getElementById("servicios").classList.add("sv--sin3d"); };</script>
 </head>
 <body>
@@ -62,7 +73,7 @@
         <a class="nav__link" href="#parque">Parques</a>
         <a class="nav__link" href="#proceso">Proceso</a>
       </nav>
-      <a class="btn btn--accent btn--small top__cta" href="#contacto">Cotizar</a>
+      <a class="btn btn--accent btn--small top__cta" href="#contacto"><span>Cotizar</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mega" aria-label="Abrir menú"><span></span><span></span></button>
     </div>
 
@@ -93,9 +104,10 @@
 
   <main id="contenido">
 
-    <!-- 1. Portada (Max, 2026-12-23: opción A «Más cerca»): la nave en esquina, realista, con nubes y pasto grabados en partículas finas. Las
-         partículas solo la construyen; luego el patio trabaja y el campo se mueve. Corre solo, sin interactividad (historia/src/natural/, vista c). -->
-    <section class="reticula reticula--lisa acomodo acomodo--a sobria natural" id="inicio" data-op="c" data-sc-drift="#f0f3f4">
+    <!-- 1. Portada (Max, 2026-12-23: opción A «Más cerca»): la nave en esquina, realista, con nubes y pasto grabados en partículas finas. Al cargar,
+         el azul se llena de puntos blancos muy finos que la dibujan completa y entre ellos sale el color (historia/src/carga/); luego el patio
+         trabaja y el campo se mueve (historia/src/natural/, vista c). Corre sola, sin interactividad. -->
+    <section class="reticula reticula--lisa acomodo acomodo--a sobria natural" id="inicio" data-carga data-op="c" data-sc-drift="#f0f3f4">
       <canvas class="pr__lienzo" aria-hidden="true"></canvas>
       <div class="pr__texto">
         <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
@@ -127,7 +139,7 @@
     <!-- 3. De polvo a nave: terreno vacío, tormenta de polvo, la nave entera en piezas y la nave armada (video real) -->
     <section class="anat" id="anatomia" data-sc-drift="#f0f3f4">
       <div data-sc-stage class="anat__stage">
-        <img class="sc-stage__poster" src="img/despiece-poster.webp" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
+        <img class="sc-stage__poster" src="img/despiece-poster.webp" fetchpriority="low" alt="Terreno nivelado en el altiplano, con el polvo levantado por el viento, antes de construir la nave">
         <video data-sc-scrub data-sc-src="media/despiece.mp4" data-sc-src-mobile="media/despiece-m.mp4" data-sc-src-4k="media/despiece-4k.mp4" muted playsinline></video>
         <img class="anat__still" src="img/despiece-piezas.webp" alt="Nave industrial desarmada por completo: lámina de cubierta, largueros, armaduras, columnas, paneles de muro, andenes y oficinas flotando por separado" loading="lazy">
         <div class="anat__shade anat__shade--top" aria-hidden="true"></div>
@@ -204,7 +216,7 @@
         <p class="lede">Desarrollamos parques completos: terreno con uso de suelo industrial, urbanización, redes de servicios y naves.</p>
       </div>
       <div data-sc-stage class="tour__stage">
-        <img class="tour__poster" src="img/parque-poster.webp" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central y caseta de acceso">
+        <img class="tour__poster" src="img/parque-poster.webp" fetchpriority="low" alt="Vista aérea de un parque industrial con naves a ambos lados de la vialidad central y caseta de acceso">
         <video class="tour__video" muted playsinline preload="none" data-src="media/parque.mp4" data-src-mobile="media/parque-m.mp4" data-src-4k="media/parque-4k.mp4" aria-hidden="true"></video>
         <div class="tour__shade" aria-hidden="true"></div>
         <p class="note tour__note">Imagen ilustrativa</p>
@@ -225,7 +237,7 @@
         <p class="lede">Cinco pasos, una sola empresa responsable de todos.</p>
       </div>
       <div data-sc-stage class="build__stage">
-        <img class="sc-stage__poster" src="img/build-poster.webp" alt="">
+        <img class="sc-stage__poster" src="img/build-poster.webp" fetchpriority="low" alt="">
         <video data-sc-scrub data-sc-src="media/obra.mp4" data-sc-src-mobile="media/obra-m.mp4" data-sc-src-4k="media/obra-4k.mp4" muted playsinline></video>
         <img class="build__final" src="img/nave.webp" alt="Nave industrial terminada al anochecer, con los andenes iluminados" loading="lazy">
         <img class="build__lot" src="img/terreno.webp" alt="" loading="lazy">
@@ -480,8 +492,8 @@
   <script src="fx/salida.js"></script>
   <script src="fx/auto.js?v=2"></script>
   <script src="fx/variantes.js"></script>
-  <script type="module" src="historia/natural.js?v=4" onerror="sin3d()"></script>
-  <script type="module" src="historia/servicios.js?v=7" onerror="sinMaquetas()"></script>
+  <script type="module" src="historia/carga.js?v=7" onerror="sin3d()"></script>
+  <script type="module" src="historia/servicios.js?v=8" onerror="sinMaquetas()"></script>
   <script nomodule>sin3d(); sinMaquetas()</script>
 </body>
 </html>

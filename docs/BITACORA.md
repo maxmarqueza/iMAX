@@ -648,3 +648,10 @@ Max pidió cuatro cambios sobre esa portada:
 - **Vista previa `/opciones/portada-nave/`:** **1** la nave en puntos muy finos, en retícula, con el azul asomándose entre ellos; los mismos puntos blancos de la entrada toman su color y ya son la nave. **2** la nave en grabado: colores planos, contornos finos y sombras de rayas. Los mismos colores; cielo, nubes y pasto iguales. Sin créditos.
 - Probadas en Chrome, en el motor de Safari y en un iPhone simulado, con internet lento y con la computadora lenta. Falta un iPhone físico.
 - El sitio no ha cambiado; se pone la que elija.
+
+## 2026-12-23 (noche) · La portada con su entrada ya está en el sitio
+
+- Al ver la nave realista junto a las dos nuevas (puntos y grabado), Max: «Mejor as ya publica, nomas las opciones limpias e intitucionales de tipografia». **Se publicó la nave realista con la entrada en puntos blancos**; las de `/opciones/portada-nave/` no fueron (no borrar).
+- El menú, el logo y «Cotizar» entran junto con el título, como en la referencia; el botón crece desde un punto. Si se entra directo a otra sección, el menú se ve desde el principio.
+- **Al abrir la página solo trabaja la portada:** «Qué hacemos» se prepara en cuanto empiezan a bajar, porque hacerlo antes trababa la entrada.
+- Enseguida pidió: «quiero que me des ahora 2 opciones donde el dibujo de la nave industrial aparezca hecha de particulas finas del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino».
