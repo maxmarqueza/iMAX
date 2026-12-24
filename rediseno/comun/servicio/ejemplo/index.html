@@ -1,0 +1,57 @@
+<!-- { "titulo": "Ejemplo de la plantilla de servicio | IMAX", "descripcion": "Página de ejemplo. No se publica.", "piso": "cielo", "clase": "servicio", "paisaje": "construccion", "borrador": true } -->
+<div class="hoja sv" style="--foco: 60%; --z0: .0625; --z1: .92">
+  {{incluye ../../../comun/servicio/arranque.html}}
+  <header class="sv-portada" data-piso="cielo">
+    {{incluye ../../../comun/servicio/fondo.html}}
+    <div class="sv-titular">
+      <div class="sv-dicho"><p class="sv-rotulo">Nombre del servicio</p><h1 class="sv-titulo">El título de esta página.</h1></div>
+      {{incluye ../../../comun/servicio/baja.html}}
+    </div>
+    <!-- Las tarjetas corren solas: cuadro 1, 2, 3 y 4. data-tiempos: cuánto dura cada uno, en milésimas -->
+    <div class="sv-muestra" role="img" aria-label="Ejemplo: una solicitud que se revisa y queda lista" data-tiempos="2600 1700 1600 3900">
+      <div class="sv-pastilla" data-desde="1"><span class="sv-mi">{{icono hoja}}</span><b>Solicitud de ejemplo</b><span class="sv-dice"><span data-en="1"><i>1</i>Se recibe</span><span data-en="2"><i>2</i>Se revisa</span><span class="aviso" data-en="3"><i>3</i>Falta un dato</span><span class="bien" data-en="4"><i>4</i>Queda lista</span></span></div>
+      <div class="sv-tarjeta" data-desde="1" style="--i:1">
+        <div class="sv-tarjeta-cab"><span class="sv-mi sv-mi--gris">{{icono hoja}}</span><div><b>Título de la tarjeta</b><small>Una línea que la explica</small></div></div>
+        <dl class="sv-datos"><div><dt>Primer dato</dt><dd>12</dd></div><div data-resalta="2 3"><dt>Segundo dato</dt><dd>34</dd></div></dl>
+        <div class="sv-total"><span>El dato grande</span><b class="ej-cifra">1,200</b></div>
+      </div>
+      <div class="sv-tarjeta sv-tarjeta--fila" data-desde="2"><span>Comparado con</span><b>otro dato</b><span class="sv-apilado"><em data-en="3">Aviso</em><em class="bien" data-en="4">Resuelto</em></span></div>
+    </div>
+  </header>
+
+  <div class="sv-vista" data-piso="cielo">
+    {{incluye ../../../comun/servicio/fondo.html}}
+    <div class="sv-escena"><div class="sv-tablero" role="img" aria-label="Escena de ejemplo: renglones que se completan">
+      <div class="sv-pieza" data-pieza="cabeza"><p class="sv-cab"><span class="sv-ic sv-ic--azul">{{icono hoja}}</span><b>Título de la escena</b><span class="sv-lado"><span class="sv-ficha" data-en="borrador">Borrador</span><span class="sv-ficha bien" data-en="activo listo cajas uno dos">Activo</span></span></p><p class="sv-relato" data-en="borrador">Aquí va lo que la persona pide, con sus propias palabras, en dos o tres renglones.</p></div>
+      <div class="sv-pieza" data-pieza="f1"><p class="sv-fila"><span class="sv-ic">{{icono palomita}}</span><b>Primer renglón</b><span class="sv-lado"><span data-en="borrador activo">Por hacer</span><span class="firme" data-en="listo">Hecho</span></span></p></div>
+      <div class="sv-pieza" data-pieza="f2"><p class="sv-fila"><span class="sv-ic">{{icono palomita}}</span><b>Segundo renglón</b><span class="sv-lado"><span data-en="borrador activo">Por hacer</span><span class="firme" data-en="listo">Hecho</span></span></p></div>
+      <div class="sv-pieza sv-pieza--redonda" data-pieza="resumen"><p class="sv-resumen"><span>Hoy: <b>dos renglones</b> listos</span></p></div>
+      <div class="sv-pieza" data-pieza="caja"><p class="sv-cab sv-cab--solo"><b>Una lista</b><small>Por renglón</small></p><ul class="sv-lista"><li><i></i><b>Uno</b><span>Qué es</span></li><li><i></i><b>Dos</b><span>Qué es</span></li></ul></div>
+      <div class="sv-pieza" data-pieza="opcion"><p class="sv-cab sv-cab--solo"><b>Una elección</b></p><p class="sv-inter" data-va="uno dos"><i></i><span>Primera</span><span>Segunda</span></p><ul class="sv-lista"><li><span>Dato</span><span class="sv-apilado"><b data-en="uno">De la primera</b><b data-en="dos">De la segunda</b></span></li></ul></div>
+    </div></div>
+  </div>
+
+  <div class="sv-texto">
+    <div class="sv-hueco" data-paso="inicio" aria-hidden="true"></div>
+    <section class="sv-bloque">
+      <h2>El primer título, en tres pasos.</h2>
+      <ol class="sv-pasos">
+        <li data-paso="trabaja"><h3>Primer paso</h3><p>Un párrafo corto que dice qué pasa aquí. La escena de la izquierda cambia cuando este texto llega a su lugar.</p>
+          <ul class="sv-fichas"><li>{{icono palomita}}Ficha con ícono</li><li>Ficha</li><li>Otra ficha</li></ul></li>
+        <li data-paso="trabaja"><h3>Segundo paso</h3><p>Dos bloques seguidos pueden compartir la misma escena.</p></li>
+      </ol>
+    </section>
+    <section class="sv-bloque" data-paso="lista">
+      <h2>Un título con renglones y estado.</h2><p>Los renglones blancos llevan un nombre y un estado a la derecha.</p>
+      <ul class="sv-renglones"><li><b>Renglón de ejemplo</b><span>Listo</span></li><li><b>Otro renglón</b><span class="bien">Aprobado</span></li></ul>
+      <h3 class="sv-sub">Un subtítulo.</h3><p>Y su texto.</p>
+      <ul class="sv-dos sv-dos--blanca"><li><b>Qué</b><span>Cómo se explica, en uno o dos renglones de texto.</span></li><li><b>Qué más</b><span>Otra explicación.</span></li></ul>
+    </section>
+    <section class="sv-bloque" data-paso="elige">
+      <h2>Un título que se puede tocar.</h2><p>Con <b>data-ve</b>, un botón del texto lleva la escena a ese cuadro.</p>
+      <div class="sv-cuatro"><button type="button" data-ve="uno"><b>Primera</b>La escena enseña la primera opción.</button><button type="button" data-ve="dos"><b>Segunda</b>La escena enseña la segunda opción.</button></div>
+      <ul class="sv-dos"><li><b>Dato</b><span>Dos columnas sin caja.</span></li></ul>
+    </section>
+  </div>
+</div>
+{{incluye ../../../comun/servicio/cierre/construccion.html}}
