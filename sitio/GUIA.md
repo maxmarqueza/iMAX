@@ -35,7 +35,7 @@ Léela completa una vez; es todo lo que necesitas (no leas `docs/BITACORA.md`, e
 - **No hagas commit, ni push, ni cambies de rama, ni publiques, ni borres nada que no sea tuyo, ni instales ni descargues nada, ni uses Higgsfield u otros servicios (cuestan créditos), ni mandes WhatsApp, ni lances subagentes.**
 - Si algo común te falta o está mal, no lo edites: resuélvelo en tu css/js y avisa al coordinador con `SendMessage` a `local_366f090c-9303-4aaf-8077-015d8c7de112` (en una línea), y sigue trabajando. No le preguntes nada a Max: decide tú, y anota la decisión en tu reporte.
 - El servidor local ya corre en `http://localhost:4173` (si no responde: `preview_start` con `name: "imax"`). Todo se ve en `http://localhost:4173/nuevo/<ruta>`.
-- La Mac es una sola y hay más chats: nada de Blender, ni de abrir varios Chrome; `hornea.mjs` y `revisa.mjs` esperan su turno solos. Lee solo lo que necesites y no pegues archivos enteros en el chat.
+- La Mac es una sola y hay más chats: nada de Blender, ni de abrir varios Chrome; `hornea.mjs` y `revisa.mjs` esperan su turno solos, por orden de llegada. Lo largo (convertir video, por ejemplo) va siempre con `node sitio/turno.mjs <orden>`, de uno en uno y con pocos hilos. Lee solo lo que necesites y no pegues archivos enteros en el chat.
 
 ### Las páginas
 
