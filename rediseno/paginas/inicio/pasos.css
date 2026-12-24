@@ -13,6 +13,7 @@
 .pasos-tarjeta p { max-width: 20.4rem; min-height: 4.5em; opacity: .78; }
 
 /* las tres entran juntas, una tras otra */
+.pasos-lista { overflow-anchor: none; }   /* esperan 56 px abajo: que el navegador no las tome de guía al regresar a este punto de la página */
 html.js .pasos-lista > li { opacity: 0; translate: 0 56px; }
 html.js .pasos-lista.ya > li { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui), translate var(--entrada) var(--curva); transition-delay: calc(var(--i) * 140ms); }
 @media (prefers-reduced-motion: reduce) { html.js .pasos-lista > li { opacity: 1; translate: 0 0; transition: none; } }
