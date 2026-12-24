@@ -3,75 +3,88 @@
   "descripcion": "Las siete cosas que deciden si una nave industrial le sirve a tu operación, y tres preguntas para saber si te conviene rentar, comprar o construir.",
   "piso": "papel", "clase": "industria", "imagen": "/recursos/industrias/naves/heroe.webp"
 } -->
-<div class="hoja in">
-  <section class="in-caja in-cabeza">
-    <div class="in-titulo" data-palabras><span>La nave, por dentro</span><h1>Siete cosas deciden si le sirve a tu operación.</h1></div>
-    <div class="in-lado">
-      <p data-entra>Antes de rentar, comprar o construir, conviene saber qué hace que una nave funcione. Cada bodega es diferente: lleva estas preguntas a cualquier visita, sea con nosotros o con quien sea.</p>
-      <a class="in-baja" href="#resolvemos" data-entra style="--i:1">Ver en qué fijarte {{icono abajo}}</a>
+<div class="hoja ind">
+  <section class="ind-arriba caja" aria-label="La nave, por dentro">
+    <h1 class="ind-titulo" data-palabras><span class="ind-nombre">La nave, por dentro</span> <span class="ind-lema">Siete cosas deciden si una nave le sirve a tu operación.</span></h1>
+    <div class="ind-lado">
+      <p class="ind-intro">Antes de rentar, comprar o construir, conviene saber qué hace que una nave funcione. Cada bodega es diferente: lleva estas preguntas a cualquier visita, sea con nosotros o con quien sea.</p>
+      <a class="ind-baja" href="#resolvemos">Ver en qué fijarte {{icono abajo}}</a>
     </div>
-    <figure class="in-foto" data-recibe data-cuadros><img src="/recursos/industrias/naves/heroe.webp" alt="Interior de una nave industrial con columnas blancas, luz de diente de sierra, racks y andenes" width="2880" height="1620" fetchpriority="high"></figure>
+    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:32%; --y:56%; --foco:50% 50%; --foco-m:45% 50%">
+      <img src="/recursos/industrias/naves/heroe.webp" alt="Interior de una nave industrial con columnas blancas, luz de diente de sierra, racks y andenes" width="2880" height="1620" fetchpriority="high">
+      <span class="ind-punto" aria-hidden="true"></span>
+      <div class="ind-ficha" aria-hidden="true">
+        <p class="ind-ficha-t">Nave de ejemplo</p>
+        <div class="ind-ficha-r"><span>Altura libre</span><b>9 m</b></div>
+        <div class="ind-ficha-r"><span>Andenes</span><b>En rampa</b></div>
+        <div class="ind-ficha-r"><span>Luz de día</span><i class="ind-chapa ind-chapa--bien">Pareja</i></div>
+      </div>
+      {{componente ilustrativa}}
+    </figure>
   </section>
 
-  <section class="in-caja in-frase">
-    <p data-entra>Ninguna nave sirve para todo. Sirve para lo que va a pasar adentro.</p>
-    <ol class="in-tres" data-turnos>
-      <li><span>01</span><canvas data-trazo="rentar" aria-hidden="true"></canvas><h3>Rentar</h3><p>La nave ya existe y la ocupas con un contrato. Operas pronto y tu capital se queda en el negocio.</p></li>
-      <li><span>02</span><canvas data-trazo="comprar" aria-hidden="true"></canvas><h3>Comprar</h3><p>La nave y su terreno pasan a ser tuyos. Decides qué cambiarle, cuándo ampliarla y si la rentas.</p></li>
-      <li><span>03</span><canvas data-trazo="construir" aria-hidden="true"></canvas><h3>Construir</h3><p>Se proyecta y se levanta para lo que haces, cuando lo que hay no te queda.</p></li>
+  <section class="ind-idea caja" aria-label="Tres caminos: rentar, comprar o construir">
+    <p class="ind-frase">Ninguna nave sirve para todo. Sirve para lo que va a pasar adentro.</p>
+    <ol class="ind-tres">
+      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="rentar"></canvas><h3>Rentar</h3><p>La nave ya existe: firmas, te instalas y tu capital se queda en el negocio.</p></li>
+      <li><span class="ind-tres-n">02</span><canvas class="ind-icono" data-icono="comprar"></canvas><h3>Comprar</h3><p>La nave y su terreno pasan a ser tuyos. Tú decides qué cambiarle y cuándo ampliarla.</p></li>
+      <li><span class="ind-tres-n">03</span><canvas class="ind-icono" data-icono="construir"></canvas><h3>Construir</h3><p>Se proyecta y se levanta para lo que haces, cuando lo que hay no te queda.</p></li>
     </ol>
   </section>
 
-  <section class="in-caja in-usos" id="resolvemos">
-    <h2 data-entra>En qué fijarte cuando la visites.</h2>
-    <div class="in-filas">
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.5;--fy:.5;--mx:.8">
+  <section class="ind-obra" id="resolvemos" aria-label="En qué fijarte cuando la visites">
+    <h2>En qué fijarte cuando la visites.</h2>
+    <div class="ind-renglones">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.8">
           <img src="/recursos/industrias/naves/detalle-1.webp" alt="La caja de un tráiler al ras del piso de la nave, con un montacargas que pasa derecho" width="2000" height="1125" loading="lazy">
           {{incluye ../industrias/alimentos/escenas/naves/ras.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Andenes: que la caja quede al ras</h3><p class="in-txt">La rampa baja para que el piso de la caja quede a la altura del de la nave. La niveladora cubre lo que falta, hasta cierto punto.</p></div>
+        <div class="ind-dice"><h3>Andenes: que la caja quede al ras</h3><p>La rampa baja para que el piso de la caja quede a la altura del de la nave. La niveladora cubre lo que falta, hasta cierto punto.</p></div>
       </article>
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.5;--fy:.15;--mx:.77">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.15; --fx-m:.77">
           <img src="/recursos/industrias/naves/detalle-2.webp" alt="Interior de una nave con armaduras blancas, lámparas colgadas y techo en diente de sierra" width="2000" height="1125" loading="lazy">
           {{incluye ../industrias/alimentos/escenas/naves/altura.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Altura libre: hasta lo primero que estorba</h3><p class="in-txt">Se mide del piso a lo más bajo que cuelga, no a la punta del techo. De ahí sale cuántos niveles de rack caben.</p></div>
+        <div class="ind-dice"><h3>Altura libre: hasta lo primero que estorba</h3><p>Se mide del piso a lo más bajo que cuelga, no a la punta del techo. De ahí sale cuántos niveles de rack caben.</p></div>
       </article>
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.5;--fy:.5;--mx:.78">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.78">
           <img src="/recursos/industrias/naves/detalle-3.webp" alt="Oficinas de dos niveles dentro de la nave, con un tablero eléctrico y piso de concreto pulido" width="2000" height="1125" loading="lazy">
           {{incluye ../industrias/alimentos/escenas/naves/visita.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Piso, energía y oficinas: lo que hay hoy</h3><p class="in-txt">Es lo que menos se nota en una visita y lo que más cuesta cambiar. Compara lo que necesitas con lo que ya está, no con lo que podría haber.</p></div>
+        <div class="ind-dice"><h3>Piso, energía y oficinas: lo que hay hoy</h3><p>Es lo que menos se nota en una visita y lo que más cuesta cambiar. Compara lo que necesitas con lo que ya está, no con lo que podría haber.</p></div>
       </article>
     </div>
-    <div class="in-lista" data-entra>
-      <h3>Siete preguntas para la visita.</h3>
-      <ul><li>Andenes: ¿cuántos camiones cargas a la vez?</li><li>Patio: ¿cuál es la unidad más larga que recibes?</li><li>Altura libre: ¿hasta dónde necesitas estibar?</li><li>Piso: ¿qué es lo más pesado que vas a apoyar?</li><li>Luz natural: ¿trabajas de día, de noche o los dos?</li><li>Oficinas: ¿cuánta gente va a trabajar ahí?</li><li>Energía: ¿qué equipos vas a conectar?</li></ul>
+    <div class="ind-tambien">
+      <h3 class="ind-chico">Siete preguntas para la visita.</h3>
+      <ul class="ind-lista"><li>Andenes: ¿cuántos camiones cargas a la vez?</li><li>Patio: ¿cuál es la unidad más larga que recibes?</li><li>Altura libre: ¿hasta dónde necesitas estibar?</li><li>Piso: ¿qué es lo más pesado que vas a apoyar?</li><li>Luz natural: ¿trabajas de día, de noche o los dos?</li><li>Oficinas: ¿cuánta gente va a trabajar ahí?</li><li>Energía: ¿qué equipos vas a conectar?</li></ul>
     </div>
   </section>
 
-  <section class="in-caja in-guia" id="cual">
+  <section class="guia-tramo caja" id="cual" aria-label="¿Cuál te conviene?">
     {{incluye ../industrias/alimentos/escenas/naves/guia.html}}
   </section>
 
-  <section class="in-caja in-preg">
-    <h2>Preguntas frecuentes.</h2>
-    <ol>
-      <li><details><summary>¿Qué incluye la renta de una nave?</summary><p>El espacio y lo que ya está construido: piso, techo, muros, andenes y patio. La energía contratada, las niveladoras, las oficinas y el alumbrado cambian en cada nave; pregúntalos antes de comparar precios.</p></details></li>
-      <li><details><summary>¿Qué es una nave de inventario?</summary><p>La que se construye antes de tener inquilino, con especificaciones estándar, para entregarla en poco tiempo. Las adecuaciones que necesites se acuerdan aparte.</p></details></li>
-      <li><details><summary>¿Puedo hacerle cambios a la nave?</summary><p>Casi siempre, si se acuerdan antes de firmar: quién los paga y si se quedan al final. Colgar una grúa, abrir un muro o cortar el firme no se decide a ojo: lo calcula un ingeniero.</p></details></li>
-      <li><details><summary>¿Qué debo revisar antes de firmar?</summary><p>Que el uso de suelo admita tu actividad y que la energía, la altura, el piso y la maniobra alcancen. Si uno falla, los demás no lo compensan.</p></details></li>
-      <li><details><summary>¿Por dónde empezamos?</summary><p>Con lo que mueves, la zona y la superficie aproximada te decimos qué camino conviene y qué nave le queda a tu operación.</p></details></li>
+  <section class="ind-dudas caja" aria-label="Preguntas frecuentes">
+    <h2 class="ind-chico">Preguntas frecuentes.</h2>
+    <ol class="ind-preguntas">
+      <li><button class="ind-pregunta" type="button"><span>¿Qué incluye la renta de una nave?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>El espacio y lo que ya está construido: piso, techo, muros, andenes y patio. La energía contratada, las niveladoras, las oficinas y el alumbrado cambian en cada nave; pregúntalos antes de comparar precios.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Qué es una nave de inventario?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>La que se construye antes de tener inquilino, con especificaciones estándar, para entregarla en poco tiempo. Las adecuaciones que necesites se acuerdan aparte.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Puedo hacerle cambios a la nave?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Casi siempre, si se acuerdan antes de firmar: quién los paga y si se quedan al final. Colgar una grúa, abrir un muro o cortar el firme no se decide a ojo: lo calcula un ingeniero.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Qué debo revisar antes de firmar?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Que el uso de suelo admita tu actividad y que la energía, la altura, el piso y la maniobra alcancen. Si uno falla, los demás no lo compensan.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Por dónde empezamos?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Con lo que mueves, la zona y la superficie aproximada te decimos qué camino conviene y qué nave le queda a tu operación.</p></div></div></li>
     </ol>
   </section>
 
-  <section class="in-caja in-cierre">
+  <section class="ind-cierre caja" aria-label="Sigue por aquí">
     <ol>
-      <li><a href="/trabajos/"><b>Mira una obra real</b><span>Trabajos</span><span>Video y fotos, del terreno a la nave en pie</span>{{icono sube-derecha}}</a></li>
-      <li><a href="/contacto/" data-contacto><b>Cuéntanos qué va a pasar adentro</b><span>Contacto</span><span>Lo que mueves, la zona y cuánto espacio. Con eso empezamos</span>{{icono sube-derecha}}</a></li>
+      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Mira una obra real</span><span class="ind-salida-t">Trabajos</span><span class="ind-salida-t">Video y fotos, del terreno a la nave en pie</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/contacto/" data-contacto><span class="ind-salida-n">Cuéntanos qué va a pasar adentro</span><span class="ind-salida-t">Contacto</span><span class="ind-salida-t">Lo que mueves, la zona y cuánto espacio. Con eso empezamos</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
     </ol>
   </section>
 </div>

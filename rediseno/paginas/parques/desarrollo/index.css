@@ -1,5 +1,5 @@
+@import "../../../comun/industria/industria.css";
 @import "../../industrias/alimentos/escenas/motor.css";
-@import "../../industrias/alimentos/escenas/provisional.css";
 
 /* El terreno que se vuelve lotes: se pinta sobre la foto */
 .lote { opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }

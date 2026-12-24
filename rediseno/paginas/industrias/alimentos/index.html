@@ -3,71 +3,84 @@
   "descripcion": "Qué necesita una nave para procesar, empacar o conservar alimentos: pisos que se lavan, drenaje, cámaras frías, andenes sellados y caminos que no se cruzan.",
   "piso": "papel", "clase": "industria", "imagen": "/recursos/industrias/alimentos/heroe.webp"
 } -->
-<div class="hoja in">
-  <section class="in-caja in-cabeza">
-    <div class="in-titulo" data-palabras><span>Alimentos y bebidas</span><h1>Frío que no se escapa, caminos que no se cruzan.</h1></div>
-    <div class="in-lado">
-      <p data-entra>Una planta de alimentos se lava todos los días, separa lo crudo de lo terminado y cuida la temperatura hasta la caja del tráiler. Todo eso se resuelve en la nave, antes de meter la primera máquina.</p>
-      <a class="in-baja" href="#resolvemos" data-entra style="--i:1">Ver lo que resolvemos {{icono abajo}}</a>
+<div class="hoja ind">
+  <section class="ind-arriba caja" aria-label="Alimentos y bebidas">
+    <h1 class="ind-titulo" data-palabras><span class="ind-nombre">Alimentos y bebidas</span> <span class="ind-lema">Frío que no se escapa, rutas que no se cruzan.</span></h1>
+    <div class="ind-lado">
+      <p class="ind-intro">Una planta de alimentos se lava a diario, separa lo crudo de lo terminado y cuida la temperatura hasta el tráiler. Eso se resuelve en la nave, antes de meter la primera máquina.</p>
+      <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
     </div>
-    <figure class="in-foto" data-recibe data-cuadros><img src="/recursos/industrias/alimentos/heroe.webp" alt="Interior de una planta de alimentos recién lavada, con la puerta de una cámara fría entreabierta" width="2880" height="1620" fetchpriority="high"></figure>
+    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:72%; --y:52%; --foco:50% 50%; --foco-m:70% 50%">
+      <img src="/recursos/industrias/alimentos/heroe.webp" alt="Interior de una planta de alimentos recién lavada, con la puerta de una cámara fría entreabierta" width="2880" height="1620" fetchpriority="high">
+      <span class="ind-punto" aria-hidden="true"></span>
+      <div class="ind-ficha" aria-hidden="true">
+        <p class="ind-ficha-t">Cámara fría, de ejemplo</p>
+        <div class="ind-ficha-r"><span>Temperatura</span><b>4 °C</b></div>
+        <div class="ind-ficha-r"><span>Puerta</span><b>Cierra sola</b></div>
+        <div class="ind-ficha-r"><span>Pendiente al desagüe</span><i class="ind-chapa ind-chapa--bien">Lista</i></div>
+      </div>
+      {{componente ilustrativa}}
+    </figure>
   </section>
 
-  <section class="in-caja in-frase">
-    <p data-entra>Primero se traza el recorrido del producto. Después, los muros.</p>
-    <ol class="in-tres" data-turnos>
-      <li><span>01</span><canvas data-trazo="lavado" aria-hidden="true"></canvas><h3>Se lava completa</h3><p>Pisos sin poros, muros de panel y esquinas curvas, con pendiente hacia el drenaje.</p></li>
-      <li><span>02</span><canvas data-trazo="frio" aria-hidden="true"></canvas><h3>Conserva el frío</h3><p>Cámaras con panel aislante, antecámara y andenes con sello.</p></li>
-      <li><span>03</span><canvas data-trazo="caminos" aria-hidden="true"></canvas><h3>Separa los caminos</h3><p>Lo crudo, lo terminado, el personal y los residuos van por lados distintos.</p></li>
+  <section class="ind-idea caja" aria-label="Qué necesita una planta de alimentos">
+    <p class="ind-frase">Primero se traza el recorrido del producto. Después, los muros.</p>
+    <ol class="ind-tres">
+      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="lavado"></canvas><h3>Se lava completa</h3><p>Pisos sin poros, muros de panel y esquinas curvas, con pendiente hacia el drenaje.</p></li>
+      <li><span class="ind-tres-n">02</span><canvas class="ind-icono" data-icono="frio"></canvas><h3>Conserva el frío</h3><p>Cámaras con panel aislante, antecámara y andenes con sello.</p></li>
+      <li><span class="ind-tres-n">03</span><canvas class="ind-icono" data-icono="caminos"></canvas><h3>Separa los caminos</h3><p>Lo crudo, lo terminado, el personal y los residuos van por lados distintos.</p></li>
     </ol>
   </section>
 
-  <section class="in-caja in-usos" id="resolvemos">
-    <h2 data-entra>Lo que resolvemos en tu nave.</h2>
-    <div class="in-filas">
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.6;--fy:.4;--mx:.76">
+  <section class="ind-obra" id="resolvemos" aria-label="Lo que resolvemos en tu nave">
+    <h2>Lo que resolvemos en tu nave.</h2>
+    <div class="ind-renglones">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.6; --fy:.4; --fx-m:.76">
           <img src="/recursos/industrias/alimentos/detalle-1.webp" alt="Piso claro recién lavado con un canal de desagüe" width="2000" height="1125" loading="lazy">
           {{incluye escenas/piso.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Un piso que se lava a diario</h3><p class="in-txt">Se cuela con pendiente hacia un canal de desagüe y se remata con zoclo curvo. El agua se va sola y no queda rincón donde se junte la mugre.</p></div>
+        <div class="ind-dice"><h3>Un piso que se lava a diario</h3><p>Se cuela con pendiente hacia un canal de desagüe y se remata con zoclo curvo. El agua se va sola y no queda rincón donde se junte la mugre.</p></div>
       </article>
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.5;--fy:.5;--mx:.42">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.42">
           <img src="/recursos/industrias/alimentos/detalle-2.webp" alt="Andén visto desde adentro, con la caja de un tráiler refrigerado al ras del piso" width="2000" height="1125" loading="lazy">
           {{incluye escenas/anden.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Un andén que no pierde el frío</h3><p class="in-txt">La rampa baja para que la caja quede al ras. El sello, la niveladora y la cortina de tiras cierran lo que queda abierto mientras se carga.</p></div>
+        <div class="ind-dice"><h3>Un andén que no pierde el frío</h3><p>La rampa baja para que la caja quede al ras. El sello, la niveladora y la cortina de tiras cierran lo que queda abierto mientras se carga.</p></div>
       </article>
-      <article class="in-fila">
-        <div class="in-marco marco-escena" data-cuadros style="--fx:.5;--fy:.5;--mx:.62">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.62">
           <img src="/recursos/industrias/alimentos/detalle-3.webp" alt="Planta de alimentos vista desde arriba, con sus zonas separadas por muros bajos" width="2000" height="1125" loading="lazy">
           {{incluye escenas/caminos.html}}
+          {{componente ilustrativa}}
         </div>
-        <div data-entra><h3>Un camino para cada quien</h3><p class="in-txt">Producto, personal y residuos tienen su entrada, su pasillo y su salida. Elige uno y mira por dónde pasa.</p></div>
+        <div class="ind-dice"><h3>Un camino para cada quien</h3><p>Producto, personal y residuos tienen su entrada, su pasillo y su salida. Elige uno y mira por dónde pasa.</p></div>
       </article>
     </div>
-    <div class="in-lista" data-entra>
-      <h3>También cuidamos.</h3>
-      <ul><li>Muros y plafones de panel lavable</li><li>Lámparas protegidas</li><li>Agua, vapor y trampas de grasa</li><li>Respaldo de energía para el frío</li><li>Vestidores y filtro de ingreso</li><li>Barreras contra plagas</li></ul>
+    <div class="ind-tambien">
+      <h3 class="ind-chico">También cuidamos.</h3>
+      <ul class="ind-lista"><li>Muros y plafones de panel lavable</li><li>Lámparas protegidas</li><li>Agua, vapor y trampas de grasa</li><li>Respaldo de energía para el frío</li><li>Vestidores y filtro de ingreso</li><li>Barreras contra plagas</li></ul>
     </div>
   </section>
 
-  <section class="in-caja in-preg">
-    <h2>Preguntas frecuentes.</h2>
-    <ol>
-      <li><details><summary>¿Se puede adaptar una nave que ya existe?</summary><p>Muchas veces sí. Antes se revisan el piso, el drenaje, la altura y la energía. Si hay que romper demasiado, conviene compararla contra una nave hecha a la medida.</p></details></li>
-      <li><details><summary>¿Qué piso pide un área que se lava?</summary><p>Uno sin poros ni juntas abiertas, que no resbale mojado y con pendiente hacia el desagüe; lo habitual es de uno a dos por ciento. El acabado depende de qué se derrama y con qué se lava.</p></details></li>
-      <li><details><summary>¿Dónde conviene poner la cámara fría?</summary><p>Cerca del andén y lejos del muro que más sol recibe. Así el producto pasa menos tiempo afuera y el equipo trabaja menos.</p></details></li>
-      <li><details><summary>¿Qué norma revisa una planta de alimentos?</summary><p>La base en México es la NOM-251-SSA1-2009, de prácticas de higiene, que también habla de las instalaciones. Según el producto puede haber otras; conviene tenerlas a la mano antes de proyectar.</p></details></li>
-      <li><details><summary>¿Por dónde empezamos?</summary><p>Por el recorrido. Dinos qué entra, qué sale, a qué temperatura y en qué zona, y con eso vemos qué nave te sirve o qué habría que construir.</p></details></li>
+  <section class="ind-dudas caja" aria-label="Preguntas frecuentes">
+    <h2 class="ind-chico">Preguntas frecuentes.</h2>
+    <ol class="ind-preguntas">
+      <li><button class="ind-pregunta" type="button"><span>¿Se puede adaptar una nave que ya existe?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Muchas veces sí. Antes se revisan el piso, el drenaje, la altura y la energía. Si hay que romper demasiado, conviene compararla contra una nave hecha a la medida.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Qué piso pide un área que se lava?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Uno sin poros ni juntas abiertas, que no resbale mojado y con pendiente hacia el desagüe; lo habitual es de uno a dos por ciento. El acabado depende de qué se derrama y con qué se lava.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Dónde conviene poner la cámara fría?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Cerca del andén y lejos del muro que más sol recibe. Así el producto pasa menos tiempo afuera y el equipo trabaja menos.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Qué norma revisa una planta de alimentos?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>La base en México es la NOM-251-SSA1-2009, de prácticas de higiene, que también habla de las instalaciones. Según el producto puede haber otras; conviene tenerlas a la mano antes de proyectar.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Por dónde empezamos?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Por el recorrido. Dinos qué entra, qué sale, a qué temperatura y en qué zona, y con eso vemos qué nave te sirve o qué habría que construir.</p></div></div></li>
     </ol>
   </section>
 
-  <section class="in-caja in-cierre">
+  <section class="ind-cierre caja" aria-label="Sigue por aquí">
     <ol>
-      <li><a href="/trabajos/"><b>Mira una obra real</b><span>Trabajos</span><span>Video y fotos, del terreno a la nave en pie</span>{{icono sube-derecha}}</a></li>
-      <li><a href="/contacto/" data-contacto data-asunto="construir"><b>Cuéntanos qué procesas</b><span>Contacto</span><span>Qué entra, qué sale y a qué temperatura. Con eso empezamos</span>{{icono sube-derecha}}</a></li>
+      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Mira una obra real</span><span class="ind-salida-t">Trabajos</span><span class="ind-salida-t">Video y fotos, del terreno a la nave en pie</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/contacto/" data-contacto data-asunto="construir"><span class="ind-salida-n">Cuéntanos qué procesas</span><span class="ind-salida-t">Contacto</span><span class="ind-salida-t">Qué entra, qué sale y a qué temperatura. Con eso empezamos</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
     </ol>
   </section>
 </div>

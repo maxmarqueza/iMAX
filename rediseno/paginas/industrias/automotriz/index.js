@@ -1,16 +1,8 @@
 import { escena } from "../alimentos/escenas/motor.js";
-import { trazos, D } from "../alimentos/escenas/trazos.js";
-const { L, P, R, C, B, H, parte, mueve, tramo, suave } = D;
+import * as iconos from "./iconos.js";
+import { industria } from "../../../comun/industria/industria.js";
 
-/* ——— Las tres columnas ——— */
-const modulo = x => [P([x, 56], [x, 26], [x + 13, 37], [x + 13, 56]), P([x + 4, 56], [x + 4, 46], [x + 9, 46], [x + 9, 56])];
-trazos({
-  prensa: { ciclo: 3800, quieto: [R(10, 7, 52, 9), L(14, 16, 14, 46), L(58, 16, 58, 46), R(10, 46, 52, 6), P([3, 52], [18, 52]), P([54, 52], [69, 52]), P([18, 52], [18, 65], [54, 65], [54, 52])],
-    accion: t => { const y = t < .28 ? 20 * suave(tramo(t, 0, .28)) ** 2 : t < .42 ? 20 : 20 * (1 - suave(tramo(t, .42, .9))), golpe = t > .27 && t < .62; return [L(30, 16, 30, 17 + y), L(42, 16, 42, 17 + y), R(22, 17 + y, 28, 7), t > .3 ? P([27, 45], [30, 42], [42, 42], [45, 45]) : L(27, 45, 45, 45), golpe ? H(18, 52, 36, 12, 3) : []]; } },
-  grua: { ciclo: 5200, quieto: [R(5, 11, 62, 5), P([9, 16], [9, 62]), P([63, 16], [63, 62]), P([9, 24], [15, 16]), P([63, 24], [57, 16]), L(3, 62, 69, 62)],
-    accion: t => { const va = suave(tramo(t, .22, .5)) - suave(tramo(t, .74, 1)), x = 20 + 32 * va, y = 26 + 18 * (1 - suave(tramo(t, .06, .2)) + suave(tramo(t, .52, .66)) - (t > .74 ? suave(tramo(t, .74, .86)) : 0) + (t > .9 ? suave(tramo(t, .9, 1)) : 0)), carga = t < .7; return [R(x - 5, 16, 10, 4), L(x, 20, x, y), P([x - 4, y + 3], [x, y], [x + 4, y + 3]), carga ? R(x - 6, y + 3, 12, 8) : [], carga ? L(x - 6, y + 7, x + 6, y + 7) : []]; } },
-  modulos: { ciclo: 5000, quieto: [L(3, 56, 69, 56), ...modulo(5), ...modulo(18)], accion: t => { const s = t > .93 ? 0 : 1; return s ? [parte(modulo(31).flat(), tramo(t, .05, .32)), parte(modulo(44).flat(), tramo(t, .36, .63)), t > .3 && t < .36 ? B(43, 55, 2) : []] : []; } }
-});
+industria({ iconos });
 
 const espera = (E, si = true) => E.clase("[data-x]", "esperando", si);
 
@@ -30,15 +22,17 @@ escena("#esc-maquina", (E, i, primera) => {
 });
 
 /* ——— 2 · Crece por módulos: lo que falta se marca uno por uno, y vuelve a empezar ——— */
-escena("#esc-crece", (E, i, primera) => {
-  const q = primera ? 430 : 0, caja = x => E.$(`[data-x=${x}]`); espera(E); E.clase(".modulo", "ve", false); E.clase("[data-hoy]", "baja", false); E.letrero("m0", false); E.clase("[data-pt]", "ve", false);
+const crece = escena("#esc-crece", (E, i, primera) => {
+  const q = primera ? 430 : 0, caja = x => E.$(`[data-x=${x}]`); espera(E); E.clase(".modulo", "ve", false); E.clase("[data-hoy]", "baja", false); E.clase(".pt", "con", false); E.clase("[data-pt]", "ve", false);
   E.en(q + 500, () => { E.clase(caja("a"), "esperando", false); E.cifra("a", 0, 3, 600); });
   E.en(q + 1100, () => { E.clase(caja("b"), "esperando", false); E.cifra("b", 0, 6, 600); });
   E.en(q + 2000, () => E.clase("[data-hoy]", "baja"));
   [0, 1, 2].forEach(k => E.en(q + 2150 + k * 320, () => { E.clase(E.$$(".modulo")[k], "ve"); E.clase(`[data-pt=m${k}]`, "ve"); }));
   E.en(q + 3260, () => E.clase(caja("r"), "esperando", false));
-  E.en(q + 3810, () => E.letrero("m0"));
+  E.en(q + 3810, () => { if (!E.$(".pt.con")) E.letrero("m0"); });
 }, { repite: 9930 });
+// al señalar un módulo sale su letrero, y se queda hasta la siguiente vuelta
+crece?.E.$$(".pt").forEach(p => ["pointerenter", "click"].forEach(x => p.addEventListener(x, () => { if (!p.classList.contains("ve") || p.classList.contains("con")) return; crece.E.clase(".pt", "con", false); crece.E.letrero(p); })));
 
 /* ——— 3 · Entregas en secuencia: dos letreros, uno tras otro, y la cuenta ——— */
 const PIEZAS = [

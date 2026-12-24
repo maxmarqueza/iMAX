@@ -1,19 +1,10 @@
 import { escena } from "../industrias/alimentos/escenas/motor.js";
-import { trazos, D } from "../industrias/alimentos/escenas/trazos.js";
+import * as iconos from "../industrias/alimentos/escenas/naves/iconos.js";
+import { industria } from "../../comun/industria/industria.js";
 import { $, $$, alVer, carga, espera, quieto } from "../../comun/guion/utiles.js";
 import { arma } from "../../comun/guion/cuadros.js";
-const { L, P, R, B, parte, tramo, suave } = D;
 
-/* ——— Las tres columnas: rentar, comprar, construir ——— */
-const sierra = x => P([x, 30], [x, 19], [x + 16, 30]);
-trazos({
-  rentar: { ciclo: 5000, quieto: [P([8, 60], [8, 13], [36, 24], [36, 13], [64, 24], [64, 60]), L(3, 60, 69, 60), P([22, 60], [22, 34], [50, 34], [50, 60])],
-    accion: t => { const o = suave(tramo(t, .08, .38)) - suave(tramo(t, .72, .98)), y = 60 - 25 * o, r = []; for (let j = 37; j <= y; j += 3) r.push(...L(24, j, 48, j)); return [r, L(23, y, 49, y), o > .55 ? R(31, 49, 11, 11) : [], o > .55 ? L(36, 49, 36, 53) : []]; } },
-  comprar: { ciclo: 5400, quieto: [R(24, 24, 24, 24), L(32, 24, 32, 48), L(40, 24, 40, 48), ...[[9, 9], [61, 9], [61, 61], [9, 61]].map(([x, y]) => B(x, y, 3))],
-    accion: t => { const v = P([12, 10], [60, 10], [62, 12], [62, 60], [60, 62], [12, 62], [10, 60], [10, 12]), a = suave(tramo(t, .05, .5)), b = suave(tramo(t, .78, 1)); return [v.slice(Math.round(v.length * b), Math.round(v.length * a))]; } },
-  construir: { ciclo: 5600, quieto: [L(3, 60, 69, 60), ...[11, 27, 43, 59].map(x => R(x - 3, 60, 6, 5))],
-    accion: t => t > .95 ? [] : [...[11, 27, 43, 59].map((x, k) => parte(L(x, 59, x, 30), tramo(t, .03 + k * .06, .16 + k * .06))), ...[11, 27, 43].map((x, k) => parte(sierra(x), tramo(t, .4 + k * .11, .5 + k * .11)))] }
-});
+industria({ iconos });
 
 /* ——— Las tres escenas: se miden dos cosas y se dice qué pasa ——— */
 const resultado = (E, d) => { const n = E.$("[data-g=r]"), i = document.createElement("i"); i.textContent = d.r[0]; if (d.mal) i.dataset.e = "mal"; n.replaceChildren(i, ": " + d.r[1]); };
@@ -56,6 +47,7 @@ escena("#esc-visita", (E, i, primera) => { const d = VISITA[i]; mide(E, d, prime
 /* ——— ¿Cuál te conviene? Con cada respuesta se ajusta el camino ——— */
 const guia = $("#guia"); if (guia) {
   const QUE = { renta: ["rentar", "Renta de naves", "/recursos/paisajes/renta.webp"], venta: ["comprar", "Venta de naves", "/recursos/paisajes/venta.webp"], obra: ["construir a la medida", "Construcción", "/recursos/paisajes/construccion.webp"] };
+  const GRANDE = { renta: ["Rentar", "Con contrato", "en vez de compra", "Sin obra", "la nave ya existe"], venta: ["Comprar", "Tuya", "la nave y su terreno", "Sin obra", "la nave ya existe"], obra: ["Construir", "A tu medida", "desde el piso", "Con tiempo", "primero se proyecta"] };
   const PORQUE = {
     "ya mio comun": ["venta", "Una nave terminada te deja operar sin esperar una obra, y se queda como patrimonio de tu empresa."],
     "ya mio especial": ["venta", "Empieza por una nave terminada que se pueda adecuar. Si ninguna aguanta lo que necesitas, el siguiente paso es construirla."],
@@ -67,13 +59,17 @@ const guia = $("#guia"); if (guia) {
     "puedo igual especial": ["obra", "Se puede construir a tu medida y que la ocupes con un contrato de renta. A cambio suele firmarse por más tiempo."]
   };
   const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta"; va.classList.add("fuera");
-  if (!quieto()) alVer(marco, () => arma(marco), { umbral: .4 }); else marco.classList.add("ya");
+  if (!quieto()) { alVer(marco, () => arma(marco), { umbral: .4 }); alVer(guia, () => guia.classList.add("ya"), { umbral: .3 }); } else { marco.classList.add("ya"); guia.classList.add("ya"); }
+  // al contestar la tercera, las preguntas dejan su lugar al resultado; con teclado se quedan, para no quitarle el foco a nadie
+  const filas = $(".guia-filas", guia), otra = $(".guia-otra", guia), muestra = fin => { guia.dataset.va = fin ? "fin" : ""; filas.inert = fin; };
+  otra.addEventListener("click", () => { muestra(false); $("input:checked", guia)?.focus({ preventScroll: true }); });
   guia.addEventListener("submit", e => e.preventDefault());
   guia.addEventListener("change", async () => {
     const r = ["cuando", "dueno", "tipo"].map(vale), faltan = r.filter(v => !v).length, yo = ++turno; if (faltan === 3) return;
     const [c, d, t] = r, [k, porque] = faltan ? [t === "especial" && c !== "ya" ? "obra" : d === "mio" ? "venta" : c === "puedo" && t !== "comun" ? "obra" : "renta", ""] : PORQUE[r.join(" ")], [verbo, pie, src] = QUE[k], T = [n("que"), n("porque"), n("pie"), n("paso"), va];
     T.forEach(x => x.classList.add("fuera")); await espera(quieto() ? 0 : 165); if (yo !== turno) return;
     n("que").textContent = faltan ? `Por ahora apunta a ${verbo}.` : `Te conviene ${verbo}.`; n("porque").textContent = porque || (faltan === 1 ? "Falta una respuesta para afinarlo." : "Contesta las otras dos para afinarlo."); n("pie").textContent = pie; n("paso").textContent = faltan ? (faltan === 1 ? "Falta 1" : "Faltan 2") : "Listo"; $$("[data-va]", va).forEach(a => { a.hidden = a.dataset.va !== k; }); T.forEach(x => x.classList.remove("fuera"));
+    if (faltan) muestra(false); else { ["gran", "p1", "s1", "p2", "s2"].forEach((g, i) => { n(g).textContent = GRANDE[k][i]; }); if (!document.activeElement?.matches(":focus-visible")) espera(quieto() ? 0 : 500).then(() => { if (yo === turno) muestra(true); }); }
     if (k === camino) return; camino = k; const im = await carga(src).catch(() => null); if (yo !== turno && camino !== k) return; if (im) { foto.src = src; marco.classList.remove("ya"); $$("canvas", marco).forEach(x => x.remove()); arma(marco); }
   });
 }

@@ -5,7 +5,7 @@
 import { $, $$, alVer, cuadro, acota, quieto } from "../../../../comun/guion/utiles.js";
 const APAGA = 165;                                          // lo viejo se apaga, se cambia y aparece lo nuevo; nunca se enciman
 const frena = t => 1 - (1 - t) ** 3;
-const BANDERA = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11V1.5h7l-2 2.75 2 2.75h-7"/></svg>';
+const BANDERA = '<svg viewBox="-.8 -.9 13.6 13.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11V1.5h7l-2 2.75 2 2.75h-7"/></svg>';
 
 // una línea suave que pasa por todos los puntos (en fracción de la foto), para un SVG de 1600×900
 export const curva = p => { const q = p.map(([x, y]) => [x * 1600, y * 900]), r = v => Math.round(v * 10) / 10; return q.map(([x, y], i) => { if (!i) return `M${r(x)} ${r(y)}`; const a = q[i - 2] ?? q[i - 1], b = q[i - 1], d = q[i + 1] ?? q[i]; return `C${r(b[0] + (x - a[0]) / 6)} ${r(b[1] + (y - a[1]) / 6)} ${r(x - (d[0] - b[0]) / 6)} ${r(y - (d[1] - b[1]) / 6)} ${r(x)} ${r(y)}`; }).join(""); };
@@ -52,6 +52,11 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
     if (t && y < t.bottom + 6 && y + l.offsetHeight > t.top - 6 && c + dx + w > t.left - m.left - 8 && c + dx - w < t.right - m.left + 8) { const der = t.right - m.left + 4 - (c - w), izq = t.left - m.left - 4 - (c + w), cabe = d => Math.abs(d) <= w - 10 && c + d - w >= 4 && c + d + w <= m.width - 4; dx = cabe(der) ? der : cabe(izq) ? izq : dx; }
     l.style.setProperty("--dx", `${Math.round(dx)}px`);
   }
+  const sello = $(":scope > .ilustrativa", raiz.closest(".marco-escena") || raiz);
+  function esquina() {                                       // «Imagen ilustrativa» toma la primera esquina que dejan libre la tarjeta y las pestañas
+    if (!sello) return; const m = raiz.getBoundingClientRect(), a = sello.offsetWidth, h = sello.offsetHeight, o = 10, T = $$(".tj, .pes", raiz).map(n => n.getBoundingClientRect()), der = m.right - o - a, izq = m.left + o, arr = m.top + o, aba = m.bottom - o - h, libre = ([x, y]) => T.every(t => x > t.right + 8 || x + a < t.left - 8 || y > t.bottom + 8 || y + h < t.top - 8);
+    const [x, y] = [[der, aba], [der, arr], [izq, aba], [izq, arr], ...T.flatMap(t => [[der, t.top - 8 - h - 1], [der, t.bottom + 9]])].find(p => p[1] >= arr && p[1] <= aba && libre(p)) || [der, aba]; Object.assign(sello.style, { left: `${x - m.left}px`, top: `${y - m.top}px`, right: "auto", bottom: "auto" });
+  }
   function corre(i) {
     const primera = !empezo; detiene(); empezo = true; elegida = i; botones.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
     if (quieto()) { cola = []; cuenta(E, i, primera); cola.sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (const [, , fn] of cola) fn(); cola = null; return; }
@@ -62,6 +67,6 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
   botones.forEach((b, i) => b.addEventListener("click", () => { tocada = true; if (i !== elegida || !empezo) corre(i); }));
   raiz.addEventListener("elige", e => { tocada = true; corre(e.detail); });
   alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) corre(elegida); else if (avanza && !unaVuelta && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
-  addEventListener("resize", () => $$(".pt.con", raiz).forEach(n => acomoda(n, $(".let", n))), { passive: true });
+  new ResizeObserver(() => { esquina(); $$(".pt.con", raiz).forEach(n => acomoda(n, $(".let", n))); }).observe(raiz); document.fonts?.ready.then(esquina);
   return { corre, E };
 }

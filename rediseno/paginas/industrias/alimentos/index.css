@@ -1,5 +1,5 @@
+@import "../../../comun/industria/industria.css";
 @import "./escenas/motor.css";
-@import "./escenas/provisional.css";
 
 /* Los tres caminos */
 .camino { stroke: var(--blanco); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--curva-ui); }

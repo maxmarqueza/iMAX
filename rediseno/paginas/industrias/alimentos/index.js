@@ -1,16 +1,8 @@
 import { escena, curva } from "./escenas/motor.js";
-import { trazos, D } from "./escenas/trazos.js";
-const { L, P, R, C, B, parte, mueve, tramo, suave } = D;
+import * as iconos from "./iconos.js";
+import { industria } from "../../../comun/industria/industria.js";
 
-/* ——— Las tres columnas ——— */
-const copo = giro => [0, 60, 120, 180, 240, 300].flatMap(a => { const t = (a + giro) * Math.PI / 180, x = Math.cos(t), y = Math.sin(t), q = (r, d) => [36 + x * r - y * d, 37 + y * r + x * d]; return [...L(36, 37, ...q(14, 0)), ...L(...q(9, 0), ...q(12, 3.4)), ...L(...q(9, 0), ...q(12, -3.4))]; });
-const via = [P([13, 20], [24, 20], [34, 14], [59, 14]), P([13, 37], [59, 37]), P([13, 54], [30, 54], [40, 60], [59, 60])], nodos = [[10, 20], [62, 14], [10, 37], [62, 37], [10, 54], [62, 60]];
-trazos({
-  lavado: { ciclo: 3600, quieto: [P([10, 10], [10, 42], [11, 45], [13, 47], [16, 48], [36, 53]), P([62, 48], [46, 53]), P([36, 53], [36, 62], [46, 62], [46, 53]), P([44, 6], [44, 12]), P([37, 17], [40, 12], [48, 12], [51, 17], [37, 17])],
-    accion: t => [0, .2, .4, .6, .8].map((d, i) => { const p = (t + d) % 1, x = [40, 47, 43, 49, 38][i], piso = x < 46 ? 53 - (36 - Math.min(36, x)) * .25 : 53 - (x - 46) * .31; if (p < .45) return B(x, 20 + (piso - 22) * (p / .45) ** 1.6, 2, 3); if (p < .72) { const q = (p - .45) / .27; return B(x + (41 - x) * q, piso - 2 + q * 2, 2, 1); } return p < .95 ? B(40, 55 + (p - .72) * 22, 2, 2) : []; }) },
-  frio: { ciclo: 5200, quieto: [R(9, 13, 54, 48), P([9, 61], [9, 65], [14, 65], [14, 61]), P([58, 61], [58, 65], [63, 65], [63, 61]), B(57, 34, 2, 7)], accion: t => [copo(60 * suave(tramo(t, .1, .55)) + 60 * suave(tramo(t, .6, 1)) - 90)] },
-  caminos: { ciclo: 4600, quieto: [...via, ...nodos.map(([x, y]) => C(x, y, 3))], accion: t => via.map((v, i) => { const p = suave(tramo((t + i * .13) % 1, .04, .84)), [x, y] = v[Math.round((v.length - 1) * (i === 2 ? 1 - p : p))]; return B(x - 1, y - 1, 4); }) }
-});
+industria({ iconos });
 
 /* ——— 1 · El piso: se revisa paso por paso ——— */
 escena("#esc-piso", E => {
@@ -44,7 +36,7 @@ escena("#esc-anden", E => {
   const caja = document.querySelector("#esc-caminos .esc-plano"), svg = caja?.querySelector("svg");
   if (caja) {
     svg.innerHTML = CAMINOS.map((c, i) => `<path class="camino" data-c="${i}" pathLength="1" d="${curva(c.r)}"/>`).join("");
-    CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement("span"); s.className = "pt"; s.dataset.c = i; s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
+    CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement(j === c.k ? "button" : "span"); s.className = "pt"; s.dataset.c = i; if (j === c.k) { s.type = "button"; s.tabIndex = -1; s.addEventListener("click", () => caja.parentElement.dispatchEvent(new CustomEvent("elige", { detail: i }))); } s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
   }
   escena("#esc-caminos", (E, i, primera) => {
     const c = CAMINOS[i], q = primera ? 930 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.letrero("c" + i); E.di(c.di); };

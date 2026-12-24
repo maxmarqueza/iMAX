@@ -1,16 +1,8 @@
 import { escena } from "../../industrias/alimentos/escenas/motor.js";
-import { trazos, D } from "../../industrias/alimentos/escenas/trazos.js";
-const { L, P, R, C, B, H, parte, mueve, tramo, suave } = D;
+import * as iconos from "./iconos.js";
+import { industria } from "../../../comun/industria/industria.js";
 
-/* ——— Las tres columnas ——— */
-const curvaDeNivel = (r, g) => P(...Array.from({ length: 41 }, (_, i) => { const a = i / 40 * 2 * Math.PI, q = r * (1 + .15 * Math.sin(2 * a + g) + .09 * Math.sin(3 * a - g)); return [35 + Math.cos(a) * q * 1.18, 40 + Math.sin(a) * q * .84]; }));
-const PUNTOS = [[15, 36], [40, 24], [56, 47], [30, 58]], bandera = (x, y) => [L(x, y - 15, x, y), P([x, y - 15], [x + 8, y - 12], [x, y - 9])];
-const rebanada = (d, q) => [mueve(C(36, 38, 23, -90, 0), d, -d), mueve(L(36, 38, 36, 15), d, -d), mueve(L(36, 38, 59, 38), d, -d), q ? mueve(H(37, 22, 17, 15, 4).filter(([x, y]) => (x - 36) ** 2 + (y - 38) ** 2 < 400), d, -d) : []];
-trazos({
-  lectura: { ciclo: 6000, quieto: [curvaDeNivel(27, .4), curvaDeNivel(18, .7), curvaDeNivel(9, 1.1)], accion: t => { const k = Math.min(3, Math.floor(t * 4)), q = t * 4 - k, [x, y] = PUNTOS[k], cae = 9 * (1 - suave(tramo(q, 0, .22))) + (q > .82 ? 9 * suave(tramo(q, .82, 1)) : 0); return [...PUNTOS.slice(0, k + (q > .22 ? 1 : 0)).map(([a, b]) => B(a - 1, b - 1, 3)), ...bandera(x, y - cae)]; } },
-  trazo: { ciclo: 6200, quieto: [R(7, 12, 58, 48)], accion: t => { if (t > .95) return []; const a = tramo(t, .03, .2), b = tramo(t, .22, .44), lotes = [[7, 12, 19, 20], [26, 12, 20, 20], [46, 12, 19, 20], [46, 40, 19, 20], [26, 40, 20, 20], [7, 40, 19, 20]], k = Math.floor((t - .48) / .075); return [parte(L(7, 32, 65, 32), a), parte(L(65, 40, 7, 40), a), ...[26, 46].flatMap(x => [parte(L(x, 32, x, 12), b), parte(L(x, 40, x, 60), b)]), k >= 0 && k < 6 ? H(...lotes[k], 3) : []]; } },
-  acuerdo: { ciclo: 4800, quieto: [P([36, 15], [36, 38], [59, 38]), C(36, 38, 23, 0, 270)], accion: t => rebanada(8 * (suave(tramo(t, .1, .32)) - suave(tramo(t, .74, .96))), t > .3 && t < .76) }
-});
+industria({ iconos });
 
 /* ——— 1 · Las redes que llegan: el punto salta a la red elegida ——— */
 const REDES = [
