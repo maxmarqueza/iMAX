@@ -17,6 +17,9 @@
 .vt:is([data-cara="ficha"], [data-cara="corte"]) .vt-anillos { opacity: 1; transition: opacity .5s var(--curva-ui) .3s; }
 .vt[data-cara="corte"] .vt-anillos circle:first-child { opacity: 0; }
 
+/* cuando ya no unen nada, las líneas se van poco a poco */
+.vt:is([data-cuadro="sueltos"], [data-cuadro="lista"], [data-cuadro="mensaje"]) .sv-lineas path:not(.va) { transition: opacity .38s var(--curva-ui); }
+
 /* ——— Caras de una pieza: loseta suelta, ficha y lo que se abre ——— */
 .cara { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .22s var(--curva-ui) calc(.06s + var(--dl, 0ms)); }
 .vt[data-cara="loseta"] .cara--loseta, .vt:is([data-cara="ficha"], [data-cara="corte"]) .cara--ficha { opacity: 1; transition: opacity .4s var(--curva-ui) calc(.12s + var(--dl, 0ms)); }
@@ -35,6 +38,7 @@
 .vt-centro > b { font-size: max(var(--minima), .8em); white-space: nowrap; }
 .vt-estado, .vt-cuenta { display: grid; justify-items: end; margin-left: auto; }
 .vt-estado em, .vt-cuenta em { grid-area: 1 / 1; display: flex; align-items: center; gap: .4em; padding: .3em .7em; border-radius: 99em; background: color-mix(in srgb, var(--acento) 9%, var(--blanco)); color: var(--acento); font: 500 var(--l)/1.3 var(--letra); white-space: nowrap; }
+.vt .vt-estado em, .vt .vt-estado em.va { transition: opacity .35s var(--curva-ui); }
 .vt-estado em.bien, .vt-cuenta em.bien { background: var(--bien-fondo); color: var(--bien-tinta); }
 .vt-estado em > i { width: .42em; height: .42em; border-radius: 50%; background: currentColor; animation: vt-late .9s var(--curva-ui) infinite alternate; }
 @keyframes vt-late { to { opacity: .25; } }
@@ -45,7 +49,7 @@
 .vt-suelto b { display: block; font-size: max(var(--minima), .76em); white-space: nowrap; }
 .vt-cambia { display: grid; margin-top: .15em; font-size: var(--l); white-space: nowrap; color: var(--gris); }
 .vt-cambia > span { grid-area: 1 / 1; } .vt-cambia > span:last-child { color: var(--acento); opacity: 0; }
-.va .vt-cambia > span { opacity: 1; transition: opacity .35s var(--curva-ui) .9s; } .va .vt-cambia > span:first-child { opacity: 0; }
+.va .vt-cambia > span { opacity: 1; transition: opacity .25s var(--curva-ui) .85s; } .va .vt-cambia > span:first-child { opacity: 0; }
 
 /* fichas */
 .vt [data-tono] { --tono: #2563eb; } .vt [data-tono="terreno"] { --tono: #16a34a; } .vt [data-tono="oficinas"] { --tono: #7c3aed; } .vt [data-tono="accesos"] { --tono: #d97706; } .vt [data-tono="patio"] { --tono: #0d9488; }
@@ -83,6 +87,10 @@
 .dz .traza { stroke-dasharray: 100; stroke-dashoffset: 100; } .va .dz .traza { stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--curva-ui) .5s; }
 .dz .punta { opacity: 0; } .va .dz .punta { opacity: 1; transition: opacity .25s var(--curva-ui) 1.1s; }
 .dz .crece { transform-box: fill-box; transform-origin: left; scale: 0 1; } .va .dz .crece { scale: 1 1; transition: scale .8s var(--curva) .45s; }
+/* tres a la vez: un renglón corto en cada una */
+.vt .vt-corta { width: 13.5em; height: 5.6em; padding-top: 3.72em; } .vt-corta::before { top: 3.3em; }
+.vt-lee [data-area="tierra"] { background: var(--area-tierra-fondo); color: var(--area-tierra); } .vt-lee [data-area="cielo"] { background: var(--area-cielo-fondo); color: var(--area-cielo); } .vt-lee [data-area="agua"] { background: var(--area-agua-fondo); color: var(--area-agua); }
+.vt-giro { width: 100%; height: 3.55em; margin-top: .45em; }
 .vt-lectura { display: flex; flex-direction: column; justify-content: space-between; }
 .vt-lectura .dz { width: 100%; height: 3.55em; margin-top: .15em; }
 .vt-lee { display: grid; flex: none; font-size: var(--l); white-space: nowrap; color: rgb(11 18 32 / .62); }

@@ -13,7 +13,7 @@ const curva = (a, b, c, d) => { const m = n((b + d) / 2); return `M${n(a)} ${n(b
 const puntas = (G, k) => { const N = G.nave, [x, y, w, h] = G[k], arriba = y < 14; return [x < 14 ? 11.4 : 28.6, arriba ? N[1] : N[1] + N[3], x + w / 2, arriba ? y + h : y]; };
 const cuadro = G => ({ ...Object.fromEntries(Object.entries(G).map(([k, v]) => [k, u(...v)])), ...PAPELES, lineas: LADOS.map(k => curva(...puntas(G, k))) });
 const abre = k => ({ ...MODELO, [k]: ABIERTA[k] });
-const FORMAS = { modelo: MODELO, piso: MODELO, luz: MODELO, revisa: abre("terreno"), altura: abre("patio"), lt: abre("terreno"), la: abre("accesos"), lp: abre("patio"), lo: abre("oficinas"), cAltura: CORTE, cPiso: CORTE, cLuz: CORTE, cTodo: CORTE };
+const FORMAS = { modelo: MODELO, piso: MODELO, luz: MODELO, revisa: abre("terreno"), entra: abre("accesos"), tres: { ...MODELO, terreno: [2.5, 3, 13.5, 5.6], accesos: [2.5, 25, 13.5, 5.6], patio: [24, 25, 13.5, 5.6] }, altura: abre("patio"), lt: abre("terreno"), la: abre("accesos"), lp: abre("patio"), lo: abre("oficinas"), cAltura: CORTE, cPiso: CORTE, cLuz: CORTE, cTodo: CORTE };
 for (const i of [0, 1, 2, 3, 4, 5]) FORMAS["p" + i] = FORMAS["q" + i] = MODELO;
 
 const conecta = { centro: u(...CENTRO), ...Object.fromEntries(PIEZAS.map(k => [k, u(...LOSETA[k])])), lineas: PIEZAS.map(k => { const c = LOSETA[k][0] + 2.4; return curva(Math.min(27.1, Math.max(12.9, c)), 13.6, c, 21); }) };
@@ -27,21 +27,22 @@ export const cuadros = {
 const seis = (l, ms) => [0, 1, 2, 3, 4, 5].flatMap(i => [l + i, ms]).slice(0, -1);
 export const pasos = {
   inicio: ["conecta", 900, "piezas"],
-  terreno: ["sueltos", 1300, "modelo", 1500, "revisa", { repite: 3400, desde: "modelo" }],
+  terreno: ["sueltos", 1300, "modelo", 1700, "revisa", 3400, "entra", 3400, "tres", { repite: 3400, desde: "modelo", quieto: "revisa" }],
   nave: ["modelo", 500, "altura", 3400, "piso", 1900, "luz", { repite: 2200, desde: "altura", quieto: "altura" }],
   papeles: [...seis("p", 420), 1300, ...seis("q", 1500), { repite: 1500, desde: "q0", quieto: "p5" }],
   lecturas: ["lt", 3000, "la", 3000, "lp", 3000, "lo", { repite: 3000, desde: "lt", quieto: "lt" }],
   corte: ["cAltura", 3000, "cPiso", 3000, "cLuz", { repite: 3000, desde: "cAltura", quieto: "cTodo" }],
   lista: { cuadros: ["lista"], entra: E => marca(E), avance: (p, E) => marca(E) },
-  pregunta: ["mensaje", 1050, "contesta"],
+  pregunta: ["mensaje", 1150, "contesta"],
 };
 
 // ——— lo que no es mover piezas ———
 const relojes = {};
-// el rótulo de cada línea se apaga con ella y vuelve en su nuevo lugar
+// las líneas y sus rótulos se apagan cuando su ficha se mueve y vuelven juntos, ya en su lugar, a los 780 ms
 export function alPoner(nombre, E, antes) {
-  const T = E.tablero, G = FORMAS[nombre]; T.dataset.cara = G === CORTE ? "corte" : G ? "ficha" : "loseta";
-  for (const r of $$("[data-r]", T)) { const k = r.dataset.r, d = G && G !== CORTE ? puntas(G, k) : null, lugar = d ? `${n((d[0] + d[2]) / 2)} ${n((d[1] + d[3]) / 2)}` : ""; if (r.dataset.lugar === lugar) continue; r.dataset.lugar = lugar; r.classList.remove("va"); clearTimeout(relojes[k]); if (!lugar) continue; const pon = () => { const [x, y] = lugar.split(" "); r.style.setProperty("--x", x); r.style.setProperty("--y", y); r.classList.add("va"); }; if (quieto()) pon(); else relojes[k] = setTimeout(pon, FORMAS[antes] && FORMAS[antes] !== CORTE ? 1000 : 1200); }
+  const T = E.tablero, G = FORMAS[nombre], vuelve = (k, fn) => { clearTimeout(relojes[k]); if (fn) { if (quieto()) fn(); else relojes[k] = setTimeout(fn, 780); } }; T.dataset.cara = G === CORTE ? "corte" : G ? "ficha" : "loseta";
+  const cuantas = G ? LADOS.length : nombre === "conecta" || nombre === "piezas" ? PIEZAS.length : 0; vuelve("lineas", cuantas && antes && (() => $$(".sv-lineas path", T).slice(0, cuantas).forEach(p => p.classList.add("va"))));
+  for (const r of $$("[data-r]", T)) { const k = r.dataset.r, d = G && G !== CORTE ? puntas(G, k) : null, lugar = d ? `${n((d[0] + d[2]) / 2)} ${n((d[1] + d[3]) / 2)}` : ""; if (r.dataset.lugar === lugar) continue; r.dataset.lugar = lugar; r.classList.remove("va"); vuelve(k, lugar && (() => { const [x, y] = lugar.split(" "); r.style.setProperty("--x", x); r.style.setProperty("--y", y); r.classList.add("va"); })); }
 }
 // los papeles se marcan cuando su renglón pasa por la línea de lectura; al subir se desmarcan
 let marcados = 0;
