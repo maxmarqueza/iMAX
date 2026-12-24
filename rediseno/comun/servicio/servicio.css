@@ -1,4 +1,4 @@
-/* Plantilla de servicio: renta, venta, construcción y parques. La hace el agente 05; cómo se usa, en docs/entregas/05.md
+/* Plantilla de servicio: renta, venta, construcción y parques. La hace el agente 05; cómo se usa, en LEEME.md
    Se importa en el index.css de la página:  @import "../../comun/servicio/servicio.css";
    --t     avance de la hoja, de 0 a 1 (atado al scroll)      --abre  lo mismo con su curva: 0 vista completa, 1 a la mitad
    Lo que cada página puede cambiar:  --foco (qué parte del paisaje queda a la vista)  --foco-cel  --z0 y --z1 (de dónde a dónde se usa el tablero) */
@@ -8,6 +8,7 @@
 .sv { --r-hoja: 0px; --foco: 50%; --z0: .0625; --z1: .965; --sv-orilla: clamp(48px, 5vw, 88px); --sv-raya: clamp(48px, 8svh, 88px); --curva-pieza: cubic-bezier(.22, 1, .36, 1); }
 .sv-fondo { position: absolute; inset: 0; z-index: -1; display: block; }
 .sv-fondo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco) 50%; }
+.sv-estela { right: auto; width: calc(200% / (2 - var(--abre, 0))); }
 .sv-barra { position: absolute; inset: 0 0 auto; height: calc(57.5svh + 34px); visibility: hidden; }
 
 /* ——— Portada ——— */
@@ -21,6 +22,9 @@
 html.js .sv-dicho, html.js .sv-baja { opacity: 0; translate: 0 14px; }
 html.js .sv.entra .sv-dicho, html.js .sv.entra .sv-baja { opacity: 1; translate: 0 0; transition: opacity .2s var(--curva-ui), translate .7s var(--curva); }
 html.js .sv.entra .sv-baja { transition-delay: .45s; }
+
+/* la banda de la barra, al subir: papel casi opaco, para que el paisaje no la pinte de azul */
+body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-fondo) 96%, transparent); }
 
 /* ——— Texto ——— */
 .sv-texto h2 { max-width: 34rem; font: 400 clamp(1.5rem, 2.2vw, 2.125rem)/1.12 var(--letra); letter-spacing: -.022em; text-wrap: balance; }
@@ -45,7 +49,7 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
 .sv-pasos p + h3 { margin-top: 28px; }
 .sv-pasos p + p { margin-top: 10px; }
 .sv-pasos .sv-fichas + p { margin-top: 16px; }
-.sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li { padding: 27px 0; border-top: 1px solid var(--tinta-3); } .sv-pasos--raya > li:last-child { padding-bottom: 0; }
+.sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 26px 0 30px; border-top: 1px solid var(--tinta-3); } .sv-pasos--raya h3 { font-size: var(--t-s); }
 /* fichas con ícono */
 .sv-fichas { display: flex; flex-wrap: wrap; gap: 6px; max-width: 32rem; margin-top: 18px; }
 .sv-fichas > li { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-pildora); background: var(--blanco); font: 400 var(--c-nota)/1 var(--letra); color: var(--tinta-2); }
@@ -119,10 +123,12 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
   .sv-escena { position: absolute; inset: 72px 2% 12px; container-type: size; }
   .sv-tablero { --u: calc(1cqh / (var(--z1) - var(--z0))); left: 50%; top: calc(-100 * var(--z0) * var(--u)); translate: -50% 0; transition: opacity .2s var(--curva-ui); }
   html.js .sv:not(.enciende) .sv-tablero { opacity: 0; }
+  html.js .sv.ya :is(.sv-muestra, .sv-baja) { transition: opacity .2s var(--curva-ui); }
+  html.js .sv.enciende :is(.sv-muestra, .sv-baja) { opacity: 0; pointer-events: none; }
   .sv-texto { position: relative; padding: 0 var(--margen); }
   .sv-hueco { display: none; }
   .sv-bloque:nth-child(2) { padding-top: 8svh; }
-  .sv-pasos { margin-top: 24px; } .sv-pasos > li { padding-bottom: 12svh; } .sv-pasos--raya > li { padding-block: 27px; }
+  .sv-pasos { margin-top: 24px; } .sv-pasos > li { padding-bottom: 12svh; } .sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 22px 0 26px; }
 }
 @media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(36rem * (var(--z1) - var(--z0)) + 84px); } }
 @media (max-width: 640px) {
@@ -132,12 +138,12 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
 
 /* ——— Cierre: las cuatro formas ——— */
 .sv-cierre { --r-hoja: 0px; margin-top: -1px; padding: calc(clamp(80px, 16svh, 180px) + 1px) var(--orilla) clamp(120px, 24svh, 280px); }
-.sv-cierre h2 { max-width: 14.4em; margin-bottom: clamp(48px, 6vw, 88px); font: 400 var(--t-g)/1.08 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
+.sv-cierre h2 { max-width: 8.6em; margin-bottom: clamp(48px, 6vw, 88px); font: 400 var(--t-g)/1.08 var(--letra); letter-spacing: -.02em; }
 .sv-cierre nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px var(--col); max-width: var(--max); }
-.sv-cierre a { display: grid; align-content: start; gap: 20px; transition: opacity .25s var(--curva-ui); }
+.sv-cierre a { display: grid; grid-template-rows: 1fr auto; gap: 20px; transition: opacity .25s var(--curva-ui); }
 .sv-cierre-frase { max-width: 10.2em; font: 400 var(--t-mg)/1.18 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
 .sv-cierre-frase span { transition: color .22s var(--curva-ui) calc(var(--w, 0) * 35ms); }
-.sv-cierre-liga { display: flex; align-items: center; gap: 8px; margin-top: auto; font: 500 var(--c-menu)/1 var(--letra); color: var(--tinta-2); transition: color var(--base) var(--curva-ui); }
+.sv-cierre-liga { display: flex; align-items: center; gap: 8px; font: 500 var(--c-menu)/1 var(--letra); color: var(--tinta-2); transition: color var(--base) var(--curva-ui); }
 .sv-cierre-liga i { display: grid; place-items: center; width: 16px; height: 16px; overflow: hidden; }
 .sv-cierre-liga svg { width: 15px; height: 15px; }
 .sv-cierre-liga path { stroke-width: 2; }
@@ -145,8 +151,19 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
 .sv-cierre a:is(:hover, :focus-visible) .sv-cierre-liga { color: var(--tinta); }
 @media (hover: hover) { .sv-cierre nav:has(a:hover) a:not(:hover) { opacity: .4; } .sv-cierre a:hover svg { animation: sv-vuelta .5s var(--curva-ui); } }
 @keyframes sv-vuelta { 50% { translate: 140% -140%; } 50.1% { translate: -140% 140%; } }
-@media (max-width: 900px) { .sv-cierre nav { grid-template-columns: minmax(0, 1fr); } .sv-cierre a { gap: 14px; } .sv-cierre-frase { max-width: 13.2em; } }
+@media (max-width: 900px) { .sv-cierre nav { grid-template-columns: minmax(0, 1fr); } .sv-cierre a { gap: 14px; } .sv-cierre-frase { max-width: 12em; } .sv-cierre a[href="/construccion/"] .sv-cierre-frase { max-width: 9em; } }
 
-/* sin JavaScript: la hoja ya abierta y todo a la vista */
-@media (min-width: 901px) { html:not(.js) .sv { --abre: 1; --t: 1; } html:not(.js) .sv-portada { visibility: visible; clip-path: none; grid-area: auto / 1 / auto / 3; position: relative; width: 100%; background: var(--cielo); } html:not(.js) .sv-portada > .sv-fondo { display: block; } html:not(.js) .sv-titular { opacity: 1; } html:not(.js) .sv-hueco { display: none; } html:not(.js) :is(.sv-vista, .sv-texto) { grid-row: 2; } }
+/* sin JavaScript: portada completa arriba, la hoja ya abierta y, de lo que se turna, solo lo último */
+html:not(.js) :is(.sv-dice, .sv-apilado, .sv-lado, .sv-muestra dd, .sv-total > b) > [data-en]:not(:last-child) { display: none; }
+html:not(.js) .sv-muestra { opacity: 1; }
+html:not(.js) body.servicio .barra { position: absolute; }
+@media (min-width: 901px) {
+  html:not(.js) .sv { --abre: 1; --t: 1; }
+  html:not(.js) .sv-portada { visibility: visible; clip-path: none; grid-area: auto / 1 / auto / 3; position: relative; width: 100%; background: var(--cielo); }
+  html:not(.js) .sv-portada > .sv-fondo { display: block; }
+  html:not(.js) .sv-titular { opacity: 1; }
+  html:not(.js) .sv-hueco { display: none; }
+  html:not(.js) :is(.sv-vista, .sv-texto) { grid-row: 2; }
+}
+@media (max-width: 900px) { html:not(.js) .sv-vista { position: relative; top: 0; height: 42svh; } }
 @media (prefers-reduced-motion: reduce) { .sv *, .sv *::before, .sv-cierre * { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }
