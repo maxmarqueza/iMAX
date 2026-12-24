@@ -1,0 +1,107 @@
+@import "../../preguntas/arriba.css";
+
+.proceso-arriba { padding-top: min(22vh, 220px); padding-bottom: 6vh; }
+.proceso-ancha { position: relative; aspect-ratio: 1.81; overflow: hidden; border-radius: var(--r-escena); background: var(--hundido); }
+.proceso-ancha img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ——— Listas: seis etapas y tomas de obra ——— */
+.lista-seccion { padding-top: clamp(96px, 12vw, 170px); }
+.lista-seccion--obra { padding-top: clamp(120px, 14vw, 200px); }
+.lista-cabeza { margin-bottom: clamp(36px, 4.5vw, 64px); }
+.lista-cabeza--tres { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 40px); align-items: center; }
+.lista-cabeza--tres .texto-g { max-width: 34rem; line-height: 1.55; }
+.proceso-marca { width: clamp(64px, 6vw, 96px); }
+.proceso-marca svg { width: 100%; height: auto; }
+.lista-pie { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 48px); }
+.lista-pie:not(:has(> :not([hidden]))) { display: none; }
+/* este botón no se llena de tinta: solo se marca su orilla */
+.sin-relleno .boton-relleno { display: none; }
+.sin-relleno:is(:hover, :focus-visible) { background: rgb(11 18 32 / .04); box-shadow: inset 0 0 0 1px var(--tinta); }
+
+.lista { position: relative; }
+.renglones { border-top: 1px solid var(--tinta-3); }
+.renglon { border-bottom: 1px solid var(--tinta-3); scroll-margin-top: 96px; }
+.renglon-caja { display: grid; grid-template-columns: minmax(8rem, .55fr) minmax(0, 2fr) minmax(0, 1.2fr) 7.5rem 1.25rem; column-gap: clamp(16px, 2vw, 32px); align-items: center; width: 100%; padding: clamp(18px, 1.9vw, 26px) 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; }
+.renglon-caja:focus-visible { outline-offset: -3px; }
+.renglon-dato, .renglon-fecha { font: 400 var(--c-s)/1.5 var(--letra); letter-spacing: 0; color: var(--tinta-2); }
+.renglon-texto { display: flex; flex-direction: column; gap: 4px; }
+.renglon-texto b { font: 400 var(--t-m)/1.2 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
+.renglon-texto > span { font: 400 var(--c-s)/1.5 var(--letra); letter-spacing: 0; color: var(--tinta-2); }
+.renglon-flecha { grid-column: 5; justify-self: center; color: var(--tinta-2); transition: translate var(--base) var(--curva), color var(--base) var(--curva-ui); }
+.renglon-flecha svg { width: 1.1rem; height: 1.1rem; }
+.renglon-galon { grid-column: 5; justify-self: center; position: relative; width: 14px; height: 14px; overflow: hidden; color: var(--tinta-2); transition: rotate var(--lento) var(--curva), color var(--base) var(--curva-ui); }
+.renglon-galon::before, .renglon-galon::after { content: ""; position: absolute; left: 3px; top: 2px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; rotate: 45deg; transition: translate var(--lento) var(--curva); }
+.renglon-galon::after { translate: 0 -14px; }
+.renglon.abierto .renglon-galon { rotate: 180deg; }
+
+/* lo que se abre: en la columna del texto, para que la foto quede a un lado */
+.renglon-mas { display: grid; grid-template-rows: 1fr; }
+.renglon-mas > div { min-height: 0; overflow: hidden; }
+.renglon-cuerpo { display: grid; grid-template-columns: minmax(8rem, .55fr) minmax(0, 2fr) minmax(0, 1.2fr) 7.5rem 1.25rem; gap: 14px clamp(16px, 2vw, 32px); padding-bottom: clamp(24px, 2.6vw, 36px); font: 400 var(--c-g)/1.55 var(--letra); color: var(--tinta-2); }
+.renglon-cuerpo > p { grid-column: 2; }
+.renglon-cuerpo b { font-weight: 600; color: var(--tinta); }
+.etapa-foto, .lista-aviso { display: none; }
+html.js .renglon-mas { grid-template-rows: 0fr; transition: grid-template-rows var(--base) var(--curva); }
+html.js .renglon-mas > div { visibility: hidden; transition: visibility 0s var(--base); }
+html.js .renglon-cuerpo { opacity: 0; transition: opacity var(--rapido) var(--curva-ui); }
+html.js .renglon.abierto .renglon-mas { grid-template-rows: 1fr; }
+html.js .renglon.abierto .renglon-mas > div { visibility: visible; transition-delay: 0s; }
+html.js .renglon.abierto .renglon-cuerpo { opacity: 1; transition-delay: var(--rapido); }
+html.js .renglones.sin-animar * { transition: none !important; }
+
+/* ——— La miniatura: vive en la tercera columna y viaja de renglón en renglón ——— */
+.asoma { --lado: clamp(160px, 15vw, 260px); position: absolute; left: 0; top: 0; z-index: 2; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2); overflow: hidden; border-radius: var(--r-escena); background: var(--hundido); pointer-events: none; opacity: 0; scale: .94; transition: opacity var(--base) var(--curva-ui), scale var(--lento) var(--curva); }
+.asoma.ve { opacity: 1; scale: 1; }
+.asoma-foto { position: absolute; inset: 0; }
+.asoma-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 901px) {
+  .renglon-foto { align-self: center; height: 0; overflow: hidden; }
+  .renglon-foto img { display: none; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .renglon-caja, .renglon-cuerpo { transition: opacity var(--base) var(--curva-ui); }
+  .renglones:has(.renglon:hover) .renglon:not(:hover) :is(.renglon-caja, .renglon-mas) { opacity: .4; }
+  .renglon:hover :is(.renglon-flecha, .renglon-galon) { color: var(--tinta); }
+  .renglon-caja:hover .renglon-flecha { translate: 2px -2px; }
+  .renglon:hover .renglon-galon::before { translate: 0 14px; }
+  .renglon:hover .renglon-galon::after { translate: 0 0; }
+}
+.renglon-mas { transition: grid-template-rows var(--base) var(--curva), opacity var(--base) var(--curva-ui) !important; }
+
+@media (max-width: 900px) {
+  .lista-cabeza--tres { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .renglon-caja { grid-template: "foto texto flecha" auto "foto dato flecha" auto / 4rem minmax(0, 1fr) 1.25rem; gap: 4px 16px; }
+  .renglon-foto { grid-area: foto; align-self: center; width: 4rem; height: 4rem; border-radius: var(--r-escena); background: var(--hundido); }
+  .renglon-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .renglon-texto { grid-area: texto; }
+  .renglon-texto b { font-size: 1.125rem; text-wrap: wrap; }
+  .renglon-dato { grid-area: dato; }
+  .renglon-fecha { display: none; }
+  .renglon-flecha, .renglon-galon { grid-area: flecha; }
+  .renglon-cuerpo { grid-template-columns: minmax(0, 1fr); padding-top: 6px; }
+  .renglon-cuerpo > :is(p, figure) { grid-column: 1; }
+  .lista-aviso { display: block; margin-top: 12px; }
+  .etapa-foto { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-escena); background: var(--hundido); }
+  .etapa-foto img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* ——— Ventana donde se ven las tomas: nace del renglón tocado ——— */
+.visor { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; visibility: hidden; transition: visibility 0s .5s; }
+.visor-velo { position: absolute; inset: 0; background: rgb(11 18 32 / .4); opacity: 0; transition: opacity var(--base) var(--curva-ui); }
+.visor .ventana { position: relative; left: auto; top: auto; width: min(100%, 1080px, calc((100svh - 32px - 2.25rem) * 16 / 9)); height: auto; background: #eeeff2; opacity: 0; scale: .16; transform-origin: var(--vx, 50%) var(--vy, 50%); transition: opacity var(--rapido) var(--curva-ui) .1s, scale .45s cubic-bezier(.6, 0, .3, 1); }
+.visor .ventana-vista { aspect-ratio: 16 / 9; flex: none; background: var(--tinta); }
+.visor .ventana-puntos > button { cursor: pointer; }
+.visor .ventana-puntos > i { opacity: .55; }
+.visor video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; cursor: pointer; }
+.visor-avance { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--nube); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.visor-pausa { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--r-control); background: var(--vidrio); color: var(--nube); -webkit-backdrop-filter: blur(var(--vidrio-borroso)); backdrop-filter: blur(var(--vidrio-borroso)); transition: background-color var(--rapido) var(--curva-ui); }
+.visor-pausa:hover { background: var(--vidrio-2); }
+.visor-pausa svg { grid-area: 1 / 1; width: 1.1rem; height: 1.1rem; }
+.visor-pausa svg:first-child, .visor.en-pausa .visor-pausa svg:last-child { visibility: hidden; }
+.visor.en-pausa .visor-pausa svg:first-child { visibility: visible; }
+.visor.abierto { visibility: visible; transition-delay: 0s; }
+.visor.abierto .visor-velo { opacity: 1; }
+.visor.abierto .ventana { opacity: 1; scale: 1; transition: opacity var(--rapido) var(--curva), scale var(--lento) cubic-bezier(.2, .9, .25, 1.05); }
+
+@media (prefers-reduced-motion: reduce) { html.js :is(.renglon *, .asoma, .visor, .visor *) { transition: none !important; } .visor .ventana { scale: 1; } }
