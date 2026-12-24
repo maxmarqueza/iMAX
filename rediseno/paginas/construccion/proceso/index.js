@@ -33,7 +33,7 @@ function asoma(lista) {
 if (fino()) $$("[data-lista]").forEach(asoma);
 
 // ——— Etapas que se abren. Cada una tiene su liga: /construccion/proceso/#estructura
-const pon = (r, si) => { r.classList.toggle("abierto", si); $(".renglon-caja", r).setAttribute("aria-expanded", String(si)); };
+const pon = (r, si) => { if (si) r.classList.add("vista"); r.classList.toggle("abierto", si); $(".renglon-caja", r).setAttribute("aria-expanded", String(si)); };
 $$("button.renglon-caja").forEach(b => { b.setAttribute("aria-expanded", "false"); b.addEventListener("click", () => { const r = b.closest(".renglon"); pon(r, !r.classList.contains("abierto")); }); });
 function abre(id) { const r = id && document.getElementById(id); if (!r?.matches("li.renglon")) return; const l = r.parentElement; l.classList.add("sin-animar"); pon(r, true); void l.offsetHeight; requestAnimationFrame(() => l.classList.remove("sin-animar")); return r; }
 const pedida = abre(decodeURIComponent(location.hash.slice(1)) || llegada?.seccion); if (pedida && !llegada?.seccion) document.fonts.ready.then(() => pedida.scrollIntoView({ behavior: "instant" }));
@@ -51,7 +51,7 @@ for (const b of $$("[data-mas]")) {
 
 // ——— Ventana de las tomas: crece desde donde se tocó, se cierra con Escape y regresa el foco
 // Cada toma trae [grande AV1, grande H.264, chica AV1, chica H.264], corre pareja y cierra en ciclo. Los archivos van escritos completos para que arma.mjs los copie.
-const TOMAS = { ...VIDEOS, recorrido: [, "/recursos/reales/reel.mp4", , "/recursos/reales/reel-m.mp4"] };
+const TOMAS = { ...VIDEOS, recorrido: ["/recursos/nosotros/obra-av1.mp4", "/recursos/nosotros/obra.mp4", "/recursos/nosotros/obra-m-av1.mp4", "/recursos/nosotros/obra-m.mp4"] };
 const fuente = (src, codec) => Object.assign(document.createElement("source"), { src, type: `video/mp4; codecs="${codec}"` });
 let visor, de, video, avanza = false;
 function haz() {
@@ -66,7 +66,7 @@ async function muestra(liga, e) {
   v.style.left = v.style.top = v.style.margin = ""; const r = liga.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, W = v.offsetWidth, H = v.offsetHeight; visor.style.setProperty("--vx", `${x - (innerWidth - W) / 2}px`); visor.style.setProperty("--vy", `${y - (innerHeight - H) / 2}px`);
   const chica = W * Math.min(2, devicePixelRatio || 1) <= 1000, lote = liga.dataset.video + (chica ? "-m" : "");
   if (video.dataset.lote === lote) video.currentTime = 0;
-  else { const [av1, h264] = TOMAS[liga.dataset.video].slice(chica ? 2 : 0); video.dataset.lote = lote; video.poster = liga.dataset.espera; video.replaceChildren(...[av1 && fuente(av1, chica ? "av01.0.04M.10" : "av01.0.08M.10"), fuente(h264, "avc1.640028")].filter(Boolean)); video.load(); }
+  else { const [av1, h264] = TOMAS[liga.dataset.video].slice(chica ? 2 : 0); video.dataset.lote = lote; video.poster = liga.dataset.espera; video.replaceChildren(fuente(av1, chica ? "av01.0.04M.10" : "av01.0.08M.10"), fuente(h264, "avc1.640028")); video.load(); }
   await siguiente(); visor.classList.add("abierto"); raiz.classList.add("fija"); otros().forEach(o => { o.inert = true; }); $(".ventana-puntos button", visor).focus({ preventScroll: true }); video.play().catch(() => {});
   if (!avanza) { avanza = true; const linea = $(".visor-avance", visor); cuadro(() => { if (!visor.classList.contains("abierto")) { avanza = false; return false; } linea.style.transform = `scaleX(${video.duration ? video.currentTime / video.duration : 0})`; }); }
 }
