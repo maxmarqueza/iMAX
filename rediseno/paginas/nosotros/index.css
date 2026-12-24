@@ -6,6 +6,7 @@
 .nos-entrada { position: relative; isolation: isolate; padding: clamp(140px, 22vh, 220px) 0 var(--y-seccion); }
 .nos-entrada::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: clamp(460px, 72vh, 760px); pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--cielo) 11%, var(--papel)), color-mix(in srgb, var(--cielo) 5%, var(--papel)) 55%, var(--papel)); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); /* el grano del papel entra poco a poco, sin orilla */ }
 .nos-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: end; gap: 28px var(--hueco); }
+@media (min-width: 981px) { .nos-cabeza { grid-template-columns: minmax(max-content, 1fr) minmax(17rem, 23rem); } }   /* el título siempre en dos renglones; en pantallas justas cede el texto */
 .nos-titulo { text-wrap: balance; }
 .nos-renglon { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .nos-renglon > span { display: inline-block; }
@@ -23,6 +24,7 @@
 .nos-subtitulo { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 5% max(12px, 2.2cqw); font: 500 clamp(.8125rem, 2.3cqw, 2.375rem)/1.2 var(--letra); letter-spacing: .02em; text-align: center; color: var(--blanco); text-shadow: 0 1px 3px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .35); opacity: 0; pointer-events: none; }
 .nos-video.corre .nos-subtitulo { opacity: 1; }
 .nos-toca { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; }
+.cursor-marco.juega + .cursor-punto { opacity: 0; }   /* dentro del aro solo va el ícono */
 .nos-toca:focus-visible { outline: none; }
 .nos-video:has(.nos-toca:focus-visible) { outline: 2px solid var(--acento); outline-offset: 4px; }
 
@@ -44,9 +46,9 @@ html.js .nos-entrada:not(.ya) .nos-resumen { scale: 1.05; }
 .nos-razones > .nos-clave { margin-bottom: 8px; font: 400 clamp(1.35rem, 2vw, 1.875rem)/1.32 var(--letra); letter-spacing: -.018em; color: var(--tinta); }
 .nos-razones .liga { color: var(--tinta); }
 .nos-cuida { display: grid; grid-template-columns: repeat(6, max-content); justify-content: space-between; align-items: center; gap: 28px 16px; max-width: var(--lectura); margin-top: clamp(32px, 3.6vw, 52px); }
-.nos-cuida li { display: flex; align-items: center; gap: .4em; min-height: 1.4375rem; font: 600 var(--c-s)/1.4 var(--letra); letter-spacing: -.01em; white-space: nowrap; color: rgb(11 18 32 / .5); transition: color var(--rapido) var(--curva-ui); }
-.nos-cuida li:hover { color: var(--tinta); }
-.nos-cuida svg { flex: none; width: 1.25em; height: 1.25em; }
+.nos-cuida li { display: flex; align-items: center; gap: .4em; min-height: 1.4375rem; font: 700 clamp(.8125rem, 1.3vw, var(--c-s))/1.4 var(--letra); letter-spacing: -.015em; white-space: nowrap; opacity: .5; transition: opacity var(--rapido) var(--curva-ui); }
+.nos-cuida li:hover { opacity: 1; }
+.nos-cuida svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 2.1; }
 
 /* ——— Los tres giros: la foto cambia con el renglón ——— */
 .nos-giros { padding-block: var(--y-seccion); }
@@ -65,8 +67,9 @@ html.js .nos-entrada:not(.ya) .nos-resumen { scale: 1.05; }
 .nos-puesto { flex: none; font: 400 var(--c-s)/1.5 var(--letra); color: var(--tinta-2); }
 .nos-lista.elige .nos-nombre { color: var(--tinta-3); }
 .nos-lista.elige > .va .nos-nombre { color: var(--tinta); translate: 8px 0; }
-.nos-lista > li > ul { max-height: 0; padding-left: 8px; overflow: hidden; visibility: hidden; font: 400 var(--c-s)/1.6 var(--letra); color: var(--tinta-2); transition: max-height var(--lento) var(--curva), padding var(--lento) var(--curva), visibility 0s linear var(--lento); }
-.nos-lista > .va > ul { max-height: 8rem; padding-bottom: 20px; visibility: visible; transition: max-height var(--lento) var(--curva), padding var(--lento) var(--curva), visibility 0s; }
+.nos-lista > li > ul { padding: 0 0 20px 8px; font: 400 var(--c-s)/1.6 var(--letra); color: var(--tinta-2); }
+html.js .nos-lista > li > ul { max-height: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; transition: max-height var(--lento) var(--curva), padding var(--lento) var(--curva), visibility 0s linear var(--lento); }
+html.js .nos-lista > .va > ul { max-height: 8rem; padding-bottom: 20px; visibility: visible; transition: max-height var(--lento) var(--curva), padding var(--lento) var(--curva), visibility 0s; }
 
 /* ——— Tres datos ——— */
 .nos-numeros { padding-bottom: var(--y-seccion); }
@@ -92,10 +95,15 @@ html.js .nos-entrada:not(.ya) .nos-resumen { scale: 1.05; }
   .nos-video { --proporcion: 1.7778; }
   .nos-fijo { position: static; }
   .nos-razones { padding-top: 24px; }
-  .nos-cuida { grid-template-columns: repeat(3, max-content); } .nos-cuida li { min-height: 0; }
+  .nos-cuida { grid-template-columns: repeat(3, max-content); } .nos-cuida li { min-height: 0; font-size: var(--c-s); }
   .nos-numeros dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .nos-numeros dl > div { padding-block: 24px 4px; }
 }
+/* sin JavaScript: la tira completa y quieta, y el video con los controles del navegador */
+html:not(.js) .nos-toca { display: none; }
+html:not(.js) .nos-video::after { opacity: 0; }
+html:not(.js) .nos-tira { -webkit-mask-image: none; mask-image: none; }
+html:not(.js) .nos-tira ul { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; gap: 16px 40px; padding-inline: var(--margen); animation: none; }
 @media (prefers-reduced-motion: reduce) {
   html.js .nos-entrada .nos-renglon > span, html.js .nos-entrada .nos-texto, html.js .nos-entrada .nos-video, html.js .nos-entrada .nos-resumen { opacity: 1; translate: 0 0; scale: 1; transition: none; }
   .nos-video.se-mueve { transition: none; }

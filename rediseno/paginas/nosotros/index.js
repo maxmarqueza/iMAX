@@ -24,12 +24,12 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
   const enCursor = () => $(".cursor-marco svg path")?.setAttribute("d", abierto ? TACHE : JUEGA);
   function mueve(si) {                                                      // de la medida que tiene ahora a la nueva, en 1 s
     const mio = ++turno, r = caja.getBoundingClientRect(), x = parseFloat(getComputedStyle(caja).marginLeft) || 0, m = medida(si), igual = Math.abs(r.height - m.h) < 2;
-    if (igual && !si) { suelta(); return { m, r, igual }; } caja.classList.remove("se-mueve"); pon({ w: r.width, h: r.height, x }); void caja.offsetWidth; caja.classList.add("se-mueve"); ancla("none"); pon(m);
+    if (igual && !si) { caja.classList.remove("se-mueve"); suelta(); ancla(""); return { m, r, igual }; } caja.classList.remove("se-mueve"); pon({ w: r.width, h: r.height, x }); void caja.offsetWidth; caja.classList.add("se-mueve"); ancla("none"); pon(m);
     espera(quieto() ? 0 : 1040).then(() => { if (mio !== turno) return; caja.classList.remove("se-mueve"); ancla(""); if (!si) suelta(); }); return { m, r, igual };
   }
   function abre() {
     if (abierto) return; abierto = true; rotulo.textContent = CERRAR; enCursor(); caja.classList.add("abierto"); if (obra.readyState) obra.currentTime = 0; corre(obra);
-    const { m, r, igual } = mueve(true); if (!igual) irA(r.top + scrollY - (innerHeight - m.h) / 2 + 24, 1000, PAREJA); cuadro(lleva);
+    const { m, r, igual } = mueve(true); if (!igual || r.top < 0 || r.bottom > innerHeight) irA(r.top + scrollY - (innerHeight - m.h) / 2 + 24, 1000, PAREJA); cuadro(lleva);
   }
   function cierra(motivo) {
     if (!abierto) return; abierto = false; rotulo.textContent = VER; enCursor(); caja.classList.remove("abierto", "corre"); obra.pause(); caja.style.setProperty("--p", 0); sub.textContent = ""; if (seVe && !ahorra()) corre(resumen);
