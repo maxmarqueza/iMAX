@@ -1,6 +1,5 @@
 /* ——— Guías: cuatro tarjetas blancas con su emblema; hasta 900 px se deslizan de lado ——— */
 .guias { padding-block: var(--y-seccion); }
-.guias :focus-visible { outline-color: var(--acento); }
 .guias-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(20px, 3vh, 28px); }
 .guias-mas { font-weight: 500; }
 .guias-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }

@@ -1,16 +1,11 @@
 /* ——— Obra real: tarjeta blanca con una toma nuestra, tres renglones y lo que quedó hecho ——— */
 .obra { padding-top: var(--y-bloque); }
-.obra :focus-visible { outline-color: var(--acento); }
 .obra-rotulo { margin-bottom: clamp(20px, 3vh, 32px); font: 400 var(--t-m)/1.15 var(--letra); letter-spacing: var(--junta-titulo); }
 .obra-tarjeta { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); align-items: center; gap: 24px clamp(24px, 4vw, 64px); padding: clamp(16px, 2.4vw, 32px); border-radius: var(--r-tarjeta); background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
 .obra-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .obra-texto h3 { margin: 8px 0 12px; font: 600 var(--t-mg)/1.12 var(--letra); letter-spacing: -.025em; text-wrap: balance; }
 .obra-texto p { color: var(--tinta-2); text-wrap: pretty; }
 .obra-texto .boton { margin-top: 20px; }
-/* la tarjeta va sobre papel aunque la página empiece en azul */
-.obra-texto .boton--linea { color: var(--tinta); box-shadow: inset 0 0 0 1px rgb(11 18 32 / .35); }
-.obra-texto .boton--linea:hover { box-shadow: inset 0 0 0 1px var(--tinta); }
-.obra-texto .boton--linea .boton-relleno { background: var(--tinta); color: var(--blanco); }
 .obra-texto .boton svg { width: 1rem; height: 1rem; stroke-width: 2; transition: translate var(--base) var(--curva); }
 .obra-texto .boton:is(:hover, :focus-visible) svg { translate: 3px 0; }
 
