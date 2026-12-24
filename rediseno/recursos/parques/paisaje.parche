@@ -5,57 +5,66 @@
  static void prepara(const string &n) {
    SOL = uni({-.74f, .38f, -.44f}); SOLT = uni({-.86f, .25f, .14f}); E = {};
 +#include "parques.h"
-   if (n == "inicio") {
-     LOMAS = [](f x, f z) { f lj = ss(500, 1100, z), h = 5 + (7 + 9 * lj) * fbm(x / 300, z / 300, 11, 2) + (5.2f + 3 * lj) * fbm(x / 128, z / 128, 12, 2) + 1.1f * fbm(x / 46, z / 46, 13, 2);
-       h += loma(x, z, -84, 62, 112, 42, 27, -.36f);                   // orilla dorada de enfrente, más alta a la izquierda
+   if (n == "inicio" || n == "inicio-alto") {
+     LOMAS = [](f x, f z) { f lj = ss(500, 1100, z), h = 5 + (7 + 9 * lj) * fbm(x / 300, z / 300, 11, 2) + (5.2f + 3 * lj) * fbm(x / 128, z / 128, 12, 2) + .6f * fbm(x / 58, z / 58, 13, 2);
+       h += loma(x, z, -92, 104, 118, 44, 33, -.34f);                   // orilla dorada de enfrente, más alta a la izquierda
 --- a/rediseno/herramientas/paisaje/horno.cpp
 +++ b/rediseno/herramientas/paisaje/horno.cpp
-@@ -35,6 +35,7 @@
- struct Nave { f x, z, giro, largo, fondo, alto; int dientes; f piso; int andenes; bool logo; f obra; int cajas; }; static vector<Nave> NAVES; struct Arbol { f x, z, alto, ancho; uint32_t s; }; static vector<Arbol> ARBOLES;
+@@ -37,6 +37,8 @@
+ static inline f camino(f x, f z) { f m = 1e9f; for (size_t i = 1; i < ENTRADA.size(); i++) { f ax = ENTRADA[i - 1].x, az = ENTRADA[i - 1].z, bx = ENTRADA[i].x - ax, bz = ENTRADA[i].z - az, px = x - ax, pz = z - az, t = cl((px * bx + pz * bz) / (bx * bx + bz * bz)); f dx = px - bx * t, dz = pz - bz * t; m = min(m, dx * dx + dz * dz); } return sqrtf(m); }
  static inline void local(const Nave &n, f x, f z, f &u, f &w) { f c = cosf(n.giro), s = sinf(n.giro), a = x - n.x, b = z - n.z; u = a * c + b * s; w = -a * s + b * c; } // u a lo largo del frente, w hacia el fondo; el frente mira a -w
  static inline V mundo(const Nave &n, f u, f y, f w) { f c = cosf(n.giro), s = sinf(n.giro); return {n.x + u * c - w * s, y, n.z + u * s + w * c}; }
-+struct Calle { f x0, z0, x1, z1, ancho; int raya; }; static vector<Calle> CALLES; static function<void()> EXTRA; // calles de un parque y lo que se levanta aparte (caseta, tráileres en camino)
++struct Calle { f x0, z0, x1, z1, ancho; }; static vector<Calle> CALLES; static function<void()> EXTRA; // calles rectas de un parque y lo que se levanta aparte (la caseta)
++static inline f calles(f x, f z) { f m = -99; for (auto &q : CALLES) { f ux = q.x1 - q.x0, uz = q.z1 - q.z0, k = cl(((x - q.x0) * ux + (z - q.z0) * uz) / (ux * ux + uz * uz)), dx = x - q.x0 - ux * k, dz = z - q.z0 - uz * k; m = max(m, q.ancho / 2 - sqrtf(dx * dx + dz * dz)); } return m; } // metros hacia adentro de la calle más cercana
  static function<f(f, f)> LOMAS; static function<f(f, f)> SURCO;
  static inline f lee(const vector<f> &g, f x, f z) { f a = cl(x - X0, 1, NX - 3), b = cl(z - Z0, 1, NZ - 3); int i = (int)a, j = (int)b; a -= i; b -= j; const f *p = &g[(size_t)j * NX + i]; return mz(mz(p[0], p[1], a), mz(p[NX], p[NX + 1], a), b); }
  static inline f liso(const vector<f> &g, f x, f z, f *gx = 0, f *gz = 0) { // B-spline cúbica: suave hasta la segunda derivada
-@@ -136,6 +137,8 @@
-   f var = mz(vn(floorf(a) * 1.7f, p.x * .03f + p.z * .02f, 61), vn(floorf(a * 2) * 1.7f, p.x * .03f + p.z * .02f, 61), fc) * .13f, tex = 0; for (f w : {3.3f, .95f, .28f}) tex += (1 - ss(.10f, .34f, w * t * pix * 1.6f / max(.12f, -dn))) * vn(p.x * w, p.z * w, 57) * .11f;
-   V lo = rampa(BAJO, PB, 5, e), hi = rampa(ALTO, PB, 5, cl(e + tex * .8f)) * (1 + var + tex); V c = mz(lo, hi, li * .94f);
-   for (auto &m : NAVES) { f u, w; local(m, p.x, p.z, u, w); f A = m.largo / 2, B = m.fondo / 2, fr = m.andenes ? 36 : 22; if (fabsf(u) < A + 6 && w < B + 6 && w > -B - fr) { f bor = min(min(A + 6 - fabsf(u), B + 6 - w), w + B + fr), kC = ss(0, .5f, bor); f sm = sombra(p + V{0, .2f, 0}, .15f, 1.2f), j = min(fabsf(fmodf(fabsf(u) + 200, 6) - 3), fabsf(fmodf(fabsf(w) + 200, 6) - 3)); V cc = m.obra > 0 ? mz(V{94, 74, 54}, V{214, 172, 116}, sm) * (1 + .10f * fbm(p.x * .4f, p.z * .4f, 9, 3)) : mz(V{112, 122, 138}, V{240, 232, 214}, sm) * (j < max(.06f, t * pix * .5f) && t * pix < .3f ? .86f : 1.f) * (1 + .03f * vn(p.x * .6f, p.z * .6f, 9)); if (bor < .55f && m.obra == 0) cc = cc * 1.06f; c = mz(c, cc, kC); } }
-+  if (!CALLES.empty()) { f mejor = -9, borde = -9, largo = 0, lado = 0; int ry = 0; for (auto &q : CALLES) { f ux = q.x1 - q.x0, uz = q.z1 - q.z0, l = sqrtf(ux * ux + uz * uz), k = ((p.x - q.x0) * ux + (p.z - q.z0) * uz) / l, kk = cl(k, 0, l), dx = p.x - q.x0 - ux / l * kk, dz = p.z - q.z0 - uz / l * kk, dd = sqrtf(dx * dx + dz * dz), bo = q.ancho / 2 - dd; if (bo > mejor) { mejor = bo; borde = bo; largo = k; lado = dd; ry = q.raya; } }
-+    if (borde > -.9f) { f sm = sombra(p + V{0, .2f, 0}, .15f, 1.2f), px1 = t * pix; V cc = mz(V{98, 108, 126}, V{214, 211, 202}, sm) * (1 + .03f * vn(p.x * .5f, p.z * .5f, 9)); f guar = 1 - ss(.35f, .35f + max(.15f, px1), fabsf(borde - .1f)); cc = mz(cc, mz(V{128, 136, 150}, V{250, 247, 238}, sm), guar); if (ry && fmodf(largo + 900, 10) < 5) cc = mz(cc, V{246, 246, 240}, (1 - ss(.10f, .10f + max(.10f, px1), lado)) * .8f * cl(.35f / max(.05f, px1))); c = mz(c, cc, ss(-.6f, .1f, borde)); } }
+@@ -153,6 +155,7 @@
+   auto losa = [&](f bor, bool tierra, f u, f w) { f sm = sombra(p + V{0, .2f, 0}, .15f, 1.2f), j = min(fabsf(fmodf(fabsf(u) + 200, 6) - 3), fabsf(fmodf(fabsf(w) + 200, 6) - 3)); V cc = tierra ? mz(V{94, 74, 54}, V{218, 176, 120}, sm) * (1 + .12f * fbm(p.x * .35f, p.z * .35f, 9, 4)) : mz(V{116, 126, 142}, V{238, 231, 214}, sm) * (j < max(.06f, t * pix * .5f) && t * pix < .3f ? .88f : 1.f) * (1 + .035f * fbm(p.x * .22f, p.z * .22f, 9, 3)); if (bor < .6f && !tierra) cc = cc * 1.05f; c = mz(c, cc, ss(0, tierra ? 3.f : .4f, bor)); };
+   for (auto &m : NAVES) { f u, w; local(m, p.x, p.z, u, w); f A = m.largo / 2, B = m.fondo / 2, fr = m.andenes ? 36 : 22; if (fabsf(u) < A + 9 && w < B + 9 && w > -B - fr - 3) { f r = 11, qx = fabsf(u) - (A + 6) + r, qw = fabsf(w - (6 - fr) / 2) - (B + (6 + fr) / 2) + r, dd = sqrtf(max(qx, 0.f) * max(qx, 0.f) + max(qw, 0.f) * max(qw, 0.f)) + min(max(qx, qw), 0.f) - r; if (m.obra > 0) dd += 2.4f * fbm(p.x * .16f, p.z * .16f, 19, 3); if (dd < 0) losa(-dd, m.obra > 0, u, w); } }
+   if (!ENTRADA.empty() && p.x > ENTRADA[0].x - 8) { f d2 = 4.8f - camino(p.x, p.z); if (d2 > 0) losa(d2, false, 1, 1); }
++  if (!CALLES.empty()) { f d2 = calles(p.x, p.z); if (d2 > 0) losa(d2, false, 1, 1); }
    f nb = 1 - expf(-max(0.f, t - 300) / 2100); return mz(c, V{44, 112, 112}, nb * .60f); }
  static V cieloColor(V d, f p) {
-   f alt = d.y / sqrtf(d.x * d.x + d.z * d.z); V c = mz(CIELO_BAJO, CIELO, ss(-.02f, .24f, alt)); f fin = 1 - ss(E.nubeFin0, E.nubeFin1, p); if (fin > 0) for (size_t i = 0; i < NUBES.size(); i++) { auto &n = NUBES[i]; f t = (n.z - CO.z) / d.z; if (t < 10) continue; f X = CO.x + d.x * t, Y = CO.y + d.y * t, luz = 0, k = nube(n, BOLAS[i], X, Y, luz) * fin; if (k > 0) c = mz(c, mz(V{196, 220, 248}, V{255, 243, 232}, luz), k); } return c; }
+   f alt = d.y / sqrtf(d.x * d.x + d.z * d.z); V c = mz(CIELO_BAJO, CIELO, ss(-.02f, .24f, alt)); f fin = 1 - ss(E.nubeFin0, E.nubeFin1, p); if (fin > 0) for (size_t i = 0; i < NUBES.size(); i++) { auto &n = NUBES[i]; f t = (n.z - CO.z) / d.z; if (t < 10) continue; f X = CO.x + d.x * t, Y = CO.y + d.y * t; c = nube(n, CAPAS[i], X, Y, c, c, fin); } return c; }
 @@ -183,7 +186,7 @@
+ #pragma omp parallel for schedule(dynamic, 1)
+   for (int b = 0; b < 32; b++) { int j0 = L.H * b / 32, j1 = L.H * (b + 1) / 32 - 1; for (auto &d : ds) if (d.y + d.r >= j0 && d.y - d.r <= j1) disco(d.x, d.y, d.z, d.r, d.c, j0, j1); }
+   // flores y espigas en las lomas; pasto con tallos en primer plano
+-  f tx = tanf(cam.campo * .5f) * 1.12f; auto enNave = [&](f x, f z) { if (!ENTRADA.empty() && x > ENTRADA[0].x - 8 && camino(x, z) < 5.6f) return true; for (auto &m : NAVES) { f u, w; local(m, x, z, u, w); if (fabsf(u) < m.largo / 2 + 7 && w < m.fondo / 2 + 7 && w > -m.fondo / 2 - 37) return true;  } return false; };
++  f tx = tanf(cam.campo * .5f) * 1.12f; auto enNave = [&](f x, f z) { if (!CALLES.empty() && calles(x, z) > -.8f) return true; if (!ENTRADA.empty() && x > ENTRADA[0].x - 8 && camino(x, z) < 5.6f) return true; for (auto &m : NAVES) { f u, w; local(m, x, z, u, w); if (fabsf(u) < m.largo / 2 + 7 && w < m.fondo / 2 + 7 && w > -m.fondo / 2 - 37) return true;  } return false; };
+   struct G { f x0, y0, x1, y1, x2, y2, z, g; V a, b; }; const int HI = omp_get_max_threads(); vector<vector<G>> gs(HI); vector<vector<D>> fs(HI);
+   { const f paso = 1.7f, lejos = 760; int za = (int)floorf((CO.z + 14) / paso), zb = (int)((CO.z + lejos) / paso);
+ #pragma omp parallel for schedule(dynamic, 8)
+@@ -200,7 +203,7 @@
  }
  int main(int n, char **a) {
    if (n < 8) { fprintf(stderr, "horno foto <escena> <avance> <ancho> <alto> <muestras> <sale.ppm> | horno cinta <escena> <desde> <hasta> <total> <ancho> <alto> <muestras>\n"); return 1; }
--  tablas(); prepara(a[2]); malla(); TRIS.clear(); for (auto &m : NAVES) { size_t k = TRIS.size(); levanta(m); for (; k < TRIS.size(); k++) TRIS[k].piso = m.piso; } copas(); nubes(); sombras(E.centro, E.medio); vector<uint8_t> s;
-+  tablas(); prepara(a[2]); malla(); TRIS.clear(); for (auto &m : NAVES) { size_t k = TRIS.size(); levanta(m); for (; k < TRIS.size(); k++) TRIS[k].piso = m.piso; } if (EXTRA) { size_t k = TRIS.size(); EXTRA(); for (; k < TRIS.size(); k++) TRIS[k].piso = NAVES[0].piso; } copas(); nubes(); sombras(E.centro, E.medio); vector<uint8_t> s;
+-  tablas(); prepara(a[2]); malla(); TRIS.clear(); for (auto &m : NAVES) { size_t k = TRIS.size(); levanta(m); for (; k < TRIS.size(); k++) TRIS[k].piso = m.piso; } copas(); nubes(); if (E.alta) RENGLON *= 1.3f; sombras(E.centro, E.medio); vector<uint8_t> s;
++  tablas(); prepara(a[2]); malla(); TRIS.clear(); for (auto &m : NAVES) { size_t k = TRIS.size(); levanta(m); for (; k < TRIS.size(); k++) TRIS[k].piso = m.piso; } if (EXTRA) { size_t k = TRIS.size(); EXTRA(); for (; k < TRIS.size(); k++) TRIS[k].piso = NAVES[0].piso; } copas(); nubes(); if (E.alta) RENGLON *= 1.3f; sombras(E.centro, E.medio); vector<uint8_t> s;
    if (!strcmp(a[1], "altura")) { for (int k = 0; k <= 50; k++) { Cam c = E.cam(k / 50.f); printf("%.2f %.1f  ", k / 50.f, c.o.y - lee(Hg, c.o.x, c.o.z)); } puts(""); return 0; }
    if (!strcmp(a[1], "foto")) { int W = atoi(a[4]), H = atoi(a[5]); pinta(atof(a[3]), W, H, atoi(a[6]), s); FILE *o = fopen(a[7], "wb"); fprintf(o, "P6\n%d %d\n255\n", W, H); fwrite(s.data(), 1, s.size(), o); fclose(o); }
    else { int de = atoi(a[3]), ha = atoi(a[4]), to = atoi(a[5]), W = atoi(a[6]), H = atoi(a[7]), M = atoi(a[8]); for (int k = de; k < ha; k++) { pinta(k / (f)(to - 1), W, H, M, s); fwrite(s.data(), 1, s.size(), stdout); fflush(stdout); fprintf(stderr, "\r%d", k); } }
 --- a/rediseno/herramientas/paisaje/parques.h
 +++ b/rediseno/herramientas/paisaje/parques.h
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,30 @@
 +  // Un parque completo visto desde la loma: seis lotes a los dos lados del bulevar, calle de carga alrededor, caseta y una nave en obra.
 +  // "parques" es el encuadre 16:10 y "parques-alto" el 9:16: mismo parque y misma posición de cámara, cambia hacia dónde mira y dónde va la nube.
 +  if (n == "parques" || n == "parques-alto") {
-+    static const f GX = 108, GZ = 870, GI = 1.04f, PISO = 6; static bool alto; alto = n == "parques-alto";                                          // centro, giro y nivel del parque
++    static const f GX = 108, GZ = 870, GI = 1.04f, PISO = 6; const bool alto = n == "parques-alto";                                          // centro, giro y nivel del parque
 +    static auto P = [](f a, f b) { f c = cosf(GI), s = sinf(GI); return V{GX + a * c - b * s, 0, GZ + a * s + b * c}; };                            // a: a lo largo del bulevar; b: a los lados
 +    LOMAS = [](f x, f z) { f lj = ss(1000, 1700, z), h = 9 + (8 + 8 * lj) * fbm(x / 320, z / 320, 31, 2) + (5 + 3 * lj) * fbm(x / 128, z / 128, 32, 2) + 1.1f * fbm(x / 46, z / 46, 33, 2);
-+      h += loma(x, z, 260, 185, 380, 105, 56) + loma(x, z, -300, 120, 210, 120, 24);                                                              // la loma dorada desde donde se mira
++      h += loma(x, z, 160, 118, 400, 44, 60) + loma(x, z, -300, 120, 210, 120, 24);                                                              // la loma dorada desde donde se mira
 +      h += loma(x, z, -560, 1160, 320, 210, 44) + loma(x, z, 820, 1330, 330, 230, 48) + loma(x, z, 90, 1640, 460, 200, 46) + loma(x, z, -330, 2060, 480, 260, 58) + loma(x, z, 640, 2120, 480, 280, 60);
 +      f c = cosf(GI), s = sinf(GI), a = (x - GX) * c + (z - GZ) * s, b = -(x - GX) * s + (z - GZ) * c, du = max(0.f, fabsf(a) - 320), dw = max(0.f, fabsf(b) - 215);
 +      return mz(h, PISO, 1 - ss(0, 170, sqrtf(du * du + dw * dw))); };                                                                            // plataforma pareja que se funde con las lomas
 +    SURCO = [](f x, f z) { return -x * .38f + z * .92f + 66 * fbm(x / 250, z / 250, 41, 2) + 15 * fbm(x / 95, z / 95, 42, 2); };
-+    CALLES.clear(); auto calle = [](f a0, f b0, f a1, f b1, f an, int raya) { V p = P(a0, b0), q = P(a1, b1); CALLES.push_back({p.x, p.z, q.x, q.z, an, raya}); };
-+    calle(-420, 6, 262, 6, 9, 0); calle(-420, 24, 262, 24, 9, 0);                                                                                // bulevar de dos sentidos con camellón
-+    calle(-262, -166, 262, -166, 12, 1); calle(-262, 172, 262, 172, 12, 1); calle(-262, -166, -262, 172, 12, 1); calle(262, -166, 262, 172, 12, 1);   // calle de carga alrededor
-+    calle(-420, -330, -420, 420, 13, 1);                                                                                                          // la carretera de afuera
++    CALLES.clear(); auto calle = [](f a0, f b0, f a1, f b1, f an) { V p = P(a0, b0), q = P(a1, b1); CALLES.push_back({p.x, p.z, q.x, q.z, an}); };
++    calle(-420, 6, 262, 6, 9); calle(-420, 24, 262, 24, 9);                                                                                // bulevar de dos sentidos con camellón
++    calle(-262, -166, 262, -166, 12); calle(-262, 172, 262, 172, 12); calle(-262, -166, -262, 172, 12); calle(262, -166, 262, 172, 12);   // calle de carga alrededor
++    calle(-420, -330, -420, 420, 13);                                                                                                          // la carretera de afuera
 +    NAVES.clear(); for (int j = 0; j < 2; j++) for (int i = 0; i < 3; i++) { f a = -174 + i * 174.f; V q = P(a, j ? 112 : -84); bool obra = j == 1 && i == 2;
-+      NAVES.push_back({q.x, q.z, GI, 128, 58, 10.4f, 9, 0, obra ? 0 : 8, i == 0 && j == 0, obra ? .60f : 0.f, i == 1 ? 0x5A | 0x42 << 16 : 0x36 | 0x24 << 16}); if (!obra) j ? calle(a + 15, 50, a + 15, 31, 20, 0) : calle(a + 15, -146, a + 15, -158, 24, 0); }   // cada patio sale a su calle
++      NAVES.push_back({q.x, q.z, GI, 128, 58, 10.4f, 9, 0, obra ? 0 : 8, i == 0 && j == 0, obra ? .60f : 0.f, i == 1 ? 0x5A | 0x42 << 16 : 0x36 | 0x24 << 16}); if (!obra) j ? calle(a + 15, 50, a + 15, 31, 20) : calle(a + 15, -146, a + 15, -158, 24); }   // cada patio sale a su calle
 +    ARBOLES.clear(); Azar z{91}; for (int i = 0; i < 24; i++) { V q = P(-246 + i * 21.f + z(-2, 2), 15 + z(-1, 1)); ARBOLES.push_back({q.x, q.z, z(7, 9), z(7, 9), (uint32_t)(20 + i)}); }   // camellón
 +    for (int i = 0; i < 16; i++) { f b = -176 + i * 23.f; if (fabsf(b - 15) < 60) continue; V q = P(-300 + z(-10, 8), b); ARBOLES.push_back({q.x, q.z, z(9, 13), z(9, 13), (uint32_t)(60 + i)}); }
 +    for (int i = 0; i < 16; i++) { V q = P(300 + z(-10, 14), -170 + i * 23.f); ARBOLES.push_back({q.x, q.z, z(9, 13), z(9, 13), (uint32_t)(90 + i)}); }
@@ -64,7 +73,8 @@
 +      caja(k, -7, 7, 5.6f, 6.5f, -17, 17, BLANCO); for (int s = -1; s <= 1; s++) for (int t = -1; t <= 1; t += 2) caja(k, t * 5.f - .25f, t * 5.f + .25f, 0, 5.6f, s * 15.5f - .25f, s * 15.5f + .25f, BLANCO);
 +      caja(k, -3.4f, 3.4f, 0, 1.1f, -2, 2, LADRILLO); caja(k, -3.2f, 3.2f, 1.1f, 3.4f, -1.8f, 1.8f, VIDRIO); caja(k, -3.6f, 3.6f, 3.4f, 3.8f, -2.2f, 2.2f, BLANCO); caja(k, -.1f, .1f, 1.0f, 1.2f, 2.4f, 13, CORTINA); caja(k, -.1f, .1f, 1.0f, 1.2f, -13, -2.4f, CORTINA);
 +      for (int t = -1; t <= 1; t += 2) { V o = t < 0 ? P(-120, 6) : P(96, 24); static Nave c; c = {o.x, o.z, GI + t * 1.5707963f, 1, 1, 1, 1, PISO + 1.12f, 0, false, 0, 0}; trailer(c, 0, true); } };   // dos tráileres en el bulevar
-+    NUBES = {{-150, alto ? 650.f : 555.f, 2100, 800, 270, 3, 1, 0}, {760, 690, 2300, 620, 110, 5, .85f, 1}, {960, alto ? 640.f : 500.f, 2300, 420, 90, 6, .7f, 1}};
-+    E.cam = [](f) { const f g = 3.14159265f / 180; return !alto ? Cam{{0, 76, 0}, 1.5f * g, 5.0f * g, 46 * g} : Cam{{0, 76, 0}, 6.5f * g, 9.6f * g, 35 * g}; };
-+    E.flor = 1.8f; E.cercaPasto = 115; E.centro = {GX, 20, GZ}; E.medio = 560; return;
++    NUBES = {{-330, 520, 2000, 800, 250, 3, 1, 0}, {700, 690, 2300, 560, 120, 5, .8f, 1}, {960, 480, 2300, 440, 96, 6, .75f, 1}};
++    const f g = 3.14159265f / 180; E.cam = [g](f) { return Cam{{0, 76, 0}, 1.5f * g, 5.0f * g, 46 * g}; };
++    if (alto) { E.alta = true; E.cam = [g](f) { return Cam{{0, 76, 0}, 6.5f * g, 9.6f * g, 35 * g}; }; NUBES = {{-150, 690, 2000, 700, 240, 3, 1, 0}, {760, 730, 2300, 460, 110, 5, .8f, 1}}; }
++    E.flor = 1.4f; E.orilla = 150; E.cercaPasto = 175; E.centro = {GX, 20, GZ}; E.medio = 560; return;
 +  }

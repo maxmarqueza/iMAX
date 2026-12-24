@@ -26,8 +26,7 @@
 .pq-muestra:is([data-cuadro="2"], [data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos > div { opacity: 1; translate: 0 0; transition: opacity .3s var(--curva-ui), translate .5s var(--curva); transition-delay: calc(.25s + var(--i) * .14s); }
 .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos dd { background: transparent; } .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-p-datos dd > span { opacity: 1; transition-delay: calc(var(--i) * .3s); }
 .pq-muestra:is([data-cuadro="3"], [data-cuadro="4"]) .pq-mapa--mini > img { scale: 1; transition: scale .8s var(--curva) .9s; } .pq-muestra[data-cuadro="4"] .pq-mapa--mini i { opacity: 1; }
-/* al cerrar la vuelta, las tarjetas suben 10 px y se van; de ahí mismo vuelven a entrar. La petición crece ya que nadie la ve */
-html.js .pq-muestra[data-cuadro="0"] > [data-desde] { translate: 0 -10px; transition: opacity .35s var(--curva-ui), translate .35s var(--curva-ui); transition-delay: calc(var(--i, 0) * .12s); }
+/* al cerrar la vuelta, la petición sigue chica: crece ya que nadie la ve */
 .pq-muestra[data-cuadro="0"] .pq-p-pide { font-size: .8125rem; color: var(--tinta-2); } .pq-muestra[data-cuadro="1"] .pq-p-pide { transition: none; }
 
 /* ——— Medidas propias de la columna de texto ——— */
@@ -39,6 +38,8 @@ html.js .pq-muestra[data-cuadro="0"] > [data-desde] { translate: 0 -10px; transi
 .pq-pares { max-width: none; } .pq-pares > li { grid-template-columns: 9.5rem minmax(0, 1fr); line-height: 1.45; }
 .parques .sv-sub { margin-top: 44px; } .parques .sv-sub + p { max-width: 30rem; }
 .pq-renglones > li { padding: 16px 18px 17px; } .pq-renglones div { display: grid; gap: 3px; } .pq-renglones b { font: 500 var(--c-g)/1.35 var(--letra); }
+/* el pie se mete 48 px debajo de la hoja: sin esquinas redondas, esos 48 se le restan al papel para que el cielo empiece donde debe */
+.parques .sv-cierre { padding-bottom: calc(clamp(120px, 24svh, 280px) - 48px); }
 .sv-texto p.pq-terreno { height: 24px; margin: 22px 0 -46px; font: 500 var(--c-menu)/24px var(--letra); color: var(--tinta); }
 
 /* ——— Piezas de la escena: así entran y salen en esta página ——— */
@@ -113,13 +114,13 @@ html.js .pq-muestra[data-cuadro="0"] > [data-desde] { translate: 0 -10px; transi
 .pq-anda * { stroke: none; } .pq-anda .v-sombra { fill: rgb(11 18 32 / .16); } .pq-anda .v-caja { fill: #fff; stroke: #aab5c3; stroke-width: .7; } .pq-anda .v-linea { stroke: #d5dce5; stroke-width: .7; } .pq-anda .v-cabina { fill: var(--cielo); } .pq-anda .v-vidrio { fill: #0b1220; opacity: .75; }
 
 @media (max-width: 900px) {
-  /* relevo: cuando enciende la escena, la película y la flecha se apagan */
-  html.js .sv :is(.pq-muestra, .sv-baja) { transition: opacity .2s var(--curva-ui); }
-  html.js .sv.enciende :is(.pq-muestra, .sv-baja):not(:focus-visible) { opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }
   .pq-respiro { display: block; position: relative; height: min(8svh, 88px); clip-path: inset(0); isolation: isolate; background: var(--cielo); }
-  .pq-muestra .sv-mi svg { width: 16px; height: 16px; } .pq-muestra .pq-p-carta { padding: 16px 18px 18px; } .pq-p-pide { font-size: .9375rem; } .pq-p-datos > div { min-height: 36.5px; padding: 7px 10px; }
+  .pq-muestra .sv-mi svg { width: 16px; height: 16px; } .pq-muestra .pq-p-carta { padding: 16px 18px 18px; } .pq-p-pide { font-size: .9375rem; } .pq-p-datos > div { min-height: 36.5px; padding: 7px 10px; } .pq-mapa--mini { width: 56px; }
+  .parques .sv-bloque:nth-child(2) { padding-top: min(8svh, 88px); }
   .pq-lista > li { flex-direction: column; gap: 2px; } .pq-pares > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; } .pq-renglones > li { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+/* tableta: el cuadro de la escena mide 562 px, y su caja 542 */
+@media (min-width: 641px) and (max-width: 900px) { .parques .sv-vista { height: calc(562px * (var(--z1) - var(--z0)) + 84px); } }
 /* celular acostado: la escena no cabe fija sin tapar el texto, así que sube con la página */
 @media (max-width: 900px) and (max-height: 560px) { .parques .sv-vista { position: relative; top: 0; } }
 @media (prefers-reduced-motion: reduce) { .pq-pestanas-fondo::after { display: none; } }
