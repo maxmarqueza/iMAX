@@ -4,6 +4,7 @@
 .barra :focus-visible { outline: 2px solid var(--sobre); outline-offset: 6px; border-radius: var(--r-control); }
 .barra::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(env(safe-area-inset-top, 0px) + var(--barra-alto)); pointer-events: none; background: color-mix(in srgb, var(--sobre-fondo) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transition: opacity var(--base) var(--curva-ui), background-color var(--base) var(--curva); }
 .barra.suelta:not(.pasada)::before { opacity: 1; }
+.barra[data-piso="papel"]::before { background: color-mix(in srgb, var(--sobre-fondo) 96%, transparent); }
 @media (max-width: 1023px) { .barra.pasada::before { opacity: 1; } }
 .barra[data-abre]::before, .barra.con-escena::before, .barra.se-va::before { opacity: 0 !important; }
 .barra.recogida:not(:focus-within) { translate: 0 calc(-1 * (env(safe-area-inset-top, 0px) + 84px)); opacity: 0; transition: color var(--base) var(--curva), opacity .25s var(--curva-ui), translate .3s cubic-bezier(.4, 0, 1, 1); }

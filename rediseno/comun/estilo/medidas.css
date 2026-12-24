@@ -49,8 +49,9 @@
   --puntos: radial-gradient(circle, rgb(11 18 32 / .16) .9px, transparent 1.3px);
 }
 @media (min-width: 1200px) { :root { --margen: 40px; } }
+@media (min-resolution: 1.5dppx) { :root { --grano-fuerza: .15; } }
 @media (prefers-reduced-motion: reduce) { :root { --base: 1ms; --lento: 1ms; --entrada: 1ms; } }
 
-/* Lo que se escribe encima cambia de color según el piso */
-[data-piso="cielo"] { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
-[data-piso="papel"] { --sobre: var(--tinta); --sobre-2: var(--tinta-2); --sobre-3: var(--tinta-3); --sobre-fondo: var(--papel); }
+/* Lo que se escribe encima cambia de color según el piso. La hoja y las ventanas siempre son papel, aunque la página abra con cielo. */
+:root, .hoja, .ventana, [data-piso="papel"] { --sobre: var(--tinta); --sobre-2: var(--tinta-2); --sobre-3: var(--tinta-3); --sobre-fondo: var(--papel); --sobre-linea: rgb(11 18 32 / .35); --sobre-foco: var(--acento); --reves: var(--tinta); --reves-letra: var(--blanco); --pildora-fondo: var(--acento-tenue); --pildora-letra: var(--acento-tinta); }
+[data-piso="cielo"] { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); --sobre-linea: rgb(243 246 251 / .6); --sobre-foco: var(--nube); --reves: var(--nube); --reves-letra: var(--tinta); --pildora-fondo: rgb(243 246 251 / .14); --pildora-letra: var(--nube); }
