@@ -12,7 +12,7 @@ La plantilla ya hace: hoja que entra de lado, paisaje, barra, entrada, flecha �
 
 ## Datos de la página
 
-`"piso": "cielo"`, `"clase": "servicio"` y `"paisaje": "renta"` (usa `recursos/paisajes/renta.webp` y `renta-alto.webp`).
+`"piso": "cielo"`, `"clase": "servicio"` y `"paisaje": "renta"` (usa `recursos/paisajes/renta.webp` en computadora, `renta-alto.webp` en celular y `renta-tab.webp` en tableta de pie).
 
 ## Estructura
 
@@ -29,7 +29,7 @@ La plantilla ya hace: hoja que entra de lado, paisaje, barra, entrada, flecha �
 | Variable | Qué cambia |
 |---|---|
 | `--foco` | qué parte del paisaje queda a la vista cuando la vista se angosta (0 % izquierda, 100 % derecha). La nave debe verse en los dos tamaños |
-| `--foco-cel` | lo mismo para la foto vertical de celular y tableta; si no lo pones, va centrada |
+| `--foco-cel` | lo mismo para las tomas de celular y de tableta; si no lo pones, van centradas, que es como están encuadradas |
 | `--z0`, `--z1` | de qué altura a qué altura del tablero usas (0 a 1). En celular la escena se agranda para llenar el panel con ese pedazo |
 | `--tablero-tab` | cuánto mide el tablero en tableta (641 a 900 px); si no lo pones, 36rem. En la referencia cambia por página: Agentes 36rem, BI 34.5rem, Apps 562px, Ontología 43.5rem (con 14 px menos de orilla). El panel mide `--tablero-tab × (--z1 − --z0) + 84px` |
 
