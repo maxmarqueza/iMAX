@@ -1,0 +1,55 @@
+{
+  "contacto": { "whatsapp": "https://wa.me/523314671188", "whatsappTexto": "33 1467 1188" },
+  "menu": [
+    { "id": "servicios", "titulo": "Servicios", "ligas": [
+      { "ruta": "/naves/renta/", "titulo": "Renta de naves", "escena": "/recursos/paisajes/renta.webp", "foco": "62% 60%" },
+      { "ruta": "/naves/venta/", "titulo": "Venta de naves", "escena": "/recursos/paisajes/venta.webp", "foco": "30% 60%" },
+      { "ruta": "/construccion/", "titulo": "Construcción a la medida", "escena": "/recursos/paisajes/construccion.webp", "foco": "60% 60%" },
+      { "ruta": "/parques/", "titulo": "Parques industriales", "escena": "/recursos/paisajes/parques.webp", "foco": "60% 60%" }
+    ] },
+    { "id": "industrias", "titulo": "Industrias", "ligas": [
+      { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución", "escena": "/recursos/industrias/logistica/heroe.webp" },
+      { "ruta": "/industrias/manufactura/", "titulo": "Manufactura", "escena": "/recursos/industrias/manufactura/heroe.webp" },
+      { "ruta": "/industrias/almacenamiento/", "titulo": "Almacenamiento", "escena": "/recursos/industrias/almacenamiento/heroe.webp" },
+      { "ruta": "/industrias/comercio-electronico/", "titulo": "Comercio electrónico", "escena": "/recursos/industrias/comercio-electronico/heroe.webp" },
+      { "ruta": "/industrias/alimentos/", "titulo": "Alimentos y bebidas", "escena": "/recursos/industrias/alimentos/heroe.webp" },
+      { "ruta": "/industrias/automotriz/", "titulo": "Automotriz", "escena": "/recursos/industrias/automotriz/heroe.webp" },
+      { "ruta": "/parques/desarrollo/", "titulo": "Dueños de tierra", "escena": "/recursos/industrias/desarrollo/heroe.webp" }
+    ] },
+    { "id": "compania", "titulo": "Compañía", "ligas": [
+      { "ruta": "/nosotros/", "titulo": "Nosotros" },
+      { "ruta": "/trabajos/", "titulo": "Trabajos" },
+      { "ruta": "/construccion/proceso/", "titulo": "Proceso de obra" },
+      { "ruta": "/preguntas/", "titulo": "Preguntas frecuentes" }
+    ] }
+  ],
+  "pie": [
+    { "titulo": "Servicios", "ligas": [
+      { "ruta": "/naves/renta/", "titulo": "Renta de naves" },
+      { "ruta": "/naves/venta/", "titulo": "Venta de naves" },
+      { "ruta": "/construccion/", "titulo": "Construcción a la medida" },
+      { "ruta": "/parques/", "titulo": "Parques industriales" },
+      { "ruta": "/naves/", "titulo": "La nave por dentro" }
+    ] },
+    { "titulo": "Industrias", "ligas": [
+      { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución" },
+      { "ruta": "/industrias/manufactura/", "titulo": "Manufactura" },
+      { "ruta": "/industrias/almacenamiento/", "titulo": "Almacenamiento" },
+      { "ruta": "/industrias/comercio-electronico/", "titulo": "Comercio electrónico" },
+      { "ruta": "/industrias/alimentos/", "titulo": "Alimentos y bebidas" },
+      { "ruta": "/industrias/automotriz/", "titulo": "Automotriz" },
+      { "ruta": "/parques/desarrollo/", "titulo": "Dueños de tierra" }
+    ] },
+    { "titulo": "Compañía", "ligas": [
+      { "ruta": "/nosotros/", "titulo": "Nosotros" },
+      { "ruta": "/trabajos/", "titulo": "Trabajos" },
+      { "ruta": "/construccion/proceso/", "titulo": "Proceso de obra" },
+      { "ruta": "/preguntas/", "titulo": "Preguntas frecuentes" },
+      { "ruta": "/preguntas/glosario/", "titulo": "Glosario" }
+    ] },
+    { "titulo": "Contacto", "ligas": [
+      { "accion": "contacto", "titulo": "Contáctanos" },
+      { "ruta": "https://wa.me/523314671188", "titulo": "WhatsApp 33 1467 1188" }
+    ] }
+  ]
+}

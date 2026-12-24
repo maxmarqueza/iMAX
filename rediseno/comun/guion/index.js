@@ -1,0 +1,3 @@
+// Arranque de lo compartido. Cada página suma lo suyo en su propio index.js, importando de aquí al lado lo que necesite.
+import * as barra from "./barra.js"; import * as rueda from "./rueda.js"; import * as paso from "./paso.js"; import * as boton from "./boton.js"; import * as ventana from "./ventana.js"; import * as papel from "./papel.js"; import * as pie from "./pie.js"; import * as cursor from "./cursor.js"; import { prepara } from "./entra.js"; import * as contacto from "../contacto/index.js";
+barra.inicia(); rueda.inicia(); prepara(); paso.inicia(); boton.inicia(); ventana.inicia(); papel.inicia(); contacto.inicia(); pie.inicia(); cursor.inicia();
