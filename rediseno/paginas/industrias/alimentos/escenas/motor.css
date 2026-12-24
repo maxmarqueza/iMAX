@@ -42,7 +42,7 @@ button.pt:not(.ve) { pointer-events: none; }
 .rec.ve > b { opacity: 1; translate: 0 0; }
 
 /* ——— Tarjeta ——— */
-.tj { position: absolute; z-index: 2; width: 264px; max-width: calc(100% - 28px); padding: 13px 16px 14px; border-radius: 12px; background: var(--papel); }
+.tj { position: absolute; z-index: 2; width: 16.5rem; max-width: calc(100% - 28px); padding: 13px 16px 14px; border-radius: 12px; background: var(--papel); }
 .arr { top: var(--aire); } .aba { bottom: var(--aire); } .izq { left: var(--aire); } .der { right: var(--aire); }
 .tj p, .tj span, .tj b, .tj i { display: block; font-style: normal; white-space: nowrap; }
 .tj-t { overflow: hidden; font: 500 12.5px/16.25px var(--letra); color: var(--tinta-2); }
@@ -60,7 +60,7 @@ button.pt:not(.ve) { pointer-events: none; }
 .tj [data-e="mal"] { color: var(--mal); }
 
 /* Tarjeta que calcula: mientras no hay dato se ve una barra gris; luego la cifra cuenta */
-.tj--cuenta { width: 256px; }
+.tj--cuenta { width: 16rem; }
 .tj--cuenta .tj-dos span { font-size: 12px; line-height: 14.4px; overflow: visible; }
 .tj--cuenta .tj-dos b { font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; overflow: visible; }
 .tj-x, .tj-r { position: relative; }
@@ -71,12 +71,12 @@ button.pt:not(.ve) { pointer-events: none; }
 .tj-x > *, .tj-r > * { transition: opacity .16s var(--curva-ui) .17s, color .2s var(--curva-ui) !important; }
 .esperando::before { opacity: 1; }
 .esperando > * { opacity: 0; transition-delay: 0s !important; }
-.pil { display: inline-flex !important; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pildora); background: var(--acento-tenue); color: var(--acento-tinta); font: 600 .6875rem/1 var(--letra); }
+.pil { display: inline-flex !important; align-items: center; height: 1.25rem; padding: 0 .5rem; border-radius: var(--r-pildora); background: var(--acento-tenue); color: var(--acento-tinta); font: 600 .6875rem/1 var(--letra); }
 .pil[data-e="bien"] { background: var(--bien-fondo); } .pil[data-e="aviso"] { background: var(--aviso-fondo); } .pil[data-e="mal"] { background: var(--mal-fondo); }
 .teclea::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -.14em; background: currentColor; }
 
 /* Ficha: dos datos juntos y su estado; al cambiar se apaga y se prende entera */
-.tj--ficha { width: 256px; padding: 12px 14px 13px; }
+.tj--ficha { width: 16rem; padding: 12px 14px 13px; }
 .tj--ficha .tj-dos { display: flex; gap: 22px; margin: 7px 0 9px; }
 .tj--ficha .tj-dos span { font-size: 11.5px; line-height: 14.4px; }
 .tj--ficha .tj-dos b { margin-top: 3px; letter-spacing: -.02em; }
@@ -85,7 +85,7 @@ button.pt:not(.ve) { pointer-events: none; }
 .tj--ficha .tj-c { font-weight: 400; }
 
 /* Medida: encabezado de dos partes, dos datos y un resultado que empieza con color */
-.tj--mide { width: 256px; padding: 12px 14px 13px; }
+.tj--mide { width: 16rem; padding: 12px 14px 13px; }
 .tj--mide .tj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .tj--mide .tj-h b, .tj--mide .tj-h span { font: 500 13px/16.9px var(--letra); } .tj--mide .tj-h span { color: var(--tinta-2); }
 .tj--mide .tj-dos { margin: 10px 0 11px; } .tj--mide .tj-dos span { font-size: 12px; line-height: 14.4px; } .tj--mide .tj-dos b { overflow: visible; line-height: 23px; letter-spacing: -.02em; }
@@ -95,17 +95,21 @@ button.pt:not(.ve) { pointer-events: none; }
 /* ——— Pestañas ——— */
 .pes { position: absolute; z-index: 4; display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: var(--papel); box-shadow: inset 0 0 0 1px var(--raya); }
 .pes--blanca { background: var(--blanco); }
-.pes--orilla { box-shadow: inset 0 0 0 1px var(--tinta-3); } .pes--orilla.der { right: calc(var(--aire) - 4px); } .pes--orilla.aba { bottom: calc(var(--aire) - 4px); }
+.pes--orilla { box-shadow: inset 0 0 0 1px var(--tinta-3); } .pes--orilla.der { right: clamp(12px, 1.6vw, 20px); } .pes--orilla.aba { bottom: clamp(12px, 1.6vw, 20px); }
 .pes button { padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; color: var(--tinta); font: 500 12.5px/1 var(--letra); white-space: nowrap; transition: background-color .15s var(--curva-ui), color .15s var(--curva-ui); }
 .pes button[aria-pressed="true"] { background: var(--tinta); color: var(--nube); }
 @media (hover: hover) { .pes button[aria-pressed="false"]:hover { background: var(--blanco); } .pes--blanca button[aria-pressed="false"]:hover { background: var(--papel); } }
 .pes button:focus-visible { outline-offset: 2px; border-radius: var(--r-pildora); }
 
-@container marco (max-width: 480px) {
-  .tj, .tj--cuenta, .tj--ficha, .tj--mide { width: 224px; }
-  .tj { padding: 11px 14px 12px; } .tj-dos { gap: 10px; margin: 7px 0 9px; } .tj-dos b { margin-top: 3px; font-size: 20px; line-height: 21px; } .tj-v { font-size: 14px; line-height: 17.5px; }
-  .tj--cuenta { padding: 11px 13px 12px; } .tj--cuenta .tj-t { font-size: 12px; line-height: 15.6px; } .tj--cuenta .tj-dos span { font-size: 11.5px; line-height: 13.8px; } .tj--cuenta .tj-dos b { font-size: 20.8px; line-height: 20.8px; }
+@container marco (max-width: 700px) {
+  .tj--cuenta { width: 15rem; padding: 11px 13px 12px; } .tj--cuenta .tj-t { font-size: 12px; line-height: 15.6px; }
+  .tj--cuenta .tj-dos { gap: 10px; margin: 7px 0 9px; } .tj--cuenta .tj-dos span { font-size: 11.5px; line-height: 13.8px; } .tj--cuenta .tj-dos b { margin-top: 3px; font-size: 20.8px; line-height: 20.8px; }
   .tj--cuenta .tj-r { gap: 5px; } .tj--cuenta .tj-r > span { font-size: 12.5px; line-height: 16.25px; }
+}
+@media (max-width: 700px) { .pes--orilla button { padding: 5px 9px; font-size: 12px; } }
+@media (max-width: 600px) {
+  .tj, .tj--cuenta, .tj--ficha, .tj--mide { width: 14rem; }
+  .tj { padding: 11px 14px 12px; } .tj--cuenta { padding: 11px 13px 12px; } .tj-dos { gap: 10px; margin: 7px 0 9px; } .tj-dos b { margin-top: 3px; font-size: 20px; line-height: 21px; } .tj-v { font-size: 14px; line-height: 17.5px; }
   .tj--ficha { padding: 10px 12px 11px; } .tj--ficha .tj-dos { gap: 16px; margin: 6px 0 7px; } .tj--ficha .tj-dos b { font-size: 22px; line-height: 23.1px; }
   .tj--mide { padding: 10px 12px 11px; } .tj--mide .tj-h b, .tj--mide .tj-h span, .tj--mide .tj-s { font-size: 12.5px; line-height: 16.25px; } .tj--mide .tj-m { font-size: 11.5px; line-height: 15px; }
   .tj--mide .tj-dos { margin: 8px 0 9px; } .tj--mide .tj-dos span { font-size: 11.5px; line-height: 13.8px; } .tj--mide .tj-dos b { font-size: 21px; line-height: 21px; }
@@ -113,7 +117,6 @@ button.pt:not(.ve) { pointer-events: none; }
   .pt.pt--m-abajo.pt--m-abajo .let { left: calc(50% + var(--dx, 0px)); right: auto; top: calc(100% + var(--baja, 18px)); bottom: auto; translate: -50% -6px; } .pt.pt--m-abajo.pt--m-abajo.con .let { translate: -50% 0; }
   .pt--m-sola::before, .pt--m-sola .let { display: none; }
   .pes--m-izq { left: var(--aire); right: auto; }
-  .pes--orilla button { padding: 5px 9px; font-size: 12px; } .pes--orilla.der { right: 12px; } .pes--orilla.aba { bottom: 12px; }
   .pes--ancho { left: 12px; justify-content: space-between; } .pes--ancho button { padding: 5px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .esc *, .esc *::before { transition: none !important; } }

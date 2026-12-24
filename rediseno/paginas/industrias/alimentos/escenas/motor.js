@@ -6,6 +6,7 @@
 import { $, $$, alVer, cuadro, acota, quieto } from "../../../../comun/guion/utiles.js";
 const ANTES = 355, APAGA = 165;                                          // lo viejo se apaga, se cambia y aparece lo nuevo; nunca se enciman
 const frena = t => 1 - (1 - t) ** 3;
+const CELULAR = matchMedia("(max-width: 600px)");                         // el mismo corte que motor.css
 const BANDERA = '<svg viewBox="-.8 -.9 13.6 13.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11V1.5h7l-2 2.75 2 2.75h-7"/></svg>';
 
 // una línea suave que pasa por todos los puntos (en fracción de la foto), para un SVG de 1600×900
@@ -47,10 +48,15 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
     letrero(p, si = true) { const n = typeof p === "string" ? $(`[data-pt="${p}"]`, raiz) : p, l = $(".let", n); if (si) { n.classList.add("ve"); acomoda(n, l); } n.classList.toggle("con", si); },
     di: texto => { if (voz && tocada) voz.textContent = texto; }
   };
-  // El letrero no se sale del marco ni se encima en la tarjeta, las pestañas o el sello: primero se recorre; si no cabe se voltea; y si tampoco, se aleja hacia abajo
-  function acomoda(n, l) {
-    if (!l) return; const m = raiz.getBoundingClientRect(), chico = m.width <= 480, cel = chico && n.matches(".pt--m-abajo"); if (n.matches(".pt--der, .pt--izq") && !cel) return;
-    n.dataset.abajo ??= n.matches(".pt--abajo") ? "si" : ""; const natural = cel || !!n.dataset.abajo, q = n.getBoundingClientRect(), c = q.left + q.width / 2, w = l.offsetWidth / 2, alto = l.offsetHeight, topes = [...$$(".tj, .pes", raiz), sello].filter(Boolean).map(x => x.getBoundingClientRect());
+  // El letrero no se sale del marco ni se encima en la tarjeta, las pestañas o el sello: primero se recorre; si no cabe se voltea; y si tampoco, se aleja hacia abajo.
+  // El que va de lado prueba su lado, luego el otro, y si ninguno le sirve se pone arriba o abajo como los demás
+  function acomoda(n, l, otros = $$(".pt.con .let", raiz).filter(x => x !== l)) {
+    if (!l) return; const m = raiz.getBoundingClientRect(), cel = CELULAR.matches && n.matches(".pt--m-abajo"), q = n.getBoundingClientRect(), c = q.left + q.width / 2, w = l.offsetWidth / 2, alto = l.offsetHeight, topes = [...$$(".tj, .pes", raiz), sello, ...otros].filter(Boolean).map(x => x.getBoundingClientRect());
+    n.dataset.abajo ??= n.matches(".pt--abajo") ? "si" : ""; n.dataset.lado ??= n.matches(".pt--der") ? "der" : n.matches(".pt--izq") ? "izq" : ""; const natural = cel || !!n.dataset.abajo, lado = n.dataset.lado;
+    if (lado && !cel) {
+      const cabe = s => { const x = s === "der" ? c + 15 : c - 15 - 2 * w, y = (q.top + q.bottom - alto) / 2; return x >= m.left + 4 && x + 2 * w <= m.right - 4 && topes.every(t => x > t.right + 3 || x + 2 * w < t.left - 3 || y > t.bottom + 3 || y + alto < t.top - 3); };
+      const s = [lado, lado === "der" ? "izq" : "der"].find(cabe) || ""; n.classList.toggle("pt--der", s === "der"); n.classList.toggle("pt--izq", s === "izq"); n.classList.toggle("pt--abajo", !!n.dataset.abajo); if (s) return;
+    }
     const prueba = (abajo, lejos = 18) => {
       const y1 = abajo ? q.bottom + lejos : q.top - lejos - alto, y2 = y1 + alto; let dx = Math.max(m.left + 10 - (c - w), 0) - Math.max(c + w - (m.right - 10), 0), choca = null; const cabe = d => Math.abs(d) <= w - 10 && c + d - w >= m.left + 4 && c + d + w <= m.right - 4;
       for (const t of topes) { if (y2 < t.top - 4 || y1 > t.bottom + 4 || c + dx - w > t.right + 3 || c + dx + w < t.left - 3) continue; const der = t.right + 4 - (c - w), izq = t.left - 4 - (c + w); if (cabe(der)) dx = der; else if (cabe(izq)) dx = izq; else choca = t; }
@@ -75,6 +81,6 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
   raiz.addEventListener("elige", e => { tocada = true; corre(e.detail); });
   const marco = raiz.closest(".ind-marco"), armada = () => !marco || marco.classList.contains("ya"); if (!armada()) { const m = new MutationObserver(() => { if (!armada()) return; m.disconnect(); if (visible && !empezo) corre(elegida); }); m.observe(marco, { attributes: true, attributeFilter: ["class"] }); }
   alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) { if (armada()) corre(elegida); } else if (avanza && !unaVuelta && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
-  new ResizeObserver(() => { esquina(); $$(".pt.con", raiz).forEach(n => acomoda(n, $(".let", n))); }).observe(raiz); document.fonts?.ready.then(esquina);
+  new ResizeObserver(() => { esquina(); $$(".pt.con", raiz).map(n => [n, $(".let", n)]).forEach(([n, l], i, A) => acomoda(n, l, A.slice(0, i).map(x => x[1]))); }).observe(raiz); document.fonts?.ready.then(esquina);
   return { corre, E };
 }
