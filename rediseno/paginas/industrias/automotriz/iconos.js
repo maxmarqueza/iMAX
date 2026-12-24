@@ -1,0 +1,9 @@
+// Los tres íconos de Automotriz: la prensa con su cimentación, la grúa viajera y la nave que crece por módulos.
+import { trazo, L, P, R, B, H, parte, tramo, suave } from "../alimentos/escenas/trazos.js";
+
+const modulo = x => [P([x, 56], [x, 26], [x + 13, 37], [x + 13, 56]), P([x + 4, 56], [x + 4, 46], [x + 9, 46], [x + 9, 56])];
+export const prensa = trazo({ ciclo: 3800, quieto: [R(10, 7, 52, 9), L(14, 16, 14, 46), L(58, 16, 58, 46), R(10, 46, 52, 6), P([3, 52], [18, 52]), P([54, 52], [69, 52]), P([18, 52], [18, 65], [54, 65], [54, 52])],
+    accion: t => { const y = t < .28 ? 20 * suave(tramo(t, 0, .28)) ** 2 : t < .42 ? 20 : 20 * (1 - suave(tramo(t, .42, .9))), golpe = t > .27 && t < .62; return [L(30, 16, 30, 17 + y), L(42, 16, 42, 17 + y), R(22, 17 + y, 28, 7), t > .3 ? P([27, 45], [30, 42], [42, 42], [45, 45]) : L(27, 45, 45, 45), golpe ? H(18, 52, 36, 12, 3) : []]; } });
+export const grua = trazo({ ciclo: 5200, quieto: [R(5, 11, 62, 5), P([9, 16], [9, 62]), P([63, 16], [63, 62]), P([9, 24], [15, 16]), P([63, 24], [57, 16]), L(3, 62, 69, 62)],
+    accion: t => { const va = suave(tramo(t, .22, .5)) - suave(tramo(t, .74, 1)), x = 20 + 32 * va, y = 26 + 18 * (1 - suave(tramo(t, .06, .2)) + suave(tramo(t, .52, .66)) - (t > .74 ? suave(tramo(t, .74, .86)) : 0) + (t > .9 ? suave(tramo(t, .9, 1)) : 0)), carga = t < .7; return [R(x - 5, 16, 10, 4), L(x, 20, x, y), P([x - 4, y + 3], [x, y], [x + 4, y + 3]), carga ? R(x - 6, y + 3, 12, 8) : [], carga ? L(x - 6, y + 7, x + 6, y + 7) : []]; } });
+export const modulos = trazo({ pose: 0.8, ciclo: 5000, quieto: [L(3, 56, 69, 56), ...modulo(5), ...modulo(18)], accion: t => { const s = t > .93 ? 0 : 1; return s ? [parte(modulo(31).flat(), tramo(t, .05, .32)), parte(modulo(44).flat(), tramo(t, .36, .63)), t > .3 && t < .36 ? B(43, 55, 2) : []] : []; } });

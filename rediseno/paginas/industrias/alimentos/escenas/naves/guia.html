@@ -1,0 +1,27 @@
+<form class="ind-caso-caja guia" id="guia" data-va="">
+  <div class="ind-caso-dice guia-txt" aria-live="polite">
+    <h2 data-g="que">¿Cuál te conviene? Contesta tres preguntas.</h2>
+    <p data-g="porque">Rentar, comprar o construir: ninguno es mejor que otro. Mientras contestas, aquí va cambiando lo que te conviene.</p>
+    <div class="guia-va">
+      <a class="boton boton--linea boton--chico" href="/contacto/" data-contacto data-va=""><span class="boton-texto">Prefiero platicarlo</span>{{icono derecha}}</a>
+      <a class="boton boton--linea boton--chico" href="/naves/renta/" data-va="renta" data-escena="/recursos/paisajes/renta.webp" data-foco="62% 60%" hidden><span class="boton-texto">Ver renta de naves</span>{{icono derecha}}</a>
+      <a class="boton boton--linea boton--chico" href="/naves/venta/" data-va="venta" data-escena="/recursos/paisajes/venta.webp" data-foco="30% 60%" hidden><span class="boton-texto">Ver venta de naves</span>{{icono derecha}}</a>
+      <a class="boton boton--linea boton--chico" href="/construccion/" data-va="obra" data-escena="/recursos/paisajes/construccion.webp" data-foco="60% 60%" hidden><span class="boton-texto">Ver construcción a la medida</span>{{icono derecha}}</a>
+    </div>
+  </div>
+  <div class="guia-panel"><div class="guia-dentro">
+    <figure class="guia-foto" aria-hidden="true"><div class="guia-marco" data-cuadros="mano"><img src="/recursos/paisajes/renta.webp" alt="" width="1600" height="1000" loading="lazy"></div><figcaption><b data-g="pie">Tres caminos</b><span data-g="paso">Faltan 3</span></figcaption></figure>
+    <div class="guia-pila">
+      <div class="guia-filas">
+        <fieldset style="--i:0"><legend>¿Cuándo necesitas operar?</legend><label><input type="radio" name="cuando" value="ya"><span>Lo antes posible</span></label><label><input type="radio" name="cuando" value="puedo"><span>Puedo esperar una obra</span></label></fieldset>
+        <fieldset style="--i:1"><legend>¿De quién quieres que sea?</legend><label><input type="radio" name="dueno" value="mio"><span>Mía o de mi empresa</span></label><label><input type="radio" name="dueno" value="igual"><span>Solo quiero operar</span></label></fieldset>
+        <fieldset style="--i:2"><legend>¿Qué tan especial es tu operación?</legend><label><input type="radio" name="tipo" value="comun"><span>Almacén o ensamble ligero</span></label><label><input type="radio" name="tipo" value="especial"><span>Pide algo fuera de lo común</span></label></fieldset>
+      </div>
+      <div class="guia-fin">
+        <p class="guia-gran" style="--i:0" aria-hidden="true"><b data-g="gran">Rentar</b><span>es lo que te conviene</span></p>
+        <div class="guia-pares" style="--i:1" aria-hidden="true"><p><b data-g="p1">Con contrato</b><span data-g="s1">en vez de compra</span></p><p><b data-g="p2">Sin obra</b><span data-g="s2">la nave ya existe</span></p></div>
+        <button class="guia-otra" style="--i:2" type="button">Cambiar respuestas</button>
+      </div>
+    </div>
+  </div></div>
+</form>

@@ -1,0 +1,10 @@
+@import "../../../comun/industria/industria.css";
+@import "../../industrias/alimentos/escenas/motor.css";
+
+/* El terreno que se vuelve lotes: se pinta sobre la foto */
+.lote { opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }
+.lote.ve { opacity: 1; pointer-events: auto; cursor: pointer; }
+.lote path { fill: rgb(22 163 74 / .14); stroke: rgb(22 163 74); stroke-width: 1.25; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .2s var(--curva-ui); }
+.lote.elegido path { fill: rgb(22 163 74 / .38); }
+.lote--otro path { fill: rgb(255 255 255 / .14); stroke: var(--blanco); stroke-dasharray: 9 6; }
+.lote--otro.elegido path { fill: rgb(255 255 255 / .34); }
