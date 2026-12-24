@@ -51,18 +51,20 @@ export function pelicula(escena, guion) {
     if (g.cursor) { const L = g.cursor; let a = L[0].slice(1, 3); for (const q of L.slice(1)) { if (x < q[0]) break; const p = P(x, q[0], q[3] ?? 420, C.cursor); a = [mezcla(a[0], q[1], p), mezcla(a[1], q[2], p)]; } ver(cur, g.cursorVe.reduce((m, [e, s]) => Math.max(m, P(x, e, 250) * (1 - P(x, s, 250))), 0), false); pon(cur, "left", a[0].toFixed(1) + "px"); pon(cur, "top", a[1].toFixed(1) + "px"); pon(cur, "scale", (1 - .16 * (g.toques || []).reduce((m, q) => Math.max(m, pulso(x, q - 90, 260)), 0)).toFixed(3)); }
     const fin = x >= (g.otra ?? g.fin); clase(peli, "fin", fin); if (otra.tabIndex !== (fin ? 0 : -1)) otra.tabIndex = fin ? 0 : -1;
   };
-  const anda = (_, dt) => { if (!corre) return false; t += Math.max(0, dt); cuadroEn(t); if (!g.vive && t > g.fin + 1500) { corre = false; return false; } };
-  let suelto; peli.addEventListener("click", e => { if (!e.target.closest(".sv-x")) return; api.para(); peli.classList.remove("va"); import("./solo.js").then(m => { suelto ??= m.solo(escena, escena.dataset.escena, () => { api.empieza(); mundo.querySelector(".sv-x")?.focus({ preventScroll: true }); }); api.suelto = suelto; suelto.abre(); }); });
+  // la etiqueta «Imagen ilustrativa» se apaga mientras una ventana la pisa, para que no se vea cortada
+  const sello = escena.querySelector(".ilustrativa"), pisa = () => { if (!sello) return; const a = sello.getBoundingClientRect(); clase(escena, "pisada", [...escena.querySelectorAll(".sv-peli.va .sv-ventana, .sv-solo.va .so-v")].some(v => { const b = v.getBoundingClientRect(); return b.left < a.right + 2 && b.right > a.left - 2 && b.top < a.bottom + 2 && b.bottom > a.top - 2; })); };
+  let turno = 0; const anda = (_, dt) => { if (!corre) return false; if (++turno % 6 === 0) pisa(); t += Math.max(0, dt); cuadroEn(t); if (!g.vive && t > g.fin + 1500) { corre = false; return false; } };
+  let suelto; peli.addEventListener("click", e => { if (!e.target.closest(".sv-x")) return; api.para(); peli.classList.remove("va"); import("./solo.js").then(m => { suelto ??= m.solo(escena, escena.dataset.escena, () => { api.empieza(); mundo.querySelector(".sv-x")?.focus({ preventScroll: true }); }); api.suelto = suelto; suelto.abre(); pisa(); }); });
   const api = {
     peli, mundo, get t() { return t; }, get corre() { return corre; }, get guion() { return g; },
-    salta(x) { if (mide()) { t = x; cuadroEn(x); } },                                                                // para revisar un momento exacto
-    muestra() { if (!mide()) return; api.para(); suelto?.cierra(); if (quieto()) return api.termina(); t = 0; cuadroEn(0); peli.classList.add("seca", "ya", "va"); void peli.offsetWidth; peli.classList.remove("seca"); puesta = true; },   // la ventana ya está, sin correr
+    salta(x) { if (mide()) { t = x; cuadroEn(x); pisa(); } },                                                                // para revisar un momento exacto
+    muestra() { if (!mide()) return; api.para(); suelto?.cierra(); if (quieto()) return api.termina(); t = 0; cuadroEn(0); peli.classList.add("seca", "ya", "va"); void peli.offsetWidth; peli.classList.remove("seca"); pisa(); puesta = true; },   // la ventana ya está, sin correr
     empieza() { if (!mide()) return; if (puesta && t === 0) { puesta = false; return api.sigue(); } api.para(); suelto?.cierra(); if (quieto()) return api.termina(); const n = ++ido; t = 0; cuadroEn(0); peli.classList.add("ya", "seca"); peli.classList.remove("va"); void peli.offsetWidth; peli.classList.remove("seca"); requestAnimationFrame(() => { if (n !== ido) return; peli.classList.add("va"); api.sigue(); }); },
     sigue() { if (corre || quieto() || !pinta) return; corre = true; suelta = cuadro(anda); },
     para() { ido++; puesta = corre = false; suelta?.(); },
-    termina() { if (!mide()) return; api.para(); t = g.fin + 1500; cuadroEn(t); peli.classList.add("ya", "va"); },
+    termina() { if (!mide()) return; api.para(); t = g.fin + 1500; cuadroEn(t); peli.classList.add("ya", "va"); pisa(); },
     esconde() { api.para(); suelto?.cierra(); peli.classList.remove("va"); },
-    mide() { const antes = alta; suelto?.mide(); if (!mide()) return; if (antes !== null) { cuadroEn(t); } },
+    mide() { const antes = alta; suelto?.mide(); if (!mide()) return; if (antes !== null) { cuadroEn(t); pisa(); } },
     alRepetir(fn) { otra.addEventListener("click", fn); },
   };
   return api;
