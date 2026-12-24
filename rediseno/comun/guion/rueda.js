@@ -4,7 +4,7 @@ const TAU = 130; let meta = scrollY, va = scrollY, puesto = -1, corre = false, a
 const tope = () => raiz.scrollHeight - innerHeight, pon = y => { puesto = Math.round(y); scrollTo({ top: y, behavior: "instant" }); };
 const conScroll = e => { for (; e && e !== document.body && e !== raiz; e = e.parentElement) if (e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return true; return false; };
 function sigue(t) { if (!corre) return; const dt = Math.min(64, t - (antes || t)); antes = t; va += (meta - va) * (1 - Math.exp(-dt / TAU)); if (Math.abs(meta - va) < .35) { va = meta; corre = false; } pon(va); if (corre) requestAnimationFrame(sigue); }
-const reglas = []; export const alRodar = fn => reglas.push(fn);          // una página puede frenar o cambiar el paso: fn(delta, meta) → delta
+const reglas = []; export const alRodar = fn => reglas.push(fn);          // una página puede frenar o cambiar el paso: fn(delta, meta, evento) → delta
 export function detente() { turno++; guiado = corre = false; meta = va = scrollY; }
 export function irA(y, ms = 900, curva) {                                  // recorrido guiado, por ejemplo hasta una sección
   y = acota(y, 0, tope()); if (quieto()) { scrollTo({ top: y, behavior: "instant" }); return Promise.resolve(); }
@@ -21,7 +21,7 @@ export function inicia() {
     if (guiado) return e.preventDefault();
     if (e.target.closest?.("[data-rueda]") || conScroll(e.target) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault(); let d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); if (!corre) meta = va = scrollY;
-    for (const f of reglas) d = f(d, meta) ?? d; if (!d && !corre) return;
+    for (const f of reglas) d = f(d, meta, e) ?? d; if (!d && !corre) return;
     meta = acota(meta + d, 0, tope()); if (!corre) { corre = true; antes = 0; requestAnimationFrame(sigue); }
   }, { passive: false });
   addEventListener("scroll", () => { if (corre && !guiado && Math.abs(scrollY - puesto) > 1) { corre = false; meta = va = scrollY; } }, { passive: true });

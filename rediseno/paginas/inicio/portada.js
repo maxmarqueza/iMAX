@@ -63,12 +63,16 @@ function dice(w) {
   if (w >= 1 && !completa) { completa = true; rastro.ola(); } if (w < .4) completa = false; frase.classList.toggle("completa", w >= 1); dicho = w;
 }
 
+/* ——— Con la tableta de pie el vuelo se ve por una ventana angosta: la ventana sigue primero a la nave y luego a la que está en obra ——— */
+const angosto = matchMedia("(min-aspect-ratio: 62/100) and (max-aspect-ratio: 11/10)"), PANEO = [[0, .7], [.34, .7], [.6, .13], [.74, .2], [.86, .42], [1, .5]];
+const paneo = v => { let i = 0; while (i < PANEO.length - 2 && v > PANEO[i + 1][0]) i++; const [a, x] = PANEO[i], [b, y] = PANEO[i + 1]; return `${(mezcla(x, y, suave(tramo(v, a, b))) * 100).toFixed(2)}% 50%`; };
+
 /* ——— Un cuadro ——— */
 const pon = (el, k, v) => { const m = el.__p ||= {}; if (m[k] !== v) el.style[k] = m[k] = v; };
 let ahora = 0, dormida = false, sinVideo = 0;
 const avanzado = () => { const a = (scrollY - arriba) / pantalla; return a <= VUELO ? acota(a, 0, VUELO) : a <= VUELO + PAUSA ? VUELO + (CASI - VUELO) * (a - VUELO) / PAUSA : CASI + (1 - CASI) * suave(tramo(a - VUELO - PAUSA, 0, FINAL)); };
 function mueve(t, dt) {
-  const v = avanzado(); ahora = v; cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(v * dura, dura - .001); busca(meta);
+  const v = avanzado(); ahora = v; cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", angosto.matches ? paneo(v) : ""); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(v * dura, dura - .001); busca(meta);
   const s = suave(tramo(v, 0, .22)); pon(texto, "opacity", (1 - s).toFixed(3)); pon(texto, "translate", `0 ${(-s * 70).toFixed(1)}px`); pon(texto, "pointerEvents", s > .6 ? "none" : ""); pon(texto, "visibility", s >= 1 ? "hidden" : ""); pon(suelo, "opacity", (1 - s).toFixed(3));
   sinVideo = acota(sinVideo + ((!lista || frenado || calma) && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .3, .62));   // si el video todavía no llega, el azul liso hace su lugar
   pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(liso, "opacity", Math.max(suave(tramo(v, .97, .998)), f).toFixed(3));
@@ -124,8 +128,8 @@ $(".portada-mas", por).addEventListener("click", async e => {
 /* ——— Un empujón fuerte de la rueda no se salta la frase: se detiene cuando está completa y sigue con el siguiente empujón ——— */
 { let ultimo = -1e9, inicio = 0, G = [], para = false, cuando = 0, desde = 0;
   const ritmo = (a, b, t) => { let s = 0, i = 0, f = 0; for (let k = G.length - 1; k >= 0; k--) { const d = t - G[k][0]; if (d >= b) break; if (d >= a) { s += G[k][1]; i ||= G[k][0]; f = G[k][0] - G[k][2]; } } return i > f ? s / (i - f) * 1000 : 0; };
-  alRodar((d, y) => {
-    const t = performance.now(); let h = t - ultimo; if (h > (para ? 300 : 180)) { h = 16; inicio = y; para = false; G = []; } ultimo = t; G.push([t, Math.abs(d), acota(h, 4, 100)]); while (t - G[0][0] > 600) G.shift(); const p = parada();
+  alRodar((d, y, e) => {
+    const t = e.timeStamp; let h = t - ultimo; if (h > (para ? 300 : 180)) { h = 16; inicio = y; para = false; G = []; } ultimo = t; G.push([t, Math.abs(d), acota(h, 4, 100)]); while (t - G[0][0] > 600) G.shift(); const p = parada();
     if (para) { const otro = t - cuando > 450 && ritmo(0, 200, t) > 270 && ritmo(0, 200, t) > .9 * ritmo(300, 500, t); desde = otro ? desde || t : 0; if (d < 0 || (otro && t - desde >= 60)) { para = false; inicio = y; return d; } return 0; }
     if (d > 0 && inicio < p - pantalla * .05 && y < p && y + d > p && ritmo(0, 150, t) > 1.3 * pantalla) { para = true; cuando = t; desde = 0; return p - y; } return d;
   });
