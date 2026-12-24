@@ -1,0 +1,92 @@
+<!-- { "titulo": "Contacto: cuéntanos qué nave necesitas | IMAX", "descripcion": "Escríbenos por WhatsApp al 33 1467 1188 para rentar, comprar o construir una nave industrial, o para desarrollar un parque. Qué pasa después y qué conviene tener a la mano.", "piso": "papel", "clase": "escribenos" } -->
+<div class="hoja">
+  <section class="caja escribenos-arriba">
+    <a class="escribenos-regresa subraya" href="/">Inicio</a>
+    <h1 class="escribenos-titulo" data-palabras>Hablemos de tu nave.</h1>
+    <dl class="escribenos-datos">
+      <div><dt>WhatsApp</dt><dd><a class="subraya" href="{{whatsapp}}" target="_blank" rel="noopener">{{whatsappTexto}}</a></dd></div>
+      <div><dt>Para</dt><dd>Rentar, comprar, construir o hacer un parque</dd></div>
+    </dl>
+    <div class="escribenos-botones">
+      <a class="boton boton--tinta escribenos-baja" href="#escribe"><span class="boton-texto">Escribir</span><span class="boton-icono">{{icono sube-derecha}}</span></a>
+      <button class="boton escribenos-copia" type="button" data-copia="{{whatsappTexto}}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.500 5.500v-.5A1.500 1.500 0 0 0 14 3.500H5.500A2 2 0 0 0 3.500 5.500V14a1.500 1.500 0 0 0 1.500 1.500h.5"/></svg><span aria-live="polite">Copiar número</span></button>
+    </div>
+  </section>
+
+  <div class="caja escribenos-texto">
+    <section>
+      <h2>Con quién hablas</h2>
+      <p>IMAX es inmobiliaria, desarrolladora y constructora de naves y parques industriales en México. Rentamos y vendemos naves, las construimos a la medida y desarrollamos parques completos. Escribes a un solo lugar y desde ahí vemos cuál de esos caminos te conviene.</p>
+    </section>
+    <section>
+      <h2>Para qué puedes escribirnos</h2>
+      <p>Para rentar o comprar una nave, para construir la tuya en tu terreno o en uno nuestro, o para desarrollar un parque industrial. También si solo tienes una duda: qué revisar antes de firmar, qué pide tu operación o por dónde empezar.</p>
+    </section>
+    <section>
+      <h2>Qué pasa después de escribir</h2>
+      <ol>
+        <li>Se abre WhatsApp con tu mensaje ya escrito. Lo revisas y tú decides si lo mandas.</li>
+        <li>Nos llega al <span class="escribenos-junto">{{whatsappTexto}}</span>, con lo que pusiste y nada más.</li>
+        <li>Te preguntamos lo que falte para entender tu operación: altura, andenes, piso, energía o fecha.</li>
+        <li>Con eso vemos si te sirve una nave ya construida o si conviene construir.</li>
+        <li>Acordamos el siguiente paso: ver opciones, revisar un terreno o empezar un proyecto.</li>
+        <li>Todo sigue en la misma conversación, para que no tengas que repetir nada.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Qué conviene tener a la mano</h2>
+      <ul>
+        <li>La zona: ciudad, parque industrial o carretera que te sirve.</li>
+        <li>La superficie aproximada, aunque sea un rango.</li>
+        <li>Qué vas a guardar, producir o mover, y en qué cantidad.</li>
+        <li>La altura que necesitas, si usas racks, grúa o maquinaria alta.</li>
+        <li>Cuántos andenes te hacen falta y cuál es el camión más largo que recibes.</li>
+        <li>La energía que pide tu operación, en kVA, si ya la conoces.</li>
+        <li>Para cuándo la necesitas.</li>
+      </ul>
+      <p>Si te falta algún dato, escribe de todos modos: lo vemos en la conversación. Y si una palabra no te suena, está en el <a class="liga" href="/preguntas/glosario/">glosario</a>.</p>
+    </section>
+    <section>
+      <h2>Qué pasa con tus datos</h2>
+      <ul>
+        <li>Este sitio no guarda ni envía lo que escribes en el formulario.</li>
+        <li>El mensaje sale de tu WhatsApp, y solo cuando tú lo mandas.</li>
+        <li>Lo usamos para responderte y darle seguimiento a tu solicitud.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="caja escribenos-forma" id="escribe">
+    <div class="escribenos-lado">
+      <h2>Cuéntanos qué buscas.</h2>
+      <p>Son seis datos. Al final se abre WhatsApp con tu mensaje listo y tú decides si lo mandas.</p>
+    </div>
+    <div class="escribenos-pide">
+      <form action="{{whatsapp}}" target="_blank">
+        <div class="escribenos-campos">
+          <div class="escribenos-campo" data-campo><label for="ec-nombre">Nombre</label><input id="ec-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="ec-nombre-e" required><p id="ec-nombre-e" data-error aria-live="polite"></p></div>
+          <div class="escribenos-campo" data-campo><label for="ec-empresa">Empresa</label><input id="ec-empresa" name="empresa" type="text" autocomplete="organization" enterkeyhint="next" aria-describedby="ec-empresa-e" required><p id="ec-empresa-e" data-error aria-live="polite"></p></div>
+          <fieldset class="escribenos-campo ancho" data-campo aria-describedby="ec-asunto-e">
+            <legend>¿Qué necesitas?</legend>
+            <div class="escribenos-opciones"><label><input type="radio" name="asunto" value="renta" required><span>Rentar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="venta"><span>Comprar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="construccion"><span>Construir<span class="escribenos-resto"> a la medida</span></span></label><label><input type="radio" name="asunto" value="parque"><span>Parque<span class="escribenos-resto"> industrial</span></span></label></div>
+            <p id="ec-asunto-e" data-error aria-live="polite"></p>
+          </fieldset>
+          <div class="escribenos-campo" data-campo><label for="ec-zona">Zona</label><input id="ec-zona" name="zona" type="text" autocomplete="off" enterkeyhint="next" placeholder="Ciudad, parque o carretera" aria-describedby="ec-zona-e" required><p id="ec-zona-e" data-error aria-live="polite"></p></div>
+          <div class="escribenos-campo" data-campo><label for="ec-superficie">Superficie aproximada <em>opcional</em></label><input id="ec-superficie" name="superficie" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="5,000 m²" aria-describedby="ec-superficie-e"><p id="ec-superficie-e" data-error aria-live="polite"></p></div>
+          <div class="escribenos-campo ancho" data-campo><label for="ec-mensaje">Mensaje</label><textarea id="ec-mensaje" name="text" rows="5" placeholder="Qué vas a guardar, producir o mover, y para cuándo." aria-describedby="ec-mensaje-e" required></textarea><p id="ec-mensaje-e" data-error aria-live="polite"></p></div>
+        </div>
+        <noscript><p class="escribenos-nota">Sin JavaScript, a WhatsApp solo llega lo que escribas en «Mensaje». Pon ahí todos tus datos.</p></noscript>
+        <button class="boton boton--tinta escribenos-envia" type="submit"><span class="boton-texto">Enviar por WhatsApp</span><span class="boton-icono">{{icono sube-derecha}}</span></button>
+      </form>
+      <div class="escribenos-final" hidden>
+        <h3 tabindex="-1">Tu mensaje está listo.</h3>
+        <ol>
+          <li><i class="lista" aria-hidden="true">{{icono palomita}}</i><b>Se abrió WhatsApp</b><span>Con lo que escribiste, ya acomodado. ¿No se abrió? <a class="liga" target="_blank" rel="noopener">Ábrelo otra vez</a></span></li>
+          <li><i aria-hidden="true">2</i><b>Tú lo mandas</b><span>Revísalo y envíalo. Mientras no lo hagas, no nos llega nada.</span></li>
+          <li><i aria-hidden="true">3</i><b>Te contestamos ahí mismo</b><span>En esa conversación, desde el <span class="escribenos-junto">{{whatsappTexto}}</span>.</span></li>
+        </ol>
+        <button class="boton boton--chico escribenos-otro" type="button">Escribir otro mensaje</button>
+      </div>
+    </div>
+  </section>
+</div>

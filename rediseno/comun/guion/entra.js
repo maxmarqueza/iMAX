@@ -8,5 +8,5 @@ export function prepara(d = document) {
   $$("[data-palabras]", d).forEach(parte); const ya = e => e.classList.add("ya"); if (quieto()) { $$("[data-entra], [data-palabras], [data-cuadros]", d).forEach(ya); return; }
   $$("[data-turnos]", d).forEach(p => [...p.children].forEach((c, i) => { c.setAttribute("data-entra", ""); c.style.setProperty("--i", i); }));
   // lo que ya se ve al abrir espera a que la foto que venía de la otra página se acomode
-  const pronto = e => pasoListo.then(() => espera(llegada?.imagen ? 230 : 0)).then(() => ya(e)); alVer($$("[data-palabras]", d), pronto, { umbral: .2 }); alVer($$("[data-entra]", d), pronto, { umbral: 0, margen: "0px 0px -20% 0px" }); alVer($$("[data-cuadros]:not([data-cuadros=mano])", d), e => arma(e).then(() => ya(e)), { umbral: .35 });
+  const pronto = e => pasoListo.then(() => espera(llegada?.imagen ? 480 : 0)).then(() => ya(e)); alVer($$("[data-palabras]", d), pronto, { umbral: .2 }); alVer($$("[data-entra]", d), pronto, { umbral: 0, margen: "0px 0px -20% 0px" }); alVer($$("[data-cuadros]:not([data-cuadros=mano])", d), e => arma(e).then(() => ya(e)), { umbral: .35 });
 }

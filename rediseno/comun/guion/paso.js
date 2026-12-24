@@ -3,10 +3,11 @@ import { $, $$, raiz, quieto, espera, siguiente, carga, foco } from "./utiles.js
 import { barra, barraLista, cierra, ponEscena, enciendeEscena, laEscena } from "./barra.js";
 import { irA } from "./rueda.js";
 const LLAVE = "imax-paso", igual = (a, b) => a.replace(/index\.html$/, "") === b.replace(/index\.html$/, "");
+const baja = s => { const y = s.getBoundingClientRect().top + scrollY - 96; return irA(y, Math.min(1500, Math.max(600, 450 + Math.abs(y - scrollY) * .375))); };   // más lejos, más despacio
 let yendo = false; const traidas = new Map();
 const trae = ruta => { if (!traidas.has(ruta)) traidas.set(ruta, fetch(ruta, { credentials: "same-origin" }).then(r => r.ok).catch(() => false)); return traidas.get(ruta); };  // la siguiente página ya viene en camino
 // en el celular parado, cada paisaje tiene su versión alta: es la que trae puesta la página a la que vas
-const vertical = d => d?.imagen && matchMedia("(max-width: 900px) and (orientation: portrait)").matches && /\/paisajes\/(renta|venta|construccion|parques)\.webp$/.test(d.imagen) ? { imagen: d.imagen.replace(".webp", "-alto.webp"), foco: "50% 50%" } : d;
+const vertical = d => d?.imagen && matchMedia("(max-width: 900px) and (orientation: portrait)").matches && /\/paisajes\/(renta|venta|construccion|parques)\.webp$/.test(d.imagen) ? { imagen: d.imagen.replace(".webp", "-alto.webp"), foco: "50% 0%" } : d;
 const inicio = () => { const r = innerWidth / innerHeight, m = $("meta[name=imax-inicio]")?.content || "/recursos/paisajes/inicio.webp"; return r < .62 ? { imagen: m.replace(".webp", "-alto.webp"), foco: "50% 50%" } : { imagen: m, foco: r <= 1.1 ? "70% 50%" : "50% 50%" }; };
 const escenaDe = ruta => { const a = $$(".panel-liga[data-escena]").find(x => igual(new URL(x.href).pathname, ruta)); return a ? { imagen: a.dataset.escena, foco: a.dataset.foco || "center 75%" } : null; };
 
@@ -37,17 +38,17 @@ let avisa; export const pasoListo = new Promise(r => { avisa = r; });     // cua
 export async function recibe(marco, { pausa = 220, dura = 950 } = {}) {
   if (!raiz.classList.contains("llega") || !marco) return fin(); const d = llegada; await Promise.all([espera(pausa), Promise.race([carga(d.imagen).catch(() => {}), espera(1200)]), siguiente()]); avisa();
   const r = marco.getBoundingClientRect(), n = document.createElement("div"), rad = getComputedStyle(marco).borderRadius; n.className = "paso-llega"; n.style.cssText = `left:0;top:0;width:100vw;height:100dvh;background-image:url("${d.imagen}");background-position:${d.foco || "center"};transition-duration:${dura}ms`; document.body.append(n); void n.offsetWidth; raiz.classList.add("llega-lista");
-  n.style.left = r.left + "px"; n.style.top = r.top + "px"; n.style.width = r.width + "px"; n.style.height = r.height + "px"; n.style.borderRadius = rad; const f = getComputedStyle(marco.querySelector("img") || marco).objectPosition; if (f && f !== "50% 50%") n.style.backgroundPosition = f;
+  n.style.left = r.left + "px"; n.style.top = r.top + "px"; n.style.width = r.width + "px"; n.style.height = r.height + "px"; n.style.borderRadius = rad; const f = getComputedStyle(marco.querySelector("img") || marco).objectPosition; if (f) n.style.backgroundPosition = f;
   await espera(dura + 20); raiz.classList.remove("llega", "llega-lista"); await siguiente(); n.remove(); fin();
 }
-function fin() { avisa(); raiz.classList.remove("llega", "llega-lista"); if (!document.body.hasAttribute("data-barra-espera")) siguiente().then(barraLista); if (llegada?.seccion) setTimeout(() => { const s = document.getElementById(llegada.seccion); if (s && scrollY < 5) irA(s.getBoundingClientRect().top + scrollY - 96, 900).then(() => history.replaceState(history.state, "", "#" + llegada.seccion)); }, 450); }
+function fin() { avisa(); raiz.classList.remove("llega", "llega-lista"); if (!document.body.hasAttribute("data-barra-espera")) siguiente().then(barraLista); if (llegada?.seccion) setTimeout(() => { const s = document.getElementById(llegada.seccion); if (s && scrollY < 5) baja(s).then(() => history.replaceState(history.state, "", "#" + llegada.seccion)); }, 450); }
 
 export function inicia() {
   history.scrollRestoration = "auto";
   addEventListener("pointerover", e => { const a = e.target.closest?.("a[href]"); if (a && a.origin === location.origin && !a.hash && !igual(a.pathname, location.pathname) && !/\.\w+$/.test(a.pathname)) trae(a.pathname); }, { passive: true });
   document.addEventListener("click", e => {
     const a = e.target.closest?.("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-contacto") || a.hasAttribute("data-directo") || a.origin !== location.origin || /^(mailto|tel|javascript):/i.test(a.getAttribute("href"))) return;
-    const url = new URL(a.href); if (igual(url.pathname, location.pathname)) { if (url.hash) { const s = document.getElementById(url.hash.slice(1)); if (!s) return; e.preventDefault(); irA(s.getBoundingClientRect().top + scrollY - 96, 900); history.pushState(null, "", url.hash); } else { e.preventDefault(); irA(0, 700); } cierra(); return; }
+    const url = new URL(a.href); if (igual(url.pathname, location.pathname)) { if (url.hash) { const s = document.getElementById(url.hash.slice(1)); if (!s) return; e.preventDefault(); baja(s); history.pushState(null, "", url.hash); } else { e.preventDefault(); irA(0, 700); } cierra(); return; }
     if (raiz.classList.contains("se-va")) return e.preventDefault(); if (quieto()) return; e.preventDefault();
     if (a.matches(".panel-liga[data-escena]") && matchMedia("(min-width: 1024px)").matches) { yendo = true; const d = { imagen: a.dataset.escena, foco: a.dataset.foco || "center 75%" }, g = guarda(url, d); ponEscena(d.imagen, d.foco, !laEscena().classList.contains("puesta")); enciendeEscena(true); laEscena().classList.add("se-va"); barra.classList.add("se-va"); raiz.classList.add("va-escena", "se-va"); cierra(); return ve(url, 520, g); }
     const foto = a.hasAttribute("data-crece") && ($("[data-crece-foto].ve", a) || $("[data-crece-foto]", a) || $("img", a)); if (foto?.naturalWidth) return crece(url, a, foto, $("[data-crece-texto]", a));

@@ -1,0 +1,11 @@
+@import "../../../comun/industria/industria.css";
+@import "./escenas/motor.css";
+
+/* La tarjeta de la foto grande se angosta antes de salirse: siempre a 16 px de la orilla */
+.ind-ficha { max-width: calc(100% - var(--x) - 72px); }
+
+/* Los tres caminos */
+.camino { stroke: var(--blanco); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--curva-ui); }
+.camino.ve { opacity: .92; stroke-dashoffset: 0; transition: opacity .2s var(--curva-ui), stroke-dashoffset 1.1s var(--curva); }
+.pt.listo { background: var(--bien-tinta); box-shadow: 0 0 0 3px rgb(255 255 255 / .85); }
+.baja-grados { color: var(--bien-tinta); font-weight: 600; }

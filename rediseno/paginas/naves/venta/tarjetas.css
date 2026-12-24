@@ -1,0 +1,26 @@
+/* Tarjetas de la portada: cuatro piezas sueltas que se alinean, se unen a la nave y quedan en una sola escritura. Los cuadros los corre la plantilla. */
+.vt-tj svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vt-mapa { padding: 22px; border-radius: var(--r-tarjeta); }
+.vt-red { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; max-width: 28rem; margin-inline: auto; }
+.vt-nodo { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: var(--r-tarjeta); background: var(--papel); transition: translate .8s var(--curva), opacity .45s var(--curva-ui), background-color .4s var(--curva-ui); }
+.vt-nodo .sv-mi { background: var(--blanco); color: var(--tinta-2); transition: color .4s var(--curva-ui); }
+.vt-nodo > div { min-width: 0; }
+.vt-nodo b { display: block; font: 500 var(--c-s)/1.5 var(--letra); white-space: nowrap; }
+.vt-nodo p { display: grid; margin-top: 2px; font: 400 var(--c-nota)/1.5 var(--letra); color: var(--tinta-2); }
+.vt-nodo p > span { grid-area: 1 / 1; transition: opacity .2s var(--curva-ui); } .vt-nodo p > span:last-child { color: var(--cielo); }
+.vt-union { position: absolute; background: var(--cielo); opacity: .55; transition: scale .6s var(--curva); }
+.vt-union:nth-of-type(1) { left: calc(50% - 16px); top: 2rem; width: 32px; height: 2px; margin-top: -1px; transform-origin: left; }
+.vt-union:nth-of-type(2) { left: 75%; top: calc(50% - 22px); width: 2px; height: 44px; transform-origin: top; transition-delay: .25s; }
+.vt-union:nth-of-type(3) { left: calc(50% - 16px); bottom: 2rem; width: 32px; height: 2px; margin-bottom: -1px; transform-origin: right; transition-delay: .5s; }
+/* sueltas */
+html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"]) { .vt-nodo:nth-child(1) { translate: -6px 10px; } .vt-nodo:nth-child(2) { translate: 10px -8px; } .vt-nodo:nth-child(4) { translate: -14px 6px; } .vt-nodo p > span:last-child { opacity: 0; } }
+html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"], [data-cuadro="2"]) { .vt-nodo:nth-child(3) { opacity: 0; translate: 0 10px; } .vt-union { transition-duration: .2s; transition-delay: 0s; } .vt-union:is(:nth-of-type(1), :nth-of-type(3)) { scale: 0 1; } .vt-union:nth-of-type(2) { scale: 1 0; } }
+.vt-tj:is(:not([data-cuadro]), [data-cuadro="2"], [data-cuadro="3"], [data-cuadro="4"]) { .vt-nodo p > span:first-child { opacity: 0; } .vt-nodo .sv-mi { color: var(--cielo); } }
+.vt-tj[data-cuadro="4"] .vt-nodo:nth-child(1) { background: #dfebf8; }
+.vt-una > p { font: 400 var(--c-s)/1.5 var(--letra); text-wrap: pretty; } .vt-una { min-height: 65px; padding-right: 20px; gap: 12px; } .vt-una b { font-weight: 500; } .vt-una .sv-mi { background: #e0ecfa; }
+@media (max-width: 900px) {
+  .vt-mapa { padding: 14px; } .vt-red { max-width: 24.125rem; gap: 28px; }
+  .vt-nodo { gap: 8px; padding: 8px 10px 8px 8px; } .vt-nodo .sv-mi { width: 28px; height: 28px; } .vt-nodo .sv-mi svg { width: 15px; height: 15px; } .vt-nodo b { font-size: .8125rem; } .vt-nodo p { font-size: .75rem; }
+  .vt-union:nth-of-type(1), .vt-union:nth-of-type(3) { left: calc(50% - 14px); width: 28px; } .vt-union:nth-of-type(1) { top: 28px; } .vt-union:nth-of-type(3) { bottom: 28px; } .vt-union:nth-of-type(2) { top: calc(50% - 14px); height: 28px; }
+}
+@media (max-width: 480px) { .vt-nodo { min-height: 74px; } .vt-union:nth-of-type(1) { top: 37px; } .vt-union:nth-of-type(3) { bottom: 37px; } }

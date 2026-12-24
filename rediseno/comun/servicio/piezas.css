@@ -1,0 +1,66 @@
+/* Piezas del tablero. Todo se mide en centésimas del tablero (--u) o en em de su letra (2.5 centésimas), para que la escena crezca y se encoja completa.
+   <div class="sv-pieza" data-pieza="obra">…</div>   su lugar lo pone servicio.js según el cuadro: [izquierda, arriba, ancho, alto] */
+@property --u { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.sv-tablero { position: absolute; width: calc(100 * var(--u)); height: calc(100 * var(--u)); color: var(--tinta); font: 400 calc(2.5 * var(--u))/1.3 var(--letra); }
+.sv-pieza { position: absolute; left: 0; top: 0; width: calc(var(--w, 0) * var(--u)); height: calc(var(--h, 0) * var(--u)); transform: translate(calc(var(--x, 50) * var(--u)), calc(var(--y, 50) * var(--u))); overflow: hidden; border-radius: 1em; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .08); opacity: 0; translate: 0 calc(1.75 * var(--u)); visibility: hidden;
+  transition: opacity .2s var(--curva-ui), translate .2s var(--curva-ui), transform .75s var(--curva-pieza), width .75s var(--curva-pieza), height .75s var(--curva-pieza), border-radius .75s var(--curva-pieza), visibility 0s .2s; }
+.sv-pieza.va { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .45s var(--curva-ui) var(--tarda, .42s), translate .7s var(--curva-pieza) var(--tarda, .42s), transform .75s var(--curva-pieza) .2s, width .75s var(--curva-pieza) .2s, height .75s var(--curva-pieza) .2s, border-radius .75s var(--curva-pieza) .2s, visibility 0s; }
+.sv-pieza.releva.va { --tarda: 0s; }                                      /* entra en el lugar de otra: sin esperar a que se muevan las demás */
+.sv-pieza.seca, .sv-tablero.seco .sv-pieza { transition: none !important; }
+.sv-pieza--libre { overflow: visible; background: none; box-shadow: none; border-radius: 0; }   /* sin tarjeta: dibujos, fotos sueltas */
+.sv-pieza--redonda { border-radius: calc(var(--h) * var(--u)); }
+
+/* lo que cambia según el cuadro: data-en="uno dos" */
+.sv-tablero [data-en] { opacity: 0; transition: opacity .2s var(--curva-ui); }
+.sv-tablero [data-en].va { opacity: 1; transition-delay: .2s; }
+
+/* encabezado y renglón */
+.sv-cab, .sv-fila { display: flex; align-items: center; gap: .75em; width: 100%; padding: 0 1.2em 0 .9em; }
+.sv-cab { height: calc(11.25 * var(--u)); } .sv-fila { height: calc(10 * var(--u)); }
+.sv-cab--solo { height: 4.4em; padding: 0 1.3em; }
+.sv-cab > b { font-weight: 600; font-size: .95em; white-space: nowrap; } .sv-fila > b { font-weight: 600; font-size: .9em; white-space: nowrap; }
+.sv-cab > small, .sv-fila > small { margin-left: auto; font-size: .76em; color: rgb(11 18 32 / .5); white-space: nowrap; }
+.sv-ic { display: grid; place-items: center; flex: none; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .09); color: var(--acento); }
+.sv-ic svg { width: 1.15em; height: 1.15em; }
+.sv-ic--azul { background: var(--acento-tenue); color: var(--cielo); box-shadow: none; }
+.sv-ic--lleno { background: var(--acento); color: var(--blanco); box-shadow: none; }
+.sv-ic--gris { width: 1.83em; height: 1.83em; background: rgb(11 18 32 / .05); color: var(--tinta); box-shadow: none; } .sv-ic--gris svg { width: .84em; height: .84em; }
+.sv-ic--bien { background: var(--bien-fondo); color: var(--bien); box-shadow: none; }
+/* lado derecho: varios textos en el mismo lugar, uno a la vez */
+.sv-lado { display: grid; align-items: center; justify-items: end; margin-left: auto; text-align: right; white-space: nowrap; }
+.sv-lado > * { grid-area: 1 / 1; font-size: .8em; line-height: 1.3; color: rgb(11 18 32 / .5); }
+.sv-lado > .firme { font-weight: 500; color: var(--tinta); } .sv-lado > .bien { font-weight: 500; color: var(--bien-tinta); }
+.sv-apilado { display: grid; } .sv-apilado > * { grid-area: 1 / 1; }
+/* fichas de estado */
+.sv-ficha, .sv-lado > .sv-ficha { display: inline-flex; align-items: center; gap: .45em; padding: .34em .8em; border-radius: var(--r-pildora); background: rgb(11 18 32 / .05); color: var(--tinta-2); font-weight: 500; font-size: .7em; line-height: 1.3; font-style: normal; white-space: nowrap; }
+.sv-ficha svg { width: 1.05em; height: 1.05em; }
+.sv-lado > .sv-ficha.azul, .sv-ficha.azul { background: var(--acento-tenue); color: var(--acento); }
+.sv-lado > .sv-ficha.bien, .sv-ficha.bien { background: var(--bien-fondo); color: var(--bien-tinta); }
+.sv-lado > .sv-ficha.aviso, .sv-ficha.aviso { background: var(--aviso-fondo); color: var(--aviso); }
+.sv-lado > .sv-ficha.mal, .sv-ficha.mal { background: var(--mal-fondo); color: var(--mal); }
+/* párrafo bajo el encabezado, alineado con el nombre */
+.sv-relato { margin-top: -.35em; padding: 0 1.6em 0 4.71em; font-size: .86em; line-height: 1.5; text-wrap: pretty; }
+/* dos cajas que se comparan */
+.sv-par { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; padding: .15em 1.2em 0 4.05em; }
+.sv-par > * { display: grid; gap: .3em; padding: .6em .8em; border-radius: .75em; background: rgb(11 18 32 / .04); }
+.sv-par span { font-size: .72em; color: rgb(11 18 32 / .5); }
+.sv-cifra, .sv-par b { font-weight: 600; font-size: 1.3em; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* lista gris dentro de una tarjeta */
+.sv-lista { display: grid; gap: .3em; padding: 0 .7em .7em; }
+.sv-lista > li { display: flex; align-items: center; gap: .8em; height: 2.9em; padding: 0 .9em; border-radius: .75em; background: rgb(11 18 32 / .035); }
+.sv-lista b { font-weight: 600; font-size: .86em; white-space: nowrap; }
+.sv-lista span { font-size: .8em; color: var(--tinta-2); white-space: nowrap; } .sv-lista > li > :last-child:not(:first-child) { margin-left: auto; }
+.sv-lista > li > i:first-child { flex: none; width: .65em; height: .65em; border-radius: 50%; background: var(--tinta); }
+/* interruptor de dos o más opciones: --n cuántas, --va cuál (0, 1…) */
+.sv-inter { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); margin: 0 .7em .7em; padding: .3em; border-radius: var(--r-pildora); background: rgb(11 18 32 / .05); text-align: center; }
+.sv-inter > i { position: absolute; inset: .3em auto .3em .3em; width: calc((100% - .6em) / var(--n, 2)); border-radius: var(--r-pildora); background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .08); translate: calc(var(--va, 0) * 100%); transition: translate .55s var(--curva-pieza); }
+.sv-inter > span { position: relative; padding: .75em 0; font-weight: 500; font-size: .82em; line-height: 1.3; color: var(--tinta-2); transition: color .2s var(--curva-ui); }
+.sv-inter > .va { color: var(--tinta); }
+/* pastilla de resumen */
+.sv-resumen { display: flex; align-items: center; justify-content: center; gap: .6em; height: 100%; padding: 0 1.2em; font-size: .78em; color: var(--tinta-2); white-space: nowrap; }
+.sv-resumen b { font-weight: 600; color: var(--tinta); }
+/* líneas que unen piezas */
+.sv-lineas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke: var(--blanco); stroke-width: 1.5; pointer-events: none; }
+.sv-lineas path { vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .15s var(--curva-ui); }
+.sv-lineas path.va { opacity: .85; transition: opacity .3s var(--curva-ui); }
+.sv-lineas--punteada path { stroke-dasharray: 3 4; stroke-linecap: round; }
