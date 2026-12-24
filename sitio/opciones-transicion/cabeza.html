@@ -1,0 +1,16 @@
+  <script>(function () { var m = location.search.match(/[?&]solo=([a-z]+)/); if (!m) return; document.documentElement.setAttribute("data-solo", m[1]); document.write("<style>main > :not(#" + m[1] + "), .top, .pie { display: none !important; }</style>"); })();</script>
+  <!-- La portada al cargar (historia/src/marino/): lo de la primera imagen se pide desde aquí. «cg» en <html>: el menú espera al título (sitio/comun/base.css); si algo falla, se quita solo -->
+  <link rel="modulepreload" href="/historia/marino.js?v=3" fetchpriority="high">
+  <script>(function () {
+    var d = devicePixelRatio || 1, E = document.documentElement, b = new URL("/historia/", location.href).href, alta = innerWidth / innerHeight < 1.02, v = "c-" + (alta ? "alta" : "ancha"), q = window.__pide = {};
+    E.style.setProperty("--lado", Math.max(1, Math.round((innerWidth < 2250 ? 1 : 1.5) * d)) / d + "px");
+    if (E.hasAttribute("data-solo") && E.getAttribute("data-solo") !== "inicio") return;
+    E.classList.add("cg"); setTimeout(function () { var i = document.getElementById("inicio"); if (i && !i.classList.contains("cg--texto")) { i.classList.add("cg--texto"); E.classList.remove("cg"); } }, 5000);
+    if (location.hash.length > 1 && location.hash !== "#inicio" && !/^#[123]$/.test(location.hash)) return;
+    // de a tres tandas, para que con internet lento empiece igual de pronto: primero lo poco que piden los puntos blancos, luego lo que espera el color y al final lo que se mueve
+    var pide = function (l, p, tras) { return Promise.all(l.map(function (u) { return q[b + u] = tras.then(function () { return fetch(b + u, { priority: p }); }).then(function (r) { return r.ok ? r.blob().then(function (x) { return new Response(x); }) : r; }); })).catch(function () {}); }, uno = pide(["natural/" + v + ".json?v=4", "entrada/" + v + "-q.webp?v=1", "natural/" + v + "-n.webp?v=4", "natural/" + v + "-t.webp?v=1"], "high", Promise.resolve());
+    pide(["natural/moviles.json?v=4", "natural/moviles.bin?v=4", "natural/trazos.bin?v=1", "marino/trama.bin?v=1"], "low", pide(["marino/linea-" + (alta ? "alta" : 1.03 * innerWidth * Math.min(2, d) > 2350 ? "ancha" : "media") + ".bin?v=1", "entrada/" + v + "-f.webp?v=1"], "high", uno));
+  })();</script>
+  <script>if (location.protocol === "http:" && location.hostname.endsWith("grupoimax.mx")) location.replace("https://grupoimax.mx" + location.pathname + location.hash); window.sin3d = function () { document.getElementById("inicio").classList.add("pr--sin3d"); document.documentElement.classList.remove("cg"); };</script>
+  <link rel="stylesheet" href="/historia/reticula.css"><link rel="stylesheet" href="/historia/sobria.css"><link rel="stylesheet" href="/historia/natural.css"><link rel="stylesheet" href="/historia/carga.css">
+  <noscript><link rel="stylesheet" href="/historia/natural-fija.css"></noscript>

@@ -1,0 +1,15 @@
+/* La portada se queda fija un momento (--largo) mientras corre el paso; debajo, en su lugar definitivo, espera «Qué hacemos» */
+.reticula { font-family: var(--letra); } .pr__texto p { font-weight: var(--peso-texto); }
+.paso { --largo: 100vh; position: relative; } .paso::after { content: ""; display: block; height: var(--largo); }
+.paso #inicio { position: sticky; top: 0; z-index: 3; margin-bottom: calc(-1 * max(100svh, 560px)); pointer-events: none; }
+.paso__sec { position: sticky; top: 0; z-index: 1; padding-top: 14px; background: #f0f3f4; } @media (max-width: 860px) { .paso__sec { padding-top: 30px; } }
+.paso[data-paso="1"] { --largo: 120vh; } .paso[data-paso="2"] { --largo: 115vh; } .paso[data-paso="3"] { --largo: 95vh; }
+/* en celular la portada mide lo que mide la pantalla sin la barra del navegador: al esconderse la barra no se asoma lo de abajo */
+@media (pointer: coarse) and (max-width: 860px) { .paso { --lleno: 100lvh; } .paso #inicio { height: 100lvh; margin-bottom: calc(-1 * max(100lvh, 560px)); } }
+.paso--fuera #inicio { visibility: hidden; } .paso__papel, .paso__logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .paso__papel { background: #f7f9fb; }
+.paso--corre .pr__texto { animation: none; }
+.paso--quieto { --largo: 0px !important; } .paso--quieto :is(#inicio, .paso__sec) { position: relative; margin: 0; }
+/* el selector: solo de la vista previa */
+.elige { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 70; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; background: rgba(255, 255, 255, .96); border-radius: 5px; box-shadow: 0 0 0 1px rgba(12, 34, 73, .14), 0 14px 34px -16px rgba(12, 34, 73, .5); }
+.elige button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 3px; background: none; color: #0c2249; font: 420 .9375rem/1 var(--letra); white-space: nowrap; cursor: pointer; } .elige b { font-weight: 560; margin-right: 4px; } .elige button:not([aria-pressed="true"]):hover { background: #f0f3f4; } .elige [aria-pressed="true"] { background: #0c2249; color: #fff; }
+@media (max-width: 860px) { .elige button { min-width: 56px; } .elige span { display: none; } .elige b { margin: 0; } }

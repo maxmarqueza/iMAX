@@ -28,6 +28,7 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 1. **Nada ligado al scroll.** Nada de efectos que avancen al hacer scroll (scrollytelling, pin, scrub, parallax de
    scroll, snap). Cada sección se anima **sola, rápido (1–2 s), al aparecer en pantalla**, y luego la página se
    recorre normal. Esto aplica en computadora y celular.
+   **Única excepción (Max, 2026-12-24): el paso de la portada a «Qué hacemos»**: «quiero una transición con motion effect de cuando pasa de portada a la segunda sección, que sea una story scroll muy corta de la portada y que termine pasando a la segunda sección». Opciones 1/2/3 por elegir en `sitio/opciones-transicion/`.
    **La portada tampoco.** El 2026-12-21 Max pidió ahí una «scroll story»; el 2026-12-22, ya con la prueba hecha, dijo
    «prefiero que no sea scroll story»: un **solo encuadre**, con todos los efectos y la interacción (cursor, clic, toque).
 2. **Video real, fotorrealista, fluido.** Donde haya imagen protagonista, Max prefiere **video** de pocos segundos que

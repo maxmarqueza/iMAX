@@ -1,0 +1,18 @@
+<!--{ "ruta": "/opciones-transicion/", "titulo": "De la portada a «Qué hacemos» | IMAX", "descripcion": "Opciones para pasar de la portada a la segunda sección.", "cierre": false, "soloPrevia": true, "portada": true, "migas": false, "tono": "#005fc6" }-->
+<!-- Vista previa: de la portada a «Qué hacemos» con una historia muy corta que avanza con el scroll. Tres opciones (#1, #2, #3). La portada y la sección son las publicadas, tal cual; todo lo del paso vive en index.js -->
+<div class="paso" data-paso="1">
+<section class="reticula reticula--lisa acomodo acomodo--a sobria natural marino" id="inicio" data-carga data-op="c" data-estilo="linea" data-base="/">
+  <canvas class="pr__lienzo" aria-hidden="true"></canvas>
+  <i class="paso__papel" aria-hidden="true"></i><svg class="paso__logo" aria-hidden="true"><path fill="#f7f9fb" stroke="#f7f9fb" stroke-linejoin="round"/><path fill="#0c2249"/></svg>
+  <div class="pr__texto">
+    <h1><span>Naves industriales</span> <span>para rentar,</span> <span>comprar o construir.</span></h1>
+    <p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+  </div>
+</section>
+<script type="module" src="/historia/marino.js?v=3" onerror="sin3d()"></script><script nomodule>sin3d()</script>
+<div class="paso__sec">
+{{incluye ../inicio/servicios.html}}
+</div>
+</div>
+{{incluye ../naves/inicio.html}}
+<div class="elige" role="group" aria-label="Opciones"><button type="button" data-va="1"><b>1</b> <span>Entrar por el logotipo</span></button><button type="button" data-va="2"><b>2</b> <span>Del paisaje al dibujo</span></button><button type="button" data-va="3"><b>3</b> <span>Se abre en cuatro</span></button></div>
