@@ -15,7 +15,7 @@ export const venta = {
   arma(mundo, alta) {
     const D = alta ? PREDIOS.alta : PREDIOS.ancha, X = m => +(D.x + m * D.u).toFixed(1), Y = m => +(D.y + m * D.u).toFixed(1), U = m => +(m * D.u).toFixed(1), [nx, ny, nw, nh] = D.nave, [ox, oy, ow, oh] = D.ofi, nd = nx + nw, calle = ny + nh;
     const dientes = Math.round(nw / 10), rect = (x, y, w, h, c = "") => `<rect x="${X(x)}" y="${Y(y)}" width="${U(w)}" height="${U(h)}" class="${c}"/>`;
-    const v = nodo(`<div class="sv-ventana sv-v ${alta ? "alta" : ""}">${barra("IMAX: Venta de naves")}<div class="sv-cont" aria-hidden="true">
+    const v = nodo(`<div class="sv-ventana sv-v ${alta ? "sv-alta" : ""}">${barra("IMAX: Venta de naves")}<div class="sv-cont" aria-hidden="true">
       <svg class="sv-predio" viewBox="0 0 800 384"><defs><linearGradient id="svFirme" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dc6803" stop-opacity=".34"/><stop offset="1" stop-color="#dc6803" stop-opacity="0"/></linearGradient></defs>
         <g class="sv-parte terreno">${rect(0, 0, D.w, D.h, "sv-f-pasto")}<path class="sv-surcos" d="${Array.from({ length: Math.floor(D.h / 4) }, (_, i) => `M${X(0)} ${Y(4 * i + 2)}H${X(D.w)}`).join("")}"/></g>
         <g class="sv-parte accesos">${rect(0, calle, nd, D.h - calle, "sv-f-ambar")}<path class="sv-eje a" d="M${X(alta ? 56 : 52)} ${Y((calle + D.h) / 2)}H${X(nd)}"/><rect class="sv-caseta" x="${X(1.6)}" y="${Y(calle - 4.6)}" width="${U(3.4)}" height="${U(4)}" rx="1.5"/><path class="sv-pluma" d="M${X(5)} ${Y(calle - 1)}V${Y(D.h - .8)}"/></g>
@@ -26,12 +26,12 @@ export const venta = {
         <path class="sv-linde" pathLength="1" d="M${X(0)} ${Y(calle + 1)}V${Y(0)}H${X(D.w)}V${Y(D.h)}H${X(0)}V${Y(D.h - 1)}"/>${[[0, 0], [D.w, 0], [D.w, D.h], [0, D.h]].map(([a, b]) => `<g class="sv-mojon" transform="translate(${X(a)} ${Y(b)})"><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5"/></g>`).join("")}
       </svg>
       <small class="sv-g1 sv-gr">Terreno</small><b class="sv-num n1"><i>0</i> <u>m²</u></b><i class="sv-pelo"></i><small class="sv-g2 sv-gr">Nave</small><b class="sv-num n2">3,600 <u>m²</u></b><small class="sv-pie"><b>50 %</b> construido, en un plano de ejemplo</small>
-      <small class="sv-st s1"><i class="r azul"></i>Terreno</small><small class="sv-st s2"><i class="r tinta"></i>Nave</small><span class="sv-st s3"><b>0 de 5</b><small>A tu nombre</small></span>
+      <small class="sv-st sv-s1"><i class="r azul"></i>Terreno</small><small class="sv-st sv-s2"><i class="r tinta"></i>Nave</small><span class="sv-st sv-s3"><b>0 de 5</b><small>A tu nombre</small></span>
       <small class="sv-ejemplo">Plano de ejemplo</small>
       ${COSAS.map(([k, n], i) => `<span class="sv-et ${k}"><b>${n}</b><small>${[`${D.w} × ${D.h} m`, "Caseta y reja", "4 rampas", `${nw} × ${nh} m`, "2 niveles"][i]}</small></span>`).join("")}
       <div class="sv-ficha sv-lista"><ul>${COSAS.map(([k, n, m]) => `<li><i>${PALOMITA}</i><span>${n}</span><b>${m}</b></li>`).join("")}</ul><span class="sv-boton"><i class="a">Ponerla a mi nombre</i><i class="b">${PALOMITA}A tu nombre</i></span></div><b class="sv-juntas">Se compran juntas</b>
     </div></div>`, mundo);
-    const q = s => v.querySelector(s), Q = s => [...v.querySelectorAll(s)], n1 = q(".n1"), cifra = q(".n1 i"), n2 = q(".n2"), g1 = q(".sv-g1"), g2 = q(".sv-g2"), pelo = q(".sv-pelo"), pie = q(".sv-pie"), s1 = q(".s1"), s2 = q(".s2"), s3 = q(".s3"), van = q(".s3 b"), linde = q(".sv-linde"), moj = Q(".sv-mojon"), trazo = Q(".sv-trazo path"), partes = COSAS.map(([k]) => q(".sv-parte." + k)), ets = Q(".sv-et"), lista = q(".sv-lista"), rens = Q(".sv-lista li"), boton = q(".sv-boton"), juntas = q(".sv-juntas"), ejemplo = q(".sv-ejemplo"), svg = q(".sv-predio"), pasto = q(".sv-surcos");
+    const q = s => v.querySelector(s), Q = s => [...v.querySelectorAll(s)], n1 = q(".n1"), cifra = q(".n1 i"), n2 = q(".n2"), g1 = q(".sv-g1"), g2 = q(".sv-g2"), pelo = q(".sv-pelo"), pie = q(".sv-pie"), s1 = q(".sv-s1"), s2 = q(".sv-s2"), s3 = q(".sv-s3"), van = q(".sv-s3 b"), linde = q(".sv-linde"), moj = Q(".sv-mojon"), trazo = Q(".sv-trazo path"), partes = COSAS.map(([k]) => q(".sv-parte." + k)), ets = Q(".sv-et"), lista = q(".sv-lista"), rens = Q(".sv-lista li"), boton = q(".sv-boton"), juntas = q(".sv-juntas"), ejemplo = q(".sv-ejemplo"), svg = q(".sv-predio"), pasto = q(".sv-surcos");
     if (alta) atr(svg, "viewBox", "0 0 480 504");
     const chico = alta ? 25 / 58 : 34 / 96, B = alta ? { a: [30, 78], b: [250, 78], a2: [26, 34], b2: [180, 34] } : { a: [48, 76], b: [454, 76], a2: [48, 46], b2: [293, 46] };
     const sitioEt = alta ? [[24, 121], [106, 421], [345, 398], [152, 238], [130, 372]] : [[52, 118], [92, 336.5], [600, 325], [318, 228], [170, 268]];

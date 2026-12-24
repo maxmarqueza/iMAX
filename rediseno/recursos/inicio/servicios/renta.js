@@ -17,7 +17,7 @@ export const renta = {
   alta: { camara: [[0, .758, 820, 531], [0, .79, 820, 548], [1760, .8, 820, 576], [5220, .722, 820, 578]] },
   arma(mundo, alta) {
     const M = maneja(), puerta = x => `M${x - 14} ${S}v0M${x + 14} ${S}`;
-    const v = nodo(`<div class="sv-ventana sv-r ${alta ? "alta" : ""}">${barra("IMAX: Renta de naves")}
+    const v = nodo(`<div class="sv-ventana sv-r ${alta ? "sv-alta" : ""}">${barra("IMAX: Renta de naves")}
       <div class="sv-lienzo" aria-hidden="true">
         <svg class="sv-plano" viewBox="0 0 1000 564"><defs>
           <linearGradient id="svRampa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dc6803" stop-opacity="0"/><stop offset="1" stop-color="#dc6803" stop-opacity=".34"/></linearGradient>

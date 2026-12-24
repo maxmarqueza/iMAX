@@ -13,7 +13,7 @@ export const construccion = {
   alta: { camara: [[0, 1.02, 800, 520], [2483, 1.5, 950, 560, 780], [T.vuelve, .955, 800, 520, 900], [T.abre, .955, 800, 532, 820], [T.cierra, .955, 800, 520, 900]], cursor: [[0, 1130, 860], [2483, 996, 606, 760], [T.vuelve + 400, 900, 850, 10], [13133, 706, 742, 720]] },
   arma(mundo, alta) {
     const K = alta ? CAJAS.alta : CAJAS.ancha, [lx, ly, lw, rh] = K.lista, [px, py, pw, ph] = K.panel, D = 2;
-    const v = nodo(`<div class="sv-ventana sv-c ${alta ? "alta" : ""}">
+    const v = nodo(`<div class="sv-ventana sv-c ${alta ? "sv-alta" : ""}">
       <div class="sv-pide" aria-hidden="true"><p></p><span class="sv-manda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5v-13M6.5 11L12 5.5l5.5 5.5"/></svg></span></div>
       ${barra("IMAX: Construcción a la medida")}
       <div class="sv-trama" aria-hidden="true"><canvas></canvas><b>Trazando tu nave</b></div>

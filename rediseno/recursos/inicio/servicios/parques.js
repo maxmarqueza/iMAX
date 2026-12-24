@@ -28,7 +28,7 @@ export const parques = {
   alta: { camara: [[0, .56, 380, 420], [1250, .69, 380, 492, 950]], cursor: [[0, 690, 760], [1300, 470, 520, 1000]] },
   arma(mundo, alta) {
     const W = alta ? 760 : 1500, H = alta ? 850 : 830, LADO = alta ? 100 : 116, AW = W - LADO, AH = H - 223, MIA = alta ? [120, 165, 400, 244] : [497, 159, 400, 244], x0 = alta ? -300 : 77, F = Math.min(1.6, Math.max(1, (devicePixelRatio || 1) * .55));
-    const v = nodo(`<div class="sv-ventana sv-q ${alta ? "alta" : ""}" style="width:${W}px;height:${H}px">${barra("IMAX: Parques industriales")}
+    const v = nodo(`<div class="sv-ventana sv-q ${alta ? "sv-alta" : ""}" style="width:${W}px;height:${H}px">${barra("IMAX: Parques industriales")}
       <div class="sv-q-lado" aria-hidden="true">${ICONOS.map((d, i) => `<i class="${i === 4 ? "va" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></i>`).join("")}</div>
       <div class="sv-q-tit" aria-hidden="true"><b class="a">Planos</b><b class="b">Trazo del parque</b></div>
       <div class="sv-q-area" aria-hidden="true">${FILAS.map((f, r) => `<div class="sv-fila" style="top:${-105 + r * 264 + (alta ? 6 : 0)}px">${f.map((n, i) => n ? `<div class="sv-mini" style="left:${(i - 1) * 420 + x0 + (r - 1) * -46}px"><svg viewBox="0 0 380 188" fill="none" stroke-linecap="round" stroke-linejoin="round">${MINI[n]}</svg><b>${n}</b></div>` : "").join("")}</div>`).join("")}

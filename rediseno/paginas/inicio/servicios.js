@@ -46,6 +46,7 @@ export function inicia() {
   // las escenas se bajan poco antes de llegar
   const cerca = new IntersectionObserver(L => { if (L.some(e => e.isIntersecting)) { cerca.disconnect(); escenas.forEach((_, i) => lista(i)); } }, { rootMargin: "120% 0px" }); cerca.observe(s);
 
-  ancho.addEventListener("change", acomoda); addEventListener("resize", acomoda); document.fonts?.ready.then(acomoda); new ResizeObserver(mide).observe(s); acomoda();
+  ancho.addEventListener("change", acomoda); addEventListener("resize", acomoda); document.fonts?.ready.then(acomoda); const talla = new ResizeObserver(mide); talla.observe(s); talla.observe(document.body);   // si lo de arriba cambia de alto, los turnos se vuelven a medir
+  acomoda();
 }
 inicia();
