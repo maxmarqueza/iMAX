@@ -3,9 +3,9 @@ import { CAMARA, LUZ, COMUN, ETAPA, vsPlana, vsSolo, fsNada, vsTela, fsCielo, fs
 export { CAMARA, LUZ, LUCES, COMUN, ETAPA, vsPlana, vsSolo, fsNada, vsTela, vsTrazo, fsCielo };
 const cambia = (s, ...l) => { for (const [a, b] of l) { if (!s.includes(a)) throw new Error("marino: ya no está «" + a.slice(0, 50) + "»"); s = s.replace(a, () => b); } return s; };
 const TINTA = "uniform vec3 tin, pap;\n";
-// ---- el paisaje a color, tal cual (también el camino de atrás y lo que apenas se asoma entre las hojas); solo la nave queda en papel, lista para sus partículas. liso: 1 mientras se reparten los puntos blancos de la entrada, que se calculan con la nave a color
+// ---- el paisaje a color, tal cual (también el camino de atrás y lo que apenas se asoma entre las hojas); solo la nave queda en papel, lista para sus partículas. liso: 1 mientras se reparten los puntos blancos de la entrada, que se calculan con la nave a color · afina: de la imagen anterior (iA) a la más nítida, poco a poco
 const FIN = "c = vec4(min(f.rgb * campo(cp.xy + ry.xy * dd, pasto), vec3(f.a)), f.a);";
-export const fsPaisaje = cambia(TINTA + "uniform sampler2D iT; uniform float liso;\n" + fsNave, [FIN, FIN + ` vec2 tn = vec2(textureSize(iT, 0)), pg = cp.xy + ry.xy * dd; bool lejos = pg.x < 9.5 && pg.y > 12.0; float nv = 0.0;
+export const fsPaisaje = cambia(TINTA + "uniform sampler2D iT, iA; uniform float liso, afina;\n" + fsNave, ["vec4 f = textureGrad(iF, q, gx, gy);", "vec4 f = textureGrad(iF, q, gx, gy); if (afina < 1.0) f = mix(textureGrad(iA, q, gx, gy), f, afina);"], [FIN, FIN + ` vec2 tn = vec2(textureSize(iT, 0)), pg = cp.xy + ry.xy * dd; bool lejos = pg.x < 9.5 && pg.y > 12.0; float nv = 0.0;
   for (int i = 0; i < 5; i++) { vec4 s = texelFetch(iT, ivec2(clamp(q * tn + 1.2 * vec2[](vec2(0.0), vec2(1.0), vec2(-1.0), vec2(1.0, -1.0), vec2(-1.0, 1.0))[i], vec2(0.0), tn - 1.0)), 0); nv += s.b * (lejos && int(s.r * 255.0 / 16.0 + .5) == 8 ? 0.0 : .2); }
   c = mix(c, vec4(pap, 1.0), smoothstep(.30, .70, nv) * (1.0 - liso));`]);
 // ---- las partículas

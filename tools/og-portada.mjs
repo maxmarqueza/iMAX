@@ -1,0 +1,8 @@
+// La imagen que sale al compartir el sitio (WhatsApp, Facebook, LinkedIn): la portada publicada, sin el menú, a 1200×630. Uso: node tools/og-portada.mjs (con el servidor local en 4173) → img/og-portada.jpg; después, subirle el número ?v= en index.html
+import { chromium } from "playwright-core"; import { execFileSync } from "node:child_process"; import { homedir } from "node:os";
+const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 }); await p.goto("http://localhost:4173/?una"); await p.addStyleTag({ content: ".top .nav, .top__cta, .menu-btn { visibility: hidden !important; }" });
+await p.waitForFunction(() => window.__cg?.info().estado === "viva" && __cg.X.completa(), null, { timeout: 40000 }); await p.waitForFunction(() => __cg.X.vista.nitida, null, { timeout: 40000 }); await p.waitForTimeout(1800); await p.evaluate(() => { __cg.V.corta = true; __cg.fijo(9999, true, 20.2); }); await p.waitForTimeout(700);
+const u = await p.screenshot({ type: "png" }); await b.close();
+// se toma al doble y se reduce: así las partículas quedan parejas también en la miniatura del chat. Debe pesar menos de 300 KB o WhatsApp no la muestra
+execFileSync(homedir() + "/.local/bin/ffmpeg", ["-v", "error", "-y", "-f", "png_pipe", "-i", "-", "-vf", "scale=1200:630:flags=area,format=yuvj420p", "-q:v", "4", "-update", "1", "-frames:v", "1", "img/og-portada.jpg"], { input: u }); console.log("img/og-portada.jpg");

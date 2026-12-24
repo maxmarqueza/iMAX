@@ -2,6 +2,8 @@
 /* --punto: lo que mide cada punto. Es el mismo aquí y en el dibujo (historia/src/carga/ lo lee). La página lo ajusta a puntos de pantalla enteros con --lado, para que siempre salga nítido */
 .natural[data-carga] { --punto: var(--lado, 1px); }
 .natural[data-carga]:not(.pr--sin3d) { background: #005fc6; }
+/* la nave en partículas azul marino (historia/src/marino/), en foto cuando no corre el dibujo */
+.pr--sin3d.marino.natural[data-carga] { background: #005fc6 url(marino/foto-linea.webp?v=2) 50% 100% / cover no-repeat; } @media (max-aspect-ratio: 51/50) { .pr--sin3d.marino.natural[data-carga] { background: #005fc6 url(marino/foto-linea-alta.webp?v=2) 0 50% / cover no-repeat; } } @media (max-aspect-ratio: 31/50) { .pr--sin3d.marino.natural[data-carga] { background-position: 0 0; } }
 /* desde el primer instante el azul no está liso: sale despacio la retícula, un punto de cada 16×16, justo donde la sigue el dibujo */
 @media (prefers-reduced-motion: no-preference) { .natural[data-carga]:not(.cg--viva, .pr--sin3d)::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h1v1h-1zM16 0h1v1h-1zM32 0h1v1h-1zM0 16h1v1h-1zM16 16h1v1h-1zM32 16h1v1h-1zM0 32h1v1h-1zM16 32h1v1h-1zM32 32h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(var(--punto) * 48) calc(var(--punto) * 48); animation: cg-ve .34s .04s both; } }
 .natural[data-carga] :is(.pr__lienzo, .pr__video) { opacity: 0; transition: none; } .cg--viva.natural[data-carga] :is(.pr__lienzo, .pr__video) { opacity: 1; }

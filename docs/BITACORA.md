@@ -671,3 +671,10 @@ Max pidió cuatro cambios sobre esa portada:
 - Se compararon treinta letras sobre la portada real. Quedaron fuera las que se ven pesadas en título fino y Montserrat, porque fue la letra del Gobierno de México.
 - Aquí la portada va quieta para que se compare la letra; con «Ver todo el sitio así» se mueve igual que la publicada.
 - Probadas en Chrome y en el motor de Safari, en computadora, tableta y celular. El sitio no cambia hasta que elija.
+
+## 2026-12-24 · La portada con la nave en partículas azul marino ya está en el sitio
+
+- Max mandó la captura de `/opciones/portada-marino/` con «Partículas y línea fina» y escribió «1». **Se publicó esa nave en la portada**; el cielo, las nubes, el jardín y las lomas no cambiaron. La 2 no fue (no borrar). La nave realista sigue en `/opciones/portada-entrada-2/`.
+- **La entrada empieza antes que la de la portada anterior:** los puntos blancos ya no esperan a que llegue todo; lo demás se suma mientras corren, y el color abre con la nave ya hecha de partículas. En la primera visita, 170 ms antes.
+- Se rehicieron con esta nave el video y las fotos de respaldo, la imagen que sale al compartir el sitio y las fotos de `/opciones/tipografia-2/`.
+- Probada en Chrome y en el motor de Safari, en computadora, tableta y celular, con internet lento, girando el teléfono, cambiando el tamaño de la ventana y con archivos que no llegan. Falta un iPhone físico. Sin créditos.

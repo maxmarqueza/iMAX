@@ -1,10 +1,10 @@
 # Portada en 3D
 
 Todo se hace por código, en la Mac de Max: cambiarla **no cuesta créditos**.
-**La publicada es la natural, vista `c`** (Max, 2026-12-23), en `index.html`: sección 00000000000, **con la entrada al cargar** de la sección 0000000000000 (el archivo que corre es `historia/carga.js`, no `natural.js`). Antes estuvieron la portada en partículas (sección 0000) y «Monumental», en puntos reticulados (sección 00). El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
+**La publicada es la nave en partículas azul marino, opción 1** (Max, 2026-12-23: «1»), en `index.html`: sección 00000000000000. Usa la escena natural, vista `c` (sección 00000000000), y la entrada al cargar (sección 0000000000000); el archivo que corre es `historia/marino.js`, no `carga.js` ni `natural.js`. Antes estuvo unas horas la misma escena con la nave realista. Antes estuvieron la portada en partículas (sección 0000) y «Monumental», en puntos reticulados (sección 00). El azul sale de `--tin` en `historia/reticula.css` (`.acomodo`).
 Páginas de vista previa:
 
-- **La nave en partículas azul marino** (2026-12-23, por elegir): `/opciones/portada-marino/`, opciones 1 y 2. Sección 00000000000000.
+- **La nave en partículas azul marino** (2026-12-23; **la 1 es la publicada**): `/opciones/portada-marino/`, opciones 1 y 2. Sección 00000000000000.
 - **El parque en partículas** (anterior, 2026-12-22): `/opciones/portada-parque/`, una nave grande en azul y blanco, una sola toma, opciones A y B. Sección 0.
 - **Portada real** (2026-12-22, anterior; no era lo que Max buscaba): `/opciones/portada-real/`, una sola toma realista. Sección 0a.
 - **Portada en puntos** (2026-12-22; Max: «se ve bastante genérico y cero profesional»): `/opciones/portada-puntos/`, opciones A y B.
@@ -12,7 +12,7 @@ Páginas de vista previa:
 - **Prueba con recorrido** (2026-12-21): `/opciones/portada-historia/`. Max ya no la quiere como portada, pero **sus encuadres se
   guardan para otras secciones**. Su guía está en la segunda mitad de este archivo.
 
-# 00000000000000. La nave en partículas finas azul marino (vista previa, 2026-12-23)
+# 00000000000000. La nave en partículas finas azul marino (publicada el 2026-12-24, opción 1)
 
 Página: `/opciones/portada-marino/`, opciones **1** «Partículas y línea fina» y **2** «Partículas ultrafinas» (`?solo=1|2` deja una sola; `?una` no se repite; `?foto` enseña la foto fija). Max: «quiero que me des ahora 2 opciones donde el dibujo de la nave industrial aparezca hecha de particulas finas del azul marino que habiamos usado al ultimo. Se tiene que ver muy insitucional y fino» y «se mantiene tood el fondo, el jardin, cielo y nubes». **Regla: el cielo, las nubes, el jardín y las lomas son los de la portada publicada; solo la nave, el patio, los tráileres, la gente y las banderas van en azul marino `#0c2249` sobre papel casi blanco.** El camino de atrás es parte del paisaje.
 
@@ -21,12 +21,17 @@ Página: `/opciones/portada-marino/`, opciones **1** «Partículas y línea fina
 - **Lo que se mueve** (tráileres) se puntea en la tarjeta de video con la luz del tráiler realista y una trama de puntos (`trama.bin`) pegada a la lámina, para que los puntos viajen con él. La gente va en silueta.
 - **La entrada** es la misma de la portada publicada (`historia/src/carga/puntos.js`): puntos blancos sobre azul y luego el color, con la nave ya hecha de partículas. Se probó que las partículas volaran a su lugar: la nave se deslavaba a la mitad; no volver a eso.
 - **Después no hay flujo ni cortes:** el patio trabaja 92 s seguidos y empata con su principio (`fija` en `historia/src/natural/vida.js`).
-- **Para ponerla en el sitio:** en `#inicio`, clase `marino`, `data-estilo="linea|fina"` y `historia/marino.js` en lugar de `carga.js`; pedir sus archivos en el primer renglón del `<head>`; revisar que respete `cg` en `<html>` como `carga/app.js` (menú, entrar directo a otra sección) y grabar el video de respaldo.
+- **En `index.html`:** `#inicio` con clase `marino`, `data-estilo="linea"` y `historia/marino.js` (la 2 sería `fina`). Sin JavaScript manda `historia/natural-fija.css`; sin aceleración gráfica, el video de respaldo.
+- **Empieza sin esperar a todo** (`trae()` en `motor.js`): los puntos blancos salen en cuanto llegan los datos, las nubes, el recorte de la nave y una imagen mínima (`-q`); la imagen buena, las partículas, la letra y lo que se mueve se van sumando mientras corren. El color no abre hasta que ya están las partículas (tope, `TOPE`: 2.6 s): si abriera antes se vería un instante la nave realista.
+- **Las descargas van en tres turnos** (`pide()` en el primer renglón del `<head>`): lo chico que hace falta para empezar; partículas e imagen buena; y al final, lo que se mueve. Si cambia el `?v=` de un archivo, cambiarlo también ahí o se baja dos veces.
+- **La primera visita** es la más pesada, porque la tarjeta de video prepara los dibujos: antes de empezar solo se preparan los seis indispensables; los otros diez se crean enseguida (`X.arma`) y se estrenan de uno en uno, uno por cuadro (`X.entibia`). Se probó crearlos después de empezar: trababa los puntos blancos de 50 a 180 ms; no volver a eso.
+- **Respaldo en video:** `node tools/graba-marino.mjs ancha` y `alta` (~1 min cada una). Dura 30.7 s, empieza en el mismo instante que la foto fija que va debajo y se funde al repetirse. **La curva de color va marcada como sRGB**: con bt709 el azul sale más claro que el de la página. En celulares bajitos se ancla arriba para que las nubes no queden detrás de la frase. Para verlo: `?video`.
+- **Para revisar:** `?una`, `?video`, `__cg.info()` (cuándo pasó cada cosa: `sale`, los puntos; `abre`, el color; `viva`, terminada).
 - Fotos fijas: `node tools/foto-carga.mjs marino`. Juntar: `node tools/build-historia.mjs marino`.
 
-# 0000000000000. La portada al cargar (publicada el 2026-12-23), y la nave en puntos o en grabado (vista previa, no fueron)
+# 0000000000000. La portada al cargar (la entrada de la publicada), y la nave en puntos o en grabado (vista previa, no fueron)
 
-**En `index.html`:** `#inicio` con `data-carga`, sin `data-repite` ni `data-estilo`. Lo de la primera imagen se pide en el primer renglón del `<head>` (`window.__pide`); la letra no detiene la página (`data-letra`). `<html>` trae `cg` desde el principio: mientras no llegue `cg--texto`, el menú espera (`fx/barra.css`), salvo que ya vayan bajando; se quita solo a los 5 s si algo falla. Sin JavaScript manda `historia/natural-fija.css`. «Qué hacemos» (`historia/src/servicios/app.js`) se prepara hasta que empiezan a bajar: armarla junto con la portada la trababa.
+**En `index.html`** (desde el 2026-12-24 con `historia/marino.js`, sección de arriba; `carga.js` quedó solo en las vistas previas)**:** `#inicio` con `data-carga`, sin `data-repite`. Lo de la primera imagen se pide en el primer renglón del `<head>` (`window.__pide`); la letra no detiene la página (`data-letra`). `<html>` trae `cg` desde el principio: mientras no llegue `cg--texto`, el menú espera (`fx/barra.css`), salvo que ya vayan bajando; se quita solo a los 5 s si algo falla. Sin JavaScript manda `historia/natural-fija.css`. «Qué hacemos» (`historia/src/servicios/app.js`) se prepara hasta que empiezan a bajar: armarla junto con la portada la trababa.
 
 Páginas: `/opciones/portada-nave/` (**1** en puntos, **2** en grabado; `?solo=1|2` deja una sola) y `/opciones/portada-entrada-2/` (la misma entrada con la nave realista; `?estilo=puntos|grabado`). En las dos: se repite sola; `?una` corre una vez, como en el sitio; `?video` enseña el respaldo; `__cg.fijo(ms, conTexto, t)` la detiene para capturas: `ms` desde que empiezan los puntos y `t`, el segundo de la portada (antes de ver la obra, detenerla una vez en `t` = 8). Con dos opciones en la página, `__cgs` las trae todas y solo corre la que más se ve.
 
