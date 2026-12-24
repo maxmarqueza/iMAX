@@ -618,3 +618,11 @@ Max pidió cuatro cambios sobre esa portada:
 - Se volvió a medir su primera grabación: ahí el paisaje se queda casi medio segundo dibujado solo en puntos. Ahora aquí también (0.6 s) y luego se llena; los puntos, un poco más grandes. En total, un segundo.
 - Además los puntos empiezan mucho antes: el azul liso pasa de 0.4 a 0.15 s en computadora y de 0.9 a 0.4 s en celular. Con internet lento el paisaje espera en puntos, no en azul.
 - Sigue por aprobar en `/opciones/portada-entrada-2/`; el sitio no ha cambiado.
+
+## 2026-12-23 — La portada al cargar: puntos blancos sobre el azul, como en su captura
+
+- Max mandó la captura de primero.com cargando: «fijate en la diferencia del video de referencia y la captura, hazlo bien! a la perfeccion, que se vea muy fino, hay mas puntos reticulados blancos dentro de lo azul. Hazlo bien».
+- **La diferencia:** su video empezaba tarde. Antes del color hay un momento que ahí no se ve: el azul se llena de puntos blancos muy finos, en retícula pareja en el cielo y más juntos donde hay luz, y con ellos se dibuja todo el paisaje. La nuestra se saltaba eso y salía directo en puntos de color.
+- Se grabó primero.com cuadro por cuadro y se copió el orden y el tamaño: retícula en el cielo; nubes, nave, patio y lomas en puntos blancos; un instante quieta, y el color sale entre los puntos. Los puntos ahora son más finos que en la anterior.
+- Con internet lento la pantalla ya no espera en azul liso: enseguida sale la retícula.
+- Sigue por aprobar en `/opciones/portada-entrada-2/`; el sitio no ha cambiado.
