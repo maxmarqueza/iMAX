@@ -42,7 +42,7 @@ const IDA = "M64 520C74 470 84 410 90 372C95 336 108 312 134 312H186Q201.5 312 2
 function escenas(tablero) {
   const piezas = $$(".pq-pieza", tablero), mod = $$("[data-turno]", tablero), tira = $(".pq-pestanas", tablero), R = relojes(); let para = [], va = "";
   const de = n => piezas.filter(p => p.dataset.en === n), apaga = p => p.classList.remove("es"), alto = () => { para.forEach(f => f()); para = []; };
-  const enciende = p => { if (p.classList.contains("es")) return; p.classList.add("viene"); void p.offsetWidth; p.classList.remove("viene"); p.classList.add("es"); };
+  const enciende = p => { p.classList.remove("viva", "detalle"); p.classList.add("viene"); void p.offsetWidth; p.classList.remove("viene"); p.classList.add("es", "viva"); };   // «es»: está a la vista; «viva»: sus luces corren
   $(".pq-l-nave", tablero).innerHTML = Array.from({ length: 12 }, (_, i) => `<rect x="${240 + i * 18}" y="372" width="16.4" height="104" style="--i:${i}"/>`).join("") + '<path pathLength="1" d="M240 372H456V476H240Z"/>';
   $(".pq-l-copas", tablero).innerHTML = copas();
   const T = [trailer($('[data-anda="acceso"]', tablero), IDA, REVERSA + "V506", 1.75), trailer($('[data-anda="patio"]', tablero), IDA_PATIO, REVERSA + "V493.5")];
@@ -51,7 +51,7 @@ function escenas(tablero) {
     if (i === 1) para.push(recorre(T[1], 60, [[1200, T[1].ida * .5, "entra"], [820, T[1].ida, "sale"], [1050, T[1].todo]]));
   };
   const turno = i => {
-    R.limpia(); alto(); tira.dataset.va = i; mod.forEach((m, j) => { m.classList.remove("detalle"); if (j !== i) apaga(m); }); enciende(mod[i]);
+    R.limpia(); alto(); tira.dataset.va = i; mod.forEach((m, j) => { if (j !== i) apaga(m); }); enciende(mod[i]);
     if (quieto()) { mod[i].classList.add("detalle"); T.forEach(t => t.ve(t.todo)); return; }
     anda(i); tira.classList.remove("corre"); void tira.offsetWidth; tira.classList.add("corre"); R.tras(DETALLE, () => mod[i].classList.add("detalle")); R.tras(TURNO, () => turno((i + 1) % 3));
   };
@@ -62,7 +62,7 @@ function escenas(tablero) {
   });
   return n => {
     if (n === va) return; va = n; R.limpia(); alto(); tablero.dataset.escena = n;
-    for (const p of piezas) if (p.dataset.en !== n) { apaga(p); p.classList.remove("detalle"); }
+    for (const p of piezas) if (p.dataset.en !== n) apaga(p);
     if (n === "piezas") { enciende(piezas[0]); turno(0); }
     if (n === "personas") { de(n).forEach(enciende); if (!quieto()) rutas(); }
     if (n === "opera") { const [a, b] = de(n), fin = () => { a.classList.add("detalle"); enciende(b); }; enciende(a); if (quieto()) fin(); else R.tras(1400, fin); }
