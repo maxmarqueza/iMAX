@@ -5,6 +5,8 @@ static Cam vuela(const vector<Paso> &K, f p, f campo) { int n = K.size(), i = 0;
   f h = K[i + 1].p - K[i].p, t = cl((p - K[i].p) / h); auto va = [&](f Paso::*m) { f t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * (K[i].*m) + (t3 - 2 * t2 + t) * h * pend(i, m) + (-2 * t3 + 3 * t2) * (K[i + 1].*m) + (t3 - t2) * h * pend(i + 1, m); }; const f g = 3.14159265f / 180; return {{va(&Paso::x), va(&Paso::y), va(&Paso::z)}, va(&Paso::giro) * g, va(&Paso::sube) * g, campo * g}; }
 static void prepara(const string &n) {
   SOL = uni({-.74f, .38f, -.44f}); SOLT = uni({-.86f, .25f, .14f}); E = {};
+#include "parques.h"
+#include "servicios.h"
   if (n == "inicio" || n == "inicio-alto") {
     LOMAS = [](f x, f z) { f lj = ss(500, 1100, z), h = 5 + (7 + 9 * lj) * fbm(x / 300, z / 300, 11, 2) + (5.2f + 3 * lj) * fbm(x / 128, z / 128, 12, 2) + .6f * fbm(x / 58, z / 58, 13, 2);
       h += loma(x, z, -92, 104, 118, 44, 33, -.34f);                   // orilla dorada de enfrente, más alta a la izquierda
