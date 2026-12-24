@@ -1,0 +1,1 @@
+.portada { min-height: 100svh; display: grid; align-items: center; background: var(--cielo); color: var(--nube); text-align: center; }

@@ -1,0 +1,59 @@
+/* ——— Entradas al bajar ———  data-entra: aparece una vez y sube 28 px.  --i: turno (90 ms cada uno) */
+html.js [data-entra] { opacity: 0; translate: 0 28px; }
+html.js [data-entra].ya { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui), translate var(--entrada) var(--curva); transition-delay: calc(var(--i, 0) * 90ms); }
+/* palabras del título que suben una por una detrás de una máscara */
+.palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.palabra > span { display: inline-block; }
+html.js [data-palabras] .palabra > span { translate: 0 105%; }
+html.js [data-palabras].ya .palabra > span { translate: 0 0; transition: translate var(--entrada) var(--curva-sube); transition-delay: calc(.15s + var(--i, 0) * 70ms); }
+html.js [data-palabras]:not(.partido) { visibility: hidden; }
+/* foto que se arma de cuadros grandes a la foto completa */
+[data-cuadros] { position: relative; overflow: hidden; }
+[data-cuadros] > canvas.cuadros { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; pointer-events: none; }
+html.js [data-cuadros].arma > img, html.js [data-cuadros]:not(.ya) > img { visibility: hidden; }
+
+/* ——— Cursor: punto que sigue y marco que abraza lo que se puede tocar ——— */
+.cursor-punto { position: fixed; left: 0; top: 0; z-index: 31; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.cursor-punto.cielo { background: var(--nube); mix-blend-mode: normal; }
+.cursor-punto.ve { opacity: 1; }
+.cursor-marco { position: fixed; left: 0; top: 0; z-index: 30; width: 44px; height: 44px; margin: -22px 0 0 -22px; color: var(--sobre); pointer-events: none; opacity: 0; scale: .5; transition: opacity .25s var(--curva), scale .35s var(--curva), width .5s var(--curva), height .5s var(--curva), margin .5s var(--curva); }
+.cursor-marco::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 999px; opacity: .9; transition: opacity .3s var(--curva), border-radius .5s var(--curva); }
+.cursor-marco.ve { opacity: 1; scale: 1; }
+.cursor-marco.abraza::before { opacity: .6; border-radius: var(--r-control); }
+.cursor-marco.contorno::before { opacity: .7; border-radius: var(--marco-r, 12px); }
+.cursor-marco.juega::before { opacity: .9; }
+.cursor-marco svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; opacity: 0; transition: opacity .2s; }
+.cursor-marco.juega svg { opacity: .95; }
+.cursor-marco span { position: absolute; left: calc(100% + 12px); top: 50%; translate: 0 -50%; white-space: nowrap; font: 600 .6562rem/1.35 var(--letra); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .2s, translate .6s var(--curva); }
+.cursor-marco.juega span { opacity: .9; }
+.cursor-marco.voltea span { translate: calc(-100% - 68px) -50%; }
+.cursor-marco.aprieta { scale: .82; }
+html.se-va .cursor-marco { opacity: 0; }
+@media (hover: none), (pointer: coarse) { .cursor-punto, .cursor-marco { display: none; } }
+
+/* ——— Estela de cuadritos detrás del cursor, sobre azul ——— */
+.estela { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+
+/* ——— De una página a otra ——— */
+.paso { position: fixed; inset: 0; z-index: 19; overflow: hidden; pointer-events: none; clip-path: inset(100% 0 0 0); transition: clip-path var(--lento) var(--curva-paso); }
+.paso > i { position: absolute; inset: 0; background: var(--papel) center / cover no-repeat; translate: 0 16vh; transition: translate var(--lento) var(--curva-paso); }
+.paso.sube { clip-path: inset(0); } .paso.sube > i { translate: 0 0; }
+.paso-foto { position: fixed; z-index: 19; overflow: hidden; pointer-events: none; transition: left .7s var(--curva-paso), top .7s var(--curva-paso), width .7s var(--curva-paso), height .7s var(--curva-paso), border-radius .7s var(--curva-paso); }
+.paso-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: scale .7s var(--curva-paso); }
+.paso-foto > .paso-encima { position: absolute; inset: 0; transition: opacity .2s var(--curva-ui); }
+.paso-foto.crece > .paso-encima { opacity: 0; } .paso-foto.crece > img { scale: 1 !important; }
+html.va-escena .barra, html.va-escena .barra [data-piso] { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
+html.va-papel .barra, html.va-papel .barra [data-piso] { --sobre: var(--tinta); --sobre-2: var(--tinta-2); --sobre-3: var(--tinta-3); --sobre-fondo: var(--papel); }
+html.se-va .barra::before { opacity: 0 !important; transition: opacity .2s var(--curva-ui) !important; }
+/* al llegar: la imagen que traía la otra página ya está pintada desde el primer cuadro */
+html.llega body::after { content: ""; position: fixed; inset: 0; z-index: 19; pointer-events: none; background-color: var(--paso-tono, var(--cielo)); background-image: var(--paso-imagen, none); background-position: var(--paso-foco, center); background-size: cover; background-repeat: no-repeat; }
+html.llega-lista body::after { display: none; }
+html.llega.suelta body::after { opacity: 0; transition: opacity var(--base) var(--curva-ui); }
+html.llega .barra { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
+.paso-llega { position: fixed; z-index: 19; overflow: hidden; pointer-events: none; background-size: cover; background-repeat: no-repeat; transition: left .95s var(--curva-paso), top .95s var(--curva-paso), width .95s var(--curva-paso), height .95s var(--curva-paso), border-radius .95s var(--curva-paso); }
+html.llega [data-recibe] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-entra], html.js [data-palabras] .palabra > span { opacity: 1; translate: 0 0; transition: none !important; }
+  html.js [data-palabras] { visibility: visible !important; }
+}

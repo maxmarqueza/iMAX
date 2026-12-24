@@ -1,0 +1,58 @@
+/* ——— Botón ———  <a class="boton boton--claro">  ·  --claro (sobre cielo o foto)  --tinta (sobre papel)  --linea  --fantasma  --chico
+   Lleva .boton-texto y, si quiere, .boton-icono. El relleno que crece desde el cursor lo pone guion/boton.js */
+.boton { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .625rem; height: 3rem; padding: 0 1.375rem; border: 0; border-radius: var(--r-control); font: 600 .9375rem/1 var(--letra); letter-spacing: -.005em; white-space: nowrap; cursor: pointer; overflow: hidden; transition: background-color var(--rapido) var(--curva-ui), box-shadow var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.boton-icono { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: calc(var(--r-control) * .7); }
+.boton-icono svg { width: 1rem; height: 1rem; transition: rotate var(--base) var(--curva); }
+.boton:has(> .boton-icono) { padding-right: .45rem; }
+.boton:is(:hover, :focus-visible) .boton-icono svg { rotate: 45deg; }
+.boton--chico { height: 2.5rem; padding: 0 1rem; font-size: .875rem; }
+
+.boton--claro { color: var(--tinta); }
+.boton--claro::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--nube); }
+.boton--claro .boton-icono { background: var(--tinta); color: var(--blanco); }
+.boton--tinta { color: var(--blanco); background: var(--tinta); }
+.boton--tinta .boton-icono { background: #2f3a52; color: var(--blanco); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.boton--tinta:is(:hover, :focus-visible) { background: #2f3a52; }
+.boton--tinta:is(:hover, :focus-visible) .boton-icono { background: var(--nube); color: var(--tinta); }
+.boton--linea { color: var(--tinta); box-shadow: inset 0 0 0 1px rgb(11 18 32 / .35); }
+.boton--linea:hover { box-shadow: inset 0 0 0 1px var(--tinta); }
+[data-piso="cielo"] .boton--linea { color: var(--nube); box-shadow: inset 0 0 0 1px rgb(243 246 251 / .6); }
+[data-piso="cielo"] .boton--linea:hover { box-shadow: inset 0 0 0 1px var(--nube); }
+.boton--fantasma { color: var(--nube); box-shadow: inset 0 0 0 1px rgb(243 246 251 / 0); transition: box-shadow var(--base) var(--curva); }
+.boton--fantasma:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px rgb(243 246 251 / .7); }
+
+/* copia con los colores al revés; se descubre en círculo desde donde entra el cursor */
+.boton-relleno { position: absolute; inset: 0; display: flex; align-items: center; gap: inherit; padding: inherit; border-radius: inherit; background: var(--tinta); color: var(--blanco); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path var(--lento) var(--curva); pointer-events: none; }
+.boton-relleno .boton-icono { background: var(--nube); color: var(--tinta); }
+.boton.lleno .boton-relleno { clip-path: circle(var(--rr, 300px) at var(--x, 50%) var(--y, 50%)); }
+[data-piso="cielo"] .boton--linea .boton-relleno { background: var(--nube); color: var(--tinta); }
+[data-piso="cielo"] .boton--linea .boton-relleno .boton-icono { background: var(--tinta); color: var(--blanco); }
+@supports (corner-shape: superellipse(2)) {
+  .boton, .boton--claro::before, .boton-relleno { border-radius: calc(var(--r-control) * 1.8); corner-shape: var(--cuadrirredondo); }
+  .boton-icono { border-radius: calc(var(--r-control) * 1.26); corner-shape: var(--cuadrirredondo); }
+}
+@media (hover: none) { .boton-relleno { display: none; } }
+
+/* ——— Ligas ——— */
+.subraya { position: relative; display: inline-flex; align-items: center; gap: 7px; }
+.subraya::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--subraya-y, -5px); height: 1.5px; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--lento) var(--curva); }
+.subraya:is(:hover, :focus-visible, [aria-expanded="true"])::after { transform: scaleX(1); transform-origin: left; }
+/* liga con la raya puesta: al pasar se va por la derecha y vuelve a entrar */
+.liga { position: relative; display: inline-block; }
+.liga::before, .liga::after { content: ""; position: absolute; left: 0; bottom: .02em; width: 100%; height: max(1px, .045em); background: currentColor; transition: transform var(--lento) var(--curva); }
+.liga::before { transform-origin: 100% 50%; transition-delay: .15s; }
+.liga::after { transform: scaleX(0); transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) { .liga:hover::before { transform: scaleX(0); transition-delay: 0s; } .liga:hover::after { transform: scaleX(1); transition-delay: .15s; } }
+/* «Ver más →» */
+.sigue { display: inline-flex; align-items: center; gap: .5em; font: 600 var(--c-nota)/1.2 var(--letra); }
+.sigue svg { width: .95em; height: .95em; transition: translate var(--base) var(--curva); }
+.sigue:hover svg { translate: 3px 0; }
+
+/* ——— Píldora ——— */
+.pildora { display: inline-flex; align-items: center; gap: .4em; height: 2rem; padding: 0 .8125rem; border-radius: var(--r-pildora); font: 600 .8125rem/1 var(--letra); white-space: nowrap; background: var(--acento-tenue); color: var(--acento-tinta); }
+.pildora--chica { height: 1.25rem; padding: 0 .5rem; font-size: .6875rem; }
+.pildora--quieta { background: #eee; color: var(--tinta-2); }
+.pildora--aviso { background: var(--aviso-fondo); color: var(--aviso); }
+.pildora--bien { background: var(--bien-fondo); color: var(--bien); }
+.pildora--mal { background: var(--mal-fondo); color: var(--mal); }
+[data-piso="cielo"] .pildora { background: rgb(243 246 251 / .14); color: var(--nube); }
