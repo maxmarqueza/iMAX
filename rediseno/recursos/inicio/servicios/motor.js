@@ -36,7 +36,7 @@ function recorrido(L, W, H, base) {
 }
 
 /* pelicula(escena, guion)
-   guion = { fin, otra, cubre (cuánto puede acercarse de más si la tarjeta es más alta que 16:9), camara: [[t, z, x, y, dura]…], cursor: [[t, x, y, dura]…], cursorVe: [[entra, sale]…], toques: [t…], alta: { …lo mismo para 4:5 }, arma(mundo, alta) → pinta(t, vida) } */
+   guion = { fin, otra, cubre (cuánto puede acercarse de más si la tarjeta es más alta que 16:9), camara: [[t, z, x, y, dura]…], cursor: [[t, x, y, dura]…], cursorVe: [[entra, sale]…], cursorTam: tamaño o [[desde, tamaño]…], toques: [t…], alta: { …lo mismo para 4:5 }, arma(mundo, alta) → pinta(t, vida) } */
 export function pelicula(escena, guion) {
   const peli = nodo('<div class="sv-peli"><div class="sv-mundo"></div><button class="sv-otra" type="button" aria-label="Ver la escena de nuevo" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.2A8 8 0 1 1 4 12"/><path d="M4.2 4.6v4.8H9"/></svg></button></div>', escena), mundo = peli.firstElementChild, otra = peli.lastElementChild;
   let W = 0, H = 0, alta = null, g = guion, cam, pinta, cur, t = 0, corre = false, suelta, ido = 0, puesta = false;
@@ -48,7 +48,7 @@ export function pelicula(escena, guion) {
   const cuadroEn = x => {
     const v = cam(Math.min(x, g.fin + 1500)); pon(mundo, "transform", `translate(${v[1].toFixed(2)}px,${v[2].toFixed(2)}px) scale(${v[0].toFixed(4)})`);
     pinta(Math.min(x, g.fin), Math.max(0, x - g.fin));
-    if (g.cursor) { const L = g.cursor; let a = L[0].slice(1, 3); for (const q of L.slice(1)) { if (x < q[0]) break; const p = P(x, q[0], q[3] ?? 420, C.cursor); a = [mezcla(a[0], q[1], p), mezcla(a[1], q[2], p)]; } ver(cur, g.cursorVe.reduce((m, [e, s]) => Math.max(m, P(x, e, 250) * (1 - P(x, s, 250))), 0), false); pon(cur, "left", a[0].toFixed(1) + "px"); pon(cur, "top", a[1].toFixed(1) + "px"); pon(cur, "scale", (1 - .16 * (g.toques || []).reduce((m, q) => Math.max(m, pulso(x, q - 90, 260)), 0)).toFixed(3)); }
+    if (g.cursor) { const L = g.cursor; let a = L[0].slice(1, 3); for (const q of L.slice(1)) { if (x < q[0]) break; const p = P(x, q[0], q[3] ?? 420, C.cursor); a = [mezcla(a[0], q[1], p), mezcla(a[1], q[2], p)]; } ver(cur, g.cursorVe.reduce((m, [e, s]) => Math.max(m, P(x, e, 250) * (1 - P(x, s, 250))), 0), false); pon(cur, "left", a[0].toFixed(1) + "px"); pon(cur, "top", a[1].toFixed(1) + "px"); const tam = Array.isArray(g.cursorTam) ? g.cursorTam.reduce((m, [q, s]) => x >= q ? s : m, 1) : g.cursorTam || 1; pon(cur, "scale", (tam * (1 - .16 * (g.toques || []).reduce((m, q) => Math.max(m, pulso(x, q - 90, 260)), 0))).toFixed(3)); }
     const fin = x >= (g.otra ?? g.fin); clase(peli, "fin", fin); if (otra.tabIndex !== (fin ? 0 : -1)) otra.tabIndex = fin ? 0 : -1;
   };
   // la etiqueta «Imagen ilustrativa» se apaga mientras una ventana la pisa, para que no se vea cortada
