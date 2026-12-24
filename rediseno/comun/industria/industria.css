@@ -3,7 +3,7 @@
    Cómo se usa: comun/industria/LEEME.md. Color, letra, curvas y tiempos salen de comun/estilo/medidas.css. */
 
 /* ——— Arriba: nombre en tinta, frase apagada, texto a la derecha y la foto ancha ——— */
-.ind { --hueco-columna: clamp(24px, 4vw, 64px); --linea: 1px solid var(--tinta-3); padding-top: clamp(48px, 8svh, 96px); }
+.ind { --hueco-columna: clamp(24px, 4vw, 64px); --linea: 1px solid var(--tinta-3); padding-block: clamp(48px, 8svh, 96px); }
 .ind-arriba { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--hueco-columna); padding-top: clamp(112px, 15svh, 150px); }
 .ind-titulo { font: 400 clamp(2.2rem, 4.6vw, 5rem)/.98 var(--letra); letter-spacing: -.045em; }
 .ind-titulo > span { display: block; text-wrap: balance; }
@@ -17,7 +17,7 @@
 .ind-foto { grid-column: 1 / -1; position: relative; height: clamp(22rem, 62svh, 40rem); margin-top: clamp(48px, 5vw, 72px); overflow: hidden; border-radius: var(--r-escena); background: var(--tono, #3b3024); }
 .ind-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
 .ind-punto { position: absolute; left: var(--x, 32%); top: var(--y, 40%); z-index: 2; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 5px rgb(255 255 255 / .35); }
-.ind-ficha { position: absolute; left: calc(var(--x, 32%) + 56px); top: calc(var(--y, 40%) - 40px); display: flex; flex-direction: column; gap: 6px; width: 17rem; padding: 14px; border-radius: 12px; background: var(--papel); box-shadow: 0 0 0 1px var(--raya); }
+.ind-ficha { position: absolute; left: calc(var(--x, 32%) + 56px); top: calc(var(--y, 40%) - 40px); display: flex; flex-direction: column; gap: 6px; width: 17rem; max-width: calc(100% - var(--x, 32%) - 72px); padding: 14px; border-radius: 12px; background: var(--papel); box-shadow: 0 0 0 1px var(--raya); }
 .ind-ficha::before { content: ""; position: absolute; left: -48px; top: 40px; width: 48px; height: 1px; background: rgb(255 255 255 / .8); }
 .ind-ficha-t { margin-bottom: 4px; font: 500 .75rem/1.5 var(--letra); color: var(--tinta-2); }
 .ind-ficha-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 8px; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); font: 400 .8125rem/1.5 var(--letra); }
@@ -62,9 +62,9 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 
 /* El marco recorta la foto; el plano mide lo mismo que la foto completa, así lo que señala algo se queda en su lugar a cualquier tamaño.
    --r: proporción de la foto (ancho / alto).  --fx, --fy: qué parte se ve cuando se recorta (0 a 1).  --fx-m, --fy-m: en celular */
-.ind-marco { --fx: .5; --fy: .5; --r: 1.92; --aire: clamp(14px, 2vw, 24px); container-type: size; position: relative; height: clamp(23rem, 30vw, 30rem); overflow: hidden; border-radius: var(--r-escena); background: var(--tinta); }
-.ind-marco > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%); transition: opacity .16s var(--curva-ui); }
-.ind-plano { --w: max(100cqw, calc(100cqh * var(--r))); --h: calc(var(--w) / var(--r)); position: absolute; left: calc((100cqw - var(--w)) * var(--fx)); top: calc((100cqh - var(--h)) * var(--fy)); width: var(--w); height: var(--h); }
+.ind-marco { --fx: .5; --fy: .5; --px: var(--fx); --py: var(--fy); --r: 1.92; --aire: clamp(14px, 2vw, 24px); container-type: size; position: relative; height: clamp(23rem, 30vw, 30rem); overflow: hidden; border-radius: var(--r-escena); background: var(--tinta); }
+.ind-marco > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: calc(var(--px) * 100%) calc(var(--py) * 100%); transition: opacity .16s var(--curva-ui); }
+.ind-plano { --w: max(100cqw, calc(100cqh * var(--r))); --h: calc(var(--w) / var(--r)); position: absolute; left: calc((100cqw - var(--w)) * var(--px)); top: calc((100cqh - var(--h)) * var(--py)); width: var(--w); height: var(--h); }
 .ind-plano > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke: rgb(255 255 255 / .85); stroke-width: 1.5; }
 .ind-plano > svg * { vector-effect: non-scaling-stroke; }
 
@@ -229,7 +229,7 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
   .ind-icono { align-self: center; width: 72px; margin: 2px 0; }
   .ind-tres h3 { margin-bottom: 10px; }
   .ind-obra { padding: 40px 16px 48px; }
-  .ind-marco { height: 27rem; --fx: var(--fx-m, .5); --fy: var(--fy-m, .5); }
+  .ind-marco { height: 27rem; --px: var(--fx-m, var(--fx)); --py: var(--fy-m, var(--fy)); }
   .ind-demo:nth-child(even) .ind-marco { order: 0; }
   .ind-demo { gap: 24px; } .ind-dice p { max-width: 20.4em; }
   .ind-lista { grid-template-columns: minmax(0, 1fr); }

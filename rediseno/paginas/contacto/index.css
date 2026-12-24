@@ -3,7 +3,7 @@
 /* degradado de cielo pálido, liso: va encima del granito del papel y detrás de la barra */
 .escribenos .hoja > * { position: relative; }
 .escribenos-arriba { z-index: 0; padding-block: min(20vh, 196px) min(6vh, 64px); }
-.escribenos-arriba::before { content: ""; position: absolute; top: -8vh; left: 50%; z-index: -1; width: 100vw; height: clamp(460px, 72vh, 760px); translate: -50% 0; pointer-events: none; background: linear-gradient(#d8e4f2, #e7edf4 55%, var(--papel)); }
+.escribenos-arriba::before { content: ""; position: absolute; top: -8vh; left: 50%; z-index: -1; width: 100vw; height: var(--cielo-palido-alto); translate: -50% 0; pointer-events: none; background: var(--cielo-palido); }
 .escribenos-texto { z-index: 1; }
 .escribenos-regresa { font-size: var(--c-s); line-height: 1.5; color: var(--tinta-2); transition: color var(--rapido) var(--curva-ui); }
 .escribenos-regresa:hover { color: var(--tinta); }
