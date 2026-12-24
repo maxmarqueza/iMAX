@@ -64,6 +64,12 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
 .sv-dos b { font-weight: 500; color: var(--tinta); }
 .sv-dos--blanca { gap: 6px; max-width: none; margin-top: 28px; }
 .sv-dos--blanca > li { column-gap: 18px; padding: 15px 18px; border-radius: 14px; background: var(--blanco); }
+/* --toca: cada renglón es un botón que mueve la escena */
+.sv-dos--toca > li { display: block; padding: 0; }
+.sv-dos--toca button { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 16px; width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; font: inherit; text-align: left; color: inherit; }
+.sv-dos--toca b { transition: color var(--base) var(--curva-ui); }
+.sv-dos--toca :is(button:hover, .va) b { color: var(--acento); }
+.sv-dos--blanca.sv-dos--toca button { column-gap: 18px; padding: 15px 18px; border-radius: 14px; }
 /* cuatro tarjetitas */
 .sv-cuatro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; margin-top: 36px; }
 .sv-cuatro > * { display: grid; align-content: start; justify-items: start; padding: 16px 18px 18px; border: 0; border-radius: 14px; background: var(--blanco); font: 400 var(--c-s)/1.5 var(--letra); text-align: left; color: var(--tinta-2); box-shadow: inset 0 0 0 1px rgb(11 18 32 / 0); transition: box-shadow var(--base) var(--curva-ui); }
@@ -120,7 +126,7 @@ html.js .sv.entra .sv-baja { transition-delay: .45s; }
 }
 @media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(36rem * (var(--z1) - var(--z0)) + 84px); } }
 @media (max-width: 640px) {
-  .sv-dos > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .sv-dos > li, .sv-dos--toca button { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 
