@@ -50,7 +50,7 @@ export function servicio({ cuadros = {}, pasos = {}, portada: alCuadro, cuadro: 
   const ligas = $$(".barra .pestana, .barra .barra-contacto, .barra .barra-wa");
   function mide() {
     pide = 0; const h = innerHeight, r = S.getBoundingClientRect(), y = -r.top, cel = CEL.matches; ve = r.bottom > 0 && r.top < h;
-    if (cel) { const si = y >= h / 2; S.classList.toggle("enciende", si); if (si) S.classList.add("ya"); frenteVe = !si; }
+    if (cel) { const si = frente.offsetHeight - y <= h / 2; S.classList.toggle("enciende", si); if (si) S.classList.add("ya"); frenteVe = !si; }
     else {
       const t = acota((y / h - .2) / .75); frenteVe = t < .19;
       if (t !== T) { T = t; const p = (1 - Math.cos(Math.PI * t)) / 2; S.style.setProperty("--t", t.toFixed(4)); S.style.setProperty("--abre", p.toFixed(5)); S.classList.toggle("media", p > .4545); const orilla = r.width * (1 - p / 2); for (const a of ligas) { const q = t > 0 && t < .6 ? a.getBoundingClientRect() : null; a.classList.toggle("sobre-papel", !!q && q.left + q.width / 2 > orilla); } }
