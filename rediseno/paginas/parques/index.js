@@ -65,7 +65,7 @@ function alPoner(n, E) {
 // la vuelta por las seis piezas empieza cuando la escena se ve, siempre desde la caseta
 const seVe = E => E.cel ? E.S.classList.contains("enciende") : +E.S.style.getPropertyValue("--t") > .2;
 const vuelta = (E, i = 0) => { E.pon(VUELTA[i][0]); E.luego(VUELTA[i][1], () => vuelta(E, (i + 1) % VUELTA.length)); };
-const arranca = E => { if (gira || E.quieto || !seVe(E)) return; gira = true; E.cuadro = null; vuelta(E); };
+const arranca = E => { if (E.quieto || gira === seVe(E)) return; gira = !gira; alto(); if (gira) { E.cuadro = null; vuelta(E); } else E.ve("acceso"); };   // de regreso en la portada se detiene y queda lista en la caseta
 
 if (tablero) {
   $(".pq-l-nave", tablero).innerHTML = Array.from({ length: 12 }, (_, i) => `<rect x="${240 + i * 18}" y="372" width="16.4" height="104" style="--i:${i}"/>`).join("") + '<path pathLength="1" d="M240 372H456V476H240Z"/>';
