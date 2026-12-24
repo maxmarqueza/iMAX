@@ -13,8 +13,6 @@
 .escribenos-datos dd { margin-top: 4px; font-size: var(--c-g); line-height: 1.5; }
 .escribenos-datos .subraya { --subraya-y: 0px; }
 .escribenos-botones { display: flex; flex-wrap: wrap; gap: 12px; }
-/* en esta página el cuadrito de la flecha va del color del botón y se enciende al pasar */
-.escribenos main .boton--tinta:not(:hover, :focus-visible) .boton-icono { background: var(--tinta); }
 .escribenos-baja .boton-icono svg { rotate: 90deg; }
 .escribenos-baja:is(:hover, :focus-visible) .boton-icono svg { rotate: 135deg; }
 .escribenos-copia, .escribenos-otro { color: var(--tinta); background: none; box-shadow: inset 0 0 0 1px rgb(11 18 32 / .35); }
