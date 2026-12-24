@@ -36,6 +36,8 @@
 
 html.js .sv-muestra > [data-desde] { opacity: 0; translate: 0 18px; transition: opacity .45s var(--curva-ui), translate .8s var(--curva); }
 html.js .sv-muestra > [data-desde].va { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) * .12s); }
+/* fin de la vuelta: suben 10 px y se apagan; la siguiente vuelta baja desde ahí */
+html.js .sv-muestra[data-cuadro="0"] > [data-desde] { translate: 0 -10px; transition-duration: .35s; transition-delay: calc(var(--i, 0) * .12s); }
 html.js .sv-muestra [data-en] { opacity: 0; translate: 0 6px; transition: opacity .2s var(--curva-ui), translate .4s var(--curva); }
 html.js .sv-muestra [data-en].va { opacity: 1; translate: 0 0; }
 html.js .sv-muestra .sv-tarjeta--fila em[data-en] { translate: none; scale: .9; transition: opacity .25s var(--curva-ui), scale .5s var(--curva); }
