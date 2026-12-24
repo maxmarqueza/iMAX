@@ -1,6 +1,6 @@
 /* ——— Botón ———  <a class="boton boton--claro">  ·  --claro (sobre cielo o foto)  --tinta (sobre papel)  --linea  --fantasma  --chico
    Lleva .boton-texto y, si quiere, .boton-icono. El relleno que crece desde el cursor lo pone guion/boton.js */
-.boton { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .625rem; height: 3rem; padding: 0 1.375rem; border: 0; border-radius: var(--r-control); font: 600 .9375rem/1 var(--letra); letter-spacing: -.005em; white-space: nowrap; cursor: pointer; overflow: hidden; transition: background-color var(--rapido) var(--curva-ui), box-shadow var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.boton { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .625rem; height: 3rem; padding: 0 1.375rem; border: 0; border-radius: var(--r-control); background: none; font: 600 .9375rem/1 var(--letra); letter-spacing: -.005em; white-space: nowrap; cursor: pointer; overflow: hidden; transition: background-color var(--rapido) var(--curva-ui), box-shadow var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
 .boton-icono { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: calc(var(--r-control) * .7); }
 .boton-icono svg { width: 1rem; height: 1rem; transition: rotate var(--base) var(--curva); }
 .boton:has(> .boton-icono) { padding-right: .45rem; }
@@ -11,7 +11,7 @@
 .boton--claro::before { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: var(--nube); }
 .boton--claro .boton-icono { background: var(--tinta); color: var(--blanco); }
 .boton--tinta { color: var(--blanco); background: var(--tinta); }
-.boton--tinta .boton-icono { background: #2f3a52; color: var(--blanco); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.boton--tinta .boton-icono { background: transparent; color: var(--blanco); transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
 .boton--tinta:is(:hover, :focus-visible) { background: #2f3a52; }
 .boton--tinta:is(:hover, :focus-visible) .boton-icono { background: var(--nube); color: var(--tinta); }
 .boton--linea { color: var(--sobre); box-shadow: inset 0 0 0 1px var(--sobre-linea); }

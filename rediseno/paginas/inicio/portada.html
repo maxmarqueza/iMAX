@@ -1,4 +1,4 @@
-<script>(d => { const c = d.documentElement.classList; d.body.setAttribute("data-barra-espera", ""); if (c.contains("quieto")) return; c.add("previa", c.contains("llega") ? "rapida" : "puntos"); setTimeout(() => c.remove("previa", "puntos"), 9000); })(document)</script>
+<script>(d => { const c = d.documentElement.classList; d.body.setAttribute("data-barra-espera", ""); if (c.contains("quieto")) return; c.add("previa", c.contains("llega") || performance.getEntriesByType("navigation")[0]?.type === "back_forward" ? "rapida" : "puntos"); setTimeout(() => c.remove("previa", "puntos"), 9000); })(document)</script>
 <section class="portada" id="portada" data-piso="cielo" aria-label="Presentación">
   <div class="portada-pega"><div class="portada-escena">
     <div class="portada-medio">

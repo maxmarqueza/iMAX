@@ -2,10 +2,10 @@
   "contacto": { "whatsapp": "https://wa.me/523314671188", "whatsappTexto": "33 1467 1188" },
   "menu": [
     { "id": "servicios", "titulo": "Servicios", "ligas": [
-      { "ruta": "/naves/renta/", "titulo": "Renta de naves", "escena": "/recursos/paisajes/renta.webp", "foco": "62% 60%" },
-      { "ruta": "/naves/venta/", "titulo": "Venta de naves", "escena": "/recursos/paisajes/venta.webp", "foco": "30% 60%" },
-      { "ruta": "/construccion/", "titulo": "Construcción a la medida", "escena": "/recursos/paisajes/construccion.webp", "foco": "60% 60%" },
-      { "ruta": "/parques/", "titulo": "Parques industriales", "escena": "/recursos/paisajes/parques.webp", "foco": "60% 60%" }
+      { "ruta": "/naves/renta/", "titulo": "Renta de naves", "escena": "/recursos/paisajes/renta.webp", "foco": "62% 50%" },
+      { "ruta": "/naves/venta/", "titulo": "Venta de naves", "escena": "/recursos/paisajes/venta.webp", "foco": "12% 50%" },
+      { "ruta": "/construccion/", "titulo": "Construcción a la medida", "escena": "/recursos/paisajes/construccion.webp", "foco": "60% 50%" },
+      { "ruta": "/parques/", "titulo": "Parques industriales", "escena": "/recursos/paisajes/parques.webp", "foco": "60% 50%" }
     ] },
     { "id": "industrias", "titulo": "Industrias", "ligas": [
       { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución", "escena": "/recursos/industrias/logistica/heroe.webp" },
@@ -29,7 +29,9 @@
       { "ruta": "/naves/venta/", "titulo": "Venta de naves" },
       { "ruta": "/construccion/", "titulo": "Construcción a la medida" },
       { "ruta": "/parques/", "titulo": "Parques industriales" },
-      { "ruta": "/naves/", "titulo": "La nave por dentro" }
+      { "ruta": "/construccion/proceso/", "titulo": "Proceso de obra" },
+      { "ruta": "/naves/", "titulo": "La nave por dentro" },
+      { "ruta": "/preguntas/glosario/", "titulo": "Glosario" }
     ] },
     { "titulo": "Industrias", "ligas": [
       { "ruta": "/industrias/logistica/", "titulo": "Logística y distribución" },
@@ -43,13 +45,11 @@
     { "titulo": "Compañía", "ligas": [
       { "ruta": "/nosotros/", "titulo": "Nosotros" },
       { "ruta": "/trabajos/", "titulo": "Trabajos" },
-      { "ruta": "/construccion/proceso/", "titulo": "Proceso de obra" },
-      { "ruta": "/preguntas/", "titulo": "Preguntas frecuentes" },
-      { "ruta": "/preguntas/glosario/", "titulo": "Glosario" }
+      { "ruta": "/preguntas/", "titulo": "Preguntas frecuentes" }
     ] },
     { "titulo": "Contacto", "ligas": [
       { "accion": "contacto", "titulo": "Contáctanos" },
-      { "ruta": "https://wa.me/523314671188", "titulo": "WhatsApp 33 1467 1188" }
+      { "ruta": "https://wa.me/523314671188", "titulo": "WhatsApp 33 1467 1188" }
     ] }
   ]
 }

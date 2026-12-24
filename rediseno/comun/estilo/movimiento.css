@@ -54,7 +54,7 @@ html.llega body::after { content: ""; position: fixed; inset: 0; z-index: 19; po
 html.llega-lista body::after { display: none; }
 html.llega.suelta body::after { opacity: 0; transition: opacity var(--base) var(--curva-ui); }
 html.llega .barra { --sobre: var(--nube); --sobre-2: var(--nube-2); --sobre-3: var(--nube-raya); --sobre-fondo: var(--cielo); }
-.paso-llega { position: fixed; z-index: 19; overflow: hidden; pointer-events: none; background-size: cover; background-repeat: no-repeat; transition: left .95s var(--curva-paso), top .95s var(--curva-paso), width .95s var(--curva-paso), height .95s var(--curva-paso), border-radius .95s var(--curva-paso); }
+.paso-llega { position: fixed; z-index: 19; overflow: hidden; pointer-events: none; background-size: cover; background-repeat: no-repeat; transition: left .95s var(--curva-paso), top .95s var(--curva-paso), width .95s var(--curva-paso), height .95s var(--curva-paso), border-radius .95s var(--curva-paso), background-position .95s var(--curva-paso); }
 html.llega [data-recibe] { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
