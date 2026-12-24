@@ -6,7 +6,7 @@ import { pasoListo, llegada } from "../../../comun/guion/paso.js";
 // ——— Foto ancha: llega en cuadros y baja un poco menos que la página (5 % de lo recorrido)
 const ancha = $(".proceso-ancha");
 if (ancha && !quieto()) {
-  pasoListo.then(() => espera(250)).then(() => arma(ancha, { paso: 123 }));
+  pasoListo.then(() => espera(520)).then(() => arma(ancha, { paso: 123 }));
   let pide = 0; const mueve = () => { pide = 0; if (scrollY < innerHeight + ancha.offsetHeight + 400) ancha.style.translate = `0 ${(scrollY * .05).toFixed(1)}px`; };
   addEventListener("scroll", () => { pide ||= requestAnimationFrame(mueve); }, { passive: true }); mueve();
 }

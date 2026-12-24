@@ -17,5 +17,5 @@ html.js .glosa.ya :is(.p, .f) { clip-path: inset(-4px); transition: clip-path va
 @media (min-width: 1430px) {
   .glosa { position: absolute; left: calc(100% + 3.8rem); top: calc(clamp(36px, 4.5vw, 56px) + 2px); width: 16.5rem; margin: 0; }
 }
-@media (max-width: 900px) { .glosa { width: 100%; margin-top: 18px; } }
+@media (max-width: 900px) { .glosa { margin-top: 18px; } }
 @media (prefers-reduced-motion: reduce) { html.js .glosa :is(.p, .f) { clip-path: none !important; } }
