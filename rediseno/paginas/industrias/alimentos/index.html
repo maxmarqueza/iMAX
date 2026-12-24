@@ -10,14 +10,19 @@
       <p class="ind-intro">Una planta de alimentos se lava a diario, separa lo crudo de lo terminado y cuida la temperatura desde que entra el producto hasta que sube al tráiler. Eso se resuelve en la nave, antes de meter la primera máquina.</p>
       <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
     </div>
-    <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:74%; --y:50%; --foco:50% 50%; --foco-m:100% 50%">
-      <img src="/recursos/industrias/alimentos/heroe.webp" alt="Interior de una planta de alimentos recién lavada, con la puerta de una cámara fría entreabierta" width="2880" height="1620" fetchpriority="high">
-      <span class="ind-punto" aria-hidden="true"></span>
-      <div class="ind-ficha" aria-hidden="true">
-        <p class="ind-ficha-t">Cámara fría, de ejemplo</p>
-        <div class="ind-ficha-r"><span>Temperatura</span><b>4&nbsp;°C</b></div>
-        <div class="ind-ficha-r"><span>Puerta</span><b>Cierra sola</b></div>
-        <div class="ind-ficha-r"><span>Pendiente al desagüe</span><i class="ind-chapa ind-chapa--bien">Lista</i></div>
+    <figure class="ind-foto voltea" data-recibe data-cuadros="mano" style="--x:74%; --y:50%; --fx-m:1">
+      <picture>
+        <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/alimentos/heroe-ch.webp" width="1600" height="900">
+        <img src="/recursos/industrias/alimentos/heroe.webp" alt="Interior de una planta de alimentos recién lavada, con la puerta de una cámara fría entreabierta" width="3840" height="2160" fetchpriority="high">
+      </picture>
+      <div class="ind-plano" aria-hidden="true">
+        <span class="ind-punto"></span>
+        <div class="ind-ficha">
+          <p class="ind-ficha-t">Cámara fría, de ejemplo</p>
+          <div class="ind-ficha-r"><span>Temperatura</span><b>4&nbsp;°C</b></div>
+          <div class="ind-ficha-r"><span>Puerta</span><b>Cierra sola</b></div>
+          <div class="ind-ficha-r"><span>Pendiente al desagüe</span><i class="ind-chapa ind-chapa--bien">Lista</i></div>
+        </div>
       </div>
       {{componente ilustrativa}}
     </figure>
@@ -37,7 +42,10 @@
     <div class="ind-renglones">
       <article class="ind-demo">
         <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.4; --fx-m:.67">
-          <img src="/recursos/industrias/alimentos/detalle-1.webp" alt="Piso claro recién lavado con un canal de desagüe" width="2000" height="1125" loading="lazy">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/alimentos/detalle-1-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/alimentos/detalle-1.webp" alt="Piso claro recién lavado con un canal de desagüe" width="2400" height="1350" loading="lazy">
+          </picture>
           {{incluye escenas/piso.html}}
           {{componente ilustrativa}}
         </div>
@@ -45,7 +53,10 @@
       </article>
       <article class="ind-demo">
         <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.375">
-          <img src="/recursos/industrias/alimentos/detalle-2.webp" alt="Andén visto desde adentro, con la caja de un tráiler refrigerado al ras del piso" width="2000" height="1125" loading="lazy">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/alimentos/detalle-2-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/alimentos/detalle-2.webp" alt="Andén visto desde adentro, con la caja de un tráiler refrigerado al ras del piso" width="2400" height="1350" loading="lazy">
+          </picture>
           {{incluye escenas/anden.html}}
           {{componente ilustrativa}}
         </div>
@@ -53,7 +64,10 @@
       </article>
       <article class="ind-demo">
         <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:.5; --fx-m:.4">
-          <img src="/recursos/industrias/alimentos/detalle-3.webp" alt="Planta de alimentos vista desde arriba, con sus zonas separadas por muros bajos" width="2000" height="1125" loading="lazy">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/alimentos/detalle-3-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/alimentos/detalle-3.webp" alt="Planta de alimentos vista desde arriba, con sus zonas separadas por muros bajos" width="2400" height="1350" loading="lazy">
+          </picture>
           {{incluye escenas/caminos.html}}
           {{componente ilustrativa}}
         </div>
