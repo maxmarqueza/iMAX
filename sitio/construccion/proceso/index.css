@@ -4,6 +4,7 @@
 .pr-recibes { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--linea-2); } .pr-recibes strong { color: var(--marino); font-weight: 520; }
 @media (min-width: 861px) {
   .pr-paso { grid-template-columns: auto minmax(0, 1fr); } .pr-num { min-width: 1.3em; }
+  .pr-cabeza .t1 { max-width: 7em; } .pr-cabeza .entrada { max-width: 46vw; text-wrap: balance; }
   .pr-cabeza .pr-grande { margin-top: clamp(-250px, -13vw, -90px) !important; } .pr-uno { position: relative; z-index: 2; margin-top: clamp(-110px, -5vw, -30px); padding-bottom: clamp(24px, 3vw, 56px); } .pr-uno .pr-paso { width: min(52%, 47rem); margin-left: auto; }
   .pr-dos { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--hueco) * 1.6); } .pr-dos .pr-paso { margin-top: 20px; } .pr-dos .pr-num { font-size: clamp(2.8rem, 2rem + 2vw, 4.4rem); }
   .pr-obra__cab { display: grid; grid-template-columns: 5fr 6fr; gap: 16px var(--hueco); align-items: end; } .pr-obra__cab h2 { margin: 0; }
@@ -24,3 +25,4 @@
 @media (min-width: 861px) { .pr-cabeza .ilustra, .pr-etapa--ancha .ilustra { right: auto; left: var(--margen); } }
 .nota::after { left: 0; }
 @media (max-width: 860px) { .pr-m-der > * { right: auto; left: 0; padding: 0 0 8px 10px; border-right: 0; border-left: 1px solid var(--marino); text-align: left; } }
+@media (min-width: 861px) and (max-width: 1100px) { .pr-cabeza .nota { --alto: 64px !important; } }

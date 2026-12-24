@@ -37,7 +37,7 @@ const pie = (ruta, ctx) => `<footer class="pie" data-escena>
   ${lamina("comun/pie/panorama", { alt: "", orden: "largo", clase: "pie__panorama" }, "", { ...ctx, n: 1 })}
   <div class="marco pie__marco">
     <div class="pie__marca"><a href="${liga("/")}"><img src="/img/simbolo.svg" width="606" height="700" alt="IMAX, inicio" loading="lazy"></a><p>Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p></div>
-    <nav class="pie__mapa" aria-label="Mapa del sitio">${MAPA.pie.map((g) => `<div><p class="pie__tit">${g.titulo}</p><ul>${g.rutas.map((r) => `<li><a href="${liga(r)}"${aqui(r, ruta)}>${r === "/nosotros/" ? "Quiénes somos" : nombre[r]}</a></li>`).join("")}</ul></div>`).join("")}</nav>
+    <nav class="pie__mapa" aria-label="Mapa del sitio">${MAPA.pie.map((g) => `<div><p class="pie__tit">${g.titulo}</p><ul>${g.rutas.map((r) => `<li><a href="${liga(r)}"${aqui(r, ruta)}>${{ "/nosotros/": "Quiénes somos", "/construccion/": "A la medida" }[r] || nombre[r]}</a></li>`).join("")}</ul></div>`).join("")}</nav>
     <div class="pie__datos"><p class="pie__tit">Contacto</p><ul><li><a href="${WA}" target="_blank" rel="noopener">WhatsApp ${C.whatsappTexto}</a></li>${C.telefono ? `<li><a href="tel:${C.telefono.replace(/\s+/g, "")}">${C.telefono}</a></li>` : ""}${C.correo ? `<li><a href="mailto:${C.correo}">${C.correo}</a></li>` : ""}${C.domicilio ? `<li>${C.domicilio}</li>` : ""}</ul></div>
   </div>
   <div class="marco pie__fin"><p>© ${new Date().getFullYear()} ${C.razonSocial || "IMAX"}</p><a href="${liga("/privacidad/")}"${aqui("/privacidad/", ruta)}>Aviso de privacidad</a></div>
