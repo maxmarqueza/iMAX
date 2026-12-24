@@ -1,0 +1,82 @@
+{
+ "estructura": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "Ground-level view standing on a freshly cured concrete floor slab, looking diagonally through the bare steel skeleton of a new warehouse: rows of slim white-painted steel columns carrying light white saw-tooth trusses and purlins, no roof sheets and no walls yet, clear blue morning sky showing through, crisp shadows of the trusses drawn across the pale concrete. Far away at the end of the slab four workers in white hard hats and orange vests, small, seen from behind. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 28 mm lens, natural colours, clear morning sun from the left, crisp blue sky with a few thin clouds, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind, no recognisable faces. No watermark, no border.",
+  "prueba": "1c796a54-fde5-449a-9e47-c088533e5880"
+ },
+ "topografos": {
+  "aspecto": "16:9",
+  "uso": "people_lifestyle",
+  "prompt": "A surveyor in a white hard hat and orange vest, seen from behind, bends over a total station on a yellow wooden tripod at the edge of a large empty field of dry golden grass; a second worker far away holds a tall survey rod; a line of short wooden stakes with orange ribbon marks the corner of the plot; low green hills and scattered mesquite trees behind. Photorealistic documentary photograph in the Mexican highlands, full-frame camera, 35 mm lens, natural colours, clear early-morning sun from the left, crisp blue sky with a few thin clouds, long soft shadows, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind, no recognisable faces. No watermark, no border.",
+  "prueba": "dd90ae1c-8e27-416f-bbb8-3bc594f7121b"
+ },
+ "plataforma": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "Low ground-level view of a wide building platform being made: a plain unbranded yellow motor grader spreads light beige compacted soil in long parallel ridges, a plain yellow smooth-drum roller works farther back, fine dust glows in the sun, the levelled ground stretches flat to low green hills. Photorealistic documentary photograph of a real earthworks site in the Mexican highlands, full-frame camera, 35 mm lens, natural colours, clear early-morning sun from the left, crisp blue sky with a few thin clouds, long soft shadows, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "prueba": "172577d8-cee4-4c78-a626-008c348b45da"
+ },
+ "colado": {
+  "aspecto": "16:9",
+  "uso": "people_lifestyle",
+  "prompt": "A crew of five workers in white hard hats, orange vests and tall rubber boots, seen from behind, spread and level wet grey concrete over a steel reinforcing mesh between slim white-painted steel columns; fresh concrete slides down the metal chute of a plain white mixer truck at the right edge; the finished part of the slab shines wet in the foreground. Above them only the bare white saw-tooth trusses and the sky. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 35 mm lens, natural colours, clear morning sun from the left, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind, no recognisable faces. No watermark, no border.",
+  "prueba": "357044f5-6036-4c05-b218-1fd1277f0dfc"
+ },
+ "bomba": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "Wide view of a building site: a plain white concrete pump truck with its long folding boom arched high against the blue sky, the hose hanging down over a grid of square footings with steel reinforcing cages standing out of them; a plain white mixer truck backs up to the pump; a few workers in white hard hats and orange vests stand small around the hose, seen from behind; beige earth, low green hills behind. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 28 mm lens, natural colours, clear morning sun from the left, crisp blue sky with a few thin clouds, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "prueba": "05db411f-014b-42f8-bf9e-b42847327a08"
+ },
+ "lamina": {
+  "aspecto": "16:9",
+  "uso": "people_lifestyle",
+  "prompt": "On top of a new saw-tooth warehouse roof, two workers in white hard hats, orange vests and full safety harnesses clipped to a lifeline, seen from behind, kneel and fasten long white ribbed metal sheets to the purlins with a drill; the finished white ribbed roof runs away in strong perspective with a row of vertical clerestory windows, the remaining bay still shows bare white purlins; green valley and low hills in the distance. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 35 mm lens, natural colours, clear morning sun from the left, crisp blue sky with a few thin clouds, crisp shadows, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind, no recognisable faces. No watermark, no border.",
+  "prueba": "212290e2-4503-4a76-882b-6de1c46b9f42"
+ },
+ "frente": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "Ground-level three-quarter view of the front of a finished row of four attached new industrial buildings along a clean concrete street inside an industrial park: walls of white ribbed metal sheet above a red-brick plinth, saw-tooth roof with vertical clerestory windows, each unit with one large white roll-up door at street level and one small glazed pedestrian door, narrow planted strip with young trees, a few plain parked cars, clean kerb and sidewalk. Photorealistic documentary photograph in the Mexican highlands, full-frame camera, 28 mm lens, natural colours, clear morning sun from the left, crisp blue sky with a few thin clouds, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No people. No watermark, no border.",
+  "prueba": "be1c6d68-88d5-4791-9514-62129dbce14c"
+ },
+ "anden-obra": {
+  "aspecto": "16:9",
+  "uso": "edit",
+  "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens and perspective, the same columns and trusses in the same places; show the same building months earlier, while it is still being built: the roof sheets and wall sheets are not there yet, only the bare white steel columns, trusses and purlins with the open sky and low green hills behind them; the floor is beige compacted earth with steel reinforcing mesh laid over part of it, a stack of white ribbed metal sheets, a ladder and a few timber boards; three workers in white hard hats and orange vests, small and seen from behind, tie the mesh. Bright natural morning light. Photorealistic documentary photograph, natural colours, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "referencia": "a1d9167e-acf6-45a4-894c-fd986fe463fc",
+  "prueba": "657ffe51-01a0-46b4-bfab-b4fa38cf6abf"
+ },
+ "entrega": {
+  "aspecto": "16:9",
+  "uso": "people_lifestyle",
+  "prompt": "Inside the open doorway of a brand-new empty warehouse, one person in a plain light-blue shirt hands a small ring of keys to another person in a plain grey jacket; the frame shows them from behind and from the shoulders down so no face is visible, the hands and keys are in focus; behind them the large bright white interior with slim white steel columns, saw-tooth clerestory light and a polished concrete floor, a white roll-up door half open to a sunny street. Photorealistic documentary photograph in Mexico, full-frame camera, 50 mm lens, natural colours, soft morning light, shallow depth of field, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "prueba": "aecae2d3-9fac-4690-a178-c7897c3c6b49"
+ },
+ "parque": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "High drone view of a finished modern industrial park in the Mexican highlands: about twelve white warehouses of different sizes with saw-tooth roofs and rows of clerestory windows, set along wide clean concrete streets with a tree-lined central avenue, truck yards with loading docks whose concrete ramps slope down to the doors, a few white trailers, green verges, an entrance gate, and beyond the park farmland and low green hills. Photorealistic documentary drone photograph, natural colours, clear morning sun from the left, long soft shadows, fine detail, clean clear air, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No watermark, no border.",
+  "prueba": "526a3030-8eaa-49f4-8d20-0a108224f42e"
+ },
+ "ancha": {
+  "aspecto": "21:9",
+  "uso": "people_lifestyle",
+  "prompt": "Very wide view inside a warehouse under construction: two workers in white hard hats and vests, seen from behind, guide power trowel machines over a huge fresh concrete floor that shines like a mirror and reflects the bare steel columns and saw-tooth trusses; sun enters low between the columns through the open side and draws long bands of light across the slab; the far end opens to the bright landscape. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 28 mm lens, strong tonal range from deep blacks to bright whites, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. People only from behind, no recognisable faces. No watermark, no border.",
+  "prueba": "64ee94a3-d973-40d1-b2da-def5135b4b5c"
+ },
+ "grua": {
+  "aspecto": "16:9",
+  "uso": "places",
+  "prompt": "A plain yellow mobile crane lifts one long white-painted steel saw-tooth truss into place between slim white steel columns; two workers in white hard hats, orange vests and safety harnesses, seen from behind, wait on boom lifts at the top of the columns to receive it, another worker on the ground guides it with a rope; compacted earth and new concrete footings below, low green hills behind. Seen from the ground, looking slightly up. Photorealistic documentary photograph of a real construction site in the Mexican highlands, full-frame camera, 35 mm lens, natural colours, clear morning sun from the left, crisp blue sky with a few thin clouds, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "prueba": "fb973920-c3e2-435a-8e72-fda06a2dcf51"
+ },
+ "frente-obra": {
+  "aspecto": "16:9",
+  "uso": "edit",
+  "prompt": "Edit this photograph. Keep exactly the same camera, framing, lens, light and perspective, and the same four attached buildings in the same place and size; show them a few months earlier, while they are still being built: the red-brick plinth is already up, the white saw-tooth roofs are already on, the white ribbed wall sheets are in place on the first two units and the other two still show the bare white steel frame; the large door openings and the small door openings are empty dark holes with no doors; there is no street, sidewalk, planting or cars yet, only levelled beige compacted earth with tyre tracks in front, a pile of sand, pallets of red brick, a small metal scaffold against the second unit, a plain white concrete mixer truck in the distance and three workers in white hard hats and orange vests seen from behind. Photorealistic documentary photograph, natural colours, fine detail, unstaged, not a render. No text, letters, numbers, logos, brand marks, signs with writing, flags or readable plates anywhere in the picture. No recognisable faces. No watermark, no border.",
+  "referencia": "be1c6d68-88d5-4791-9514-62129dbce14c",
+  "prueba": "9852077d-a647-42e7-974d-4be0d3b63858"
+ }
+}
