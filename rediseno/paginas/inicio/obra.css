@@ -1,0 +1,71 @@
+/* ——— Obra real: tarjeta blanca con una toma nuestra, tres renglones y lo que quedó hecho ——— */
+.obra { padding-top: var(--y-bloque); }
+.obra-rotulo { margin-bottom: clamp(20px, 3vh, 32px); font: 400 var(--t-m)/1.15 var(--letra); letter-spacing: var(--junta-titulo); }
+.obra-tarjeta { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); align-items: center; gap: 24px clamp(24px, 4vw, 64px); padding: clamp(16px, 2.4vw, 32px); border-radius: var(--r-tarjeta); background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
+.obra-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.obra-texto h3 { margin: 8px 0 12px; font: 600 var(--t-mg)/1.12 var(--letra); letter-spacing: -.025em; text-wrap: balance; }
+.obra-texto p { color: var(--tinta-2); text-wrap: pretty; }
+.obra-texto .boton { margin-top: 20px; }
+/* la tarjeta va sobre papel aunque la página empiece en azul */
+.obra-texto .boton--linea { color: var(--tinta); box-shadow: inset 0 0 0 1px rgb(11 18 32 / .35); }
+.obra-texto .boton--linea:hover { box-shadow: inset 0 0 0 1px var(--tinta); }
+.obra-texto .boton--linea .boton-relleno { background: var(--tinta); color: var(--blanco); }
+.obra-texto .boton svg { width: 1rem; height: 1rem; stroke-width: 2; transition: translate var(--base) var(--curva); }
+.obra-texto .boton:is(:hover, :focus-visible) svg { translate: 3px 0; }
+
+/* todo lo de adentro se mide contra el ancho del recuadro */
+.obra-escena { position: relative; width: 100%; aspect-ratio: 21 / 8; max-height: min(18.5rem, 42vh); overflow: hidden; container-type: size; border-radius: var(--r-control); background: var(--papel); }
+.obra-toma { position: absolute; left: 4cqw; top: 50%; width: 33cqw; translate: 0 -50%; overflow: hidden; border-radius: var(--r-control); background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); }
+.obra-toma img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 30% 60%; }
+.obra-toma figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: clamp(8px, 1.4cqw, 12px) clamp(10px, 1.6cqw, 14px); font-size: clamp(11px, 1.6cqw, 14px); line-height: 1.5; white-space: nowrap; }
+.obra-escena b { font-weight: 600; }
+.obra-toma figcaption span, .obra-renglon small, .obra-datos span { color: var(--tinta-2); }
+
+.obra-lista, .obra-hecho { position: absolute; left: 41cqw; top: 8%; width: 55cqw; height: 84%; display: flex; flex-direction: column; justify-content: center; opacity: 0; transition: opacity .2s var(--curva-ui); }
+.obra-lista { gap: clamp(6px, 2.4cqh, 10px); }
+.obra-renglon { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; align-items: center; gap: .1em .75em; padding: clamp(8px, 1.4cqw, 12px) clamp(12px, 1.8cqw, 16px); font-size: clamp(12px, 1.6cqw, 14px); line-height: 1.5; white-space: nowrap; border-radius: var(--r-control); background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); opacity: 0; translate: 0 10px; transition: opacity .2s var(--curva-ui), translate .5s var(--curva); }
+.obra-renglon > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.obra-icono { grid-row: span 2; display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--papel); color: var(--tinta-2); }
+.obra-icono svg { width: 1.32em; height: 1.32em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.obra-renglon b { font-size: 1.25em; letter-spacing: -.02em; }
+.obra-renglon small { grid-column: 2; font-size: 1em; }
+.obra-renglon i { grid-column: 3; grid-row: 1 / span 2; padding: .35em .8em; border-radius: var(--r-pildora); background: color-mix(in srgb, var(--acento) 10%, var(--blanco)); color: var(--acento); font-style: normal; font-weight: 600; }
+
+.obra-hecho { align-items: center; gap: max(12px, 4cqh); white-space: nowrap; }
+.obra-grande, .obra-datos > div { display: flex; flex-direction: column; align-items: center; }
+.obra-grande, .obra-datos { opacity: 0; translate: 0 12px; transition: opacity .2s var(--curva-ui), translate .5s var(--curva); }
+.obra-grande b { font-size: clamp(3.3rem, 10cqw, 80px); line-height: .95; letter-spacing: -.045em; }
+.obra-grande span { margin-top: .35em; font-size: clamp(14px, 2.2cqw, 18px); font-weight: 500; }
+.obra-datos { display: flex; gap: clamp(18px, 5cqw, 44px); font-size: clamp(12px, 1.6cqw, 14px); line-height: 1.5; }
+.obra-datos b { font-size: 1.3em; letter-spacing: -.015em; }
+
+/* estados: la lista, y lo que quedó hecho */
+[data-estado="lista"] .obra-toma { animation: obra-late .9s cubic-bezier(.45, 0, .25, 1); }
+@keyframes obra-late { 45% { scale: 1.015; } }
+[data-estado="lista"] .obra-lista, [data-estado="hecho"] .obra-hecho { opacity: 1; }
+[data-estado="lista"] .obra-renglon { opacity: 1; translate: 0 0; transition-delay: calc(.1s + var(--i) * .22s); }
+[data-estado="hecho"] :is(.obra-grande, .obra-datos) { opacity: 1; translate: 0 0; transition-delay: .1s; }
+[data-estado="hecho"] .obra-datos { transition-delay: .2s; }
+
+@media (max-width: 900px) {
+  .obra { padding-block: clamp(32px, 5vh, 56px) clamp(56px, 8vh, 88px); }
+  .obra-tarjeta { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .obra-escena { order: -1; aspect-ratio: 3 / 1; }
+  .obra-texto h3 { margin: 4px 0 8px; }
+  .obra-texto p { max-width: 22.5rem; font-size: var(--c-s); }
+  .obra-texto .boton { margin-top: 14px; }
+}
+@media (max-width: 640px) {
+  .obra-texto { padding-inline: 4px; }
+  .obra-texto h3 { font-size: 1.25rem; }
+  .obra-escena { aspect-ratio: 10 / 9; max-height: none; }
+  .obra-toma { left: 5cqw; top: 5%; width: 90cqw; height: 29%; translate: none; display: flex; }
+  .obra-toma img { flex: 0 0 52%; width: 52%; height: 100%; aspect-ratio: auto; object-position: 50% 92%; }
+  .obra-toma figcaption { flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; font-size: clamp(12px, 4cqw, 15px); }
+  .obra-lista, .obra-hecho { left: 5cqw; top: 37%; width: 90cqw; height: 59%; }
+  .obra-lista { gap: 6px; }
+  .obra-renglon { padding: 7px 12px; font-size: clamp(11px, 3.5cqw, 13px); }
+  .obra-grande b { font-size: clamp(3rem, 17cqw, 4rem); }
+  .obra-grande span { font-size: clamp(13px, 4.2cqw, 16px); }
+  .obra-datos { gap: 18px; font-size: clamp(11px, 3.4cqw, 13px); }
+}

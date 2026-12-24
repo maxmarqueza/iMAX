@@ -1,0 +1,59 @@
+/* ——— Confianza: panel de tinta con puntitos, un número que gira y cuatro puntos con su ícono ——— */
+.confianza { padding-top: var(--y-bloque); }
+.conf-panel { --aire: min(5.5vw, 88px); position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px var(--col); padding: calc(var(--aire) * 1.3) var(--aire); border-radius: var(--r-tarjeta); background: radial-gradient(circle, rgb(243 246 251 / .08) .9px, transparent 1.4px) 0 0 / 14px 14px, var(--tinta); color: var(--nube); }
+/* alrededor del cursor los puntitos se apagan */
+.conf-panel::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; background: var(--tinta); opacity: 0; transition: opacity .4s var(--curva-ui); -webkit-mask-image: radial-gradient(220px at var(--mx, 50%) var(--my, 50%), #000, rgb(0 0 0 / .35) 45%, transparent 75%); mask-image: radial-gradient(220px at var(--mx, 50%) var(--my, 50%), #000, rgb(0 0 0 / .35) 45%, transparent 75%); }
+.conf-panel.luz::after { opacity: 1; }
+.conf-lado { position: relative; z-index: 1; grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.conf-titulo { max-width: 9.9em; letter-spacing: -.025em; color: var(--nube-2); }
+.conf-junto { white-space: nowrap; }
+.conf-claro { display: block; white-space: nowrap; color: var(--nube); }
+.conf-accion .boton-relleno { box-shadow: inset 0 0 0 1px var(--nube); }
+
+/* cada cifra es una columna de números que sube hasta el suyo */
+.conf-cifra { display: inline-block; vertical-align: top; }
+.conf-cifra.gira { height: 1lh; overflow: hidden; }
+.conf-cifra.gira > span { display: flex; flex-direction: column; translate: 0 calc(-100% * var(--n) / (var(--n) + 1)); }
+.conf-cifra i { display: block; height: 1lh; font-style: normal; }
+html.js .conf-titulo:not(.ya) .conf-cifra > span { translate: 0 0; }
+html.js .conf-titulo.ya .conf-cifra > span { transition: translate 1.5s cubic-bezier(.2, .75, .15, 1) .1s; }
+
+.conf-puntos { position: relative; z-index: 1; grid-column: 7 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 40px; }
+.conf-puntos dt { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font: 500 var(--t-s)/1.3 var(--letra); letter-spacing: -.01em; }
+.conf-icono { width: 3.25rem; aspect-ratio: 1; image-rendering: pixelated; }
+.conf-puntos dd { max-width: 18em; margin-top: 10px; font-size: var(--c-s); line-height: 1.5; color: var(--nube-2); text-wrap: pretty; }
+
+/* filas de marcas chicas */
+.conf-marcas { display: flex; flex-wrap: wrap; align-items: center; gap: 9.5px 19px; margin-top: 13px; font: 600 .8125rem/1.5 var(--letra); letter-spacing: -.005em; color: var(--nube); }
+.conf-marcas--junto { gap: 10px 16px; margin-top: 15px; }
+.conf-marcas li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; opacity: .8; transition: opacity var(--rapido) var(--curva-ui); }
+.conf-marcas li:hover { opacity: 1; }
+.conf-marcas svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* liga dentro del texto y botón de la ventanita: raya tenue que se ilumina de izquierda a derecha */
+.conf-liga, .conf-boton { background: linear-gradient(var(--nube), var(--nube)) 0 100% / 0 1px no-repeat, linear-gradient(var(--nube-raya), var(--nube-raya)) 0 100% / 100% 1px no-repeat; }
+.conf-liga { padding-bottom: 1px; transition: color var(--base), background-size var(--lento) var(--curva); }
+.conf-boton { display: inline-flex; align-items: center; gap: .5em; padding: 0 0 1px; border: 0; color: var(--nube); font: 500 var(--c-s)/1.4 var(--letra); white-space: nowrap; transition: background-size var(--base) var(--curva); }
+.conf-liga:is(:hover, :focus-visible), .conf-boton:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--nube); background-size: 100% 1px, 100% 1px; }
+.conf-boton svg { flex: none; width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--base) var(--curva); }
+.conf-boton[aria-expanded="true"] svg { rotate: 180deg; }
+
+.conf-abre { position: relative; margin-top: 14px; }
+.conf-detalles { position: absolute; right: -14px; bottom: calc(100% + 14px); z-index: 5; width: min(22rem, 80vw); padding: 18px 20px 20px; border-radius: var(--r-control); background: var(--blanco); color: var(--tinta); box-shadow: 0 0 0 1px var(--raya); opacity: 0; visibility: hidden; translate: 0 8px; scale: .96; transform-origin: 70% 100%; transition: opacity .25s var(--curva-ui), translate .45s var(--curva), scale .45s var(--curva), visibility 0s .45s; }
+.conf-detalles.abierta { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition-delay: 0s; }
+.conf-detalles li { display: flex; flex-direction: column; gap: 3px; padding: 12px 0; opacity: 0; translate: 0 8px; transition: opacity .3s var(--curva-ui), translate .45s var(--curva); }
+.conf-detalles li + li { border-top: 1px solid var(--tinta-3); }
+.conf-detalles li:first-child { padding-top: 2px; } .conf-detalles li:last-child { padding-bottom: 0; }
+.conf-detalles.abierta li { opacity: 1; translate: 0 0; transition-delay: calc(.05s + var(--i) * .05s); }
+.conf-detalles b { font: 600 .875rem/1.5 var(--letra); }
+.conf-detalles span { font-size: .8125rem; line-height: 1.45; color: var(--tinta-2); }
+
+@media (max-width: 900px) {
+  .confianza { padding-top: var(--y-seccion); }
+  .conf-panel { grid-template-columns: minmax(0, 1fr); padding: 36px 22px; }
+  .conf-lado, .conf-puntos { grid-column: 1; }
+  .conf-puntos { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .conf-puntos > div { padding-top: 22px; border-top: 1px solid var(--nube-raya); }
+  .conf-detalles { right: auto; left: 0; transform-origin: 30% 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html.js .conf-titulo .conf-cifra > span { translate: 0 calc(-100% * var(--n) / (var(--n) + 1)) !important; transition: none !important; } .conf-detalles, .conf-detalles li { transition: none; } }
