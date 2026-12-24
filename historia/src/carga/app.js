@@ -31,9 +31,9 @@ function cuadro(ms) {
   if (s.estado === "tapa") { const u = Math.min(1, (ms - s.ini) / 300); trama.pon(Math.round(64 * (1 - u))); if (u === 1) { s.estado = "azul"; pon("cg--texto", false); setTimeout(() => { if (X) { V.t = EN; V.pinta(); } sale(); }, 650); } return; }
   if (s.estado !== "viva" || !X) return; const t = ms - s.ini; if (t > 1500) X.vista.sigue();
   if (repite && t > repite) { trama.cubre(false); s.ini = ms; s.estado = "tapa"; pon("cg--sale", true); setTimeout(() => pon("cg--sale", false), 700); return; }
-  if (!s.visto) return; const k = Math.min(1, t / 900); V.avanza(Math.min(.05, d / 1000) * k * k * (3 - 2 * k)); V.pinta(); if (d < 160 && !q.has("nivel") && ++s.cuenta > 0) ajusta(d);
+  if (!s.visto) return; const k = Math.min(1, t / 900); V.avanza(Math.min(.05, d / 1000) * k * k * (3 - 2 * k)); V.pinta(); if (d < 160 && !q.has("nivel") && ++s.cuenta > 0) ajusta(X.completa() ? d : Math.min(d, 34));
 }
-// si va lenta baja la nitidez; si bajarla no sirvió es que el navegador limita los cuadros y regresa a la nitidez completa; si solo estaba ocupada la computadora, la recupera después (dos intentos)
+// si va lenta baja la nitidez (un tirón suelto mientras termina de cargar no cuenta); si bajarla no sirvió es que el navegador limita los cuadros y regresa a la nitidez completa; si solo estaba ocupada la computadora, la recupera después (dos intentos)
 function ajusta(d) {
   const E = X.E, nivel = (n) => { E.nivel = n; X.escala(); s.cuenta = -30; s.media = 15; V.pinta(); }; s.media += (d - s.media) * .07; if (s.cuenta < 51) return;
   if (s.antes && s.media > s.antes[1] * .86) { s.tope = s.media * 1.3; const n = s.antes[0]; s.antes = null; nivel(n); }
