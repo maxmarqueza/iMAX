@@ -639,3 +639,12 @@ Max pidió cuatro cambios sobre esa portada:
 - `/opciones/de-polvo-a-nave-8/` (sin nubes, misma nave) se quedó solo en la Mac, sin publicar: ya no va, porque repite la nave de la portada.
 - Lo que se encontró: «De polvo a nave» y «Proceso» cuentan casi lo mismo (del terreno a la entrega).
 - Orden propuesto, **por aprobar**: 1 Portada · 2 Qué hacemos · 3 Parques · 4 Cómo construimos (une «De polvo a nave» y «Proceso») · 5 Preguntas · 6 Contacto. «Nuestros trabajos» (fotos reales, en pausa) entraría entre 4 y 5.
+
+## 2026-12-23 — La portada al cargar, sin cortes; y dos maneras de dibujar la nave
+
+- Max, sobre la de puntos blancos: «Quiero que lo perfecciones aún más. Que no se vea interrumpido, trabado, que sea perfecto, que sea una trancision perfecta y limpia.. Que se vea bien hecho. y es importante que cuando termine el efecto y que la nave industrial y todo el dibujo se haga con las particulas muy finas, que sea una trancision perfecta y limpia.»
+- Luego, sobre la nave: «quiero que me des 2 opciones, 1 que el dibujo de la nave industrial sea con puntos muy finos reticulados y que no se vea tan solida todo. y Otra donde la nave industrial sea con ilustración arquitectónica estilo grabado (etching-style architectural illustration): líneas finas y sombreado a lápiz o tinta color: azul marino». Enseguida corrigió: «lo de sombreado a azul marino mejor no, mantenlo con los mismos colores».
+- **La entrada se rehízo por dentro.** Antes se empalmaban dos dibujos y al terminar los blancos había una pausa. Ahora es un solo movimiento: cada punto aparece poco a poco, el color empieza antes de que acaben los blancos y el último instante es idéntico a la portada en vivo. 1.6 s en total.
+- **Vista previa `/opciones/portada-nave/`:** **1** la nave en puntos muy finos, en retícula, con el azul asomándose entre ellos; los mismos puntos blancos de la entrada toman su color y ya son la nave. **2** la nave en grabado: colores planos, contornos finos y sombras de rayas. Los mismos colores; cielo, nubes y pasto iguales. Sin créditos.
+- Probadas en Chrome, en el motor de Safari y en un iPhone simulado, con internet lento y con la computadora lenta. Falta un iPhone físico.
+- El sitio no ha cambiado; se pone la que elija.
