@@ -3,10 +3,10 @@
    Lo que señala algo de la foto se coloca en % de la foto completa, no del marco: si el marco recorta, sigue en su sitio.
    En el marco:  --fx --fy  encuadre de la foto (0 a 1)   --fx-m  encuadre cuando el marco es más alto que la foto (celular)   --r  proporción de la foto; la pone la plantilla al cargar */
 .marco-escena { --r: 1.7778; container-name: marco; }
-.marco-escena > img, .marco-escena > .esc > .esc-plano { --px: var(--fx, .5); --py: var(--fy, .5); }
-@container marco (max-aspect-ratio: 16/9) { .marco-escena > img, .marco-escena > .esc > .esc-plano { --px: var(--fx-m, var(--fx, .5)); } }
-.marco-escena > img { object-position: calc(var(--px) * 100%) calc(var(--py) * 100%); }
-.marco-escena > .ilustrativa { text-shadow: 0 1px 4px rgb(0 0 0 / .5); transition: none; }
+.marco-escena > img, .marco-escena > picture > img, .marco-escena > .esc > .esc-plano { --px: var(--fx, .5); --py: var(--fy, .5); }
+@container marco (max-aspect-ratio: 16/9) { .marco-escena > img, .marco-escena > picture > img, .marco-escena > .esc > .esc-plano { --px: var(--fx-m, var(--fx, .5)); } }
+.marco-escena > img, .marco-escena > picture > img { object-position: calc(var(--px) * 100%) calc(var(--py) * 100%); }
+.marco-escena > .ilustrativa { color: rgb(255 255 255 / .88); text-shadow: 0 0 2px rgb(0 0 0 / .45), 0 1px 6px rgb(0 0 0 / .6); transition: none; }
 
 .esc { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; color: var(--tinta); font: 400 12.5px/1.35 var(--letra); --aire: clamp(14px, 2vw, 24px); }
 .esc-plano { position: absolute; --an: max(100cqw, 100cqh * var(--r)); --al: calc(var(--an) / var(--r)); width: var(--an); height: var(--al); left: calc((100cqw - var(--an)) * var(--px)); top: calc((100cqh - var(--al)) * var(--py)); }
@@ -21,7 +21,7 @@ button.pt { cursor: pointer; } button.pt::after { content: ""; position: absolut
 button.pt:not(.ve) { pointer-events: none; }
 .pt.bien { box-shadow: 0 0 0 1px var(--bien-tinta); }
 .pt.mal { box-shadow: 0 0 0 1px var(--mal); }
-.pt::before { content: ""; position: absolute; left: 3px; bottom: 100%; width: 1px; height: 18px; background: rgb(255 255 255 / .85); transform-origin: 50% 100%; scale: 1 0; transition: scale .2s var(--curva-ui); }
+.pt::before { content: ""; position: absolute; left: 3px; bottom: 100%; width: 1px; height: 18px; background: rgb(255 255 255 / .92); box-shadow: 0 0 2px rgb(11 18 32 / .45); transform-origin: 50% 100%; scale: 1 0; transition: scale .2s var(--curva-ui); }
 .pt.con::before { scale: 1; }
 .let { position: absolute; left: calc(50% + var(--dx, 0px)); bottom: calc(100% + 18px); display: flex; align-items: baseline; gap: 8px; padding: 7px 10px; border-radius: 8px; background: var(--papel); color: var(--tinta-2); font: 400 12.5px/15px var(--letra); white-space: nowrap; opacity: 0; translate: -50% 6px; transition: opacity .2s var(--curva-ui), translate .35s var(--curva); pointer-events: none; }
 .let b { font-weight: 600; color: var(--tinta); }
@@ -36,7 +36,8 @@ button.pt:not(.ve) { pointer-events: none; }
 .pt--der.con .let, .pt--izq.con .let { translate: 0 -50%; }
 
 /* ——— Recuadro sobre la foto ——— */
-.rec { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); box-shadow: inset 0 0 0 1.5px #d4ba7a; border-radius: 4px; opacity: 0; scale: 1.04; transition: opacity .25s var(--curva-ui), scale .6s var(--curva); }
+/* --ini: dónde empieza lo que se ve de la foto. El recuadro se queda dentro, a 10 de la orilla, para que su letrero nunca salga cortado */
+.rec { --ini: calc((var(--an) - 100cqw) * var(--px) + 10px); --izq: max(var(--x), var(--ini)); position: absolute; left: var(--izq); top: var(--y); width: calc(min(var(--x) + var(--w), var(--ini) + 100cqw - 20px) - var(--izq)); height: var(--h); box-shadow: inset 0 0 0 1.5px #d4ba7a; border-radius: 4px; opacity: 0; scale: 1.04; transition: opacity .25s var(--curva-ui), scale .6s var(--curva); }
 .rec > b { position: absolute; left: 0; bottom: 100%; padding: 4px 8px; border-radius: 6px 6px 6px 0; background: var(--papel); color: var(--tinta); font: 500 11.5px/14.4px var(--letra); white-space: nowrap; opacity: 0; translate: 0 4px; transition: opacity .2s var(--curva-ui) .12s, translate .35s var(--curva) .12s; }
 .rec.ve { opacity: 1; scale: 1; }
 .rec.ve > b { opacity: 1; translate: 0 0; }
