@@ -1,0 +1,9 @@
+@import "./escenas/motor.css";
+@import "./escenas/provisional.css";
+
+/* Los tres caminos */
+.camino { stroke: var(--blanco); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--curva-ui); }
+.camino.ve { opacity: .92; stroke-dashoffset: 0; transition: opacity .2s var(--curva-ui), stroke-dashoffset 1.1s var(--curva); }
+.pt.elegido { background: rgb(11 18 32 / .6); box-shadow: 0 0 0 3px var(--blanco), 0 0 0 4px rgb(11 18 32 / .35); }
+.pt.elegido.listo { background: var(--pasto); }
+.baja-grados { color: var(--bien-tinta); font-weight: 600; }

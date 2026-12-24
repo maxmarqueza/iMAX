@@ -1,0 +1,6 @@
+@import "../alimentos/escenas/motor.css";
+@import "../alimentos/escenas/provisional.css";
+
+/* Los módulos que faltan: contorno sobre el terreno libre */
+.modulo { fill: rgb(228 196 92 / 0); stroke: var(--pasto); stroke-width: 3; stroke-linejoin: round; opacity: 0; transition: opacity .25s var(--curva-ui), fill .35s var(--curva-ui); }
+.modulo.ve { opacity: 1; fill: rgb(228 196 92 / .16); }

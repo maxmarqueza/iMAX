@@ -1,0 +1,65 @@
+// Lo que hace correr las escenas de las cuatro páginas del agente 08.
+//   escena(marco, (E, i, primera) => { … }, { avanza, repite })
+// La función cuenta la escena de la opción i con E.en(ms, …): los ms se cuentan desde que empieza. Si se toca otra pestaña, lo pendiente se cancela y empieza la nueva.
+// Con «reducir movimiento» todo corre en orden y de golpe: queda el estado final.
+import { $, $$, alVer, cuadro, acota, quieto } from "../../../../comun/guion/utiles.js";
+const APAGA = 165;                                          // lo viejo se apaga, se cambia y aparece lo nuevo; nunca se enciman
+const frena = t => 1 - (1 - t) ** 3;
+const BANDERA = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11V1.5h7l-2 2.75 2 2.75h-7"/></svg>';
+
+// una línea suave que pasa por todos los puntos (en fracción de la foto), para un SVG de 1600×900
+export const curva = p => { const q = p.map(([x, y]) => [x * 1600, y * 900]), r = v => Math.round(v * 10) / 10; return q.map(([x, y], i) => { if (!i) return `M${r(x)} ${r(y)}`; const a = q[i - 2] ?? q[i - 1], b = q[i - 1], d = q[i + 1] ?? q[i]; return `C${r(b[0] + (x - a[0]) / 6)} ${r(b[1] + (y - a[1]) / 6)} ${r(x - (d[0] - b[0]) / 6)} ${r(y - (d[1] - b[1]) / 6)} ${r(x)} ${r(y)}`; }).join(""); };
+
+export function escena(donde, cuenta, { avanza = 0, repite = 0 } = {}) {
+  const raiz = typeof donde === "string" ? $(donde) : donde; if (!raiz) return;
+  const botones = $$(".pes button", raiz), voz = $("[aria-live]", raiz), relojes = new Set(), cambios = new Map(), conteos = new Map();
+  let elegida = 0, tocada = false, visible = false, empezo = false, cola = null;
+  const nodo = g => typeof g === "string" ? $(`[data-g="${g}"]`, raiz) : g;
+  const luego = (ms, fn) => { const id = setTimeout(() => { relojes.delete(id); fn(); }, ms); relojes.add(id); return id; };
+  const detiene = () => { relojes.forEach(clearTimeout); relojes.clear(); cambios.clear(); [...conteos.values()].forEach(para => para()); conteos.clear(); };
+  const escribe = (n, texto, estado, bandera) => { if (bandera) { n.innerHTML = BANDERA; n.append(texto); } else n.textContent = texto; if (estado) n.dataset.e = estado; else n.removeAttribute("data-e"); };
+
+  const E = {
+    raiz, $: s => $(s, raiz), $$: s => $$(s, raiz),
+    en: (ms, fn) => cola ? cola.push([ms, cola.length, fn]) : luego(ms, fn),
+    // pone el dato de una vez (al arrancar, o cuando la tarjeta entera ya está apagada)
+    ya(g, texto, estado = "", bandera = false) { const n = nodo(g); conteos.get(n)?.(); clearTimeout(cambios.get(n)); n.classList.remove("fuera"); escribe(n, texto, estado, bandera); },
+    // apaga lo viejo, cambia y prende lo nuevo
+    pon(g, texto, estado = "", bandera = false) { const n = nodo(g); conteos.get(n)?.(); if (cola) return escribe(n, texto, estado, bandera); clearTimeout(cambios.get(n)); n.classList.add("fuera"); cambios.set(n, luego(APAGA, () => { escribe(n, texto, estado, bandera); n.classList.remove("fuera"); })); },
+    // una cifra que corre de un valor a otro y frena
+    cifra(g, de, a, ms, forma = v => String(Math.round(v))) {
+      const n = nodo(g); conteos.get(n)?.(); if (cola) { n.textContent = forma(a); return; }
+      const t0 = performance.now(); let u = "";
+      const para = cuadro(t => { const p = acota((t - t0) / ms), s = forma(de + (a - de) * frena(p)); if (s !== u) n.textContent = u = s; if (p >= 1) { conteos.delete(n); return false; } });
+      conteos.set(n, () => { para(); conteos.delete(n); });
+    },
+    // un texto que se teclea; regresa cuánto tarda
+    teclea(g, texto, letra = 26) {
+      const n = nodo(g); if (cola) { n.textContent = texto; return 0; }
+      n.textContent = ""; n.classList.add("teclea"); const t0 = performance.now(); let u = -1;
+      const para = cuadro(t => { const k = Math.min(texto.length, Math.floor((t - t0) / letra)); if (k !== u) n.textContent = texto.slice(0, u = k); if (k >= texto.length) { n.classList.remove("teclea"); conteos.delete(n); return false; } });
+      conteos.set(n, () => { para(); n.classList.remove("teclea"); conteos.delete(n); }); return texto.length * letra;
+    },
+    clase(s, c, si = true) { (typeof s === "string" ? $$(s, raiz) : [s]).forEach(n => n.classList.toggle(c, si)); },
+    // prende o apaga el letrero de un punto y lo recorre si se saldría del marco
+    letrero(p, si = true) { const n = typeof p === "string" ? $(`[data-pt="${p}"]`, raiz) : p, l = $(".let", n); if (si) { n.classList.add("ve"); acomoda(n, l); } n.classList.toggle("con", si); },
+    di: texto => { if (voz && tocada) voz.textContent = texto; }
+  };
+  function acomoda(n, l) {
+    if (!l || n.matches(".pt--der, .pt--izq")) return;
+    const m = raiz.getBoundingClientRect(), q = n.getBoundingClientRect(), c = q.left + q.width / 2 - m.left, w = l.offsetWidth / 2, orilla = 10;
+    l.style.setProperty("--dx", `${Math.round(Math.max(orilla - (c - w), 0) - Math.max(c + w - (m.width - orilla), 0))}px`);
+  }
+  function corre(i) {
+    const primera = !empezo; detiene(); empezo = true; elegida = i; botones.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    if (quieto()) { cola = []; cuenta(E, i, primera); cola.sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (const [, , fn] of cola) fn(); cola = null; return; }
+    cuenta(E, i, primera);
+    if (repite) luego(repite, () => { if (visible) corre(i); else empezo = false; });
+    if (avanza && !tocada) luego(avanza, () => { if (visible && !tocada) corre((i + 1) % botones.length); });
+  }
+  botones.forEach((b, i) => b.addEventListener("click", () => { tocada = true; if (i !== elegida || !empezo) corre(i); }));
+  raiz.addEventListener("elige", e => { tocada = true; corre(e.detail); });
+  alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) corre(elegida); else if (avanza && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
+  addEventListener("resize", () => $$(".pt.con", raiz).forEach(n => acomoda(n, $(".let", n))), { passive: true });
+  return { corre, E };
+}
