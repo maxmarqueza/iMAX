@@ -1,12 +1,6 @@
 /* Renta de naves. La hoja, la portada y el cierre son de la plantilla de servicio; aquí va lo propio de esta página */
 @import "../../../comun/servicio/servicio.css";
 
-/* El contorno del teclado, azul sobre el papel (la base lo pone blanco en toda página que abre con cielo) */
-.rt .sv-texto :focus-visible, .sv-cierre a:focus-visible { outline-color: var(--acento); }
-
-/* El cielo del pie cubre los últimos 48 px del papel: en los servicios la hoja no termina redondeada */
-.sv-cierre { z-index: 2; }
-
 /* Término y explicación en dos columnas */
 .rt-pares { display: grid; gap: 12px; margin-top: 22px; }
 .rt-pares > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 16px; font: 400 var(--c-g)/1.45 var(--letra); }
@@ -32,5 +26,3 @@
 }
 /* en tableta el tablero mide 34.5rem */
 @media (min-width: 641px) and (max-width: 900px) { .rt .sv-vista { height: calc(34.5rem * (var(--z1) - var(--z0)) + 84px); } }
-/* con el celular acostado la escena taparía todo el texto: ahí sube con la página */
-@media (max-width: 900px) and (max-height: 480px) { .rt .sv-vista { position: relative; top: 0; } }
