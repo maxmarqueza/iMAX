@@ -1,5 +1,6 @@
 // Contacto en página: copiar el número, el mismo formulario de la ventana y su estado final.
-import { $, quieto, espera } from "../../comun/guion/utiles.js";
+import { $, quieto, fino, espera } from "../../comun/guion/utiles.js";
+import { irA } from "../../comun/guion/rueda.js";
 import { asunto } from "../../comun/contacto/mensaje.js";
 import { conecta } from "../../comun/contacto/forma.js";
 
@@ -7,6 +8,12 @@ const copia = $(".escribenos-copia"), letrero = $("span", copia), decia = letrer
 copia.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(copia.dataset.copia); } catch { const a = Object.assign(document.createElement("textarea"), { value: copia.dataset.copia }); a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); copia.focus({ preventScroll: true }); }
   letrero.textContent = "Número copiado"; clearTimeout(t); t = setTimeout(() => { letrero.textContent = decia; }, 2000);
+});
+
+// «Escribir» baja despacio hasta el formulario y deja el cursor en el primer campo (en el teléfono no, para que no salte el teclado)
+$(".escribenos-baja").addEventListener("click", async e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); history.pushState(null, "", "#escribe");
+  const llego = await irA($("#escribe").getBoundingClientRect().top + scrollY - 96, 1350); if (llego !== false && fino()) forma.elements.nombre.focus({ preventScroll: true });
 });
 
 const pide = $(".escribenos-pide"), forma = $("form", pide), final = $(".escribenos-final", pide); forma.elements.text.name = "mensaje";   // sin JavaScript viaja como «text», que es lo que lee WhatsApp

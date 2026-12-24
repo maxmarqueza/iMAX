@@ -25,8 +25,8 @@
 @media (hover: none), (pointer: coarse) { .no-esta-teclas { display: none; } .no-esta-dedo { display: inline; } }
 .no-esta-sale { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 24px); right: calc(var(--orilla) + 16px); z-index: 2; display: inline-flex; align-items: center; gap: 7px; font: 500 var(--c-s)/1.75 var(--letra); opacity: 0; visibility: hidden; transition: opacity .2s; }
 .no-esta-sale svg { width: 1em; height: 1em; }
-.no-esta-campo { position: absolute; left: 50%; bottom: 15px; width: min(350px, 100% - 40px); height: 45px; translate: -50% 0; padding: 0 14px; border: 1px solid var(--nube); border-radius: var(--r-control); outline: 0; background: var(--cielo-pie); color: var(--nube); font: 600 16px/1.2 var(--letra); text-align: center; opacity: 0; pointer-events: none; }
-.no-esta-campo::placeholder { color: var(--nube-2); opacity: 1; }
+.no-esta-campo { position: absolute; left: 50%; bottom: 15px; width: min(350px, 100% - 40px); height: 45px; translate: -50% 0; padding: 0 14px; border: 1px solid var(--nube); border-radius: var(--r-control); outline: 0; background: var(--cielo-pie); color: var(--nube); font: 600 16px/1.2 var(--letra); text-align: center; text-transform: uppercase; opacity: 0; pointer-events: none; }
+.no-esta-campo::placeholder { color: var(--nube-2); opacity: 1; text-transform: none; }
 .no-esta-escena:not([data-estado="quieta"]) :is(.no-esta-texto, .no-esta-pista) { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
 .no-esta-escena:is([data-estado="juega"], [data-estado="fin"]) .no-esta-sale { opacity: 1; visibility: visible; }
 .no-esta-escena.con-campo:not([data-estado="quieta"]) .no-esta-campo { opacity: 1; pointer-events: auto; }

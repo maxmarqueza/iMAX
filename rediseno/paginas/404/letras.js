@@ -11,6 +11,6 @@ const MARCA = { "\u0301": ["2", "4"], "\u0303": ["9", "m"] }, hechas = new Map()
 export function cuadros(t) {
   if (hechas.has(t)) return hechas.get(t); const r = []; let k = 0;
   for (const c of t.normalize("NFC")) { const [base, ...m] = c.normalize("NFD"), f = L[base], pon = (s, y) => { const n = parseInt(s, 32); for (let i = 0; i < 5; i++) if (n >> (4 - i) & 1) r.push([k * 6 + i, y, k]); };
-    if (f) { [...f].forEach((s, y) => pon(s, y)); for (const x of m) MARCA[x]?.forEach((s, y) => pon(s, base === base.toUpperCase() ? y - 3 : y - (base === "i" ? 1 : 0))); } k++; }
+    if (f) { [...f].forEach((s, y) => pon(s, y)); for (const x of m) MARCA[x]?.forEach((s, y) => pon(s, base === base.toUpperCase() ? y - 2 : y - (base === "i" ? 1 : 0))); } k++; }
   const v = { lista: r, ancho: Math.max(0, k * 6 - 1), letras: k }; hechas.set(t, v); return v;
 }
