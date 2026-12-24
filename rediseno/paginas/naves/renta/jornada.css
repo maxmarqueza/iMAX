@@ -16,8 +16,7 @@
 
 .rt-mi-claro { background: #e0ecfa; }
 .rt-fin { gap: 12px; padding-right: 20px; }
-.sv-pastilla > .rt-fin-dice { font-weight: 400; text-wrap: balance; }
-.rt-fin-dice b { font-weight: 500; }
+.rt-fin-dice { text-wrap: balance; }
 
 /* las dos de abajo: seguidas en computadora, una en el lugar de la otra en celular */
 .rt-turno { display: contents; background: none; }
@@ -25,8 +24,8 @@
 html.js .rt-turno > [data-desde] { opacity: 0; translate: 0 18px; transition: opacity .45s var(--curva-ui), translate .8s var(--curva); }
 html.js .rt-turno > [data-desde].va { opacity: 1; translate: 0 0; }
 
-/* al apagarse suben un poco, en .35 s; la grande, .12 s después */
-html.js .rt-jornada[data-cuadro="0"] [data-desde] { translate: 0 -10px; transition: opacity .35s var(--curva-ui) calc(var(--i, 0) * .12s), translate .35s var(--curva) calc(var(--i, 0) * .12s); }
+/* al apagarse suben 10 px en .35 s, como las otras dos */
+html.js .rt-jornada[data-cuadro="0"] .rt-turno > [data-desde] { translate: 0 -10px; transition: opacity .35s var(--curva-ui) calc(var(--i, 0) * .12s), translate .35s var(--curva) calc(var(--i, 0) * .12s); }
 
 @media (max-width: 900px) {
   .rt-dia > p { font-size: 1rem; }

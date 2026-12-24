@@ -175,7 +175,7 @@
 .rt-datos p > strong { max-width: 23em; overflow: hidden; text-overflow: ellipsis; color: var(--tinta-2); }
 .rt-datos > p.ya:not(.rt-medidas-arriba) { --c: var(--bien); } .rt-datos p.ya > strong { color: var(--tinta); }
 
-/* en celular ninguna letra baja de 8 px, como en la referencia */
+/* en celular ninguna letra baja de 8 px (salvo pantallas muy chicas) */
 @media (max-width: 900px) {
   .rt-tablero :is(.rt-chip, .rt-pie, .rt-arriba span, .rt-medidas-arriba, .rt-camion p span, .rt-mitad p, .rt-contrato > div:first-child p, .rt-entrega-arriba em, .rt-renglones > p:first-child, .rt-chat-pie) { font-size: max(min(8px, 1em), .74em); }
   .rt-contrato { gap: 1em; } .rt-contrato-lado { min-width: 11.4em; }
