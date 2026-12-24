@@ -33,7 +33,7 @@ const cifras = $(".tr-cifras"); alEntrar(cifras, () => { if (!quieto()) for (con
 /* ——— 1. La línea de la obra: una ventana corre sobre las barras y enseña la toma de cada etapa ——— */
 {
   const linea = $(".tr-linea"), barras = $(".tr-barras", linea), ventana = $(".tr-ventana", linea), T = $$(".tr-toma", linea), D = $$(".tr-dice > p", linea), N = $$(".tr-dibujo i", linea).length, azules = $$(".tr-dibujo i", linea).flatMap((b, i) => b.classList.contains("a") ? i : []);
-  const mide = () => { const n = acota(Math.round(barras.clientHeight * 16 / 9 / ((barras.clientWidth + 2) / N)), 12, 40); ventana.style.setProperty("--n", n); ventana.style.setProperty("--c", acota(Math.round(azules[sel.i] - n / 2), 0, N - n)); };
+  const mide = () => { const n = acota(Math.round(barras.clientHeight * 16 / 9 / ((barras.clientWidth + 2) / N)), 12, 34); ventana.style.setProperty("--n", n); ventana.style.setProperty("--c", acota(Math.round(azules[sel.i] - n / 2), 0, N - n)); };
   let abierta = false; const g = grupo(ventana, () => abierta ? [T[sel.i]] : [], { alPausar: p => p && vez.termina() });
   const sel = pestanas($(".tr-leyenda", linea), n => { T.forEach((t, i) => t.classList.toggle("aqui", i === n)); D.forEach((t, i) => t.classList.toggle("aqui", i === n)); ventana.setAttribute("aria-labelledby", sel.B[n].id); mide(); g.pon(); }), vez = turnos(linea, sel, 5200);
   barras.addEventListener("click", e => { if (e.target.closest(".tr-ventana")) return; const r = barras.getBoundingClientRect(), k = (e.clientX - r.left) / r.width * N; vez.termina(); sel.pon(azules.reduce((m, a, i) => Math.abs(a - k) < Math.abs(azules[m] - k) ? i : m, 0)); });   // también se elige tocando las barras
@@ -55,9 +55,10 @@ const cifras = $(".tr-cifras"); alEntrar(cifras, () => { if (!quieto()) for (con
   const g = grupo(visor, () => viva ? $$(".tr-visor-toma.aqui", visor) : [], { fijo: true });
   const sel = pestanas($(".tr-pestanas", visor), async n => {
     const b = sel.B[n], d = b.dataset, mio = ++pedida; tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto() ? "auto" : "smooth" }); escena.setAttribute("aria-labelledby", b.id); titulo.textContent = b.textContent; dice.textContent = d.dice; cuantas.textContent = n + 1;
-    let m = $(`[data-toma="${d.toma}"]`, escena); const src = innerWidth > 640 ? d.foto : d.fotoM; await carga(src).catch(() => {}); if (mio !== pedida) return;
+    let m = $(`[data-toma="${d.toma}"]`, escena); const src = d.foto; await carga(src).catch(() => {}); if (mio !== pedida) return;
     if (!m) { m = document.createElement("div"); m.className = "tr-visor-toma"; m.dataset.toma = d.toma; m.append(Object.assign(new Image(1600, 900), { src, alt: d.alt })); $(".tr-visor-toma", visor).after(m); void m.offsetWidth; }
     $$(".tr-visor-toma", visor).forEach(x => x.classList.toggle("aqui", x === m)); g.pon();
+    await espera(700); if (mio === pedida) for (const v of $$(".tr-visor-toma:not(.aqui) > video", visor)) v.remove();   // la toma que ya no se ve suelta su video
   });
   const uno = $(".tr-visor-toma", visor), tira = $(".tr-pestanas", visor), b0 = sel.B[sel.i]; tira.scrollLeft = b0.offsetLeft - (tira.clientWidth - b0.offsetWidth) / 2;   // en celular la tira empieza donde está la elegida
   alVer(visor, () => arma(uno).then(() => { viva = true; g.pon(); }), { umbral: .35 });
