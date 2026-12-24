@@ -1,6 +1,7 @@
 # Los encargos de todas las fotos del sitio, para Nano Banana 3 en Higgsfield. Salen de lo que pidió cada sección en docs/entregas/.
 #   python3 encargos.py            escribe encargos.json
 # Solo los genera el coordinador (AGENTS.md, regla 7). Primero una prueba en 2K, se escoge, y la definitiva en 8K con esa prueba de referencia.
+# Después de ver las pruebas se rehicieron seis: lo que cambió está en arreglos.py, y cómo se saca la definitiva, en finales.py.
 import json, os
 NAVE = "The building is a new Mexican industrial building: slim white-painted steel columns, light white steel trusses, saw-tooth roof with tall vertical clerestory windows, walls of white ribbed metal sheet above a low red-brick plinth, polished concrete floor with control joints and soft reflections."
 FUERA = "The building is a new Mexican industrial building: walls of white ribbed metal sheet above a low red-brick plinth, saw-tooth roof with vertical clerestory windows, white steel columns."
@@ -60,7 +61,8 @@ f("nosotros/mesa", "Inside a finished white industrial building, a long wooden t
 TANDAS = {"1": [I+x+"/heroe" for x in ("logistica", "manufactura", "almacenamiento", "comercio-electronico", "alimentos", "automotriz", "desarrollo", "naves")] + ["etapas/etapa-6", "nosotros/mesa"],
           "2": [I+f"{x}/detalle-{n}" for x in ("logistica", "manufactura", "almacenamiento", "comercio-electronico") for n in (1, 2, 3)],
           "3": [I+f"{x}/detalle-{n}" for x in ("alimentos", "automotriz", "desarrollo", "naves") for n in (1, 2, 3)]}
+T = TANDAS
+def pide(k, r="2k"): return dict(model="nano_banana_3", aspect_ratio=P[k]["aspecto"], resolution=r, thinking_level="high", output_format="png", use_case=P[k]["uso"], prompt=P[k]["prompt"])
 if __name__ == "__main__":
-    pide = lambda k, r: dict(model="nano_banana_3", aspect_ratio=P[k]["aspecto"], resolution=r, thinking_level="high", output_format="png", use_case=P[k]["uso"], prompt=P[k]["prompt"])
     json.dump(dict(fotos=P, tandas={t: [dict(index=i, params=pide(k, "2k")) for i, k in enumerate(L, 1)] for t, L in TANDAS.items()}), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "encargos.json"), "w"), ensure_ascii=False, indent=1)
     print(len(P), "encargos;", {t: len(L) for t, L in TANDAS.items()})
