@@ -13,7 +13,7 @@ Promise.all([pasoListo, quieto() ? null : letraLista]).then(() => $(".nos-entrad
 {
   const caja = $("#nos-video"), resumen = $(".nos-resumen", caja), obra = $(".nos-completo", caja), toca = $(".nos-toca", caja), rotulo = $("span", toca), sub = $(".nos-subtitulo", caja), sigue = $("#por-que");
   const PAREJA = bezier(.65, 0, .35, 1), SALE = bezier(.5, 0, .2, 1), VER = rotulo.textContent, CERRAR = "Cerrar el video";
-  const DICE = [[0, "Todo empieza en el terreno."], [1.8, "Llega el concreto y se cuela la base."], [5.8, "La estructura se levanta."], [7.63, "La bomba sube el concreto."], [11.69, "Adentro se cuela el entrepiso."], [13.79, "Una junto a otra, las naves toman forma."], [17.79, "La cubierta las cierra."], [22.89, "Escaleras y oficinas."], [24.39, "La nave queda lista."], [28.59, "La calle se llena de trabajo."], [33.09, "Y el parque, de industria."]];
+  const DICE = [[0, "Todo empieza en el terreno."], [1.8, "Llega el concreto y se cuela la base."], [5.8, "La estructura se levanta."], [7.63, "La bomba sube el concreto."], [11.7, "Adentro se cuela el entrepiso."], [13.8, "Una junto a otra, las naves toman forma."], [17.2, "La cubierta las cierra."], [22.3, "Escaleras y oficinas."], [23.9, "La nave queda lista."], [26.83, "La calle se llena de trabajo."], [31.33, "Y el parque, de industria."]];
   let abierto = false, seVe = false, turno = 0;
   const ahorra = () => quieto() || navigator.connection?.saveData, corre = v => v.play()?.catch(() => {});
   const columna = () => { const p = caja.parentElement, s = getComputedStyle(p); return p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };

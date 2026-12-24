@@ -22,7 +22,7 @@
 .nos-video.se-mueve { transition: width 1s cubic-bezier(.65, 0, .35, 1), height 1s cubic-bezier(.65, 0, .35, 1), margin-left 1s cubic-bezier(.65, 0, .35, 1); }
 .nos-avance { position: absolute; inset: auto 0 0; z-index: 2; height: 2px; background: var(--nube); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; transition: opacity .2s var(--curva-ui); }
 .nos-video.corre .nos-avance { opacity: 1; }
-.nos-subtitulo { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 5% max(12px, 2.2cqw); font: 500 clamp(.8125rem, 2.3cqw, 2.375rem)/1.2 var(--letra); letter-spacing: .02em; text-align: center; color: var(--blanco); text-shadow: 0 1px 3px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .35); opacity: 0; pointer-events: none; }
+.nos-subtitulo { --tono: .4; position: absolute; inset: auto 0 0; z-index: 2; padding: 4em 5% max(12px, 2.2cqw); font: 500 clamp(.8125rem, 2.3cqw, 2.375rem)/1.2 var(--letra); letter-spacing: .02em; text-align: center; color: var(--blanco); background: linear-gradient(to top, rgb(11 18 32 / var(--tono)), rgb(11 18 32 / 0)); text-shadow: 0 1px 2px rgb(0 0 0 / .6), 0 0 10px rgb(0 0 0 / .55), 0 0 28px rgb(0 0 0 / .5); opacity: 0; pointer-events: none; transition: opacity .2s var(--curva-ui); }   /* las tomas son claras: sin el tono de abajo la frase no se lee */
 .nos-video.corre .nos-subtitulo { opacity: 1; }
 .nos-toca { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; }
 .nos-toca:focus-visible { outline: none; }
@@ -88,6 +88,7 @@ html.js .nos-lista > .va > ul { max-height: 8rem; padding-bottom: 20px; visibili
 @keyframes nos-tira { to { transform: translate3d(-100%, 0, 0); } }
 
 @media (max-width: 900px) {
+  .nos-subtitulo { --tono: .55; }
   .nos-entrada { padding-top: clamp(112px, 16vh, 150px); }
   .nos-cabeza, .nos-porque, .nos-giros-dos { grid-template-columns: minmax(0, 1fr); }
   .nos-video { --proporcion: 1.7778; }
