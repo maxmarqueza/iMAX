@@ -45,10 +45,14 @@ html:not(.js) :is(.sv-indice, .sv-escenario) { display: none; }
 .sv-escenario > .sv-escena.antes { visibility: visible; z-index: 1; }
 .sv-escenario > .sv-escena.va { visibility: visible; z-index: 2; }
 .sv-paisaje { position: absolute; inset: 0; overflow: hidden; }
-.sv-paisaje img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 72%; }
+/* encuadre de cada paisaje: --z acercamiento; --x y --y, qué parte se queda (0 orilla izquierda o de arriba, 1 la otra). La nave se asoma abajo o a un lado de la ventana */
+.sv-paisaje img { --z: 1; --x: .5; --y: .72; position: absolute; left: calc((1 - var(--z)) * var(--x) * 100%); top: calc((1 - var(--z)) * var(--y) * 100%); width: calc(var(--z) * 100%); height: calc(var(--z) * 100%); max-width: none; object-fit: cover; object-position: calc(var(--x) * 100%) calc(var(--y) * 100%); }
+.sv-escena[data-escena="renta"] img { --z: 1.19; --x: 0; --y: .62; } .sv-escena[data-escena="venta"] img { --z: 1.08; --x: 0; --y: .55; } .sv-escena[data-escena="construccion"] img { --z: 1.131; --x: 0; --y: .7; } .sv-escena[data-escena="parques"] img { --y: .36; }
+@media (max-width: 639px) { .sv-escena[data-escena="renta"] img { --z: 1; --x: .5; --y: .52; } .sv-escena[data-escena="venta"] img { --z: 1.2; --x: .6; --y: 0; } .sv-escena[data-escena="construccion"] img { --z: 1; --x: .5; --y: .32; } .sv-escena[data-escena="parques"] img { --y: .38; } }
 html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-escena > .ilustrativa { right: auto; left: 10px; bottom: 9px; z-index: 0; font-size: .625rem; transition: opacity .25s var(--curva-ui); }
 .sv-escena.pisada > .ilustrativa { opacity: 0; }
+.sv-escena > .ilustrativa::before { content: ""; position: absolute; inset: -16px -30px -14px -20px; z-index: -1; background: radial-gradient(closest-side, rgb(8 18 2 / .55), rgb(8 18 2 / .3) 55%, transparent); }   /* sombra chica para que se lea sobre el campo dorado o un camino */
 .sv-escena :focus-visible { outline-color: var(--nube); }   /* sin data-piso: sobre la tarjeta el punto del cursor se invierte, igual que sobre el papel */
 
 /* ——— La película: un mundo de 1600×1300 visto por una cámara ——— */
@@ -66,7 +70,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-x::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 13px/1 var(--letra); color: rgb(90 10 8 / .8); opacity: 0; transition: opacity var(--rapido) var(--curva-ui); }
 .sv-x:is(:hover, :focus-visible)::after { opacity: 1; }
 .sv-nombre { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 500 17px/1.5 var(--letra); color: var(--tinta-2); }
-.sv-cur { position: absolute; left: 0; top: 0; z-index: 30; width: 46px; height: 46px; opacity: 0; transform-origin: 9px 8px; pointer-events: none; }
+.sv-cur { position: absolute; left: 0; top: 0; z-index: 30; width: 52px; height: 52px; margin: -1.2px 0 0 -1.2px; opacity: 0; transform-origin: 10.2px 8.5px; pointer-events: none; }
 .sv-cur svg { width: 100%; height: 100%; }
 .sv-otra { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--nube); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--rapido) var(--curva-ui), visibility var(--rapido); }
 .sv-otra svg { width: 19px; height: 19px; }
@@ -118,7 +122,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .sv-peli, .sv-peli.seca { transition: none; } .sv-abre, .sv-indice li.va .sv-abre { transition: none; } }
 
 /* ——— Escena 2 · Venta ——— */
-.sv-v { left: 400px; top: 320px; width: 800px; height: 440px; } .sv-v.sv-alta { left: 560px; top: 320px; width: 480px; height: 560px; }
+.sv-v { left: 400px; top: 320px; width: 800px; height: 440px; } .sv-v.sv-alta { left: 560px; top: 320px; width: 480px; height: 440px; }
 .sv-cont { position: absolute; inset: 56px 0 0; }
 .sv-cont > :is(small, b, span, i) { position: absolute; opacity: 0; font-style: normal; white-space: nowrap; }
 .sv-gr { top: 46px; font: 400 18px/1 var(--letra); color: var(--tinta-2); } .sv-g1 { left: 48px; } .sv-g2 { left: 454px; }
@@ -144,8 +148,8 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-boton { position: absolute; right: 20px; bottom: 12px; display: grid; height: 36px; padding: 0 20px; border-radius: 999px; overflow: hidden; background: linear-gradient(var(--acento), var(--acento)) 0 0 / 0 100% no-repeat var(--tinta); color: #fff; font: 600 14.5px/36px var(--letra); transition: background-size .45s var(--curva), scale .16s var(--curva-ui); } .sv-boton.va { background-size: 100% 100%; }
 .sv-boton i { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-style: normal; transition: opacity .2s var(--curva-ui); } .sv-boton .b { opacity: 0; } .sv-boton .b svg { width: 15px; height: 15px; } .sv-boton.va .a { opacity: 0; } .sv-boton.va .b { opacity: 1; }
 .sv-v.sv-alta .sv-num { font-size: 58px; } .sv-v.sv-alta .sv-g1 { left: 30px; } .sv-v.sv-alta .sv-g2 { left: 250px; } .sv-v.sv-alta .sv-gr { font-size: 16px; } .sv-v.sv-alta .sv-pelo { left: 228px; height: 92px; } .sv-v.sv-alta .sv-pie { left: 30px; top: 158px; }
-.sv-v.sv-alta .sv-st { top: 62px; font-size: 14px; } .sv-v.sv-alta .sv-s1 { left: 26px; } .sv-v.sv-alta .sv-s2 { left: 180px; } .sv-v.sv-alta .sv-s3 { left: 340px; top: 34px; } .sv-v.sv-alta .sv-s3 b { font-size: 24px; } .sv-v.sv-alta .sv-s3 small { margin-top: 4px; } .sv-v.sv-alta .sv-ejemplo { right: 24px; top: 464px; }
-.sv-v.sv-alta .sv-lista { left: 110px; top: 158px; width: 350px; height: 306px; } .sv-v.sv-alta .sv-lista li { height: 40px; font-size: 18px; } .sv-v.sv-alta .sv-juntas { width: 440px; top: 168px; } .sv-v.sv-alta .sv-boton { height: 40px; line-height: 40px; font-size: 16px; }
+.sv-v.sv-alta .sv-st { top: 78px; } .sv-v.sv-alta .sv-s1 { left: 26px; } .sv-v.sv-alta .sv-s2 { left: 180px; } .sv-v.sv-alta .sv-s3 { left: 340px; top: 46px; } .sv-v.sv-alta .sv-s3 b { font-size: 24px; }  .sv-v.sv-alta .sv-ejemplo { right: 24px; top: 110px; }
+.sv-v.sv-alta .sv-lista { left: 110px; top: 100px; width: 350px; height: 261px; padding-top: 40px; } .sv-v.sv-alta .sv-lista li { height: 33px; font-size: 17px; } .sv-v.sv-alta .sv-juntas { width: 440px; top: 106px; } .sv-v.sv-alta .sv-boton { height: 38px; line-height: 38px; font-size: 15.5px; }
 
 /* ——— Escena 3 · Construcción ——— */
 .sv-c .sv-barra { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
@@ -167,7 +171,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-dibujo { position: absolute; overflow: hidden; border-radius: 18px; background: #f8f9fb radial-gradient(circle, rgb(11 18 32 / .12) .8px, transparent 1.15px) 0 0 / 16px 16px; box-shadow: inset 0 0 0 1px rgb(11 18 32 / .05); } .sv-dibujo canvas { position: absolute; left: 0; top: 0; max-width: none; }
 .sv-cual { position: absolute; left: 16px; top: 13px; font: 500 14px/1.4 var(--letra); color: rgb(11 18 32 / .66); } .sv-ej { position: absolute; right: 16px; top: 14px; font: 400 13px/1.4 var(--letra); color: var(--tinta-2); }
 .sv-cota { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px 4px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgb(163 85 26 / .4); color: #a3551a; font: 600 15px/1.3 var(--letra); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: color .3s, box-shadow .3s; } .sv-cota.ya { color: var(--bien); box-shadow: 0 0 0 1px rgb(20 124 115 / .4); }
-.sv-c.sv-alta .sv-pide p { padding: 26px 40px 20px 30px; font-size: 30px; line-height: 42px; } .sv-c.sv-alta .sv-raya { height: 32px; } .sv-c.sv-alta .sv-manda { width: 48px; height: 48px; right: 22px; bottom: 20px; } .sv-c.sv-alta header span b { font-size: 34px; }
+.sv-c.sv-alta .sv-pide p { padding: 24px 40px 20px 30px; font-size: 31px; line-height: 43px; } .sv-c.sv-alta .sv-raya { height: 32px; } .sv-c.sv-alta .sv-manda { width: 41px; height: 41px; right: 20px; bottom: 18px; } .sv-c.sv-alta .sv-manda svg { width: 19px; height: 19px; } .sv-c.sv-alta header span b { font-size: 34px; }
 
 /* ——— Escena 4 · Parques ——— */
 .sv-q { left: 0; top: 0; border-radius: 56px; } .sv-q .sv-barra { height: 105px; padding: 0 41px; } .sv-q .sv-puntos { gap: 17px; } .sv-q .sv-puntos > * { width: 28px; height: 28px; } .sv-q .sv-x::after { font-size: 24px; } .sv-q .sv-nombre { font-size: 32px; }

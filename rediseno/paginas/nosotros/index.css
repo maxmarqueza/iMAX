@@ -4,7 +4,7 @@
 
 /* ——— Entrada: cielo pálido, título y video ancho ——— */
 .nos-entrada { position: relative; isolation: isolate; padding: clamp(140px, 22vh, 220px) 0 var(--y-seccion); }
-.nos-entrada::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: clamp(460px, 72vh, 760px); pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--cielo) 11%, var(--papel)), color-mix(in srgb, var(--cielo) 5%, var(--papel)) 55%, var(--papel)); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); /* el grano del papel entra poco a poco, sin orilla */ }
+.nos-entrada::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: var(--cielo-palido-alto); pointer-events: none; background: var(--cielo-palido); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); /* el grano del papel entra poco a poco, sin orilla */ }
 .nos-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: end; gap: 28px var(--hueco); }
 @media (min-width: 981px) { .nos-cabeza { grid-template-columns: minmax(max-content, 1fr) minmax(17rem, 23rem); } }   /* el título siempre en dos renglones; en pantallas justas cede el texto */
 .nos-titulo { text-wrap: balance; }

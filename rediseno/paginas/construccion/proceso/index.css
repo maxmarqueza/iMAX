@@ -14,9 +14,6 @@
 .proceso-marca svg { width: auto; height: clamp(73px, 6.85vw, 109.5px); }
 .lista-pie { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 48px); }
 .lista-pie:not(:has(> :not([hidden]))) { display: none; }
-/* este botón no se llena de tinta: solo se marca su orilla */
-.sin-relleno .boton-relleno { display: none; }
-.sin-relleno:is(:hover, :focus-visible) { background: rgb(11 18 32 / .04); box-shadow: inset 0 0 0 1px var(--tinta); }
 
 .lista { position: relative; }
 .renglones { border-top: 1px solid var(--tinta-3); }
