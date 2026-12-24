@@ -62,13 +62,15 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
       for (const t of topes) { if (y2 < t.top - 4 || y1 > t.bottom + 4 || c + dx - w > t.right + 3 || c + dx + w < t.left - 3) continue; const der = t.right + 4 - (c - w), izq = t.left - 4 - (c + w); if (cabe(der)) dx = der; else if (cabe(izq)) dx = izq; else choca = t; }
       return { dx, abajo, lejos, choca, bien: !choca && y1 >= m.top + 4 && y2 <= m.bottom - 4 };
     };
-    let r = prueba(natural); if (!r.bien && !cel) { const s = prueba(!natural); if (s.bien) r = s; }
-    for (let k = 0, lejos = 18; k < 4 && !r.bien; k++) { const s = prueba(true, lejos); if (s.bien) r = s; else if (s.choca) lejos = s.choca.bottom + 8 - q.bottom; else break; }
+    const plano = $(".esc-plano", raiz)?.getBoundingClientRect(), hasta = +n.dataset.hasta ? Math.max(18, plano.top + plano.height * n.dataset.hasta - q.bottom) : 18;   // data-hasta: a qué altura de la foto empieza el letrero
+    let r = prueba(natural, hasta); if (!r.bien && !cel) { const s = prueba(!natural); if (s.bien) r = s; }
+    for (let k = 0, lejos = hasta; k < 4 && !r.bien; k++) { const s = prueba(true, lejos); if (s.bien) r = s; else if (s.choca) lejos = s.choca.bottom + 8 - q.bottom; else break; }
     if (!cel) n.classList.toggle("pt--abajo", r.abajo); l.style.setProperty("--dx", `${Math.round(r.dx)}px`); n.style.setProperty("--baja", `${Math.round(r.lejos)}px`);
   }
-  function esquina() {                                       // «Imagen ilustrativa» toma la primera esquina que dejan libre la tarjeta y las pestañas
-    if (!sello) return; const m = raiz.getBoundingClientRect(), a = sello.offsetWidth, h = sello.offsetHeight, o = 10, T = $$(".tj, .pes", raiz).map(n => n.getBoundingClientRect()), der = m.right - o - a, izq = m.left + o, arr = m.top + o, aba = m.bottom - o - h, libre = ([x, y]) => T.every(t => x > t.right + 8 || x + a < t.left - 8 || y > t.bottom + 8 || y + h < t.top - 8);
-    const [x, y] = [[der, aba], [der, arr], [izq, aba], [izq, arr], ...T.flatMap(t => [[der, t.top - 8 - h - 1], [der, t.bottom + 9]])].find(p => p[1] >= arr && p[1] <= aba && libre(p)) || [der, aba]; Object.assign(sello.style, { left: `${x - m.left}px`, top: `${y - m.top}px`, right: "auto", bottom: "auto" });
+  function esquina() {                                       // «Imagen ilustrativa» toma la primera esquina libre: abajo a la derecha, abajo a la izquierda, encima de las pestañas, y hasta el final las de arriba
+    if (!sello) return; const m = raiz.getBoundingClientRect(), a = sello.offsetWidth, h = sello.offsetHeight, o = 10, cajas = s => $$(s, raiz).map(n => n.getBoundingClientRect()), T = cajas(".tj, .pes"), der = m.right - o - a, izq = m.left + o, arr = m.top + o, aba = m.bottom - o - h;
+    const libre = ([x, y]) => T.every(t => x > t.right + 8 || x + a < t.left - 8 || y > t.bottom + 8 || y + h < t.top - 8), lugares = [[der, aba], [izq, aba], ...cajas(".pes").map(t => [der, t.top - 9 - h]), [der, arr], [izq, arr], ...T.map(t => [der, t.bottom + 9])];
+    const [x, y] = lugares.find(p => p[1] >= arr && p[1] <= aba && libre(p)) || [der, aba]; Object.assign(sello.style, { left: `${x - m.left}px`, top: `${y - m.top}px`, right: "auto", bottom: "auto" });
   }
   function corre(i) {
     const primera = !empezo; detiene(); empezo = true; elegida = i; botones.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));

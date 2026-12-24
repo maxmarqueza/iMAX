@@ -28,14 +28,14 @@ escena("#esc-anden", E => {
 /* ——— 3 · Tres caminos que nunca se cruzan ——— */
 {
   const CAMINOS = [
-    { r: [[.24, .82], [.34, .75], [.44, .69], [.53, .64], [.62, .6], [.71, .57], [.8, .545], [.89, .53]], k: 2, t: "Camino del producto", a: "Recibo", lb: "Sale por", b: "Embarque", v: "Va en un solo sentido", n: "Nunca regresa por donde entró", let: "Producto", di: "El producto entra por recibo, sale por embarque y va en un solo sentido." },
-    { r: [[.42, .47], [.49, .475], [.56, .48], [.63, .478], [.7, .465], [.77, .445]], k: 1, t: "Camino del personal", a: "Vestidor", lb: "Llega a", b: "Proceso", v: "Pasa antes por el filtro", n: "Lavado de manos y de botas", let: "Personal", di: "El personal entra por el vestidor, pasa por el filtro y llega a proceso." },
-    { r: [[.55, .72], [.61, .745], [.67, .765], [.72, .79], [.75, .83]], k: 1, t: "Camino de los residuos", a: "Proceso", lb: "Salen a", b: "Patio", v: "No tocan lo terminado", n: "Salen por su propia puerta", let: "Residuos", di: "Los residuos salen de proceso al patio por su propia puerta, sin tocar lo terminado." }
+    { r: [[.44, .955], [.49, .89], [.55, .843], [.62, .812], [.7, .795], [.78, .768], [.85, .73], [.893, .675], [.905, .625]], k: 3, t: "Camino del producto", a: "Recibo", lb: "Sale por", b: "Embarque", v: "Va en un solo sentido", n: "Nunca regresa por donde entró", let: "Producto", di: "El producto entra por recibo, sale por embarque y va en un solo sentido." },
+    { r: [[.245, .508], [.268, .53], [.289, .562], [.302, .6], [.295, .64], [.268, .668]], k: 3, lado: "izq", t: "Camino del personal", a: "Vestidor", lb: "Llega a", b: "Proceso", v: "Pasa antes por el filtro", n: "Lavado de manos y de botas", let: "Personal", di: "El personal entra por el vestidor, pasa por el filtro y llega a proceso." },
+    { r: [[.485, .672], [.462, .64], [.444, .605], [.437, .565], [.434, .525]], k: 2, lado: "izq", t: "Camino de los residuos", a: "Proceso", lb: "Salen a", b: "Patio", v: "No tocan lo terminado", n: "Salen por su propia puerta", let: "Residuos", di: "Los residuos salen de proceso al patio por su propia puerta, sin tocar lo terminado." }
   ];
   const caja = document.querySelector("#esc-caminos .esc-plano"), svg = caja?.querySelector("svg");
   if (caja) {
     svg.innerHTML = CAMINOS.map((c, i) => `<path class="camino" data-c="${i}" pathLength="1" d="${curva(c.r)}"/>`).join("");
-    CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement(j === c.k ? "button" : "span"); s.className = "pt"; s.dataset.c = i; if (j === c.k) { s.type = "button"; s.tabIndex = -1; s.addEventListener("click", () => caja.parentElement.dispatchEvent(new CustomEvent("elige", { detail: i }))); } s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
+    CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement(j === c.k ? "button" : "span"); s.className = j === c.k && c.lado ? `pt pt--${c.lado}` : "pt"; s.dataset.c = i; if (j === c.k) { s.type = "button"; s.tabIndex = -1; s.addEventListener("click", () => caja.parentElement.dispatchEvent(new CustomEvent("elige", { detail: i }))); } s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
   }
   escena("#esc-caminos", (E, i, primera) => {
     const c = CAMINOS[i], q = primera ? 930 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.letrero("c" + i); E.di(c.di); };

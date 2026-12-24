@@ -57,6 +57,8 @@ html.js .nos-entrada:not(.ya) .nos-resumen { scale: 1.05; }
 .nos-foto { aspect-ratio: 8 / 5; border-radius: var(--r-escena); background: var(--hundido); }
 .nos-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .nos-foto > img:not(.va) { visibility: hidden; }
+.nos-foto > .ilustrativa { opacity: 0; transition: opacity .2s; }                                        /* solo la foto de la mesa es ilustrativa: las otras tres son reales */
+.nos-foto > .va:first-child ~ .ilustrativa { opacity: 1; }
 .nos-lista { margin-top: var(--sube, 0px); min-height: var(--reserva, 0px); border-top: 1px solid var(--tinta-3); }
 .nos-lista > li { border-bottom: 1px solid var(--tinta-3); }
 .nos-lista h3 { font: inherit; }
