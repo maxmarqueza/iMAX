@@ -3,7 +3,7 @@
 ## Para retomar — 2026-12-23
 
 - **Portada y logo: listos y publicados (2026-12-23).** Portada A «Más cerca» («A») y logo con las proporciones del original («quiero este logo»). No volver a preguntar por ninguno de los dos ni por `/opciones/portada-azul/`. Falta verla en un iPhone físico.
-- **Falta que Max elija «De polvo a nave» (A, B o C)** en `/opciones/de-polvo-a-nave-7/` (dibujos propios con estructura nueva; las de fotos, `-5` y `-6`, no van). Al elegir: pasarla a `#anatomia` en `index.html`. Ya no preguntar por las anteriores (`de-polvo-a-nave` a `-6`).
+- **Falta que Max apruebe el orden de las secciones** (Portada, Qué hacemos, Parques, Cómo construimos, Preguntas, Contacto; ver el final de `docs/BITACORA.md`). Después: opciones nuevas de «Cómo construimos», sin nubes y sin la nave de la portada. Ya no preguntar por `de-polvo-a-nave` a `-8`.
 - **Después, las demás secciones igual:** gris liso sin puntos y fotos de Higgsfield (Nano Banana 3, 8K). Receta en `docs/FOTOS-SECCIONES.md`.
 - **Falta que Max apruebe la portada al cargar** en `/opciones/portada-entrada-2/` (una sola, igual a su video y a su captura, con puntos blancos sobre el azul; las A/B/C de `/opciones/portada-entrada/` no le gustaron, no volver a preguntar por ellas). Al aprobarla: pasarla a `index.html` (guía en `docs/PORTADA-3D.md`, sección 0000000000000, «Para ponerla en el sitio»).
 - Las maquetas de «De polvo a nave» que se grabaron antes del 23-dic en la tarde llevan el logo adelgazado: al elegir Max, regrabarlas con el logo de ahora.

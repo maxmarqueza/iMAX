@@ -632,3 +632,10 @@ Max pidió cuatro cambios sobre esa portada:
 - Max, con una captura de `/opciones/de-polvo-a-nave-4/`: «Prefiero que si utilicemos los diseños que tú construiste, que tú dibujaste. Lo único que sí es importante es mantener el fondo gris que estábamos utilizando. Sin los puntos reticulados. Lo que sí es importante es darle nueva estructura y orden a la sección para que se vea genuinamente seria claro e institucional.»
 - Opciones en `/opciones/de-polvo-a-nave-7/`: **A** índice de etapas a la izquierda y un dibujo grande a la derecha; **B** tres fases (Preparación, Obra, Nave) con dos tarjetones cada una; **C** la nave completa sale del gris y debajo va una tabla de seis etapas.
 - Los dibujos se volvieron a sacar más nítidos y sin partículas (sigue en pie que no quiere polvo). Una etapa descubre a la siguiente de izquierda a derecha; en Entrega los tráileres se mueven. Sin créditos.
+
+## 2026-12-23 — Primero el orden de todas las secciones; «De polvo a nave» se replantea
+
+- Max, sobre `/opciones/de-polvo-a-nave-7/`: «Ya no tiene que haber nubes. Y creo que se puede mejorar bastante el diseño.» Luego: «No me gusta que la opción sea repetitivo sobre la misma nave industrial de la portada. Tenemos que re esttructura y mejoar toda la seccion.» Y: «de que trata esta seccion? hay que definir el orden de todas las secciones en la pagina»
+- `/opciones/de-polvo-a-nave-8/` (sin nubes, misma nave) se quedó solo en la Mac, sin publicar: ya no va, porque repite la nave de la portada.
+- Lo que se encontró: «De polvo a nave» y «Proceso» cuentan casi lo mismo (del terreno a la entrega).
+- Orden propuesto, **por aprobar**: 1 Portada · 2 Qué hacemos · 3 Parques · 4 Cómo construimos (une «De polvo a nave» y «Proceso») · 5 Preguntas · 6 Contacto. «Nuestros trabajos» (fotos reales, en pausa) entraría entre 4 y 5.
