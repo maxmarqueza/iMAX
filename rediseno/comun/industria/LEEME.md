@@ -187,9 +187,9 @@ export const uno = { dura: 6, dibuja(d, t) { d.linea(6, 60, 66, 60); const p = v
 - `va(t, inicio, dura)` da de 0 a 1 con frenado; `recto`, parejo; `punta`, un punto de una curva.
 - `desde: "abajo"` hace que aparezca de abajo hacia arriba.
 
-## Tarjeta de obra real (opcional)
+## Tarjeta de obra (opcional)
 
-`.ind-caso`, entre la lista y las preguntas. Va solo con fotos reales y datos ciertos. Está en `logistica/index.html`.
+`.ind-caso`, entre la lista y las preguntas. Enseña cómo se levanta una nave: la foto es generada, lleva «Imagen ilustrativa» y no se presenta como trabajo hecho por IMAX. Está en `logistica/index.html`.
 
 ## Antes de entregar una página
 
