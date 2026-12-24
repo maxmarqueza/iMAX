@@ -1,0 +1,28 @@
+/* Renta de naves. La hoja, la portada y el cierre son de la plantilla de servicio; aquí va lo propio de esta página */
+@import "../../../comun/servicio/servicio.css";
+
+/* Término y explicación en dos columnas */
+.rt-pares { display: grid; gap: 12px; margin-top: 22px; }
+.rt-pares > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 16px; font: 400 var(--c-g)/1.45 var(--letra); }
+.rt-pares b { font-weight: 500; }
+.rt-pares span { color: var(--tinta-2); }
+
+/* Puntos con título */
+.rt-lista { display: grid; gap: 18px; max-width: 30rem; margin-top: 26px; }
+.rt-lista > li { display: grid; gap: 4px; }
+.rt-lista b { font: 500 var(--t-s)/1.25 var(--letra); letter-spacing: -.01em; }
+.rt-lista span { font: 400 var(--c-s)/1.5 var(--letra); color: var(--tinta-2); }
+
+.sv-texto .rt-ninguna { margin-top: 34px; }
+.rt-ninguna .liga { color: var(--tinta); font-weight: 500; }
+
+@media (min-width: 901px) {
+  .rt .sv-bloque:nth-child(2) { padding-top: min(12svh + 20px, 148px); }
+  #camino h2 { max-width: 12em; }   /* en dos renglones */
+}
+@media (max-width: 900px) {
+  .rt .sv-bloque:nth-child(2) { padding-top: 12svh; }
+  .rt-pares > li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+}
+/* en tableta el tablero mide 34.5rem */
+@media (min-width: 641px) and (max-width: 900px) { .rt .sv-vista { height: calc(34.5rem * (var(--z1) - var(--z0)) + 84px); } }

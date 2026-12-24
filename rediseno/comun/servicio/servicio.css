@@ -1,0 +1,173 @@
+/* Plantilla de servicio: renta, venta, construcción y parques. La hace el agente 05; cómo se usa, en LEEME.md
+   Se importa en el index.css de la página:  @import "../../comun/servicio/servicio.css";
+   --t     avance de la hoja, de 0 a 1 (atado al scroll)      --abre  lo mismo con su curva: 0 vista completa, 1 a la mitad
+   Lo que cada página puede cambiar:  --foco (qué parte del paisaje queda a la vista)  --foco-cel  --z0 y --z1 (de dónde a dónde se usa el tablero) */
+@import "./muestra.css";
+@import "./piezas.css";
+
+.sv { --r-hoja: 0px; --foco: 50%; --z0: .0625; --z1: .965; --sv-orilla: clamp(48px, 5vw, 88px); --sv-raya: clamp(48px, 8svh, 88px); --curva-pieza: cubic-bezier(.22, 1, .36, 1); }
+.sv-fondo { position: absolute; inset: 0; z-index: -1; display: block; }
+.sv-fondo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco) 50%; }
+.sv-estela { right: auto; width: calc(200% / (2 - var(--abre, 0))); }
+.sv-barra { position: absolute; inset: 0 0 auto; height: calc(57.5svh + 34px); visibility: hidden; }
+
+/* ——— Portada ——— */
+.sv-rotulo { font: 500 var(--c)/1 var(--letra); opacity: .85; }
+.sv-titulo { max-width: 7.08em; margin-top: .5rem; font: 500 var(--t-portada-2)/1 var(--letra); letter-spacing: var(--junta-portada); text-wrap: balance; }
+.sv-baja { position: relative; display: grid; place-items: center; flex: none; width: 50px; height: 50px; padding: 0; border: 0; border-radius: var(--r-pildora); background: var(--blanco); color: var(--tinta); overflow: hidden; pointer-events: auto; }
+.sv-baja svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: translate .5s var(--curva); }
+.sv-baja svg:last-child { translate: 0 -44px; }
+@media (hover: hover) { .sv-baja:hover svg:first-child { translate: 0 44px; } .sv-baja:hover svg:last-child { translate: 0 0; } }
+/* entrada: título, luego tarjetas (las enciende muestra.css), luego la flecha */
+html.js .sv-dicho, html.js .sv-baja { opacity: 0; translate: 0 14px; }
+html.js .sv.entra .sv-dicho, html.js .sv.entra .sv-baja { opacity: 1; translate: 0 0; transition: opacity .2s var(--curva-ui), translate .7s var(--curva); }
+html.js .sv.entra .sv-baja { transition-delay: .45s; }
+
+/* la banda de la barra, al subir: papel casi opaco, para que el paisaje no la pinte de azul */
+body.servicio .barra::before { background-color: color-mix(in srgb, var(--sobre-fondo) 96%, transparent); }
+
+/* ——— Texto ——— */
+.sv-texto h2 { max-width: 34rem; font: 400 clamp(1.5rem, 2.2vw, 2.125rem)/1.12 var(--letra); letter-spacing: -.022em; text-wrap: balance; }
+.sv-texto h3 { font: 500 var(--t-m)/1.25 var(--letra); letter-spacing: -.01em; text-wrap: balance; }
+.sv-texto :is(p, li) { text-wrap: pretty; }
+.sv-texto p { max-width: 28rem; font: 400 var(--c-g)/1.55 var(--letra); color: var(--tinta-2); }
+.sv-texto p b, .sv-lista-simple b { font-weight: 500; color: var(--tinta); }
+.sv-bloque { max-width: 34rem; }
+.sv-bloque + .sv-bloque { margin-top: var(--sv-raya); padding-top: var(--sv-raya); border-top: 1px solid var(--tinta-3); }
+.sv-bloque:last-child { padding-bottom: 80px; }
+.sv-parte + .sv-parte { margin-top: 44px; }
+.sv-texto h2 + p { max-width: 30rem; margin-top: 18px; }
+.sv-sub { margin-top: 48px; } .sv-texto h3.sv-sub { font: 400 var(--t-mg)/1.15 var(--letra); letter-spacing: -.02em; }
+.sv-sub + p { margin-top: 12px; }
+.sv-texto p.sv-nota { max-width: 30rem; margin-top: 26px; }
+.sv-texto .sigue, .sv-texto .boton { margin-top: 28px; }
+/* pasos: título y párrafo, uno tras otro */
+.sv-pasos { margin-top: 48px; }
+.sv-pasos > li { padding-bottom: clamp(48px, 9svh, 96px); }
+.sv-pasos > li:last-child { padding-bottom: 0; }
+.sv-pasos h3 + p { margin-top: 6px; }
+.sv-pasos p + h3 { margin-top: 28px; }
+.sv-pasos p + p { margin-top: 10px; }
+.sv-pasos .sv-fichas + p { margin-top: 16px; }
+.sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 26px 0 30px; border-top: 1px solid var(--tinta-3); } .sv-pasos--raya h3 { font-size: var(--t-s); }
+/* fichas con ícono */
+.sv-fichas { display: flex; flex-wrap: wrap; gap: 6px; max-width: 32rem; margin-top: 18px; }
+.sv-fichas > li { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-pildora); background: var(--blanco); font: 400 var(--c-nota)/1 var(--letra); color: var(--tinta-2); }
+.sv-fichas > li:has(svg) { padding-left: 11px; }
+.sv-fichas svg { flex: none; width: 18px; height: 18px; color: var(--acento); }
+/* renglones blancos: nombre a la izquierda, estado a la derecha */
+.sv-renglones { display: grid; gap: 6px; margin-top: 30px; }
+.sv-renglones > li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 18px; border-radius: 14px; background: var(--blanco); font: 400 var(--c-g)/1.55 var(--letra); }
+.sv-renglones b { font-weight: 500; }
+.sv-renglones > li > span:last-child { flex: none; font: 500 var(--c-nota)/1.5 var(--letra); color: var(--tinta-2); }
+.sv-renglones > li > span.bien { color: var(--bien-tinta); }
+.sv-renglones div > span { display: block; font-size: var(--c-s); line-height: 1.5; color: var(--tinta-2); }
+/* dos columnas: qué y cómo.  --blanca: cada renglón en su caja */
+.sv-dos { display: grid; gap: 12px; max-width: 32rem; margin-top: 24px; }
+.sv-dos > li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 16px; font: 400 var(--c-g)/1.55 var(--letra); color: var(--tinta-2); }
+.sv-dos b { font-weight: 500; color: var(--tinta); }
+.sv-dos--blanca { gap: 6px; max-width: none; margin-top: 28px; }
+.sv-dos--blanca > li { column-gap: 18px; padding: 15px 18px; border-radius: 14px; background: var(--blanco); }
+/* --toca: cada renglón es un botón que mueve la escena */
+.sv-dos--toca > li { display: block; padding: 0; }
+.sv-dos--toca button { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 16px; width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; font: inherit; text-align: left; color: inherit; }
+.sv-dos--toca b { transition: color var(--base) var(--curva-ui); }
+.sv-dos--toca :is(button:hover, .va) b { color: var(--acento); }
+.sv-dos--blanca.sv-dos--toca button { column-gap: 18px; padding: 15px 18px; border-radius: 14px; }
+/* cuatro tarjetitas */
+.sv-cuatro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; margin-top: 36px; }
+.sv-cuatro > * { display: grid; align-content: start; justify-items: start; padding: 16px 18px 18px; border: 0; border-radius: 14px; background: var(--blanco); font: 400 var(--c-s)/1.5 var(--letra); text-align: left; color: var(--tinta-2); box-shadow: inset 0 0 0 1px rgb(11 18 32 / 0); transition: box-shadow var(--base) var(--curva-ui); }
+.sv-cuatro > button:is(:hover, .va) { box-shadow: inset 0 0 0 1px rgb(11 18 32 / .14); } .sv-cuatro > button.va b { color: var(--acento); }
+.sv-cuatro svg { width: 22px; height: 22px; margin-bottom: 16px; color: var(--tinta); }
+.sv-cuatro b { margin-bottom: 4px; font: 500 var(--c)/1.4 var(--letra); color: var(--tinta); }
+/* lista sin caja */
+.sv-lista-simple { max-width: 30rem; margin-top: 24px; }
+.sv-lista-simple > li { padding: 5px 0; font: 400 var(--c-g)/1.55 var(--letra); color: var(--tinta-2); }
+
+/* ——— Computadora: la vista se angosta y destapa la hoja ——— */
+@media (min-width: 901px) {
+  .sv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sv-portada, .sv-vista { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; height: 100svh; }
+  .sv-vista { z-index: 3; width: calc(200% - 100% * var(--abre, 0)); overflow: hidden; background: var(--cielo); isolation: isolate; }
+  .sv-portada { z-index: 4; width: 200%; clip-path: inset(0 calc(50% * var(--abre, 0)) 0 0); color: var(--nube); pointer-events: none; }
+  .sv.media .sv-portada { visibility: hidden; }
+  .sv-portada > .sv-fondo { display: none; }
+  .sv-titular { position: absolute; inset: 0 var(--orilla) 0 calc(50% + var(--sv-orilla)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px; opacity: calc(1 - 2.2 * var(--abre, 0)); }
+  .sv-titular::before { content: ""; position: absolute; inset: 16% -10% 16% -14%; z-index: -1; background: radial-gradient(closest-side, rgb(0 98 211 / .62), rgb(0 98 211 / .38) 55%, rgb(0 98 211 / 0)); }
+  html.js .sv-titular::before { opacity: 0; } html.js .sv:is(.luz, .entra) .sv-titular::before { opacity: 1; transition: opacity .6s var(--curva-ui); }
+  .sv-escena { position: absolute; left: 1vw; top: 12%; width: 48vw; height: 76%; container-type: size; opacity: calc((var(--t, 0) - .22) / .17); }
+  .sv-tablero { --u: min(1cqw, 1cqh); left: 50%; top: 50%; translate: -50% -50%; }
+  .sv-texto { grid-area: 1 / 2; padding: 0 var(--orilla) 0 var(--sv-orilla); }
+  .sv-texto::before { content: ""; position: sticky; top: 0; z-index: 2; display: block; height: 96px; margin: 0 calc(-1 * var(--orilla)) -96px calc(-1 * var(--sv-orilla)); background: linear-gradient(var(--papel) 40%, rgb(243 244 246 / 0)); pointer-events: none; }
+  .sv-hueco { height: 110svh; }
+  .sv-bloque:nth-child(2) { padding-top: 14svh; }
+  /* la barra va sin banda sobre el paisaje; lo que ya quedó encima del papel se lee en tinta */
+  body.servicio .barra[data-piso="cielo"]:not(.pasada)::before { opacity: 0; }
+  body.servicio .barra[data-piso="cielo"]:not([data-abre]):not(.con-escena) .sobre-papel { color: var(--tinta); }
+}
+
+/* ——— Tableta y celular: paisaje fijo, portada propia y la escena pegada arriba ——— */
+@media (max-width: 900px) {
+  .sv-barra { height: 234px; }
+  .sv-portada, .sv-vista { clip-path: inset(0); isolation: isolate; color: var(--nube); }
+  .sv-fondo { position: fixed; height: 100lvh; }
+  .sv-fondo img { object-position: var(--foco-cel, var(--foco)) 0; }
+  .sv-portada { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(env(safe-area-inset-top, 0px) + 92px) 16px 20px; background: var(--cielo); }
+  .sv-portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 98 211 / .55), rgb(0 98 211 / 0) 42%); }
+  .sv-titular { display: contents; }
+  .sv-rotulo { font: 500 var(--c-s)/1.5 var(--letra); }
+  .sv-titulo { max-width: none; margin: 10px 0 24px; font-size: clamp(2.125rem, 10vw, 2.75rem); }
+  .sv-muestra { order: 1; }
+  .sv-baja { order: 2; align-self: center; width: 46px; height: 46px; margin-top: 16px; }
+  .sv-vista { position: sticky; top: -56px; z-index: 3; height: calc(42svh + 56px); }
+  .sv-escena { position: absolute; inset: 72px 2% 12px; container-type: size; }
+  .sv-tablero { --u: calc(1cqh / (var(--z1) - var(--z0))); left: 50%; top: calc(-100 * var(--z0) * var(--u)); translate: -50% 0; transition: opacity .2s var(--curva-ui); }
+  html.js .sv:not(.enciende) .sv-tablero { opacity: 0; }
+  html.js .sv.ya :is(.sv-muestra, .sv-baja) { transition: opacity .2s var(--curva-ui); }
+  html.js .sv.enciende :is(.sv-muestra, .sv-baja) { opacity: 0; pointer-events: none; }
+  .sv-texto { position: relative; padding: 0 var(--margen); }
+  .sv-hueco { display: none; }
+  .sv-bloque:nth-child(2) { padding-top: 8svh; }
+  .sv-pasos { margin-top: 24px; } .sv-pasos > li { padding-bottom: 12svh; } .sv-pasos--raya { margin-top: 36px; } .sv-pasos--raya > li, .sv-pasos--raya > li:last-child { padding: 22px 0 26px; }
+}
+@media (min-width: 641px) and (max-width: 900px) { .sv-vista { height: calc(36rem * (var(--z1) - var(--z0)) + 84px); } }
+@media (max-width: 900px) {
+  .sv-dos > li, .sv-dos--toca button { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .sv-cuatro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* celular acostado: la escena baja con la página, para que el texto se pueda leer */
+@media (max-width: 900px) and (max-height: 480px) { .sv-vista { position: relative; top: 0; } }
+.sv-texto :focus-visible, .sv-cierre :focus-visible { outline-color: var(--acento); }
+
+/* ——— Cierre: las cuatro formas; el pie pasa por encima de sus últimos 48 px ——— */
+.sv-cierre { --r-hoja: 0px; z-index: 2; margin-top: -1px; padding: calc(clamp(80px, 16svh, 180px) + 1px) var(--orilla) clamp(120px, 24svh, 280px); }
+.sv-cierre h2 { max-width: 8.6em; margin-bottom: clamp(48px, 6vw, 88px); font: 400 var(--t-g)/1.08 var(--letra); letter-spacing: -.02em; }
+.sv-cierre nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px var(--col); max-width: var(--max); }
+.sv-cierre a { display: grid; grid-template-rows: 1fr auto; gap: 20px; transition: opacity .25s var(--curva-ui); }
+.sv-cierre-frase { max-width: 10.2em; font: 400 var(--t-mg)/1.18 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
+.sv-cierre-frase span { transition: color .22s var(--curva-ui) calc(var(--w, 0) * 35ms); }
+.sv-cierre-liga { display: flex; align-items: center; gap: 8px; font: 500 var(--c-menu)/1 var(--letra); color: var(--tinta-2); transition: color var(--base) var(--curva-ui); }
+.sv-cierre-liga i { display: grid; place-items: center; width: 16px; height: 16px; overflow: hidden; }
+.sv-cierre-liga svg { width: 15px; height: 15px; }
+.sv-cierre-liga path { stroke-width: 2; }
+.sv-cierre a:is(:hover, :focus-visible) .sv-cierre-frase span { color: var(--acento); }
+.sv-cierre a:is(:hover, :focus-visible) .sv-cierre-liga { color: var(--tinta); }
+@media (hover: hover) { .sv-cierre nav:has(a:hover) a:not(:hover) { opacity: .4; } .sv-cierre a:hover svg { animation: sv-vuelta .5s var(--curva-ui); } }
+@keyframes sv-vuelta { 50% { translate: 140% -140%; } 50.1% { translate: -140% 140%; } }
+@media (max-width: 900px) { .sv-cierre nav { grid-template-columns: minmax(0, 1fr); } .sv-cierre a { gap: 14px; } .sv-cierre-frase { max-width: 12em; } .sv-cierre a[href="/construccion/"] .sv-cierre-frase { max-width: 9em; } }
+
+/* sin JavaScript: portada completa arriba, la hoja ya abierta y, de lo que se turna, solo lo último */
+html:not(.js) :is(.sv-dice, .sv-apilado, .sv-lado, .sv-muestra dd, .sv-total > b) > [data-en]:not(:last-child) { display: none; }
+html:not(.js) .sv-muestra { opacity: 1; }
+html:not(.js) body.servicio .barra { position: absolute; }
+@media (min-width: 901px) {
+  html:not(.js) .sv { --abre: 1; --t: 1; }
+  html:not(.js) .sv-portada { visibility: visible; clip-path: none; grid-area: auto / 1 / auto / 3; position: relative; width: 100%; background: var(--cielo); }
+  html:not(.js) .sv-portada > .sv-fondo { display: block; }
+  html:not(.js) .sv-titular { opacity: 1; }
+  html:not(.js) .sv-hueco { display: none; }
+  html:not(.js) :is(.sv-vista, .sv-texto) { grid-row: 2; }
+}
+@media (max-width: 900px) { html:not(.js) .sv-vista { position: relative; top: 0; height: 42svh; } }
+@media (prefers-reduced-motion: reduce) { .sv *, .sv *::before, .sv-cierre * { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }
