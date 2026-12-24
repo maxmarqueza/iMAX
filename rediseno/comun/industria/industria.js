@@ -40,7 +40,7 @@ function dudas() {
   }));
 }
 
-// La tarjeta de obra real: tres etapas, luego el resultado, y vuelve a empezar mientras se ve
+// La tarjeta de obra: tres etapas, luego el resumen, y vuelve a empezar mientras se ve
 function caso() {
   const v = $(".ind-caso-vista"); if (!v) return; if (quieto()) { v.dataset.va = "plan"; return; } let reloj = 0; const pon = (e, ms, sigue) => { v.dataset.va = e; reloj = setTimeout(sigue, ms); }, plan = () => pon("plan", 3000, fin), fin = () => pon("fin", 3700, () => pon("", 300, plan));
   alVer(v, (_, ve) => { clearTimeout(reloj); if (ve) plan(); }, { una: false, umbral: .5 });
