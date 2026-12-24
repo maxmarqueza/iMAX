@@ -36,8 +36,9 @@ async function trae() {
     const f = await fetch(r, { priority: "low" }); if (!f.ok) throw new Error(f.status); const url = URL.createObjectURL(await f.blob()); film.preload = "auto"; film.src = url; if (vieja.startsWith("blob:")) URL.revokeObjectURL(vieja);
     if (film.readyState < 2) await new Promise((ok, mal) => { film.addEventListener("loadeddata", ok, { once: true }); film.addEventListener("error", mal, { once: true }); film.load(); });
     dura = film.duration || dura; film.play()?.then(() => { film.pause(); busca(meta); }, e => { if (e?.name === "NotAllowedError" && !frenado) { frenado = true; GESTOS.forEach(g => addEventListener(g, destraba, true)); } }); film.pause(); film.currentTime = .001; lista = true; film.classList.add("lista"); trayendo = false; acomoda(); if (r !== ruta()) trae();
-  } catch { trayendo = false; if (!otra) { otra = true; setTimeout(() => lista || trae(), 4000); } }
+  } catch { trayendo = false; if (!otra) { otra = true; setTimeout(() => lista || trae(), 4000); } else if (!film.src) derecho(r); }
 }
+function derecho(r) { film.preload = "auto"; film.src = r; film.addEventListener("loadeddata", () => { dura = film.duration || dura; lista = true; film.classList.add("lista"); acomoda(); }, { once: true }); film.load(); }   // si no se deja traer completo, se pide como cualquier video
 alto.addEventListener("change", () => { lista = false; film.classList.remove("lista"); mide(); if (film.src) trae(); });
 const revisa = () => { if (lista && !trayendo && !document.hidden && (film.error || (film.readyState < 2 && !film.seeking))) { lista = false; trae(); } };   // al volver a la pestaña algunos teléfonos sueltan el video
 document.addEventListener("visibilitychange", revisa); addEventListener("pageshow", e => e.persisted && revisa());
