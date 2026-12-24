@@ -25,12 +25,13 @@
 .trabajos video.corre { opacity: 1; }
 
 /* entrada: el marco se abre, la toma se asienta; luego el texto y los datos, uno por uno */
-html.js .tr-foto { clip-path: inset(8% round var(--r-escena)); }
+html.js .tr-foto { clip-path: inset(8% round var(--r-escena)); animation: tr-hueco .3s .8s both; }   /* el gris de espera solo sale si la foto de verdad tarda */
+@keyframes tr-hueco { from { background-color: transparent; } to { background-color: var(--hueco); } }
 html.js .tr-foto > :is(img, video) { scale: 1.12; }
 html.js .tr-entrada { opacity: 0; translate: 0 14px; }
 html.js .tr-datos div { opacity: 0; translate: 0 10px; }
-html.js .tr-portada.ya .tr-foto { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--entrada) var(--curva-paso) .2s; }
-html.js .tr-portada.ya .tr-foto > :is(img, video) { scale: 1; transition: scale var(--entrada) var(--curva-sube) .2s, opacity var(--rapido) var(--curva-ui); }
+html.js .tr-foto.ya { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--entrada) var(--curva-paso) .2s; }
+html.js .tr-foto.ya > :is(img, video) { scale: 1; transition: scale var(--entrada) var(--curva-sube) .2s, opacity var(--rapido) var(--curva-ui); }
 html.js .tr-portada.ya .tr-entrada { opacity: 1; translate: 0; transition: opacity var(--lento) var(--curva) .6s, translate var(--entrada) var(--curva) .6s; }
 html.js .tr-portada.ya .tr-datos div { opacity: 1; translate: 0; transition: opacity var(--lento) var(--curva) var(--t, .8s), translate var(--lento) var(--curva) var(--t, .8s); }
 .tr-datos div:nth-child(2) { --t: .88s; } .tr-datos div:nth-child(3) { --t: .96s; } .tr-datos div:nth-child(4) { --t: 1.04s; } .tr-datos div:nth-child(5) { --t: 1.12s; }
@@ -76,7 +77,7 @@ html.js .tr-cifras.ya .tr-cifra { opacity: 1; translate: 0; transition: opacity 
 .tr-dibujo .a::before { background: var(--cielo); }
 html.js .tr-dibujo i::before { transform: scaleY(0); }
 html.js .ya .tr-dibujo i::before { transform: none; transition: transform var(--lento) var(--curva-sube) calc(.2s + var(--i) * 14ms); }
-.tr-ventana { --u: calc((100% + 2px) / 58); position: absolute; inset-block: 0; left: calc(var(--c, 0) * var(--u)); width: calc(var(--n, 17) * var(--u) - 2px); overflow: hidden; border-radius: var(--r-escena); background: var(--tinta); }
+.tr-ventana { --u: calc((100% + 2px) / 58); position: absolute; inset-block: 0; left: calc(var(--c, 0) * var(--u)); width: calc(var(--n, 17) * var(--u) - 2px); overflow: hidden; border-radius: var(--r-escena); background: var(--hueco); }
 html.js .tr-ventana { clip-path: inset(50% 0 round 2px); }
 html.js .abierta .tr-ventana { clip-path: inset(0 round var(--r-escena)); transition: clip-path var(--lento) var(--curva-sube), left var(--lento) var(--curva); }
 .tr-toma { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity var(--base) var(--curva-ui), visibility 0s var(--base); }   /* la que no toca tampoco la dice el lector */
@@ -124,7 +125,7 @@ html.js .ya .tr-par.aqui .tr-marco { clip-path: inset(0 round var(--r-escena)); 
 html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 
 /* ——— Tomas a lo ancho ——— */
-.tr-visor { position: relative; overflow: hidden; aspect-ratio: 2.437; border-radius: var(--r-escena); background: var(--tinta); }
+.tr-visor { position: relative; overflow: hidden; aspect-ratio: 2.437; border-radius: var(--r-escena); background: var(--hueco); }
 .tr-escena { position: absolute; inset: 0; }
 .tr-visor-toma { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity var(--rapido) var(--curva-ui) var(--rapido), visibility 0s calc(2 * var(--rapido)); }
 .tr-visor-toma.aqui { z-index: 1; visibility: visible; opacity: 1; transition: opacity var(--rapido) var(--curva-ui); }

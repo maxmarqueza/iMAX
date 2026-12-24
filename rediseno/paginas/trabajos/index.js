@@ -23,7 +23,8 @@ function turnos(caja, sel, ms) {
 /* ——— Portada ——— */
 const portada = $(".tr-portada"), foto = $(".tr-foto");
 pasoListo.then(() => { portada.classList.toggle("puesta", !!llegada?.imagen); portada.classList.add("ya"); });
-{ let puesta = false; const g = grupo(foto, () => puesta ? [foto] : []); pasoListo.then(() => espera(quieto() ? 0 : 900)).then(() => { puesta = true; g.pon(); }); }
+const lista = Promise.all([pasoListo, Promise.race([$("img", foto).decode().catch(() => {}), espera(900)])]); lista.then(() => foto.classList.add("ya"));   // la foto se abre ya pintada, no como un hueco vacío
+{ let puesta = false; const g = grupo(foto, () => puesta ? [foto] : []); lista.then(() => espera(quieto() ? 0 : 900)).then(() => { puesta = true; g.pon(); }); }
 if (fino() && !quieto()) { let pide = 0; const pon = () => { pide = 0; if (scrollY < innerHeight * 1.6) foto.style.translate = `0 ${(scrollY * .05).toFixed(1)}px`; }; addEventListener("scroll", () => { pide ||= requestAnimationFrame(pon); }, { passive: true }); pon(); }   // al bajar se retrasa 5 %
 
 /* ——— Lo que entra al verse: una vez, con la quinta parte a la vista ——— */
