@@ -12,4 +12,5 @@ export const VIDEOS = {
   calle: ["/recursos/trabajos/calle-av1.mp4", "/recursos/trabajos/calle.mp4", "/recursos/trabajos/calle-m-av1.mp4", "/recursos/trabajos/calle-m.mp4"],
   parque: ["/recursos/trabajos/parque-av1.mp4", "/recursos/trabajos/parque.mp4", "/recursos/trabajos/parque-m-av1.mp4", "/recursos/trabajos/parque-m.mp4"],
   plataforma: [null, null, "/recursos/trabajos/plataforma-m-av1.mp4", "/recursos/trabajos/plataforma-m.mp4"],
+  "estructura-2": [null, null, "/recursos/trabajos/estructura-2-m-av1.mp4", "/recursos/trabajos/estructura-2-m.mp4"],
 };
