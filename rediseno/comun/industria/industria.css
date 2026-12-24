@@ -70,15 +70,21 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 
 .ind-marco > .ilustrativa { transition: opacity .2s var(--curva-ui); }
 
+/* Trazo que se dibuja solo */
+.ind-plano > .ind-trazos { transition: opacity .15s var(--curva-ui); filter: drop-shadow(0 0 1.5px rgb(11 18 32 / .45)); } .ind-demo.cambia .ind-trazos { opacity: 0; }
+.ind-trazos * { vector-effect: none; stroke-linecap: round; stroke-linejoin: round; }
+.ind-trazo { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; } .ind-trazo.ve { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dura, 1.1s) cubic-bezier(.65, 0, .35, 1); }
+.ind-punta { opacity: 0; } .ind-punta.ve { opacity: 1; transition: opacity .2s var(--curva-ui); }
+
 /* Punto con su letrero */
-.ind-marca { position: absolute; left: var(--x); top: var(--y); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(11 18 32 / .35); opacity: 0; scale: .4; transition: box-shadow .2s var(--curva-ui), background-color .2s var(--curva-ui), opacity .2s var(--curva-ui), scale .2s var(--curva-ui); }
+.ind-marca { position: absolute; left: var(--x); top: var(--y); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(11 18 32 / .35); opacity: 0; scale: .4; transition: box-shadow .2s var(--curva-ui), background-color .2s var(--curva-ui), opacity .2s var(--curva-ui), scale var(--base) var(--curva); }
 .ind-marca.ve { opacity: 1; scale: 1; }
 .ind-marca::before { content: ""; position: absolute; left: 3px; bottom: 7px; width: 1px; height: 18px; background: rgb(255 255 255 / .85); transform-origin: 50% 100%; scale: 1 0; transition: scale .2s var(--curva-ui); }
 .ind-marca.ve::before { scale: 1 1; }
 .ind-letrero { position: absolute; left: 50%; bottom: 25px; display: flex; align-items: baseline; gap: 8px; padding: 7px 10px; border-radius: 8px; background: var(--papel); color: var(--tinta); font: 400 12.5px/1.2 var(--letra); white-space: nowrap; transform: translateX(calc(-50% + var(--dx, 0px))); opacity: 0; translate: 0 6px; transition: opacity .2s var(--curva-ui), translate var(--base) var(--curva), box-shadow .2s var(--curva-ui); }
 .ind-marca.ve .ind-letrero { opacity: 1; translate: 0 0; }
 .ind-letrero span { color: var(--tinta-2); }
-.ind-letrero b { font-weight: 600; }
+.ind-letrero b { font-weight: 600; } .ind-letrero b:has(svg) { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; } .ind-letrero svg { flex: none; width: 13px; height: 13px; stroke-width: 2; }
 .ind-marca--derecha::before, .ind-marca--izquierda::before { bottom: 3px; width: 12px; height: 1px; scale: 0 1; }
 .ind-marca--derecha::before { left: 7px; transform-origin: 0 50%; } .ind-marca--izquierda::before { left: -12px; transform-origin: 100% 50%; }
 .ind-marca--derecha .ind-letrero, .ind-marca--izquierda .ind-letrero { top: 50%; bottom: auto; transform: translateY(-50%); }
@@ -87,21 +93,23 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-marca--abajo .ind-letrero { top: 25px; bottom: auto; translate: 0 -6px; }
 .ind-marca.elegida { background: var(--acento); box-shadow: 0 0 0 1px #fff; }
 .ind-marca.elegida .ind-letrero { box-shadow: inset 0 0 0 1px var(--acento); }
-.ind-marca.muda .ind-letrero, .ind-marca.muda::before { display: none; }
+.muda > .ind-letrero, .ind-marca.muda::before { display: none; }
 .ind-marca.fuera { visibility: hidden; }
 .no-va { display: none !important; }
 /* punto con número */
 .ind-marca--numero { width: 10px; height: 10px; margin: -5px 0 0 -5px; transition: width .2s var(--curva-ui), height .2s var(--curva-ui), margin .2s var(--curva-ui), background-color .2s var(--curva-ui), color .2s var(--curva-ui), opacity .2s var(--curva-ui), scale .2s var(--curva-ui); }
 .ind-marca--numero::before { display: none; }
-.ind-marca--numero::after { content: attr(data-numero); display: grid; place-items: center; width: 100%; height: 100%; font: 600 12px/1 var(--letra); color: var(--tinta); opacity: 0; transition: opacity .2s var(--curva-ui); }
+.ind-marca--numero::after { content: attr(data-numero); display: grid; place-items: center; width: 100%; height: 100%; font: 800 12px/1 var(--letra); color: var(--tinta); opacity: 0; transition: opacity .2s var(--curva-ui); }
 .ind-marca--numero.contada { width: 24px; height: 24px; margin: -12px 0 0 -12px; background: var(--papel); box-shadow: 0 0 0 1px rgb(255 255 255 / .55); } .ind-marca--numero.contada::after { opacity: 1; }
 .ind-marca--numero.contada.elegida { background: var(--tinta); } .ind-marca--numero.contada.elegida::after { color: var(--nube); }
 .ind-marca--numero .ind-letrero { bottom: calc(100% + 8px); }
 
 /* Recuadro sobre algo de la foto, con su etiqueta */
 .ind-cuadro { position: absolute; left: var(--x); top: var(--y); width: var(--an); height: var(--al); border: 1.5px solid rgb(255 255 255 / .62); border-radius: 4px; transition: border-color .2s var(--curva-ui); }
-.ind-cuadro > .ind-letrero { left: -1.5px; bottom: calc(100% + 5px); padding: 5px 9px; border-radius: 6px; font-weight: 500; transform: translateX(var(--dx, 0px)); }
+.ind-cuadro > .ind-letrero { left: -1.5px; bottom: calc(100% + 5px); padding: 5px 9px; border-radius: 6px; font-weight: 500; font-size: 12px; transform: translateX(var(--dx, 0px)); }
 .ind-cuadro.ve > .ind-letrero { opacity: 1; translate: 0 0; }
+.ind-cuadro.dentro > .ind-letrero { top: 5px; bottom: auto; left: 5px; }
+.ind-cuadro--sale { opacity: 0; transition: opacity .2s var(--curva-ui), border-color .2s var(--curva-ui); } .ind-cuadro--sale.ve { opacity: 1; }
 .ind-cuadro.es-bien { border-color: #8fc3ad; } .ind-cuadro.es-mal { border-color: #cf8f95; } .ind-cuadro.es-aviso { border-color: var(--pasto); } .ind-cuadro.es-acento { border-color: #6fb1f0; }
 
 /* Tarjeta con dos datos y un resultado */
@@ -127,10 +135,10 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-carta--llana .ind-carta-d { margin: 7px 0 9px; } .ind-carta--llana .ind-carta-r { font-size: 12.5px; } .ind-carta--llana .ind-carta-r b { font-weight: 500; }
 .ind-carta--llana .ind-carta-n { margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--tinta); }
 /* «suelta»: los datos ocupan solo lo que miden */
-.ind-carta:is(.ind-carta--llana, .ind-carta--suelta) .ind-carta-d { grid-template-columns: repeat(2, auto); justify-content: start; gap: 21px; }
+.ind-carta:is(.ind-carta--llana, .ind-carta--suelta) .ind-carta-d { grid-template-columns: repeat(2, auto); justify-content: start; gap: 22px; } .ind-carta--suelta .ind-carta-d { gap: 20px; }
 /* «aviso»: el resultado es más grande y la nota lleva banderita */
 .ind-carta--aviso { width: 16.5rem; padding: 13px 16px 14px; font-size: 12.5px; } .ind-carta--aviso .ind-carta-t b { color: var(--tinta-2); } .ind-carta--aviso .ind-carta-t span { display: none; }
-.ind-carta--aviso .ind-carta-d { margin: 9px 0 11px; } .ind-carta--aviso .ind-carta-r { font-size: 14.5px; line-height: 1.25; } .ind-carta--aviso .ind-carta-r b { font-weight: 500; letter-spacing: -.005em; }
+.ind-carta--aviso .ind-carta-d { margin: 9px 0 11px; } .ind-carta--aviso .ind-carta-d span { font-size: 11.5px; } .ind-carta--aviso .ind-carta-d b { line-height: 1.05; letter-spacing: -.025em; } .ind-carta--aviso .ind-carta-r { font-size: 14.5px; line-height: 1.25; } .ind-carta--aviso .ind-carta-r b { font-weight: 500; letter-spacing: -.005em; }
 .ind-carta--aviso .ind-carta-n { display: flex; align-items: center; gap: 6px; } .ind-carta--aviso.resuelta .ind-carta-n svg { display: block; flex: none; width: 13px; height: 13px; stroke-width: 2; }
 .ind-carta--aviso .ind-carta-n:is(.es-bien, .es-mal, .es-aviso) span { color: var(--tinta-2); }
 /* «chapa»: el resultado va en una chapa de color */
@@ -143,7 +151,7 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 
 /* Pestañas */
 .ind-pestanas { position: absolute; left: var(--aire); bottom: var(--aire); z-index: 3; display: flex; gap: 2px; max-width: calc(100% - 2 * var(--aire)); padding: 3px; border-radius: 18px; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
-.ind-pestanas--papel { background: var(--papel); } .ind-pestanas--papel button[aria-pressed="false"]:hover { background: var(--blanco); }
+.ind-pestanas--velo { background: rgb(255 255 255 / .92); } .ind-pestanas--papel { background: var(--papel); } .ind-pestanas--papel button[aria-pressed="false"]:hover { background: var(--blanco); }
 .ind-pestanas--derecha { left: auto; right: var(--aire); } .ind-pestanas--arriba { bottom: auto; top: var(--aire); }
 .ind-pestanas button { padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); white-space: nowrap; transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
 .ind-pestanas button[aria-pressed="true"] { background: var(--tinta); color: var(--nube); }
@@ -245,7 +253,7 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
   .ind-pestanas--cel-arriba { top: var(--aire); bottom: auto; } .ind-pestanas--cel-abajo { top: auto; bottom: var(--aire); } .ind-pestanas--cel-izquierda { left: var(--aire); right: auto; }
   .ind-pestanas--cel-ancho { left: var(--aire); right: var(--aire); justify-content: space-between; }
   .ind-pestanas--cel-centro { left: 0; right: 0; width: max-content; margin-inline: auto; }
-  .ind-pestanas--cel-chica { background: rgb(255 255 255 / .92); } .ind-pestanas--cel-chica button { padding: 6px 7px; font-size: 11.5px; }
+  .ind-pestanas--cel-chica button { padding: 6px 7px; font-size: 11.5px; }
 }
 
 /* ——— Opcional: tarjeta de obra real, entre la lista y las preguntas ——— */
@@ -290,4 +298,4 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 }
 
 /* Con «reducir movimiento» todo está en su lugar desde el principio: sin esperas escalonadas ni animaciones */
-@media (prefers-reduced-motion: reduce) { .ind, .ind *, .ind *::before, .ind *::after { transition-delay: 0s !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ind, .ind *, .ind *::before, .ind *::after { transition-delay: 0s !important; animation: none !important; } .ind-trazo { transition: none !important; } }
