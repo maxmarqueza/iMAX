@@ -1,1 +1,43 @@
-<section class="portada" data-piso="cielo"><div class="caja"><h1 class="titulo-portada">Naves industriales para rentar, comprar o construir.</h1></div></section>
+<script>(d => { const c = d.documentElement.classList; d.body.setAttribute("data-barra-espera", ""); if (c.contains("quieto")) return; c.add("previa", c.contains("llega") ? "rapida" : "puntos"); setTimeout(() => c.remove("previa", "puntos"), 9000); })(document)</script>
+<section class="portada" id="portada" data-piso="cielo" aria-label="Presentación">
+  <div class="portada-pega"><div class="portada-escena">
+    <div class="portada-medio">
+      <video class="portada-vuelo" id="vuelo" muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-ancho="/recursos/portada/vuelo.mp4" data-alto="/recursos/portada/vuelo-alto.mp4"></video>
+      <div class="portada-liso" aria-hidden="true"></div>
+      <picture><source media="(max-aspect-ratio: 62/100)" srcset="/recursos/paisajes/inicio-alto.webp"><img class="portada-foto" id="portada-foto" src="/recursos/paisajes/inicio.webp" alt="" width="2880" height="1824" fetchpriority="high" decoding="async"></picture>
+      <canvas class="portada-viva" aria-hidden="true"></canvas>
+      <canvas class="estela" id="portada-estela" aria-hidden="true"></canvas>
+    </div>
+    <div class="portada-sombra" aria-hidden="true"></div>
+    <div class="portada-suelo" aria-hidden="true"></div>
+    <div class="portada-grano" aria-hidden="true"></div>
+    <canvas class="portada-puntos" aria-hidden="true"></canvas>
+    <div class="portada-texto">
+      <h1 class="portada-titulo">Naves industriales para rentar, comprar o construir</h1>
+      <div class="portada-lado">
+        <p class="portada-nota">Inmobiliaria, desarrolladora y constructora de naves y parques industriales.</p>
+        <div class="portada-acciones">
+          {{componente boton {"texto":"Contáctanos","ruta":"/contacto/","contacto":true}}}
+          <a class="portada-mas" href="#como-trabajamos" data-cursor="abraza">Cómo trabajamos<span class="portada-flecha" aria-hidden="true">{{icono abajo}}</span></a>
+        </div>
+      </div>
+      <div class="portada-tira">
+        <p class="portada-tira-nota">Una nave para cada tipo de operación</p>
+        <div class="tira"><div class="tira-via">
+          <ul class="tira-juego">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M20 20V4M4 10h16M4 17h16M7 10V6h4v4M13 17v-4h4v4M7 17v-3h3v3"/></svg>Almacén</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2"/><path d="M12 3.2v3.2M12 17.6v3.2M3.2 12h3.2M17.6 12h3.2M5.8 5.8 8 8M16 16l2.2 2.2M5.8 18.2 8 16M16 8l2.2-2.2"/></svg>Ensamble</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17H3V6.5h10.5V17H9M13.5 10H17l4 3.6V17h-2M15 17h-1.5"/><circle cx="7" cy="17.4" r="1.9"/><circle cx="17" cy="17.4" r="1.9"/></svg>Última milla</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.8 4.4 12 6.6l2.2-2.2M9.8 19.6l2.2-2.2 2.2 2.2M4.5 10.4l3-.8-.8-3M16.5 14.4l3-.8M17.3 17.4l-.8-3M6.7 17.4l.8-3-3-.8M19.5 10.4l-3-.8.8-3"/></svg>Cámara fría</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7.4a4.9 4.9 0 0 1-6.5 5.7l-6.7 6.7a1.9 1.9 0 0 1-2.6-2.6l6.7-6.7A4.9 4.9 0 0 1 16.6 4l-2.7 2.7.5 2.9 2.9.5L20 7.4Z"/></svg>Refacciones</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.2h16V20H4zM4 8.2 6.2 4h11.6L20 8.2M12 4v4.2M9.4 12.4h5.2"/></svg>Empaque</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.2h14L18 20H6zM8.8 11V7.2a3.2 3.2 0 0 1 6.4 0V11"/></svg>Comercio en línea</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.6V9.4h4.4V5h4.2l1.9 6v5.6M9.2 17.6h2.4M17.4 4v13.4H22"/><circle cx="6.6" cy="17.8" r="2.1"/><circle cx="14.2" cy="17.8" r="2.1"/></svg>Maquinaria</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+    <div class="portada-baja" aria-hidden="true"><i></i></div>
+    <div class="portada-frase" id="como-trabajamos"><p class="frase" id="frase"><span class="frase-parte"><b>Rentamos, vendemos y construimos</b> naves industriales. Conocemos el <b>terreno,</b> el <b>patio</b> y la <b>obra.</b></span> <span class="frase-parte">Un solo equipo responde <b>de principio a fin.</b></span></p></div>
+  </div></div>
+</section>
