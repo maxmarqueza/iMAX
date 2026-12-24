@@ -20,7 +20,7 @@ documento();
   <div class="documento caja" data-documento>
     <aside class="documento-lado" aria-label="Índice y buscador">
       <div class="documento-temas" aria-label="Documentos"><a href="#privacidad">Privacidad</a><a href="#terminos">Términos</a></div>
-      <label class="documento-busca">{{icono busca}}<span class="solo-lector">Buscar en el documento</span><input type="search" placeholder="Buscar en el documento" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="cuenta"></label>
+      <label class="documento-busca">{{icono busca}}<span class="solo-lector">Busca en el aviso</span><input type="search" placeholder="Busca en el aviso" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="cuenta"></label>
       <p class="documento-cuenta" id="cuenta" role="status"></p>
       <nav class="documento-indice" aria-label="Índice"></nav>
     </aside>

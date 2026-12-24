@@ -56,7 +56,7 @@ export function documento(caja = $("[data-documento]")) {
     hallados.sort((a, b) => a[0].compareDocumentPosition(b[0]) & 4 ? -1 : 1);
     const por = new Map(); for (const h of hallados) for (const id of [h[0].closest("section[id]")?.id, temaDe(h[0])?.id]) if (id) por.set(id, (por.get(id) || 0) + 1);
     for (const [id, n] of por) { ligas.get(id)?.classList.add("con"); const x = numeros.get(id); if (x) { x.hidden = false; x.textContent = n; } }
-    const n = hallados.length; cuenta.textContent = !n ? "Sin resultados" : n === 1 ? "1 resultado, Enter para ir" : `${n} resultados, Enter para ir al siguiente`;
+    const n = hallados.length; cuenta.textContent = !n ? "No aparece. Prueba otra palabra" : n === 1 ? "Aparece 1 vez. Enter te lleva" : `Aparece ${n} veces. Enter avanza`;
   }
   // busca dentro de un bloque aunque la frase cruce negritas o ligas, y envuelve cada pedazo
   function revisa(b, q, sueltos) {
