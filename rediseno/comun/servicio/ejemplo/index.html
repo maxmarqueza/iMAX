@@ -7,15 +7,16 @@
       <div class="sv-dicho"><p class="sv-rotulo">Nombre del servicio</p><h1 class="sv-titulo">El título de esta página.</h1></div>
       {{incluye ../../../comun/servicio/baja.html}}
     </div>
-    <!-- Las tarjetas corren solas: cuadro 1, 2, 3 y 4. data-tiempos: cuánto dura cada uno, en milésimas -->
+    <!-- Las tarjetas corren solas: cuadro 1, 2, 3 y 4. data-tiempos: cuánto dura cada uno, en milésimas. Los valores escritos son los del último cuadro -->
     <div class="sv-muestra" role="img" aria-label="Ejemplo: una solicitud que se revisa y queda lista" data-tiempos="2600 1700 1600 3900">
       <div class="sv-pastilla" data-desde="1"><span class="sv-mi">{{icono hoja}}</span><b>Solicitud de ejemplo</b><span class="sv-dice"><span data-en="1"><i>1</i>Se recibe</span><span data-en="2"><i>2</i>Se revisa</span><span class="aviso" data-en="3"><i>3</i>Falta un dato</span><span class="bien" data-en="4"><i>4</i>Queda lista</span></span></div>
       <div class="sv-tarjeta" data-desde="1" style="--i:1">
         <div class="sv-tarjeta-cab"><span class="sv-mi sv-mi--gris">{{icono hoja}}</span><div><b>Título de la tarjeta</b><small>Una línea que la explica</small></div></div>
         <dl class="sv-datos"><div><dt>Primer dato</dt><dd>12</dd></div><div data-resalta="2 3"><dt>Segundo dato</dt><dd>34</dd></div></dl>
-        <div class="sv-total"><span>El dato grande</span><b class="ej-cifra">1,200</b></div>
+        <div class="sv-total"><span>El dato grande</span><b class="ej-cifra">1,500</b></div>
       </div>
       <div class="sv-tarjeta sv-tarjeta--fila" data-desde="2"><span>Comparado con</span><b>otro dato</b><span class="sv-apilado"><em data-en="3">Aviso</em><em class="bien" data-en="4">Resuelto</em></span></div>
+      <div class="sv-pastilla" data-desde="4" data-releva><span class="sv-mi sv-mi--bien">{{icono palomita}}</span><span>El resultado, en <b>una línea</b></span></div>
     </div>
   </header>
 
