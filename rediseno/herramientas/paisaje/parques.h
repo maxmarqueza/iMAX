@@ -23,7 +23,7 @@
       caja(k, -7, 7, 5.6f, 6.5f, -17, 17, BLANCO); for (int s = -1; s <= 1; s++) for (int t = -1; t <= 1; t += 2) caja(k, t * 5.f - .25f, t * 5.f + .25f, 0, 5.6f, s * 15.5f - .25f, s * 15.5f + .25f, BLANCO);
       caja(k, -3.4f, 3.4f, 0, 1.1f, -2, 2, LADRILLO); caja(k, -3.2f, 3.2f, 1.1f, 3.4f, -1.8f, 1.8f, VIDRIO); caja(k, -3.6f, 3.6f, 3.4f, 3.8f, -2.2f, 2.2f, BLANCO); caja(k, -.1f, .1f, 1.0f, 1.2f, 2.4f, 13, CORTINA); caja(k, -.1f, .1f, 1.0f, 1.2f, -13, -2.4f, CORTINA);
       for (int t = -1; t <= 1; t += 2) { V o = t < 0 ? P(-120, 6) : P(96, 24); static Nave c; c = {o.x, o.z, GI + t * 1.5707963f, 1, 1, 1, 1, PISO + 1.12f, 0, false, 0, 0}; trailer(c, 0, true); } };   // dos tráileres en el bulevar
-    NUBES = toma == 1 ? vector<Nube>{{760, 545, 2300, 420, 84, 5, .85f, 1}} : toma ? vector<Nube>{{-30, 232, 2100, 480, 136, 88, 1, 0}, {690, 180, 2300, 360, 62, 5, .85f, 1}} : vector<Nube>{{-150, 555, 2100, 800, 270, 88, 1, 0}, {760, 690, 2300, 620, 110, 5, .85f, 1}, {960, 500, 2300, 420, 90, 6, .7f, 1}};
-    E.cam = [](f) { const f g = 3.14159265f / 180; return toma == 1 ? Cam{{0, 76, 0}, 6.5f * g, -11.6f * g, 35 * g} : toma ? Cam{{0, 76, 0}, 6.5f * g, -7.9f * g, 33 * g} : Cam{{0, 76, 0}, 1.5f * g, 5.0f * g, 46 * g}; };
-    E.flor = 1.8f; E.cercaPasto = 115; E.centro = {GX, 20, GZ}; E.medio = 560; E.alta = toma; return;
+    NUBES = toma == 1 ? vector<Nube>{{760, 545, 2300, 420, 92, 5, .95f, 3}} : toma ? vector<Nube>{{-30, 232, 2100, 490, 142, 88, 1, 0}, {690, 180, 2300, 360, 70, 5, .95f, 3}} : vector<Nube>{{-190, 634, 2100, 860, 270, 88, 1, 0}, {760, 690, 2300, 620, 128, 5, .95f, 2}, {960, 500, 2300, 420, 92, 6, .9f, 13}};
+    E.cam = [](f) { const f g = 3.14159265f / 180; return toma == 1 ? Cam{{0, 76, 0}, 6.5f * g, -11.6f * g, 35 * g} : toma ? Cam{{0, 76, 0}, 6.5f * g, -6.3f * g, 33 * g} : Cam{{0, 76, 0}, 1.5f * g, 5.0f * g, 46 * g}; };
+    dorado(); E.cercaPasto = 250; E.orilla = 215; E.banco = .02f; E.cresta = .24f; E.centro = {GX, 20, GZ}; E.medio = 560; E.alta = toma; return;
   }
