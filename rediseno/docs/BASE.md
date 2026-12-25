@@ -60,7 +60,7 @@ Colores, letra, medidas y tiempos son variables de `comun/estilo/medidas.css`. *
 | `data-rueda` | dentro de este elemento la rueda del ratón se comporta normal (listas con scroll propio) |
 | `data-directo` | la liga abre sin transición |
 
-Todas las ligas internas ya hacen su paso entre páginas; no hay que hacer nada.
+Todas las ligas internas ya hacen su paso entre páginas; no hay que hacer nada. La cortina arranca con el clic, sin esperar: desde que el cursor o el dedo tocan la liga ya vienen en camino la página y la foto con la que sube, y su muestra chiquita se prepara en ese rato. Si la foto no alcanzó a llegar, la cortina entra sobre el azul mientras su orilla apenas asoma.
 
 ## Movimiento con código
 
