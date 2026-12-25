@@ -9,21 +9,22 @@ industria({ iconos });
 /* ——— Las tres escenas: se miden dos cosas y se dice qué pasa ——— */
 const resultado = (E, d) => { const n = E.$("[data-g=r]"), i = document.createElement("i"); i.textContent = d.r[0]; if (d.mal) i.dataset.e = "mal"; n.replaceChildren(i, ": " + d.r[1]); };
 const DATOS = ["a", "b", "r", "n"];
+if (!quieto()) $$(":is(#esc-ras, #esc-altura, #esc-visita) :is([data-g=a], [data-g=b], [data-g=r], [data-g=n])").forEach(n => n.classList.add("fuera"));   // antes de arrancar solo se leen los rótulos
 function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
-  const q = primera ? 0 : 209; for (const g of DATOS) E.$(`[data-g=${g}]`).classList.add("fuera"); E.$$(".pt").forEach(p => { E.letrero(p, false); p.classList.remove("ve", "mal", "bien"); });
+  const q = primera ? 0 : 201; for (const g of DATOS) E.$(`[data-g=${g}]`).classList.add("fuera"); E.$$(".pt").forEach(p => { E.letrero(p, false); p.classList.remove("ve", "mal", "bien"); });
   if (!primera) for (const g of ["h", "lb"]) E.$(`[data-g=${g}]`)?.classList.add("fuera");
   E.en(q, () => { pone(); for (const g of ["h", "lb"]) E.$(`[data-g=${g}]`)?.classList.remove("fuera"); for (const [g, v] of [["a", d.a], ["b", d.b]]) { const n = E.$(`[data-g=${g}]`); n.textContent = v; n.removeAttribute("data-e"); } resultado(E, d); const m = E.$("[data-g=n]"); m.textContent = d.n; if (d.mal) m.dataset.e = "mal"; else m.removeAttribute("data-e"); });
-  E.en(q + 160, () => E.letrero(puntos[0]));
-  E.en(q + 760, () => E.$("[data-g=a]").classList.remove("fuera")); E.en(q + 1060, () => E.$("[data-g=b]").classList.remove("fuera"));
-  if (malo) E.en(q + 1700, () => { E.$(`[data-g=${malo}]`).dataset.e = "mal"; });
-  if (puntos[1]) E.en(q + 1910, () => { E.letrero(puntos[1]); E.clase(".medida", "ve"); });
-  E.en(q + 2010 + tarde, () => { E.$("[data-g=r]").classList.remove("fuera"); E.$("[data-g=n]").classList.remove("fuera"); const p = E.$(`[data-pt=${puntos.at(-1)}]`); p.classList.add(d.mal ? "mal" : "bien"); E.di(d.di); });
+  E.en(q + 150, () => E.letrero(puntos[0]));
+  E.en(q + 750, () => E.$("[data-g=a]").classList.remove("fuera")); E.en(q + 1050, () => E.$("[data-g=b]").classList.remove("fuera"));
+  if (malo) E.en(q + 1650, () => { E.$(`[data-g=${malo}]`).dataset.e = "mal"; });
+  if (puntos[1]) E.en(q + 1850, () => { E.letrero(puntos[1]); E.clase(".medida", "ve"); });
+  E.en(q + 2000 + tarde, () => { E.$("[data-g=r]").classList.remove("fuera"); E.$("[data-g=n]").classList.remove("fuera"); const p = E.$(`[data-pt=${puntos.at(-1)}]`); p.classList.add(d.mal ? "mal" : "bien"); E.di(d.di); });
 }
 
 const UNIDADES = [
-  { h: "Tráiler", a: "1.40 m", b: "1.40 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
-  { h: "Torton", a: "1.40 m", b: "1.25 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
-  { h: "Camioneta", a: "1.40 m", b: "0.80 m", l: "no alcanza", r: ["Quedan muy lejos", "60 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda sesenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
+  { h: "Tráiler", a: "1.20 m", b: "1.20 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
+  { h: "Torton", a: "1.20 m", b: "1.05 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
+  { h: "Camioneta", a: "1.20 m", b: "0.70 m", l: "no alcanza", r: ["Quedan muy lejos", "50 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda cincuenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
 ];
 escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("l", d.l); } }); });
 
@@ -34,7 +35,7 @@ const TOPES = [
 ];
 escena("#esc-altura", (E, i, primera) => {
   const d = TOPES[i]; E.clase(".medida", "ve", false);
-  mide(E, d, primera, { puntos: ["punta", "tope"], malo: "a", tarde: 500, pone: () => { E.ya("h", d.h); E.ya("lb", d.lb); E.ya("l1", d.l); E.ya("l2", d.b); E.$("[data-pt=tope]").style.setProperty("--y", d.y + "%"); const y = d.y * 9, p = d.piso * 9; E.$$(".medida").forEach((m, k) => m.setAttribute("d", k ? `M798 ${p}H834M798 ${y}H834` : `M816 ${p}V${y}`)); } });
+  mide(E, d, primera, { puntos: ["punta", "tope"], malo: "a", tarde: 450, pone: () => { E.ya("h", d.h); E.ya("lb", d.lb); E.ya("l1", d.l); E.ya("l2", d.b); E.$("[data-pt=tope]").style.setProperty("--y", d.y + "%"); const y = d.y * 9, p = d.piso * 9; E.$$(".medida").forEach((m, k) => m.setAttribute("d", k ? `M798 ${p}H834M798 ${y}H834` : `M816 ${p}V${y}`)); } });
 });
 
 const VISITA = [
@@ -61,7 +62,7 @@ const guia = $("#guia"); if (guia) {
   const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta";
   // al contestar la tercera, las preguntas dejan su lugar al resultado; con teclado se quedan, para no quitarle el foco a nadie
   const filas = $(".guia-filas", guia), otra = $(".guia-otra", guia), muestra = e => { guia.dataset.va = e; filas.inert = e === "fin"; };
-  if (quieto()) marco.classList.add("ya"); else { muestra(""); alVer(marco, () => arma(marco), { umbral: .4 }); alVer(guia, () => muestra("plan"), { umbral: .3 }); }
+  marco.classList.add("ya"); if (quieto()) guia.classList.add("entra"); else { muestra(""); alVer($(".guia-panel", guia), () => muestra("plan"), { umbral: .08 }); alVer(guia, () => guia.classList.add("entra"), { umbral: 0, margen: "0px 0px -20% 0px" }); }
   otra.addEventListener("click", () => { muestra("plan"); $("input:checked", guia)?.focus({ preventScroll: true }); });
   guia.addEventListener("submit", e => e.preventDefault());
   guia.addEventListener("change", async () => {

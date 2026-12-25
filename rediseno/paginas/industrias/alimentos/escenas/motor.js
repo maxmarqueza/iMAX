@@ -1,10 +1,10 @@
 // Lo que hace correr las escenas de las cuatro páginas del agente 08.
-//   escena(marco, (E, i, primera) => { … }, { avanza, repite, unaVuelta })     avanza: pasa sola a la siguiente pestaña ([primera vuelta, las demás])   repite: vuelve a empezar
+//   escena(marco, (E, i, primera) => { … }, { arranca, avanza, repite, unaVuelta })     arranca: qué parte del marco tiene que verse (0 a 1)   avanza: pasa sola a la siguiente pestaña ([primera vuelta, las demás])   repite: vuelve a empezar
 // La función cuenta la escena de la opción i con E.en(ms, …): los ms se cuentan desde que empieza. Si se toca otra pestaña, lo pendiente se cancela y empieza la nueva.
-// La primera vez el reloj arranca ANTES milésimas antes de que la foto termine de armarse, como en la referencia: no depende de qué tan rápida sea la máquina.
+// La primera vez el reloj arranca justo cuando el marco cruza su punto, aunque la foto todavía se esté armando. Si la foto no ha llegado, la espera: los letreros señalan algo en ella.
 // Con «reducir movimiento» todo corre en orden y de golpe: queda el estado final.
 import { $, $$, alVer, cuadro, acota, quieto } from "../../../../comun/guion/utiles.js";
-const ANTES = 355, APAGA = 165;                                          // lo viejo se apaga, se cambia y aparece lo nuevo; nunca se enciman
+const APAGA = 165;                                                       // lo viejo se apaga, se cambia y aparece lo nuevo; nunca se enciman
 const frena = t => 1 - (1 - t) ** 3;
 const CELULAR = matchMedia("(max-width: 600px)");                         // el mismo corte que motor.css
 const BANDERA = '<svg viewBox="-.8 -.9 13.6 13.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11V1.5h7l-2 2.75 2 2.75h-7"/></svg>';
@@ -12,11 +12,11 @@ const BANDERA = '<svg viewBox="-.8 -.9 13.6 13.6" fill="none" stroke="currentCol
 // una línea suave que pasa por todos los puntos (en fracción de la foto), para un SVG de 1600×900
 export const curva = p => { const q = p.map(([x, y]) => [x * 1600, y * 900]), r = v => Math.round(v * 10) / 10; return q.map(([x, y], i) => { if (!i) return `M${r(x)} ${r(y)}`; const a = q[i - 2] ?? q[i - 1], b = q[i - 1], d = q[i + 1] ?? q[i]; return `C${r(b[0] + (x - a[0]) / 6)} ${r(b[1] + (y - a[1]) / 6)} ${r(x - (d[0] - b[0]) / 6)} ${r(y - (d[1] - b[1]) / 6)} ${r(x)} ${r(y)}`; }).join(""); };
 
-export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = false } = {}) {
+export function escena(donde, cuenta, { arranca = .45, avanza = 0, repite = 0, unaVuelta = false } = {}) {
   const raiz = typeof donde === "string" ? $(donde) : donde; if (!raiz) return;
   const botones = $$(".pes button", raiz), voz = $("[aria-live]", raiz), relojes = new Set(), cambios = new Map(), conteos = new Map();
   const sello = $(":scope > .ilustrativa", raiz.closest(".marco-escena") || raiz);
-  let elegida = 0, tocada = false, visible = false, empezo = false, cola = null, ventaja = 0;
+  let elegida = 0, tocada = false, visible = false, empezo = false, cola = null;
   const nodo = g => typeof g === "string" ? $(`[data-g="${g}"]`, raiz) : g;
   const luego = (ms, fn) => { const id = setTimeout(() => { relojes.delete(id); fn(); }, ms); relojes.add(id); return id; };
   const detiene = () => { relojes.forEach(clearTimeout); relojes.clear(); cambios.clear(); [...conteos.values()].forEach(para => para()); conteos.clear(); };
@@ -24,7 +24,7 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
 
   const E = {
     raiz, $: s => $(s, raiz), $$: s => $$(s, raiz),
-    en: (ms, fn) => cola ? cola.push([ms, cola.length, fn]) : luego(Math.max(0, ms - ventaja), fn),
+    en: (ms, fn) => cola ? cola.push([ms, cola.length, fn]) : luego(ms, fn),
     // pone el dato de una vez (al arrancar, o cuando la tarjeta entera ya está apagada)
     ya(g, texto, estado = "", bandera = false) { const n = nodo(g); conteos.get(n)?.(); clearTimeout(cambios.get(n)); n.classList.remove("fuera"); escribe(n, texto, estado, bandera); },
     // apaga lo viejo, cambia y prende lo nuevo
@@ -75,14 +75,14 @@ export function escena(donde, cuenta, { avanza = 0, repite = 0, unaVuelta = fals
   function corre(i) {
     const primera = !empezo; detiene(); empezo = true; elegida = i; botones.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
     if (quieto()) { cola = []; cuenta(E, i, primera); cola.sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (const [, , fn] of cola) fn(); cola = null; return; }
-    ventaja = primera && !tocada ? ANTES : 0; cuenta(E, i, primera); ventaja = 0;
-    const quita = primera && !tocada ? ANTES : 0, espera = [avanza].flat(); if (repite) luego(repite - quita, () => { if (visible) corre(i); else empezo = false; });
-    if (avanza && !tocada && !(unaVuelta && i === botones.length - 1)) luego((primera ? espera[0] : espera.at(-1)) - quita, () => { if (visible && !tocada) corre((i + 1) % botones.length); });
+    cuenta(E, i, primera); const espera = [avanza].flat(); if (repite) luego(repite, () => { if (visible) corre(i); else empezo = false; });
+    if (avanza && !tocada && !(unaVuelta && i === botones.length - 1)) luego(primera ? espera[0] : espera.at(-1), () => { if (visible && !tocada) corre((i + 1) % botones.length); });
   }
   botones.forEach((b, i) => b.addEventListener("click", () => { tocada = true; if (i !== elegida || !empezo) corre(i); }));
   raiz.addEventListener("elige", e => { tocada = true; corre(e.detail); });
-  const marco = raiz.closest(".ind-marco"), armada = () => !marco || marco.classList.contains("ya"); if (!armada()) { const m = new MutationObserver(() => { if (!armada()) return; m.disconnect(); if (visible && !empezo) corre(elegida); }); m.observe(marco, { attributes: true, attributeFilter: ["class"] }); }
-  alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) { if (armada()) corre(elegida); } else if (avanza && !unaVuelta && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: .35, una: false });
+  const marco = raiz.closest(".ind-marco"), foto = marco && $(":scope > img, :scope > picture > img", marco), llego = () => !foto || foto.naturalWidth > 0 || marco.classList.contains("ya");
+  const empieza = () => { if (empezo || !visible) return; if (llego()) corre(elegida); else ["load", "error"].forEach(q => foto.addEventListener(q, empieza, { once: true })); };
+  alVer(raiz, (_, si) => { visible = si; if (!si) return; if (!empezo) empieza(); else if (avanza && !unaVuelta && !tocada && !relojes.size) corre((elegida + 1) % botones.length); }, { umbral: arranca, una: false });
   new ResizeObserver(() => { esquina(); $$(".pt.con", raiz).map(n => [n, $(".let", n)]).forEach(([n, l], i, A) => acomoda(n, l, A.slice(0, i).map(x => x[1]))); }).observe(raiz); document.fonts?.ready.then(esquina);
   return { corre, E };
 }

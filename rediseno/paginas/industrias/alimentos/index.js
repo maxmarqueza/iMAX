@@ -9,21 +9,21 @@ escena("#esc-piso", E => {
   E.en(1800, () => { E.clase(".rec", "ve"); E.pon("n", "Siguiendo el agua hasta el canal"); });
   E.en(3000, () => E.pon("b", "Nada", "bien"));
   E.en(4300, () => { E.pon("v", "Listo para lavarse a diario", "bien"); E.pon("n", "Zoclo curvo y sin juntas abiertas", "", true); });
-});
+}, { arranca: .4 });
 
 /* ——— 2 · El andén: cada hueco que se cierra baja la temperatura ——— */
 escena("#esc-anden", E => {
   const grados = v => `${Math.round(v)} °C`, cierra = (ms, punto, dato, texto, antes) => { E.en(ms, () => { E.ya(dato, texto); E.clase(E.$(`[data-g=${dato}]`), "baja-grados"); if (antes) E.letrero(antes, false); }); E.en(ms + 200, () => E.letrero(punto)); };
   E.en(1400, () => E.pon("n", "La caja queda al ras del piso"));
-  E.en(1570, () => E.letrero("niveladora"));
+  E.en(1600, () => E.letrero("niveladora"));
   E.en(3400, () => { E.letrero("niveladora", false); E.pon("n", "Quedan huecos en las orillas"); });
-  E.en(3570, () => { E.letrero("sello"); E.letrero("tiras"); });
+  E.en(3600, () => { E.letrero("sello"); E.letrero("tiras"); });
   E.en(5810, () => { E.letrero("sello", false); E.letrero("tiras", false); E.pon("a", "32 °C"); E.pon("v", "Tres huecos abiertos"); E.pon("n", "Por ahí se escapa el frío"); });
   E.en(7600, () => { E.pon("v", "Cerrando"); E.pon("n", "Uno por uno"); });
   E.en(8000, () => E.pon("b", "32 °C")); E.en(8170, () => E.cifra("b", 32, 8, 2600, grados));
   cierra(8000, "niveladora", "c1", "−6 °C"); cierra(9000, "sello", "c2", "−11 °C", "niveladora"); cierra(10000, "tiras", "c3", "−7 °C", "sello");
   E.en(11000, () => { E.letrero("tiras", false); E.pon("v", "Listo para cargar", "bien"); E.pon("n", "El frío se queda adentro", "", true); });
-});
+}, { arranca: .4 });
 
 /* ——— 3 · Tres caminos que nunca se cruzan ——— */
 {
@@ -38,13 +38,13 @@ escena("#esc-anden", E => {
     CAMINOS.forEach((c, i) => c.r.forEach(([x, y], j) => { const s = document.createElement(j === c.k ? "button" : "span"); s.className = j === c.k && c.lado ? `pt pt--${c.lado}` : "pt"; s.dataset.c = i; if (j === c.k) { s.type = "button"; s.tabIndex = -1; s.addEventListener("click", () => caja.parentElement.dispatchEvent(new CustomEvent("elige", { detail: i }))); } s.style.cssText = `--x:${x * 100}%;--y:${y * 100}%`; if (j === c.k) { s.dataset.pt = "c" + i; s.innerHTML = `<span class="let"><b>${c.let}</b></span>`; } caja.append(s); }));
   }
   escena("#esc-caminos", (E, i, primera) => {
-    const c = CAMINOS[i], q = primera ? 930 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.letrero("c" + i); E.di(c.di); };
+    const c = CAMINOS[i], q = primera ? 900 : 0, elige = () => { E.$$(".pt").forEach(p => { p.classList.toggle("baja", +p.dataset.c !== i); p.classList.remove("con"); }); E.$$(".camino").forEach((p, j) => p.classList.toggle("ve", j === i)); E.letrero("c" + i); E.di(c.di); };
     if (primera) E.$$(".pt").forEach((p, j) => E.en(j * 35, () => p.classList.add("ve")));
     else { E.pon("t", c.t); E.pon("la", i === 2 ? "Salen de" : "Entra por"); E.pon("lb", c.lb); E.pon("a", "—", "falta"); E.pon("b", "—", "falta"); E.pon("v", "Revisando"); E.pon("n", "Contra los otros dos caminos"); }
     E.en(q, elige);
-    E.en(q + 1205, () => { E.pon("a", c.a); E.pon("n", "De la entrada a la salida"); });
-    E.en(q + 2105, () => E.pon("b", c.b));
+    E.en(q + 1200, () => { E.pon("a", c.a); E.pon("n", "De la entrada a la salida"); });
+    E.en(q + 2100, () => E.pon("b", c.b));
     E.en(q + 3300, () => E.$(`[data-pt=c${i}]`).classList.add("listo"));
     E.en(q + 3300, () => { E.pon("v", c.v, "bien"); E.pon("n", c.n, "", true); });
-  }, { avanza: [9140, 7475] });
+  }, { arranca: .4, avanza: [9105, 7475] });
 }

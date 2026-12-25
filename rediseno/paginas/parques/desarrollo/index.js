@@ -12,10 +12,10 @@ const REDES = [
   { t: "Datos, de ejemplo", a: "300 m", b: "0.6 m", v: "Fibra por ductos", e: "bien", n: "Con ductos libres para después", di: "Ejemplo de datos: la conexión está a trescientos metros. La fibra va en ductos, con lugar libre para después." }
 ];
 escena("#esc-redes", (E, i, primera) => {
-  const d = REDES[i], pone = primera ? E.ya : E.pon; if (!primera) E.clase(".pt", "con", false);
+  const d = REDES[i]; if (!primera) E.clase(".pt", "con", false);
   E.$$(".pt").forEach(p => { if (+p.dataset.r !== i) p.classList.remove("ve"); });
-  pone("t", d.t); pone("a", d.a); pone("b", d.b); pone("v", d.v, d.e); pone("n", d.n);
-  E.en(primera ? 300 : 225, () => { E.clase(`[data-r="${i}"]`, "ve"); E.letrero("r" + i); E.di(d.di); });
+  E.pon("t", d.t); E.pon("a", d.a); E.pon("b", d.b); E.pon("v", d.v, d.e); E.pon("n", d.n);
+  E.en(222, () => { E.clase(`[data-r="${i}"]`, "ve"); E.letrero("r" + i); E.di(d.di); });
 });
 
 /* ——— 2 · El terreno que se vuelve lotes ——— */
@@ -36,13 +36,13 @@ escena("#esc-redes", (E, i, primera) => {
     n([.01, .015, .355, .435], { paso: 2, ...listo(1, "1.9", 140) }), n([.37, .015, .68, .435], { paso: 2, ...listo(2, "1.6", 125) }), n([.695, .015, .99, .435], { paso: 2, ...listo(3, "1.5", 120) }),
     n([.01, .565, .355, .985], { paso: 2, ...listo(4, "1.9", 140) }), n([.37, .565, .68, .985], { paso: 2, ...listo(5, "1.6", 125) }),
     n([.695, .565, .99, .985], { paso: 2, otro: true, t: "Lote de servicios", la: "Superficie", a: "1.5 ha", lb: "Atiende a", b: "Todos", v: "No se vende", e: "aviso", n: "Subestación, cisterna y caseta" })
-  ], ELIGE = [0, 1, 6], DICE = ["Ejemplo: un terreno de doce hectáreas en una sola pieza, sin calles ni redes.", "Ejemplo: una calle principal de treinta metros da frente a seis lotes.", "Ejemplo: cinco lotes para naves y uno de servicios, cada uno con calle y redes hasta su lindero."];
-  const svg = document.querySelector("#esc-lotes svg"); if (svg) svg.innerHTML = PIEZAS.map((p, k) => `<g class="lote${p.otro || p.paso === 1 ? " lote--otro" : ""}" data-k="${k}"><path d="${p.d}"/></g>`).join("");
+  ], PASO = [2, 1, 0], ELIGE = [5, 1, 0], DICE = ["Ejemplo: cinco lotes para naves y uno de servicios, cada uno con calle y redes hasta su lindero.", "Ejemplo: una calle principal de treinta metros da frente a seis lotes.", "Ejemplo: un terreno de doce hectáreas en una sola pieza, sin calles ni redes."];   // pestañas: lotes, calles, terreno
+  const svg = document.querySelector("#esc-lotes svg"); if (svg) svg.innerHTML = PIEZAS.map((p, k) => `<g class="lote${p.otro || p.paso === 1 ? " lote--otro" : ""}${p.paso ? " ve" : ""}" data-k="${k}"><path d="${p.d}"/></g>`).join("");
   const s = escena("#esc-lotes", (E, i, primera) => {
     const ficha = (k, pone) => { const p = PIEZAS[k]; E.$$(".lote").forEach((n, j) => n.classList.toggle("elegido", j === k)); for (const [g, v, e] of [["t", p.t], ["la", p.la], ["a", p.a], ["lb", p.lb], ["b", p.b], ["v", p.v, p.e], ["n", p.n]]) pone(g, v, e); };
-    const cambia = () => { E.$$(".lote").forEach((n, j) => n.classList.toggle("ve", PIEZAS[j].paso === i || (i > 0 && PIEZAS[j].paso === i - 1))); ficha(ELIGE[i], primera ? E.ya : E.pon); E.di(DICE[i]); }; E.ficha = ficha;
-    if (primera) E.en(555, cambia); else cambia();
-  }, { avanza: 3400, unaVuelta: true });
+    const p = PASO[i], cambia = () => { E.$$(".lote").forEach((n, j) => n.classList.toggle("ve", PIEZAS[j].paso === p || (p > 0 && PIEZAS[j].paso === p - 1))); ficha(ELIGE[i], E.pon); E.di(DICE[i]); }; E.ficha = ficha;
+    if (primera) E.en(500, cambia); else cambia();
+  }, { arranca: .4 });
   s && svg.querySelectorAll(".lote").forEach((n, k) => { const ve = () => { if (n.classList.contains("ve") && !n.classList.contains("elegido")) s.E.ficha(k, s.E.pon); }; n.addEventListener("pointerenter", ve); n.addEventListener("click", ve); });
 }
 
@@ -55,9 +55,8 @@ escena("#esc-redes", (E, i, primera) => {
   ]; let antes = { a: 0, b: 0, p: 0 };
   escena("#esc-etapas", (E, i, primera) => {
     const d = ETAPAS[i], de = antes; antes = d; [0, 1, 2].forEach(k => { E.letrero("e" + k, false); E.clase(`[data-pt=e${k}]`, "ve", k <= i && !primera); });
-    if (!primera) { E.pon("t", d.t); E.pon("n", d.n); } E.$("[data-g=v]").dataset.e = d.e; const q = primera ? 420 : 0;
-    if (primera) { E.ya("a", "0"); E.ya("b", "0"); E.ya("v", "0 % del parque", d.e); }
+    if (!primera) { E.pon("t", d.t); E.pon("n", d.n); } E.$("[data-g=v]").dataset.e = d.e; const q = primera ? 400 : 0;
     E.en(q, () => { E.cifra("a", de.a, d.a, 720); E.cifra("b", de.b, d.b, 720); E.cifra("v", de.p, d.p, 720, v => `${Math.round(v)} % del parque`); });
-    E.en(q + 60, () => { E.clase(`[data-pt=e${i}]`, "ve"); E.letrero("e" + i); E.di(d.di); });
-  });
+    E.en(primera ? 500 : 170, () => { E.clase(`[data-pt=e${i}]`, "ve"); E.letrero("e" + i); E.di(d.di); });
+  }, { arranca: .4 });
 }
