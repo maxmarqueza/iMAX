@@ -102,7 +102,7 @@ También se probó en todo el sitio: 390×844, 820×1180 y 1440×900; las veinte
 
 **Lo que no se ha probado:** un iPhone real. Aquí solo hay Chromium.
 
-**Lo que falta de Max:** autorizar la publicación; los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; confirmar dos promesas de Construcción («Te avisamos cuando una termina y cuando algo necesita tu visto bueno» y «Un solo responsable contesta, de la primera estaca a la entrega»); naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
+**Lo que falta de Max:** autorizar la publicación; los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
 
 ## Orden de arranque
 
@@ -135,3 +135,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-25. Portada refinada: vuelo nuevo de punta a punta (pasto con cresta dorada, flores al frente, nubes grabadas con línea fina) y las lomas se quedan bajo la frase hasta que sube el papel, como en la referencia. Detrás de las ligas de la barra la nube se atenúa para que se lean. Computadora y tableta comparten un vuelo (13.5 MB) y el celular lleva el suyo (9.9 MB). Sin créditos.
 - 2026-12-25. Las veinte páginas se compararon en los mismos lugares al bajar y al subir (1440×900 y 390×844; Inicio también en 820×1180 y celular acostado) y once se revisaron en ventana baja de laptop (1366×657). De ahí salieron dos ajustes: en Inicio y en los cuatro servicios las nubes se deshacen detrás del menú para que las ligas se lean, y el título de Trabajos parte por ideas en celular.
 - 2026-12-25. Automotriz, `detalle-2` (la nave vista desde arriba, con piso alto y una rampa que sube): se le ofreció rehacerla en 8K por 6.25 créditos y Max decidió dejarla así.
+- 2026-12-25. Max: «Quitar las dos promesas». En `/construccion/` ya no se promete avisar al terminar cada etapa ni un solo responsable de principio a fin; «un solo responsable» también salió de Inicio, Proceso, Nosotros, Trabajos y Logística. «Un solo equipo» se queda. Todo el rediseño pasó a `main` ese mismo día, con permiso de Max y sin publicarse.
