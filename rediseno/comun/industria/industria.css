@@ -272,6 +272,8 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
 /* ——— Opcional: tarjeta de obra (cómo se levanta una nave), entre la lista y las preguntas ——— */
 .ind-caso { padding-bottom: clamp(96px, 12vw, 170px); }
 .ind-caso-caja { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); align-items: center; gap: 24px var(--hueco-columna); padding: clamp(16px, 2.4vw, 32px); border-radius: var(--r-tarjeta); background: var(--blanco); box-shadow: inset 0 0 0 1px var(--raya); }
+.ind-caso-caja:has(> .ind-caso-vista) { transition: opacity var(--lento) var(--curva-ui) .09s, translate var(--entrada) var(--curva) .09s; }   /* solo la que trae el panel de etapas: la mueve industria.js */
+html.js .ind-caso-caja:has(> .ind-caso-vista):not(.ya) { opacity: 0; translate: 0 28px; }
 .ind-caso-dice { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ind-caso-dice h2 { font: 400 var(--t-mg)/1.12 var(--letra); letter-spacing: -.025em; text-wrap: balance; }
 .ind-caso-dice p { max-width: 24rem; color: var(--tinta-2); text-wrap: pretty; }
@@ -292,13 +294,14 @@ html:not(.js) .ind-respuesta { grid-template-rows: 1fr; } html:not(.js) .ind-res
 .ind-caso-plan b { font-size: 1.25em; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
 .ind-caso-plan span { grid-column: 2; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ind-caso-plan em { grid-column: 3; grid-row: 1 / span 2; padding: .35em .8em; border-radius: var(--r-pildora); background: #e6f0fa; color: var(--acento); font-style: normal; font-weight: 600; white-space: nowrap; }
-.ind-caso-plan > li, .ind-caso-fin > * { opacity: 0; translate: 0 10px; transition: opacity .2s var(--curva-ui), translate .5s var(--curva); }
+.ind-caso-plan > li, .ind-caso-fin > * { opacity: 0; translate: 0 10px; transition: opacity .2s var(--curva-ui), translate .5s var(--curva); } .ind-caso-fin > * { translate: 0 12px; }
 .ind-caso-num { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .ind-caso-num b { font: 600 clamp(54px, 10cqw, 80px)/.95 var(--letra); letter-spacing: -.045em; } .ind-caso-num span { margin-top: .35em; font-size: clamp(14px, 2.2cqw, 18px); font-weight: 500; line-height: 1.5; }
 .ind-caso-pares { display: flex; gap: clamp(18px, 5cqw, 44px); } .ind-caso-pares > p { display: flex; flex-direction: column; align-items: center; line-height: 1.5; } .ind-caso-pares b { font-size: 1.3em; font-weight: 600; letter-spacing: -.015em; } .ind-caso-pares span { color: var(--tinta-2); white-space: nowrap; }
 [data-va="plan"] .ind-caso-plan, [data-va="fin"] .ind-caso-fin { opacity: 1; }
 [data-va="plan"] .ind-caso-plan > li, [data-va="fin"] .ind-caso-fin > * { opacity: 1; translate: 0 0; transition-delay: calc(.1s + var(--i, 0) * .22s); }
 [data-va="fin"] .ind-caso-fin > :nth-child(2) { transition-delay: .45s; }
+html:not(.js) :is(.ind-caso-plan, .ind-caso-plan > li) { opacity: 1; translate: 0 0; }   /* si el código no carga, se leen las tres etapas */
 [data-va="plan"] .ind-caso-foto { animation: ind-late .9s var(--curva-ui); }
 @keyframes ind-late { 40% { scale: 1.02; } }
 @media (max-width: 900px) { .ind-caso-caja { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; } .ind-caso-dice h2 { margin: 4px 0 8px; } .ind-caso-dice p { max-width: 24em; font-size: var(--c-s); } .ind-caso-dice .boton { margin-top: 14px; } .ind-caso-vista { order: -1; aspect-ratio: 3; max-height: none; } }

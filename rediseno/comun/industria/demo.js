@@ -16,7 +16,7 @@ const BANDERA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria
 /** Letrero con banderita y color:  texto: avisa("mal", "Se detiene") */
 export const avisa = (t, dice) => `<b class="es-${t}">${BANDERA}${dice}</b>`;
 
-export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, sola = 0, inicia = 0, alPoner } = {}) {
+export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, sola = 0, inicia = 0, puestas = false, alPoner } = {}) {
   const pieza = typeof donde === "string" ? $(donde) : donde; if (!pieza) return; const marco = $(".ind-marco", pieza), T = { ...TIEMPOS, ...tiempos };
   const c = crea("div", mas("ind-carta", carta), CARTA); marco.append(c);
   const de = (raiz, k) => Object.fromEntries($$(`[data-${k}]`, raiz).map(e => [e.dataset[k], e])), D = de(c, "d"), P = de(c, "p"), marcas = de(marco, "marca"), voz = D.r.parentElement;
@@ -115,7 +115,7 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
   function elige(i) {
     if (i === puesto && empezo) return; para(); puesto = i; const e = estados[i]; botones.forEach((b, j) => b.setAttribute("aria-pressed", j === i)); apaga();
     if (quieto()) { empezo = true; return deUna(e); }
-    if (!empezo && !tocada) { ponFoco(e); return escribe(e); }               // antes de verse solo se escribe el primer caso
+    if (!empezo && !tocada) { ponFoco(e); escribe(e); if (puestas) for (const [k, m] of Object.entries(marcas)) if (e.marcas?.[k]) enciende(m, { ...e.marcas[k], elegida: false }); return; }   // antes de verse solo se escribe el primer caso; con «puestas», sus puntos y letreros ya están
     empezo = true; pieza.classList.add("cambia"); if ((e.foto || base) !== ahora) { img.style.opacity = 0; luego(160, () => ponFoto(e)); } else ponFoco(e, true); luego(CAMBIO, () => { escribe(e); pieza.classList.remove("cambia"); }); corre(e, CAMBIO);
   }
   elige(inicia); const mira = new ResizeObserver(acomoda); [marco, hoja, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando terminan de cargar la letra o la foto

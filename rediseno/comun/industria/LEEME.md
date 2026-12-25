@@ -115,7 +115,8 @@ Todo lo que se escribe aquí es un ejemplo. No prometas medidas, plazos ni resul
   pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige una unidad" },   // nombre: para quien usa lector de pantalla
   inicia: 0,                                             // qué pestaña abre
   sola: 0,                                               // milésimas para pasar sola a la siguiente; 0 = no. Para siempre en cuanto alguien toca
-  tiempos: { marca: 150, entre: 300, a: 750, b: 1050, resultado: 2000 },       // cuándo aparece cada cosa, desde que se ve la foto
+  tiempos: { marca: 150, entre: 300, a: 750, b: 1050, resultado: 2000 },       // cuándo aparece cada cosa, desde que se ve un 45 % de la foto
+  puestas: false,                                        // true = los puntos y letreros del primer caso ya se ven desde antes de arrancar
   estados: [ {
     pestana: "Tráiler",                                  // con un solo estado no salen pestañas
     titulo: "Tráiler de 53 pies", dato: "Ejemplo",
@@ -190,6 +191,8 @@ export const uno = { dura: 6, dibuja(d, t) { d.linea(6, 60, 66, 60); const p = v
 ## Tarjeta de obra (opcional)
 
 `.ind-caso`, entre la lista y las preguntas. Enseña cómo se levanta una nave: la foto es generada, lleva «Imagen ilustrativa» y no se presenta como trabajo hecho por IMAX. Está en `logistica/index.html`.
+
+Se mueve sola: entra completa cuando su orilla de arriba pasa el 80 % de la pantalla. Adentro salen las tres etapas, a los 3 s las releva el resumen y vuelve a empezar mientras se ve; al salir de pantalla se vacía. Esto pasa solo si la tarjeta trae `.ind-caso-vista`: con otro panel dentro (como el cuestionario de `/naves/`), la plantilla no la esconde ni la mueve, y su página decide cómo entra.
 
 ## Antes de entregar una página
 
