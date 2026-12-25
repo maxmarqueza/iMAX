@@ -15,7 +15,7 @@ const hechas = industria({
   iconos,
   demos: {
     "#altura": {
-      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige la altura libre" }, tiempos, sola: SOLA,
+      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige la altura libre" }, tiempos, sola: SOLA, puestas: true,
       estados: [
         { pestana: "7 metros", titulo: "Nave de 7 m libres", dato: "Ejemplo", a: ["Niveles", "3"], b: ["Tarimas en 1,000 m²", "790"], resultado: ["bien", "La alcanza un montacargas común", ""], nota: "Con la tarima de 1.50 m ya cargada", marcas: niveles(3) },
         { pestana: "9 metros", titulo: "Nave de 9 m libres", dato: "Ejemplo", a: ["Niveles", "4"], b: ["Tarimas en 1,000 m²", "1,060"], resultado: ["bien", "Una tercera parte más", ""], nota: "Pide un montacargas retráctil", marcas: niveles(4) },
@@ -32,7 +32,7 @@ const hechas = industria({
       alPoner(e, { $ }) { $("[data-l]").textContent = e.letrero; },
     },
     "#rociadores": {
-      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige qué guardas" }, tiempos, sola: SOLA,
+      carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige qué guardas" }, tiempos, sola: SOLA, puestas: true,
       estados: [
         { pestana: "Abarrotes", titulo: "Lata y vidrio en caja", dato: "Ejemplo", a: ["Rociador", "Normal"], b: ["Aire libre abajo", "45 cm"], resultado: ["bien", "Basta la línea de techo", ""], nota: "Poco empaque, arde despacio", marcas: { punto: { x: 42.7, y: 29.5, texto: "<b>Línea 1</b><span>En el techo</span>" } } },
         { pestana: "Cartón", titulo: "Papel y cartón", dato: "Ejemplo", a: ["Rociador", "Gota grande"], b: ["Aire libre abajo", "90 cm"], resultado: ["bien", "Más agua desde el techo", ""], nota: "Cisterna y bomba se calculan juntas", marcas: { punto: { x: 56.2, y: 37.8, texto: "<b>Línea 2</b><span>En el techo</span>" } } },

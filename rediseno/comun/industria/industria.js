@@ -40,10 +40,10 @@ function dudas() {
   }));
 }
 
-// La tarjeta de obra: tres etapas, luego el resumen, y vuelve a empezar mientras se ve
+// La tarjeta de obra entra completa cuando su orilla pasa el 80 % de la pantalla. Adentro: tres etapas, luego el resumen, y vuelve a empezar mientras se ve; al salir se vacía
 function caso() {
-  const v = $(".ind-caso-vista"); if (!v) return; if (quieto()) { v.dataset.va = "plan"; return; } let reloj = 0; const pon = (e, ms, sigue) => { v.dataset.va = e; reloj = setTimeout(sigue, ms); }, plan = () => pon("plan", 3000, fin), fin = () => pon("fin", 3700, () => pon("", 300, plan));
-  alVer(v, (_, ve) => { clearTimeout(reloj); if (ve) plan(); }, { una: false, umbral: .5 });
+  const v = $(".ind-caso-vista"), caja = v?.parentElement; if (!v) return; if (quieto()) { caja.classList.add("ya"); v.dataset.va = "plan"; return; } alVer(caja, () => caja.classList.add("ya"), { umbral: 0, margen: "0px 0px -20% 0px" }); let reloj = 0; const pon = (e, ms, sigue) => { v.dataset.va = e; reloj = setTimeout(sigue, ms); }, plan = () => pon("plan", 3000, fin), fin = () => pon("fin", 3700, () => pon("", 300, plan));
+  alVer(v, (_, ve) => { clearTimeout(reloj); if (ve) plan(); else v.dataset.va = ""; }, { una: false, umbral: .08 });
 }
 
 export function industria({ iconos: mapa = {}, demos = {} } = {}) {
