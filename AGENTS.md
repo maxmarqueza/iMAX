@@ -12,14 +12,14 @@ Lo que decía este archivo antes del rediseño está en `docs/AGENTS-anterior.md
   - «La fidelidad al sitio de referencia será el principal criterio de aceptación de todo el proyecto.»
   - «No quiero que todas nuestras secciones terminen utilizando ilustraciones, dibujos, fondos blancos o diseños en blanco y negro. Quiero conservar la riqueza, variedad y diversidad visual del sitio de referencia.»
   - «Evita reinterpretaciones creativas innecesarias, simplificaciones, diseños genéricos, plantillas convencionales». «No agregues efectos arbitrarios que no correspondan con la experiencia original.»
-- Hay un coordinador (el chat «imax») y doce chats, uno por sección. El coordinador hace la portada, la base compartida, la integración y la revisión.
+- **Terminado y publicado en grupoimax.mx el 2026-12-25**, con permiso de Max: «cuando ya esté todo en main, no haya quedado nada en ramas, se publica y quiero borrar los chats». Lo hicieron un coordinador y doce chats, uno por sección; ya no existen. Todo quedó en `main`, y lo que hay que saber, en `rediseno/docs/`.
 
 Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mueve la referencia, con medidas), `rediseno/docs/MAPA.md` (qué página nuestra corresponde a cuál, menú, pie, datos y textos), `rediseno/docs/MAESTRO.md` (quién hace qué y en qué va) y `rediseno/docs/agentes/NN-*.md` (tus instrucciones).
 
 ## Reglas firmes
 
-1. **Nada se publica.** No toques `main` ni `gh-pages`, no abras pull requests y no subas a ninguna otra rama que la tuya (`rediseno/NN-nombre`). La integración vive en `main-3qeq64` y solo la mueve el coordinador.
-2. **Trabaja solo en tus carpetas** (están en tus instrucciones). Lo compartido (`rediseno/comun/`, `rediseno/herramientas/`, `rediseno/docs/` salvo tu entrega) no se modifica: si necesitas un cambio, pídelo en tu entrega y avísale al coordinador. Ningún agente toma decisiones globales de letra, color, espacios, menú, pie, botones, scroll ni transiciones.
+1. **Nada se publica sin que Max lo pida.** Se trabaja en `main` (o en una rama aparte que se junta a `main`). Lo que ve la gente sale de `gh-pages` y solo se cambia con `bash rediseno/herramientas/publica.sh "qué cambió"`; nunca se edita a mano ni se le empuja `main` directo.
+2. **Lo compartido afecta a todas las páginas** (`rediseno/comun/`): letra, color, espacios, menú, pie, botones, scroll y transiciones. Antes de cambiarlo, dilo; después, revisa todas las páginas en 1440×900 y 390×844. Dónde está cada cosa: `rediseno/docs/MAESTRO.md` y los `LEEME.md` de cada plantilla.
 3. **El repositorio es público.** No subas nada de Primero: ni capturas, ni fotos, ni videos, ni código, ni textos suyos. Las comparaciones lado a lado se guardan en `rediseno/capturas/`, que git ignora. Tampoco subas correos, claves ni datos personales.
 4. **Se reproduce el diseño, no se copia su material.** Mide proporciones, colores, tiempos y comportamiento, y constrúyelo con código, textos, fotos y dibujos nuestros. No descargues sus archivos para usarlos. No envíes sus formularios.
 5. **No inventes datos de IMAX:** ni cifras, ni clientes, ni certificaciones, ni ubicaciones, ni inventario, ni plazos, ni testimonios, ni premios. Donde la referencia enseña cifras, clientes o prensa, va un equivalente con información cierta. Lo que se sabe está en `rediseno/docs/MAPA.md`. En las escenas de interfaz los datos de ejemplo se entienden como ejemplo (medidas de un plano, pasos de una obra, un mensaje), nunca como un resultado de IMAX.

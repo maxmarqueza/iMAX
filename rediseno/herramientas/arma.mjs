@@ -18,7 +18,10 @@ function rellena(t, dir, datos) {
   }
   return t.replace(/\{\{icono (\S+?)\}\}/g, (m, n) => icono(n)).replace(/\{\{si (\w+)\}\}([\s\S]*?)\{\{fin\}\}/g, (m, k, b) => datos[k] ? b : "").replace(/\{\{(\w+)\}\}/g, (m, k) => k in datos ? limpio(datos[k]) : m).replace(/\{\{\{(\w+)\}\}\}/g, (m, k) => datos[k] ?? "");
 }
-const FINAL = process.argv.includes("--final");   // sin las páginas marcadas como borrador
+const FINAL = process.argv.includes("--final");   // para publicar: sin borradores, visible para buscadores, con dirección oficial, imagen para compartir y mapa del sitio
+const SITIO = "https://grupoimax.mx", negocio = { "@context": "https://schema.org", "@type": "Organization", name: "IMAX", url: SITIO + "/", logo: SITIO + "/recursos/compartir/icono-512.png", description: "Inmobiliaria, desarrolladora y constructora de naves y parques industriales: renta, venta y construcción a la medida.", areaServed: "MX", contactPoint: { "@type": "ContactPoint", contactType: "ventas", telephone: "+52 33 1467 1188", availableLanguage: "es" } };
+const compartir = i => { const f = `/recursos/compartir/${i.replace("/recursos/", "").replace(/\//g, "-").replace(/\.webp$/, ".jpg")}`; return hay(path.join(raiz, f)) ? f : (console.warn("falta la imagen para compartir", f), "/recursos/compartir/paisajes-inicio.jpg"); };   // en JPG de 1200×630: WhatsApp no siempre enseña las WebP
+const publica = (h, d) => d.ruta === "/404.html" ? h : h.replace('<meta name="robots" content="noindex, nofollow">', `<link rel="canonical" href="${SITIO + d.ruta}">`).replace(/<meta property="og:image"[^>]*>/, `<meta property="og:site_name" content="IMAX">\n<meta property="og:url" content="${SITIO + d.ruta}">\n<meta property="og:image" content="${SITIO + compartir(d.imagen)}">\n<meta name="twitter:card" content="summary_large_image">`).replace('<link rel="icon"', '<link rel="icon" href="/recursos/compartir/icono-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="/recursos/compartir/icono-180.png">\n<link rel="icon"').replace("</head>", d.ruta === "/" ? `<script type="application/ld+json">${JSON.stringify(negocio)}</script>\n</head>` : "</head>");
 const corto = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8);
 async function arma() {
   const t0 = Date.now(), M = mapa(), L = paginas().filter(d => !(FINAL && /"borrador"\s*:\s*true/.test(lee(path.join(d, "index.html")).slice(0, 600)))); fs.rmSync(sal, { recursive: true, force: true }); fs.mkdirSync(sal, { recursive: true });
@@ -40,13 +43,18 @@ async function arma() {
     const datos = { titulo: "IMAX", descripcion: "", piso: "papel", clase: "", imagen: "/recursos/paisajes/inicio.webp", nombre: k, whatsapp: M.contacto.whatsapp, whatsappTexto: M.contacto.whatsappTexto, anio: new Date().getFullYear(), ...dat, ruta };
     const cont = rellena(m ? s.slice(m[0].length) : s, d, datos);
     datos.colorBarra ??= datos.piso === "cielo" ? "#0065cc" : "#f3f4f6"; let h = plantilla.replace("{{{pestanas}}}", () => pestanas(M, ruta)).replace("{{{raices}}}", () => raices(M)).replace("{{{menus}}}", () => menus(M, ruta)).replace("{{{pie}}}", () => pie(M, ruta)).replace("{{{previo}}}", () => previo).replace("{{{estilos}}}", () => [E.comun, E[k]].filter(Boolean).map(x => `<link rel="stylesheet" href="${x}">`).join("")).replace("{{{guiones}}}", () => [J.comun, J[k]].filter(Boolean).map(x => `<script type="module" src="${x}"></script>`).join("")).replace("{{{contenido}}}", () => cont);
-    h = rellena(h, path.join(raiz, "comun"), datos); const f = ruta.endsWith(".html") ? path.join(sal, ruta) : path.join(sal, ruta, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, h); apunta(h);
+    h = rellena(h, path.join(raiz, "comun"), datos); if (FINAL) h = publica(h, datos); const f = ruta.endsWith(".html") ? path.join(sal, ruta) : path.join(sal, ruta, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, h); apunta(h);
     for (const x of h.matchAll(/\{\{[^}]*\}\}/g)) console.warn("sin resolver en", ruta, x[0]);
   }
   for (const r of [js, css]) for (const f of Object.keys(r.metafile.outputs)) if (hay(path.resolve(f))) apunta(lee(path.resolve(f)));
   for (const u of [...usados]) if (/\/industrias\/[\w-]+\/heroe\.webp$/.test(u) && hay(path.join(raiz, u.replace(".webp", "-ch.webp")))) usados.add(u.replace(".webp", "-ch.webp"));   // en el celular, el paso entre páginas pide la versión ligera (comun/guion/paso.js)
   let peso = 0; const porLlegar = []; for (const u of usados) { const a = path.join(raiz, u), b = path.join(sal, u); if (!hay(a) || fs.statSync(a).isDirectory()) { if (!/\.\w+$/.test(u)) continue; const prov = !FINAL && /\.(webp|jpe?g|avif|png)$/.test(u) && path.join(raiz, "herramientas/provisional", /industrias|nosotros|etapas|proceso/.test(u) ? "industria.webp" : "paisaje.webp"); if (prov) { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(prov, b); porLlegar.push(u); } else console.warn("falta el recurso", u); continue; } fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); peso += fs.statSync(a).size; }
   if (porLlegar.length) console.log("con foto provisional, mientras llega la buena:", porLlegar.join(" "));   // una foto que aún no existe se ve como un paisaje de prueba
+  if (FINAL) {
+    const hoy = new Date().toISOString().slice(0, 10), R = L.map(rutaDe).filter(r => r !== "/404.html").sort();
+    fs.writeFileSync(path.join(sal, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${R.map(r => `  <url><loc>${SITIO + r}</loc><lastmod>${hoy}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+    fs.writeFileSync(path.join(sal, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}/sitemap.xml\n`); fs.writeFileSync(path.join(sal, "CNAME"), "grupoimax.mx\n"); fs.writeFileSync(path.join(sal, ".nojekyll"), "");
+  }
   const rutas = new Set(L.map(rutaDe)); for (const x of ligas(M)) if (!rutas.has(x)) faltan.add(x);
   console.log(`listo: ${L.length} páginas, ${usados.size} recursos (${(peso / 1e6).toFixed(1)} MB) en ${Date.now() - t0} ms` + (faltan.size ? `\npor hacer: ${[...faltan].join(" ")}` : "")); faltan.clear();
 }

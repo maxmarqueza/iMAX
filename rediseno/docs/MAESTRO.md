@@ -3,7 +3,7 @@
 **Referencia obligatoria:** https://primero.com/?lang=es. Es la especificación visual, de estructura, de movimiento y de navegación. Solo cambian la información, la identidad y los recursos gráficos, que son de IMAX.
 **Criterio principal de aceptación (Max):** «La fidelidad al sitio de referencia será el principal criterio de aceptación de todo el proyecto.»
 **Coordinador general:** el chat «imax». Hace la portada, la base compartida, la integración, la revisión de cada entrega y la auditoría final.
-**Publicación:** nada se publica en grupoimax.mx hasta que Max lo autorice.
+**Publicación:** publicado en grupoimax.mx el 2026-12-25, con permiso de Max. Se publica con `bash rediseno/herramientas/publica.sh "qué cambió"`, solo cuando Max lo pida.
 
 Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
 
@@ -102,7 +102,7 @@ También se probó en todo el sitio: 390×844, 820×1180 y 1440×900; las veinte
 
 **Lo que no se ha probado:** un iPhone real. Aquí solo hay Chromium.
 
-**Lo que falta de Max:** autorizar la publicación; los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
+**Lo que falta de Max:** los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
 
 ## Orden de arranque
 
@@ -136,3 +136,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-25. Las veinte páginas se compararon en los mismos lugares al bajar y al subir (1440×900 y 390×844; Inicio también en 820×1180 y celular acostado) y once se revisaron en ventana baja de laptop (1366×657). De ahí salieron dos ajustes: en Inicio y en los cuatro servicios las nubes se deshacen detrás del menú para que las ligas se lean, y el título de Trabajos parte por ideas en celular.
 - 2026-12-25. Automotriz, `detalle-2` (la nave vista desde arriba, con piso alto y una rampa que sube): se le ofreció rehacerla en 8K por 6.25 créditos y Max decidió dejarla así.
 - 2026-12-25. Max: «Quitar las dos promesas». En `/construccion/` ya no se promete avisar al terminar cada etapa ni un solo responsable de principio a fin; «un solo responsable» también salió de Inicio, Proceso, Nosotros, Trabajos y Logística. «Un solo equipo» se queda. Todo el rediseño pasó a `main` ese mismo día, con permiso de Max y sin publicarse.
+- 2026-12-25. Max: «Pásalos a main» y «cuando ya esté todo en main, no haya quedado nada en ramas, se publica y quiero borrar los chats». Las catorce ramas quedaron juntas en `main`. Se publicó la versión final (20 páginas) con dirección oficial, mapa del sitio, íconos e imágenes para compartir (`recursos/compartir/`), que faltaban, y sin la marca que la escondía de los buscadores. El aviso de privacidad no se publicó: le faltan los datos legales y que lo vea un abogado; ninguna página lo enlaza. La versión anterior del sitio sigue en la historia de `gh-pages` (ed46164) y en las carpetas viejas de `main`.
