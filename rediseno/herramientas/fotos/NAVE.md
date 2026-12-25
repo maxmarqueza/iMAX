@@ -24,6 +24,7 @@ La maqueta a escala que fija la geometría de cada toma está en `maqueta/`: se 
 - Hueco techado de 5 m de ancho por 5.2 m de alto y 3.6 m de fondo, uno por nave.
 - Rampa de concreto que empieza a nivel y baja hacia la nave hasta quedar 1.20 m abajo. Muretes rectos a los lados con la orilla de arriba **a nivel**, pintada de amarillo: por eso el murete se ve más alto mientras más cerca de la nave.
 - Al fondo, frente de concreto de 1.20 m con dos topes de hule y rampa niveladora; arriba, una cortina blanca de 3 × 3.2 m con el umbral al nivel del piso de la nave. Rejilla de desagüe al pie. Bolardos amarillos en las esquinas.
+- El sello de hule negro va **por fuera**, en la cara de la fachada, y abraza la caja del tráiler: por dentro de la nave solo se ven el muro, las guías, la cortina enrollada y, por el claro, la caja. Con la caja puesta no entra luz por las orillas.
 - Tráiler de 53 pies metido de reversa: el piso de la caja queda al ras del piso de la nave y el tracto mira a la calle.
 
 ## Puertas y ventanas
@@ -41,3 +42,4 @@ La maqueta a escala que fija la geometría de cada toma está en `maqueta/`: se 
 3. ¿Cada diente tiene vidrio de un solo lado y la lámina baja hacia el canalón?
 4. ¿Las armaduras llegan a sus columnas? ¿Los polines cruzan las costillas?
 5. ¿Hay letras, marcas, placas o caras que se reconozcan?
+6. En las tomas desde adentro, ¿el hule quedó por fuera y pegado a la caja?
