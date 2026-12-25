@@ -24,6 +24,8 @@
 :is([data-cuadro="plano"], [data-cuadro="medido"], [data-cuadro="medidas"], [data-cuadro="estructura"]) .cn-plano::before { opacity: 1; }
 .cn-plano canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cn-nota { position: absolute; left: 1.6em; bottom: 1.3em; font-size: .68em; color: rgb(11 18 32 / .42); }
+.cn-nota--plano { left: auto; right: 1.4em; bottom: 1.1em; padding: .15em .35em; background: var(--blanco); } .cn-nota--cel { display: none; }
+@media (max-width: 640px) { .cn-nota--cel { display: block; } .sv-pieza[data-pieza="nota"] { display: none; } }   /* en celular el letrero de abajo taparía la nave del paisaje: la nota va dentro del plano */
 
 /* línea de las seis etapas */
 .cn-linea { display: grid; grid-template-columns: repeat(6, 1fr); height: 100%; padding: 1.2em .5em 0; font-size: .66em; line-height: 1.25; text-align: center; color: rgb(11 18 32 / .42); }
@@ -40,7 +42,8 @@
 /* fotos de la misma obra, una encima de la otra */
 .cn-foto { background: var(--area-cielo-fondo); }
 .cn-foto img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.sv-tablero .cn-foto img[data-en] { transition: opacity .5s var(--curva-ui); } .sv-tablero .cn-foto img.va { transition-delay: 0s; }
+/* la que sigue aparece encima; la anterior se quita cuando ya quedó tapada, para que nunca se vea el fondo */
+.sv-tablero .cn-foto img[data-en] { transition: opacity 0s .55s; } .sv-tablero .cn-foto img.va { z-index: 1; transition: opacity .5s var(--curva-ui); }
 .cn-foto .ilustrativa { font-size: .62em; right: 1.2em; bottom: 1em; }
 
 /* tu terreno o uno nuestro */
