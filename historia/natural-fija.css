@@ -1,4 +1,0 @@
-/* Sin JavaScript: la portada (la nave en partículas azul marino), quieta y con el título a la vista */
-.natural .pr__lienzo, .natural.natural[data-carga]::before { display: none; } .natural.natural.natural[data-carga] { background: #0264cb url("marino/foto-linea.webp?v=2") 50% 100% / cover no-repeat; } .natural.natural.natural[data-carga] .pr__texto :is(h1, p) { opacity: 1; }
-@media (max-aspect-ratio: 51/50) { .natural.natural.natural[data-carga] { background: #0264cb url("marino/foto-linea-alta.webp?v=2") 0 50% / cover no-repeat; } }
-@media (max-aspect-ratio: 31/50) { .natural.natural.natural[data-carga] { background-position: 0 0; } }

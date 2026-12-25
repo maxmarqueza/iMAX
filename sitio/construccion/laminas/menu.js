@@ -1,5 +1,0 @@
-// El dibujo del menú: media nave en su estructura y media ya terminada
-import * as o from "./obra.js"; const L = 36, D = 24, H = 8, S = 2.6; export default { tam: [420, 280], camara: { giro: 38, alto: 25, metros: 57, mira: [17, 9, 3.6] }, celular: { tam: [210, 140], camara: { metros: 57 } }, densidad: 2, ajustes: { suelo: false, calidad: .55 }, dibuja(M) {
-  for (const x of [0, 9, 18]) for (const y of [0, D]) o.zapata(M, x, y, { tope: 0, fondo: -1.9, ancho: 2.2 }); o.esqueleto(M, [0, 9, 18], [0, D], H, S, { armaduras: 3, lar: 2, fin: false, vientos: [0], paso: 2 }); for (const y of [0, D]) for (let i = 0; i < 2; i++) o.contratrabe(M, [9 * i + .5, y], [9 * i + 8.5, y], { z0: -.8, z1: 0 }); M.caja(18, 0, -.8, L, D, 0, { t: .1, f: 15, g: .9 }, "tfi");
-  o.muro(M, "x", D, 18, L, H, { v: -1 }); o.muro(M, "y", 18, 0, D, H, { cols: 3 }); o.sierra(M, 18, 0, L, D, H, { dientes: 2, sube: S }); o.muro(M, "x", 0, 18, L, H, { cols: 2 }); for (const x of [22.5, 31.5]) o.cortina(M, x, 0, { ancho: 3.4, alto: 4.2 });
-} };

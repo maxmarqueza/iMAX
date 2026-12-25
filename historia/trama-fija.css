@@ -1,5 +1,0 @@
-/* Solo se carga si el navegador tiene apagado JavaScript: pone la imagen fija y deja el título a la vista. */
-.trama::after { content: ""; position: absolute; inset: 0; z-index: 0; background: #fff 0 100% / cover no-repeat; }
-.trama[data-opcion="a"]::after { background-image: url("fija/puntos-a-d.webp"); } .trama[data-opcion="b"]::after { background-image: url("fija/puntos-b-d.webp"); }
-@media (max-aspect-ratio: 4/5) { .trama[data-opcion="a"]::after { background-image: url("fija/puntos-a-m.webp"); } .trama[data-opcion="b"]::after { background-image: url("fija/puntos-b-m.webp"); } }
-.trama__obra { display: none; }

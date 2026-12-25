@@ -1,3 +1,0 @@
-// De cerca: la entrada, vista casi de frente desde la carretera, con sus plumas que suben y bajan
-import { parque } from "./parque.js"; import { flotaDe, plumas } from "./flota.js"; import { RUMBOS_DE, carriles } from "./cerca.js";
-export default { tam: [1100, 703], densidad: 1.24, camara: { giro: 62, alto: 24, metros: 82, mira: [10, 122, 4] }, ajustes: { borde: 90, calidad: 0.12 }, celular: { tam: [230, 189], camara: { metros: 56, mira: [9, 122, 4] }, ajustes: { borde: 21, calidad: 0.1 } }, rutas: { ...carriles(-24, 74), plumas: { puntos: [[9, 112], [9, 134]], ancho: 5, alto: 5 } }, moviles: { ...flotaDe(RUMBOS_DE.acceso), ...plumas }, dibuja(M) { parque(M); } };

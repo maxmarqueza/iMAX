@@ -1,9 +1,0 @@
-// Vuelve a hacer las imágenes, el orden de construcción y las partículas de la portada institucional con Blender (sin créditos). Uso: node tools/hornea-insti.mjs [a|b] [ancha|alta]   ·   node tools/hornea-insti.mjs moviles
-// Después: node tools/build-historia.mjs insti, node tools/graba-insti.mjs a|b [alto] y subir el ?v= (también V en historia/src/insti/motor.js)
-import { execFileSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { homedir, tmpdir } from "node:os"; import { fileURLToPath } from "node:url";
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), BL = "/Applications/Blender.app/Contents/MacOS/Blender", ff = homedir() + "/.local/bin/ffmpeg", sal = path.join(raiz, "historia/insti"), [o, c] = process.argv.slice(2), corre = (py, ...a) => { const t = execFileSync(BL, ["-b", "--factory-startup", "-P", path.join(raiz, "historia/blender", py), "--", ...a], { encoding: "utf8", maxBuffer: 1e9, stdio: ["ignore", "pipe", "pipe"] }); if (!/^LISTA/m.test(t)) throw new Error(t.slice(-2000)); console.log(t.match(/^LISTA.*/m)[0]); };
-if (o === "moviles") corre("insti_moviles.py", path.join(sal, "moviles.bin"));
-else for (const op of o ? [o] : ["a", "b"]) for (const cual of c ? [c] : ["ancha", "alta"]) {
-  const tmp = fs.mkdtempSync(path.join(tmpdir(), "insti-")), n = op + (cual === "alta" ? "-alto" : ""), w = (k, ...x) => execFileSync(ff, ["-v", "error", "-y", "-i", `${tmp}/${n}-${k}.png`, ...x, "-c:v", "libwebp", ...(k === "m" ? ["-lossless", "1", "-compression_level", "6"] : ["-quality", k === "f" ? "90" : "80"]), `${sal}/${n}-${k}.webp`]);
-  corre("insti_hornea.py", op, cual, tmp, cual === "alta" ? "1600" : "2880", "200"); w("f"); w("e"); w("m", "-pix_fmt", "bgra"); for (const k of ["bin", "json"]) fs.copyFileSync(`${tmp}/${n}.${k}`, `${sal}/${n}.${k}`);
-}

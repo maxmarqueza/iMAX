@@ -1,4 +1,0 @@
-// La nave se arma completa, con partículas; en cuanto queda, se separa en sus capas. El botón la junta y la vuelve a separar
-const f = document.querySelector(".cn-nave"), b = document.querySelector(".cn-mueve");
-if (f) { const abre = (v) => { f.classList.toggle("cn-abierta", v); if (b) b.textContent = v ? "Juntar la nave" : "Separar la nave"; }, lista = () => new Promise((s) => { if (f.classList.contains("lamina--lista")) return s(); const o = new MutationObserver(() => { if (f.classList.contains("lamina--lista")) { o.disconnect(); s(); } }); o.observe(f, { attributes: true, attributeFilter: ["class"] }); }), poco = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  Promise.all([lista(), ...[...f.querySelectorAll(".cn-capa img")].map((i) => i.decode().catch(() => {}))]).then(() => { f.classList.add("cn-puesta"); setTimeout(() => abre(true), poco ? 0 : 420); }); b?.addEventListener("click", () => abre(!f.classList.contains("cn-abierta"))); }

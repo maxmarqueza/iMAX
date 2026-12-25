@@ -1,3 +1,0 @@
-/* Sin JavaScript: la misma toma, ya terminada y quieta */
-.toma { background: #fff url("toma/fija-d.webp") 0 0 / cover no-repeat; } .toma :is(.toma__lienzo, .toma__avisos, .toma__barra) { display: none; } .toma button[data-verbo] { cursor: default; }
-@media (max-width: 860px) and (orientation: portrait) { .toma { background: #fff url("toma/fija-m.webp") 50% 100% / cover no-repeat; } }

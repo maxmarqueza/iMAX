@@ -1,2 +1,0 @@
-import { tramo } from "./tramo.js"; import { auto, rutas, rutaAuto } from "./camion.js"; import * as p from "../../comun/laminas/piezas.js"; const { contra } = rutas();
-export default tramo((M, t) => { M.dentro(p.mat(-t.PASO), () => t.medida(M, { conGrua: false })); t.parque(M); }, { x: 27.82, metros: 62, v: -1.55, suelo: { pozos: [14, 36], tomas: [[18, -4]], redes: [[0, 90, -2.5, .22], [0, 90, -3.1, .22], [0, 90, -6.3, .4]] }, rutas: { contra, ...rutaAuto(0) }, moviles: auto(p) });

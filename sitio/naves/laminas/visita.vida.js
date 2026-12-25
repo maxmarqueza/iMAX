@@ -1,9 +1,0 @@
-// Dos personas hacen el recorrido de la visita y se detienen en cada parada; la página marca en la lista lo que toca revisar
-import { CAMINO } from "./visita-camino.js"; const V = 2.1, ESPERA = 2.6, PARADAS = [[3.4, 7], [14.6, 25.6], [27, 25.6], [40, 14.5], [32.2, 3.6], [17.6, -7]], lim = (v) => Math.min(1, Math.max(0, v));
-const S = [0]; for (let i = 1; i < CAMINO.length; i++) S.push(S[i - 1] + Math.hypot(CAMINO[i][0] - CAMINO[i - 1][0], CAMINO[i][1] - CAMINO[i - 1][1])); const L = S[S.length - 1], en = (s) => { let i = 1; while (i < S.length - 1 && S[i] < s) i++; const u = lim((s - S[i - 1]) / (S[i] - S[i - 1])), a = CAMINO[i - 1], b = CAMINO[i]; return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, d: Math.abs(b[0] - a[0]) > .1 ? (b[0] > a[0] ? "va" : "viene") : b[1] > a[1] ? "sube" : "baja" }; };
-const P = PARADAS.map(([x, y]) => { let m = 1e9, k = 0; for (let s = 0; s < L; s += .1) { const q = en(s), d = Math.hypot(q.x - x, q.y - y); if (d < m) { m = d; k = s; } } return k; }), FIN = L / V + P.length * ESPERA + 3;
-export default ({ pon }) => { let antes = -2, sec; return (t0) => {
-  sec ??= document.getElementById("visita"); let t = (t0 + 1) % FIN, s = 0, parada = -1, quieto = false; for (let i = 0; i <= P.length; i++) { const h = i < P.length ? P[i] : L, d = (h - s) / V; if (t < d) { s += t * V; break; } t -= d; s = h; if (i === P.length) break; parada = i; if (t < ESPERA) { quieto = true; break; } t -= ESPERA; }
-  if (parada !== antes) { antes = parada; sec?.dispatchEvent(new CustomEvent("parada", { detail: parada })); }
-  const alfa = lim(s / 1.6) * lim((L - s) / 1.6); for (const [atras, lado] of [[0, .42], [.9, -.42]]) { const q = en(Math.max(0, s - atras)), v = q.d === "va" || q.d === "viene"; pon(q.d, { x: q.x + (v ? 0 : lado), y: q.y + (v ? lado : 0), cuadro: quieto ? 0 : ((((s - atras) / 1.5) % 1) + 1) % 1 * 8 % 8 / 7.001, alfa }); }
-}; };

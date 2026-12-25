@@ -1,3 +1,0 @@
-import { disponibles } from "/sitio/naves/disponibles.js"; disponibles("venta");
-// las cinco capas se arman juntas, como un solo inmueble, y luego se separan
-const pila = document.querySelector(".vt-pila"), figs = [...pila.querySelectorAll(".lamina")], abre = () => pila.classList.add("abierta"); if (window.IMAX.poco) abre(); else { const lista = (f) => new Promise((s) => { if (f.classList.contains("lamina--lista")) return s(); const m = new MutationObserver(() => { if (f.classList.contains("lamina--lista")) { m.disconnect(); s(); } }); m.observe(f, { attributes: true, attributeFilter: ["class"] }); }); Promise.race([Promise.all(figs.map(lista)), new Promise((s) => setTimeout(s, 6000))]).then(() => setTimeout(abre, 420)); }
