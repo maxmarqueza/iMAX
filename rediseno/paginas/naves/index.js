@@ -22,9 +22,9 @@ function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
 }
 
 const UNIDADES = [
-  { h: "Tráiler", a: "1.40 m", b: "1.40 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
-  { h: "Torton", a: "1.40 m", b: "1.25 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
-  { h: "Camioneta", a: "1.40 m", b: "0.80 m", l: "no alcanza", r: ["Quedan muy lejos", "60 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda sesenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
+  { h: "Tráiler", a: "1.20 m", b: "1.20 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
+  { h: "Torton", a: "1.20 m", b: "1.05 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
+  { h: "Camioneta", a: "1.20 m", b: "0.70 m", l: "no alcanza", r: ["Quedan muy lejos", "50 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda cincuenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
 ];
 escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("l", d.l); } }); });
 
