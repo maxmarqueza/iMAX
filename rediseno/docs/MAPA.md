@@ -42,7 +42,7 @@ Qué página nuestra se construye con cuál de la referencia, con qué informaci
 ## Lo que se sabe de IMAX (y nada más)
 
 - Renta, vende y construye naves industriales; desarrolla parques industriales. Inmobiliaria, desarrolladora y constructora.
-- La nave se construye a la medida, en el terreno del cliente o en uno de IMAX. Un solo responsable del terreno a la entrega.
+- La nave se construye a la medida, en el terreno del cliente o en uno de IMAX.
 - Sus naves: lámina blanca, techo en diente de sierra con luz natural, rodapié de ladrillo, columnas blancas. Andenes techados con rampa que baja, para que la caja quede al ras del piso.
 - Etapas de una obra: terreno, plataforma, cimentación, estructura, cubierta y muros, acabados y entrega.
 - Las fotos y los videos reales de obra que ya había **no se usan** ni sirven de base para dibujar (Max, 2026-12-24).
@@ -56,7 +56,7 @@ Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Ú
 | En la referencia | En la nuestra |
 |---|---|
 | Tira de logos de clientes | Tira de tipos de operación con ícono blanco chico (almacén, ensamble, última milla, frío, refacciones…) |
-| Cifras de resultados | Un número cierto (seis etapas, un solo responsable) o una medida de un plano de ejemplo |
+| Cifras de resultados | Un número cierto (seis etapas) o una medida de un plano de ejemplo |
 | Caso de éxito | Cómo se levanta una nave, contada por etapas, con imágenes nuevas y su etiqueta |
 | Inversionistas y prensa | Guías y preguntas que ayudan a decidir |
 | Fundadores | Las tres caras de la empresa: inmobiliaria, desarrolladora y constructora |
