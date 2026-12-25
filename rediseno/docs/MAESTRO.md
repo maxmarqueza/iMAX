@@ -54,18 +54,55 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 | Nº | Chat | Entorno comprobado | Razonamiento comprobado | Etapa | Evidencias | Observaciones | Correcciones pendientes | Verificaciones | Aprobación del coordinador |
 |---|---|---|---|---|---|---|---|---|---|
 | 00 | este chat | Sí, nube | Sí, MAX | Portada elegida por Max como definitiva; se sigue perfeccionando | `docs/REFERENCIA.md`, `paginas/inicio/portada.*`, `herramientas/paisaje/` | La publicada no se toca hasta que autorice publicar | Comparación final lado a lado en los tres tamaños | Portada en 5 tamaños, bajando y subiendo; entrada; rueda; teclado; movimiento reducido; visor privado en computadora y celular; franja de la barra comparada con la referencia | — |
-| 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/01.md` | — | Paisajes definitivos ya puestos; falta su revisión | Las suyas, en `docs/entregas/01.md` | Pendiente de la revisión final |
-| 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/02.md` | Repaso con la base nueva pedido el 2026-12-24 | Fotos de industrias | Las suyas, en `docs/entregas/02.md` | Pendiente de la revisión final |
-| 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/03.md` | — | Paisaje definitivo ya puesto; falta su revisión | Las suyas, en `docs/entregas/03.md` | Pendiente de la revisión final |
-| 04 | `session_01AbPSw8RvFCQSYN37Vy8qjs` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/04.md` | Paisaje con la toma más baja que pidió | Ninguna: repasada con el paisaje definitivo, sin nada que corregir | Las suyas, en `docs/entregas/04.md` | Pendiente de la revisión final |
-| 05 | `session_01AbPSw8X2L3DHiDkWf5w17r` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/05.md` | — | Seis fotos de etapas; dos promesas del texto por confirmar con Max. Repasada con el paisaje definitivo | Las suyas, en `docs/entregas/05.md` | Pendiente de la revisión final |
-| 06 | `session_01AbPSw7KrbPyv7zuLsvcB23` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/06.md` | — | Ninguna: repasada con el paisaje definitivo. Mejora opcional: subir la nube de la toma vertical | Las suyas, en `docs/entregas/06.md` | Pendiente de la revisión final |
-| 07 | `session_01AbPSw5vsD6ntb3Cfmrrang` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/07.md` | — | 4 fotos principales y 12 de detalle | Las suyas, en `docs/entregas/07.md` | Pendiente de la revisión final |
-| 08 | `session_01AbPSw8Rn4y7dPK6bEYjxEo` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/08.md` | Repaso con la base nueva pedido el 2026-12-24 | 4 fotos principales y 12 de detalle | Las suyas, en `docs/entregas/08.md` | Pendiente de la revisión final |
-| 09 | `session_01AbPSwAPgNFB2LwDbopJDwx` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/09.md` | — | Repaso con la base nueva | Las suyas, en `docs/entregas/09.md` | Pendiente de la revisión final |
-| 10 | `session_01AbPSw7sjFAV9WJqr6mRYMZ` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/10.md` | Repaso con la base nueva pedido el 2026-12-24 | Foto `mesa.webp` | Las suyas, en `docs/entregas/10.md` | Pendiente de la revisión final |
-| 11 | `session_01AbPSw6RA41W6i4kPm5b8Xh` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/11.md` | Repaso con la base nueva pedido el 2026-12-24 | Seis fotos de etapas | Las suyas, en `docs/entregas/11.md` | Pendiente de la revisión final |
-| 12 | `session_01AbPSw7NxceisoaVAj3xdNc` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada e integrada en `main-3qeq64` | `docs/entregas/12.md` | Repaso con la base nueva pedido el 2026-12-24 | Datos de la empresa para el aviso de privacidad (los da Max) | Las suyas, en `docs/entregas/12.md` | Pendiente de la revisión final |
+| 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/01.md` | — | Ninguna | Las suyas, en `docs/entregas/01.md`. Del coordinador: lado a lado con `#que-hacemos` en los tres tamaños | **Aprobada** |
+| 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/02.md` | Ya con las fotos nuevas de industrias y de obra | Ninguna | Las suyas, en `docs/entregas/02.md`. Del coordinador: lado a lado con `#como` a la hoja final en los tres tamaños | **Aprobada** |
+| 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/03.md` | Más larga que su referencia: conserva la sección de WhatsApp y una parada más | Ninguna | Las suyas, en `docs/entregas/03.md`. Del coordinador: lado a lado con `/product/bi`; tablero fijo en cuatro tabletas; celular chico y acostado | **Aprobada** |
+| 04 | `session_01AbPSw8RvFCQSYN37Vy8qjs` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/04.md` | Más larga que su referencia: cuenta más pasos de la compra | Ninguna | Las suyas, en `docs/entregas/04.md`. Del coordinador: lado a lado con `/product/ontology`; tablero fijo en cuatro tabletas; celular chico | **Aprobada** |
+| 05 | `session_01AbPSw8X2L3DHiDkWf5w17r` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/05.md` | — | Dos promesas del texto por confirmar con Max (abajo) | Las suyas, en `docs/entregas/05.md`. Del coordinador: lado a lado con `/product/agents`; tablero fijo en cuatro tabletas; celular chico y acostado | **Aprobada** |
+| 06 | `session_01AbPSw7KrbPyv7zuLsvcB23` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/06.md` | — | Ninguna | Las suyas, en `docs/entregas/06.md`. Del coordinador: lado a lado con `/product/internal-apps`; tablero fijo en cuatro tabletas; celular chico | **Aprobada** |
+| 07 | `session_01AbPSw5vsD6ntb3Cfmrrang` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/07.md` | Ya con sus 16 fotos nuevas | Ninguna | Las suyas, en `docs/entregas/07.md`. Del coordinador: las cuatro lado a lado con su referencia; miden lo mismo | **Aprobada** |
+| 08 | `session_01AbPSw8Rn4y7dPK6bEYjxEo` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/08.md` | Ya con sus 16 fotos nuevas; una se corrigió a mano (andén frío) | Opcional: rehacer «detalle 2» de Automotriz, 6.25 créditos, si Max lo autoriza | Las suyas, en `docs/entregas/08.md`. Del coordinador: las cuatro lado a lado con su referencia; miden lo mismo | **Aprobada** |
+| 09 | `session_01AbPSwAPgNFB2LwDbopJDwx` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/09.md` | Cuenta cómo se levanta una nave, con imágenes nuevas; lleva una tira de ocho momentos que la referencia no tiene | Ninguna | Las suyas, en `docs/entregas/09.md`. Del coordinador: lado a lado con `/customers/sede` | **Aprobada** |
+| 10 | `session_01AbPSw7sjFAV9WJqr6mRYMZ` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/10.md` | Video nuevo, hecho con las fotos nuevas y programa propio | Ninguna | Las suyas, en `docs/entregas/10.md`. Del coordinador: lado a lado con `/about`; video en los tres tamaños; los tres giros con el dedo en celular y tableta | **Aprobada** |
+| 11 | `session_01AbPSw6RA41W6i4kPm5b8Xh` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/11.md` | Preguntas y glosario son más largos porque llevan más renglones | Ninguna | Las suyas, en `docs/entregas/11.md`. Del coordinador: las tres lado a lado con `/resources`, `/careers` y `/security`; visor del recorrido | **Aprobada** |
+| 12 | `session_01AbPSw7NxceisoaVAj3xdNc` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/12.md` | La ventana de contacto y el formulario mandan a WhatsApp | Datos de la empresa para el aviso de privacidad (los da Max) | Las suyas, en `docs/entregas/12.md`. Del coordinador: contacto, privacidad y 404 lado a lado con su referencia; la nube de la 404 se bajó al cielo nuevo | **Aprobada**; privacidad, como borrador |
+
+## Revisión final
+
+Cada página se abrió junto a su referencia en el mismo tamaño de pantalla y en la misma posición (`herramientas/compara.cjs`), y se corrigió hasta no dejar diferencias importantes. Las hojas de comparación están en `rediseno/capturas/`, que git ignora: aquí no se sube nada de la referencia.
+
+Recorrido con scroll a 1440×900, en pixeles:
+
+| Página | Referencia | Allá | Aquí | Por qué difiere |
+|---|---|---|---|---|
+| Inicio | `/` | 9554 | 9554 | — |
+| Renta | `/product/bi` | 3547 | 4348 | una parada más y la sección de WhatsApp |
+| Venta | `/product/ontology` | 4006 | 5247 | más pasos de la compra |
+| Construcción a la medida | `/product/agents` | 4914 | 4925 | — |
+| Parques | `/product/internal-apps` | 3475 | 3475 | — |
+| Logística | `/industries/retail` | 5779 | 5779 | — |
+| Manufactura | `/industries/manufacturing` | 5252 | 5252 | — |
+| Almacenamiento | `/industries/consumer-packaged-goods` | 5363 | 5364 | — |
+| Comercio electrónico | `/industries/financial-services` | 5226 | 5226 | — |
+| Alimentos | `/industries/insurance` | 5187 | 5187 | — |
+| Automotriz | `/industries/governance` | 5417 | 5417 | — |
+| Desarrollo de parques | `/industries/real-estate` | 5187 | 5187 | — |
+| Naves | `/industries/retail` | 5779 | 5816 | — |
+| Trabajos | `/customers/sede` | 3902 | 5002 | los ocho momentos de una obra |
+| Nosotros | `/about` | 3318 | 3318 | — |
+| Proceso de obra | `/resources` | 3273 | 3380 | — |
+| Preguntas | `/careers` | 1530 | 5822 | son más preguntas que vacantes |
+| Glosario | `/security` | 2500 | 4512 | son más palabras |
+| Contacto | `/careers/ai-engineer-fde` | 3833 | 2987 | menos texto antes del formulario |
+| Privacidad | `/privacy-clients` | 14006 | 4318 | un documento legal más corto |
+
+Inicio en tableta: 9924 y 9924. En celular: 9426 allá y 9260 aquí.
+
+También se probó en todo el sitio: 390×844, 820×1180 y 1440×900, tabletas de 744 a 820 de ancho, celular chico (360×740 y 390×664) y celular acostado; subir además de bajar; menú con cursor y con el dedo; teclado en las 22 rutas; ligas y paso entre páginas; movimiento reducido; sin barra horizontal ni errores en consola.
+
+**Lo que no se ha probado:** un iPhone real. Aquí solo hay Chromium.
+
+**Lo que falta de Max:** autorizar la publicación; los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; confirmar dos promesas de Construcción («Te avisamos cuando una termina y cuando algo necesita tu visto bueno» y «Un solo responsable contesta, de la primera estaca a la entrega»); naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
 
 ## Orden de arranque
 
@@ -91,3 +128,7 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-24, 16:52 (hora de México). Portada: Max vio las dos juntas y contestó «1», la nueva (vuelo sobre lomas hasta la nave). Queda como la del sitio nuevo.
 - 2026-12-24. El video de Nosotros y de Proceso de obra se hizo de nuevo con las trece fotos nuevas y programa propio (`herramientas/pelicula/`), sin gastar créditos. Ya no queda ninguna toma anterior en el sitio nuevo.
 - 2026-12-24. Se revisaron como constructor las fotos de andenes ya puestas. Una fallaba: en Alimentos, «Un andén que no pierde el frío» traía el hule del sello por dentro de la nave y dejaba ver el día alrededor de la caja. Se corrigió a mano y sin créditos (`herramientas/fotos/anden-frio.py`). La de Automotriz con piso levantado, rampa que sube y escalones es una construcción posible, pero no como las de IMAX: rehacerla cuesta 6.25 créditos y se le consulta a Max.
+- 2026-12-24. La cortina entre páginas arranca en el instante del clic y con la foto a la mano, como en la referencia. Se conservó un detalle nuestro: al armarse una imagen por cuadros, los cuadros cubren toda la orilla; en la referencia queda una franja sin cubrir a la derecha mientras se arma, y esa falla no se copió.
+- 2026-12-25. Los paisajes de los cuatro servicios y el cielo del pie se dibujaron de nuevo, más cerca de la referencia: ladera verde con la cresta dorada y flores al frente, nubes grabadas con líneas finas y un cielo más claro. Sin créditos. El programa quedó ordenado en `herramientas/paisaje/`.
+- 2026-12-25. En Construcción, Venta y Parques el tablero fijo de tableta quedó amarrado al ancho de la pantalla: en tabletas angostas asomaba la punta de la grúa por debajo.
+- 2026-12-25. Terminó la revisión final: las veinte páginas lado a lado con su referencia (sección «Revisión final»).

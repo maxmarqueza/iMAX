@@ -6,8 +6,8 @@
 .no-esta-cielo { position: absolute; inset: 0; transition: opacity .5s var(--curva); }
 .no-esta-cielo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 101 204 / 0) 0 34vw, var(--cielo-pie) 40vw); }
 .no-esta-cielo i { position: absolute; top: 0; left: 0; width: 300vw; height: 48vw; }
-.no-esta-cielo i::before, .no-esta-cielo i::after { content: ""; position: absolute; inset: 0; background: url(/recursos/paisajes/pie.webp) -12vw -14.2vw / 100vw auto no-repeat, url(/recursos/paisajes/pie.webp) 188vw -14.2vw / 100vw auto no-repeat; mask-image: linear-gradient(to right, #000 40vw, transparent 46vw 186vw, #000 188vw 240vw, transparent 246vw); }
-.no-esta-cielo i::after { background-position: 10vw -7.2vw, 210vw -7.2vw; mask-image: linear-gradient(to right, transparent 69vw, #000 73vw 96vw, transparent 104vw 269vw, #000 273vw 296vw, transparent 304vw); opacity: .55; }
+.no-esta-cielo i::before, .no-esta-cielo i::after { content: ""; position: absolute; inset: 0; background: url(/recursos/paisajes/pie.webp) -2vw -8.5vw / 100vw auto no-repeat, url(/recursos/paisajes/pie.webp) 198vw -8.5vw / 100vw auto no-repeat; mask-image: linear-gradient(to right, #000 50vw, transparent 56vw 196vw, #000 198vw 250vw, transparent 256vw); }
+.no-esta-cielo i::after { background-position: 2vw -5vw, 202vw -5vw; mask-image: linear-gradient(to right, transparent 62vw, #000 66vw 88vw, transparent 96vw 262vw, #000 266vw 288vw, transparent 296vw); opacity: .55; }
 .no-esta-cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; }
 .no-esta-escena:not([data-estado="quieta"], [data-estado="cae"]) .no-esta-cielo { opacity: .3; }
 .no-esta-escena:not([data-estado="quieta"], [data-estado="cae"]) .no-esta-cielo i { animation: no-esta-pasa 26.2s linear infinite; }

@@ -13,6 +13,9 @@
 .portada-liso { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: var(--cielo); }
 .portada-liso::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgb(243 246 251 / .2) 1.1px, transparent 1.7px) 0 0 / 8px 8px; -webkit-mask: linear-gradient(to bottom, transparent 8%, #000 85%); mask: linear-gradient(to bottom, transparent 8%, #000 85%); }
 .portada-sombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #00266924, #00266900 18%); }
+/* al empezar a bajar pasa una nube por detrás de la barra: se atenúa ahí para que las ligas se lean, hasta que la barra trae su propia franja o se esconde */
+.portada-sombra::before { content: ""; position: absolute; inset: 0 0 auto; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 94 186 / .74) 46%, rgb(1 96 190 / 0)); opacity: 0; transition: opacity .35s var(--curva-ui); }
+html:has(.barra:not(.suelta, .recogida)) .portada.anda .portada-sombra::before { opacity: 1; }
 .portada-suelo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #0a16006b, #0a16001f 14%, #0a160000 26%); }
 .portada-grano { position: absolute; inset: -256px; pointer-events: none; mix-blend-mode: overlay; opacity: .06; }
 .portada-grano::before { content: ""; position: absolute; inset: 0; background-image: var(--grano-cielo, none); background-size: var(--grano-t, 128px) var(--grano-t, 128px); animation: portada-grano 1s steps(1) infinite; }

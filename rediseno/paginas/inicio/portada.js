@@ -10,6 +10,7 @@ import cielos from "./cielos.json";
 const por = $("#portada"), escena = $(".portada-escena", por), medio = $(".portada-medio", por), foto = $("#portada-foto"), film = $("#vuelo"), liso = $(".portada-liso", por), suelo = $(".portada-suelo", por), grano = $(".portada-grano", por), texto = $(".portada-texto", por), baja = $(".portada-baja", por), caja = $(".portada-frase", por), frase = $("#frase"), hoja = $("#hoja"), clase = raiz.classList;
 const CPS = 48, CUADROS = 609;                                            // el vuelo completo
 const VUELO = .94, PAUSA = .55, CASI = .985, FINAL = .2;                  // en pantallas de scroll: el vuelo, el descanso con la frase completa y el cielo liso
+const cinta = v => v <= VUELO ? v * .8 / VUELO : v <= CASI ? .8 + (v - VUELO) / (CASI - VUELO) * .16 : .96 + (v - CASI) / (1 - CASI) * .04;   // el video guarda más cuadros para el final, donde la cámara casi se detiene
 const calma = quieto(), alto = matchMedia("(max-aspect-ratio: 62/100)"), chico = matchMedia("(max-width: 900px)");
 
 /* ——— Medidas ——— */
@@ -65,15 +66,15 @@ function dice(w) {
 }
 
 /* ——— Con la tableta de pie el vuelo se ve por una ventana angosta: la ventana sigue primero a la nave y luego a la que está en obra ——— */
-const angosto = matchMedia("(min-aspect-ratio: 62/100) and (max-aspect-ratio: 11/10)"), PANEO = [[0, .7], [.34, .7], [.6, .13], [.74, .2], [.86, .42], [1, .5]];
+const angosto = matchMedia("(min-aspect-ratio: 62/100) and (max-aspect-ratio: 11/10)"), PANEO = [[0, .71], [.34, .72], [.62, .04], [.76, .04], [.86, .11], [1, .16]];
 const paneo = v => { let i = 0; while (i < PANEO.length - 2 && v > PANEO[i + 1][0]) i++; const [a, x] = PANEO[i], [b, y] = PANEO[i + 1]; return `${(mezcla(x, y, suave(tramo(v, a, b))) * 100).toFixed(2)}% 50%`; };
 
 /* ——— Un cuadro ——— */
 const pon = (el, k, v) => { const m = el.__p ||= {}; if (m[k] !== v) el.style[k] = m[k] = v; };
-let ahora = 0, dormida = false, sinVideo = 0;
+let ahora = 0, dormida = false, sinVideo = 0, anda = false;
 const avanzado = () => { const a = (scrollY - arriba) / pantalla; return a <= VUELO ? acota(a, 0, VUELO) : a <= VUELO + PAUSA ? VUELO + (CASI - VUELO) * (a - VUELO) / PAUSA : CASI + (1 - CASI) * suave(tramo(a - VUELO - PAUSA, 0, FINAL)); };
 function mueve(t, dt) {
-  const v = avanzado(); ahora = v; cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", angosto.matches ? paneo(v) : ""); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(v * dura, dura - .001); busca(meta);
+  const v = avanzado(); ahora = v; if (anda !== v > .035) por.classList.toggle("anda", anda = !anda); cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", angosto.matches ? paneo(v) : ""); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(cinta(v) * dura, dura - .001); busca(meta);
   const s = suave(tramo(v, 0, .22)); pon(texto, "opacity", (1 - s).toFixed(3)); pon(texto, "translate", `0 ${(-s * 70).toFixed(1)}px`); pon(texto, "pointerEvents", s > .6 ? "none" : ""); pon(texto, "visibility", s >= 1 ? "hidden" : ""); pon(suelo, "opacity", (1 - s).toFixed(3));
   sinVideo = acota(sinVideo + ((!lista || frenado || calma) && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .3, .62));   // si el video todavía no llega, el azul liso hace su lugar
   pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(liso, "opacity", Math.max(suave(tramo(v, .97, .998)), f).toFixed(3));
