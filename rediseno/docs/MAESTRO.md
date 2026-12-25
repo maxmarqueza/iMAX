@@ -53,7 +53,7 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 
 | Nº | Chat | Entorno comprobado | Razonamiento comprobado | Etapa | Evidencias | Observaciones | Correcciones pendientes | Verificaciones | Aprobación del coordinador |
 |---|---|---|---|---|---|---|---|---|---|
-| 00 | este chat | Sí, nube | Sí, MAX | Portada elegida por Max como definitiva; se sigue perfeccionando | `docs/REFERENCIA.md`, `paginas/inicio/portada.*`, `herramientas/paisaje/` | La publicada no se toca hasta que autorice publicar | Comparación final lado a lado en los tres tamaños | Portada en 5 tamaños, bajando y subiendo; entrada; rueda; teclado; movimiento reducido; visor privado en computadora y celular; franja de la barra comparada con la referencia | — |
+| 00 | este chat | Sí, nube | Sí, MAX | **Aprobada** la portada refinada (2026-12-25): vuelo nuevo en computadora, tableta y celular | `docs/entregas/00.md`, `docs/REFERENCIA.md`, `paginas/inicio/portada.*`, `herramientas/paisaje/`; hojas lado a lado y video comparativo, privados | En la referencia el recorrido es puro campo; aquí se pasa junto a la nave y se llega a una en obra | Verla en un iPhone real | Lado a lado con la referencia en 14 posiciones (computadora), 11 (tableta) y 12 (celular); entrada en tiempo real; bajar y subir; rueda; teclado; celular acostado; movimiento reducido; sin video; sin JavaScript | Sí, 2026-12-25 |
 | 01 | `session_01AbPSw6V9fPL5LKHyfeDDXg` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/01.md` | — | Ninguna | Las suyas, en `docs/entregas/01.md`. Del coordinador: lado a lado con `#que-hacemos` en los tres tamaños | **Aprobada** |
 | 02 | `session_01AbPSw85VfbcCt7CJKtQC77` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/02.md` | Ya con las fotos nuevas de industrias y de obra | Ninguna | Las suyas, en `docs/entregas/02.md`. Del coordinador: lado a lado con `#como` a la hoja final en los tres tamaños | **Aprobada** |
 | 03 | `session_01AbPSw82nhbVr8Xrw2JEeLN` | Sí, nube (iMAX sitio web) | Sí, MAX | Entregada, integrada en `main-3qeq64` y revisada | `docs/entregas/03.md` | Más larga que su referencia: conserva la sección de WhatsApp y una parada más | Ninguna | Las suyas, en `docs/entregas/03.md`. Del coordinador: lado a lado con `/product/bi`; tablero fijo en cuatro tabletas; celular chico y acostado | **Aprobada** |
@@ -98,7 +98,7 @@ Recorrido con scroll a 1440×900, en pixeles:
 
 Inicio en tableta: 9924 y 9924. En celular: 9426 allá y 9260 aquí.
 
-También se probó en todo el sitio: 390×844, 820×1180 y 1440×900, tabletas de 744 a 820 de ancho, celular chico (360×740 y 390×664) y celular acostado; subir además de bajar; menú con cursor y con el dedo; teclado en las 22 rutas; ligas y paso entre páginas; movimiento reducido; sin barra horizontal ni errores en consola.
+También se probó en todo el sitio: 390×844, 820×1180 y 1440×900; las veinte páginas en los mismos lugares al bajar y al subir (1440×900 y 390×844); menú con cursor y con el dedo; teclado en las 22 rutas; ligas y paso entre páginas; movimiento reducido; sin barra horizontal ni errores en consola. En los cuatro servicios, además, tabletas de 744 a 820 de ancho y celular chico (360×740 y 390×664). Con el celular acostado, seis páginas: Inicio, Renta, Construcción, Logística, Nosotros y Trabajos.
 
 **Lo que no se ha probado:** un iPhone real. Aquí solo hay Chromium.
 
@@ -132,3 +132,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-25. Los paisajes de los cuatro servicios y el cielo del pie se dibujaron de nuevo, más cerca de la referencia: ladera verde con la cresta dorada y flores al frente, nubes grabadas con líneas finas y un cielo más claro. Sin créditos. El programa quedó ordenado en `herramientas/paisaje/`.
 - 2026-12-25. En Construcción, Venta y Parques el tablero fijo de tableta quedó amarrado al ancho de la pantalla: en tabletas angostas asomaba la punta de la grúa por debajo.
 - 2026-12-25. Terminó la revisión final: las veinte páginas lado a lado con su referencia (sección «Revisión final»).
+- 2026-12-25. Portada refinada: vuelo nuevo de punta a punta (pasto con cresta dorada, flores al frente, nubes grabadas con línea fina) y las lomas se quedan bajo la frase hasta que sube el papel, como en la referencia. Detrás de las ligas de la barra la nube se atenúa para que se lean. Computadora y tableta comparten un vuelo (13.5 MB) y el celular lleva el suyo (9.9 MB). Sin créditos.

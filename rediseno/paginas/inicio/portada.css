@@ -122,3 +122,11 @@ html.js .frase:not(.partida) { visibility: hidden; }
   .portada-grano::before, .portada-flecha svg, .portada-baja i::after { animation: none; }
   .portada-titulo, .portada-nota, .portada-flecha svg, .frase b { transition: none; }
 }
+
+/* ——— Sin JavaScript no hay recorrido: la primera pantalla y, debajo, la frase sobre el azul liso ——— */
+html:not(.js) :is(.portada, .portada-pega) { position: static; height: auto; }
+html:not(.js) .portada-escena { position: relative; height: 200svh; }
+html:not(.js) :is(.portada-medio, .portada-sombra, .portada-suelo, .portada-texto) { bottom: 100svh; }
+html:not(.js) .portada-suelo::after { display: none; }
+html:not(.js) .portada-frase { top: 100svh; padding-block: 0; }
+html:not(.js) .inicio .hoja { margin-top: 0; }
