@@ -16,6 +16,8 @@
 /* al empezar a bajar pasa una nube por detrás de la barra: se atenúa ahí para que las ligas se lean, hasta que la barra trae su propia franja o se esconde */
 .portada-sombra::before { content: ""; position: absolute; inset: 0 0 auto; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 94 186 / .74) 46%, rgb(1 96 190 / 0)); opacity: 0; transition: opacity .35s var(--curva-ui); }
 html:has(.barra:not(.suelta, .recogida)) .portada.anda .portada-sombra::before { opacity: 1; }
+/* en ventanas más anchas que altas la nube grande queda detrás de «WhatsApp»: se deshace hacia arriba para que las ligas de la derecha se lean */
+@media (min-aspect-ratio: 5/4) { .portada-sombra::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 46%; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 93 185 / .74) 44px, rgb(1 96 190 / 0)); -webkit-mask: linear-gradient(to right, transparent, #000 44%); mask: linear-gradient(to right, transparent, #000 44%); } }
 .portada-suelo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #0a16006b, #0a16001f 14%, #0a160000 26%); }
 .portada-grano { position: absolute; inset: -256px; pointer-events: none; mix-blend-mode: overlay; opacity: .06; }
 .portada-grano::before { content: ""; position: absolute; inset: 0; background-image: var(--grano-cielo, none); background-size: var(--grano-t, 128px) var(--grano-t, 128px); animation: portada-grano 1s steps(1) infinite; }

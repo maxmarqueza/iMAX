@@ -159,6 +159,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 .tr-sigue:is(:hover, :focus-visible) .boton-icono svg { rotate: 45deg; }
 
 @media (min-width: 901px) and (max-width: 1000px) { .tr-flujo th { width: 33%; } .tr-flujo th:first-child { width: 34%; } }
+@media (min-width: 561px) { .tr-br-cel { display: none; } }   /* en celular cada renglón es una idea: el del medio no cabe entero */
 @media (min-width: 561px) and (max-width: 900px) { .tr-br { display: none; } .tr-h1 { max-width: 13em; } }   /* a lo ancho parte en la coma: dos renglones */
 /* ——— Hasta 900 px: una columna ——— */
 @media (max-width: 900px) {
