@@ -9,7 +9,7 @@ set -e; cd "$(git rev-parse --show-toplevel)"; git fetch -q origin main gh-pages
 S=$( (cd rediseno/herramientas && node arma.mjs --final) 2>&1 ); echo "$S"; ! echo "$S" | grep -q "^falta\|sin resolver\|por hacer" || { echo "falta algo: no se publicó"; exit 1; }
 P=rediseno/publico; for f in index.html 404.html sitemap.xml robots.txt CNAME .nojekyll; do [ -e "$P/$f" ] || { echo "falta $f: no se publicó"; exit 1; }; done
 ! grep -rlq "noindex" "$P" --include=index.html || { echo "hay páginas escondidas para los buscadores: no se publicó"; exit 1; }
-I=$(mktemp -u); export GIT_INDEX_FILE="$I"; G=$(git rev-parse --absolute-git-dir); (cd "$P" && git --git-dir="$G" --work-tree=. add -A -f .); T=$(git write-tree); rm -f "$I"; unset GIT_INDEX_FILE
+I=$(mktemp -u); export GIT_INDEX_FILE="$I"; G=$(git rev-parse --absolute-git-dir); (cd "$P" && git --git-dir="$G" --work-tree=. -c core.sparseCheckout=false add -A -f .); T=$(git write-tree); rm -f "$I"; unset GIT_INDEX_FILE
 C=$(git commit-tree "$T" -p origin/gh-pages -m "$1" ${2:+-m "$2"}); [ "$T" != "$(git rev-parse origin/gh-pages^{tree})" ] || { echo "ya estaba publicado"; exit 0; }
 if [ -n "$ENSAYO" ]; then echo "ensayo: quedaría $C con $(git ls-tree -r --name-only "$C" | wc -l) archivos"; exit 0; fi
 git push origin "$C:refs/heads/gh-pages"; echo "publicado: $C (tarda cerca de un minuto en verse)"
