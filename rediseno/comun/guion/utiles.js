@@ -10,6 +10,8 @@ export const mezcla = (a, b, t) => a + (b - a) * t;
 export const tramo = (x, a, b) => acota((x - a) / (b - a));                                  // qué tanto va x entre a y b, de 0 a 1
 export const suave = t => t * t * (3 - 2 * t);
 export const espera = ms => new Promise(r => setTimeout(r, ms));
+// Safari recién abierto dice que la foto ya está, pero al copiarla a un lienzo sale vacía: espera a que de verdad se pueda copiar (o al tope)
+export async function copiable(img, tope = 1500) { const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }), t = performance.now(); c.width = c.height = 1; for (;;) { g.drawImage(img, 0, 0, 1, 1); if (g.getImageData(0, 0, 1, 1).data[3]) return true; if (performance.now() - t > tope) return false; await espera(40); } }
 export const siguiente = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 // curvas de CSS, para usarlas dentro de un cuadro

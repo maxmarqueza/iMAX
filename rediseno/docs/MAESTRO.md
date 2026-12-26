@@ -100,7 +100,7 @@ Inicio en tableta: 9924 y 9924. En celular: 9426 allá y 9260 aquí.
 
 También se probó en todo el sitio: 390×844, 820×1180 y 1440×900; las veinte páginas en los mismos lugares al bajar y al subir (1440×900 y 390×844); menú con cursor y con el dedo; teclado en las 22 rutas; ligas y paso entre páginas; movimiento reducido; sin barra horizontal ni errores en consola. En los cuatro servicios, además, tabletas de 744 a 820 de ancho y celular chico (360×740 y 390×664). Con el celular acostado, seis páginas: Inicio, Renta, Construcción, Logística, Nosotros y Trabajos.
 
-**Lo que no se ha probado:** un iPhone real. Aquí solo hay Chromium.
+**iPhone (2026-12-26):** las 19 páginas se recorrieron en Safari de iPhone simulado (iOS 18.3 y 27, repartidas entre los dos). **Lo que no se ha probado:** un iPhone físico.
 
 **Lo que falta de Max:** los datos legales de la empresa (razón social, domicilio, correo, responsable de datos, tribunales) y la revisión legal del aviso y los términos; naves disponibles, ciudades e industrias que atiende, si quiere enseñarlas.
 
@@ -137,3 +137,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-25. Automotriz, `detalle-2` (la nave vista desde arriba, con piso alto y una rampa que sube): se le ofreció rehacerla en 8K por 6.25 créditos y Max decidió dejarla así.
 - 2026-12-25. Max: «Quitar las dos promesas». En `/construccion/` ya no se promete avisar al terminar cada etapa ni un solo responsable de principio a fin; «un solo responsable» también salió de Inicio, Proceso, Nosotros, Trabajos y Logística. «Un solo equipo» se queda. Todo el rediseño pasó a `main` ese mismo día, con permiso de Max y sin publicarse.
 - 2026-12-25. Max: «Pásalos a main» y «cuando ya esté todo en main, no haya quedado nada en ramas, se publica y quiero borrar los chats». Las catorce ramas quedaron juntas en `main`. Se publicó la versión final (20 páginas) con dirección oficial, mapa del sitio, íconos e imágenes para compartir (`recursos/compartir/`), que faltaban, y sin la marca que la escondía de los buscadores. El aviso de privacidad no se publicó: le faltan los datos legales y que lo vea un abogado; ninguna página lo enlaza. La versión anterior del sitio sigue en la historia de `gh-pages` (ed46164) y en las carpetas viejas de `main`.
+- 2026-12-26. Fallas que solo salían en Safari de iPhone, corregidas: la portada quedaba negra al abrir Safari recién encendido el teléfono (la foto se copiaba vacía; ahora se espera y se reintenta, `viva.js` y `copiable` en `utiles.js`); los títulos con `data-palabras` se partían mal (`reparte` en `entra.js`); y en Contacto «¿Qué necesitas?» quedaba pegado a sus opciones.

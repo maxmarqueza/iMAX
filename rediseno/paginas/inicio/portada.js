@@ -1,5 +1,5 @@
 // La portada: puntitos que dibujan el paisaje, vuelo atado al scroll, frase palabra por palabra, onda y estela sobre el cielo, y la hoja que sube encima.
-import { $, $$, raiz, quieto, fino, acota, suave, tramo, mezcla, cuadro, espera, foco } from "../../comun/guion/utiles.js";
+import { $, $$, raiz, quieto, fino, acota, suave, tramo, mezcla, cuadro, espera, copiable, foco } from "../../comun/guion/utiles.js";
 import { irA, detente, alRodar } from "../../comun/guion/rueda.js";
 import { estela, trama } from "../../comun/guion/estela.js";
 import { barraLista } from "../../comun/guion/barra.js";
@@ -156,7 +156,7 @@ function puntos() {                                                       // el 
 let nubes = null;
 async function abre() {
   const como = performance.getEntriesByType("navigation")[0]?.type; if (como !== "back_forward" && !location.hash && !llegada) { history.scrollRestoration = "manual"; if (scrollY < innerHeight) scrollTo(0, 0); }
-  if (!foto.complete || !foto.naturalWidth) await new Promise(r => { foto.addEventListener("load", r, { once: true }); foto.addEventListener("error", r, { once: true }); }); await foto.decode?.().catch(() => {}); mide(); cuadro(mueve);
+  if (!foto.complete || !foto.naturalWidth) await new Promise(r => { foto.addEventListener("load", r, { once: true }); foto.addEventListener("error", r, { once: true }); }); await foto.decode?.().catch(() => {}); if (clase.contains("puntos") && foto.naturalWidth) await copiable(foto); mide(); cuadro(mueve);
   if (calma || !foto.naturalWidth || scrollY > pantalla * .3 || location.hash) { clase.remove("puntos"); entra(); } else if (clase.contains("puntos")) puntos(); else { await Promise.race([pasoListo, espera(2500)]); entra(); }
   const sigue = () => { trae(); if (!calma) nubes = viva($(".portada-viva", por), foto, () => cielos[alto.matches ? "alto" : "ancho"], () => clase.contains("puntos")); };
   if (chico.matches && document.readyState !== "complete") addEventListener("load", sigue, { once: true }); else sigue();
