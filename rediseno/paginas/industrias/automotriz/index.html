@@ -1,13 +1,13 @@
 <!-- {
   "titulo": "Naves para la industria automotriz | IMAX",
-  "descripcion": "Qué pide una planta de autopartes: piso y cimentación para máquinas pesadas, grúa viajera, energía, andenes para entregar en secuencia y espacio para crecer.",
+  "descripcion": "Qué pide una planta de autopartes: andenes para recibir en secuencia, grúa viajera, cimentación para prensas, energía y espacio para crecer sin parar la línea.",
   "piso": "papel", "clase": "industria", "imagen": "/recursos/industrias/automotriz/heroe.webp"
 } -->
 <div class="hoja ind">
   <section class="ind-arriba caja" aria-label="Automotriz">
-    <h1 class="ind-titulo" data-palabras><span class="ind-nombre">Automotriz</span> <span class="ind-lema">Piso, grúa, energía y secuencia se deciden antes de levantar muros.</span></h1>
+    <h1 class="ind-titulo" data-palabras><span class="ind-nombre">Automotriz</span> <span class="ind-lema">Piezas a tiempo, grúa lista y lugar para crecer.</span></h1>
     <div class="ind-lado">
-      <p class="ind-intro">Una planta de autopartes trabaja con máquinas que pesan, piezas que viajan en grúa y camiones que llegan a su hora exacta. Corregir el piso o la energía con la línea andando cuesta mucho más.</p>
+      <p class="ind-intro">Una planta de autopartes vive de su ritmo: camiones que llegan a su hora, moldes que viajan en grúa y una línea que no puede esperar. Eso se decide en el plano, antes de levantar muros.</p>
       <a class="ind-baja" href="#resolvemos">Ver lo que resolvemos {{icono abajo}}</a>
     </div>
     <figure class="ind-foto" data-recibe data-cuadros="mano" style="--x:66%; --y:44.2%">
@@ -21,7 +21,7 @@
           <p class="ind-ficha-t">Grúa viajera, de ejemplo</p>
           <div class="ind-ficha-r"><span>Capacidad</span><b>10&nbsp;t</b></div>
           <div class="ind-ficha-r"><span>Altura bajo el gancho</span><b>7&nbsp;m</b></div>
-          <div class="ind-ficha-r"><span>Ménsulas en columnas</span><i class="ind-chapa ind-chapa--bien">Previstas</i></div>
+          <div class="ind-ficha-r"><span>Apoyos en columnas</span><i class="ind-chapa ind-chapa--bien">Previstos</i></div>
         </div>
       </div>
       {{componente ilustrativa}}
@@ -29,10 +29,10 @@
   </section>
 
   <section class="ind-idea caja" aria-label="Qué necesita una planta automotriz">
-    <p class="ind-frase">Se calcula de abajo hacia arriba: primero lo que pesa, luego lo que cuelga y al final lo que entra y sale.</p>
+    <h2 class="ind-frase">Primero, el ritmo de la línea. Después, lo que cuelga, lo que golpea y hacia dónde crece.</h2>
     <ol class="ind-tres">
-      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="prensa"></canvas><h3>El piso se hace para cada máquina</h3><p>Firme reforzado donde hace falta y cimentación aparte para lo que golpea o vibra.</p></li>
-      <li><span class="ind-tres-n">02</span><canvas class="ind-icono" data-icono="grua"></canvas><h3>La columna nace lista para la grúa</h3><p>Ménsulas y trabe carril calculadas desde el primer plano, no soldadas después.</p></li>
+      <li><span class="ind-tres-n">01</span><canvas class="ind-icono" data-icono="grua"></canvas><h3>La columna nace lista para la grúa</h3><p>Los apoyos de la grúa en cada columna y la trabe por donde corre se calculan desde el primer plano.</p></li>
+      <li><span class="ind-tres-n">02</span><canvas class="ind-icono" data-icono="prensa"></canvas><h3>Lo que golpea va aparte</h3><p>La prensa lleva su propia cimentación, separada del firme, para que el golpe no llegue a lo demás.</p></li>
       <li><span class="ind-tres-n">03</span><canvas class="ind-icono" data-icono="modulos"></canvas><h3>La nave crece por módulos</h3><p>El muro que un día se quita y el terreno que queda libre se deciden hoy, aunque crezcas después.</p></li>
     </ol>
   </section>
@@ -40,6 +40,28 @@
   <section class="ind-obra" id="resolvemos" aria-label="Lo que resolvemos en tu nave">
     <h2>Lo que resolvemos en tu nave.</h2>
     <div class="ind-renglones">
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.6; --fy:0; --fx-m:.72">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/automotriz/detalle-3-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/automotriz/detalle-3.webp" alt="Patio con dos tráileres en sus andenes, un montacargas y una cortina abierta hacia la línea de ensamble" width="2400" height="1350" loading="lazy">
+          </picture>
+          {{incluye escenas/secuencia.html}}
+          {{componente ilustrativa}}
+        </div>
+        <div class="ind-dice"><h3>Entregas en secuencia</h3><p>Lo que llega en el orden en que la línea arma no necesita almacén. Por eso conviene que los andenes queden del lado donde se usa cada pieza.</p></div>
+      </article>
+      <article class="ind-demo">
+        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:0; --fx-m:.655">
+          <picture>
+            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/automotriz/detalle-2-ch.webp" width="1600" height="900">
+            <img src="/recursos/industrias/automotriz/detalle-2.webp" alt="Vista aérea de una nave blanca de tres módulos con otros tres módulos marcados en el terreno de al lado" width="2400" height="1350" loading="lazy">
+          </picture>
+          {{incluye escenas/crece.html}}
+          {{componente ilustrativa}}
+        </div>
+        <div class="ind-dice"><h3>Crecer sin parar la línea</h3><p>Cada módulo nuevo se levanta pegado al anterior. El muro que los separa se quita hasta el final, cuando lo nuevo ya tiene techo, piso y energía.</p></div>
+      </article>
       <article class="ind-demo">
         <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.4; --fy:.5; --fx-m:.375">
           <picture>
@@ -49,34 +71,12 @@
           {{incluye escenas/piso.html}}
           {{componente ilustrativa}}
         </div>
-        <div class="ind-dice"><h3>Un piso para cada máquina</h3><p>Ensamblar, inyectar y estampar no pesan igual, y el firme de una nave común no siempre alcanza. Elige un proceso y mira cómo cambia lo que va debajo.</p></div>
-      </article>
-      <article class="ind-demo">
-        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.5; --fy:0; --fx-m:.655">
-          <picture>
-            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/automotriz/detalle-2-ch.webp" width="1600" height="900">
-            <img src="/recursos/industrias/automotriz/detalle-2.webp" alt="Vista aérea de una nave blanca de tres módulos con terreno libre a un lado" width="2400" height="1350" loading="lazy">
-          </picture>
-          {{incluye escenas/crece.html}}
-          {{componente ilustrativa}}
-        </div>
-        <div class="ind-dice"><h3>Crecer sin parar la línea</h3><p>Cada módulo nuevo se levanta pegado al anterior. El muro que los separa se quita hasta el final, cuando lo nuevo ya tiene techo, piso y energía.</p></div>
-      </article>
-      <article class="ind-demo">
-        <div class="ind-marco marco-escena" data-cuadros="mano" style="--fx:.6; --fy:0; --fx-m:.72">
-          <picture>
-            <source media="(max-width: 640px) and (orientation: portrait)" srcset="/recursos/industrias/automotriz/detalle-3-ch.webp" width="1600" height="900">
-            <img src="/recursos/industrias/automotriz/detalle-3.webp" alt="Patio con tres tráileres en sus andenes y una cortina abierta hacia la línea de ensamble" width="2400" height="1350" loading="lazy">
-          </picture>
-          {{incluye escenas/secuencia.html}}
-          {{componente ilustrativa}}
-        </div>
-        <div class="ind-dice"><h3>Entregas en secuencia</h3><p>Lo que llega en el orden en que la línea arma no necesita almacén. Por eso los andenes quedan del lado donde se usa cada pieza.</p></div>
+        <div class="ind-dice"><h3>Lo que va debajo de cada proceso</h3><p>Ensamblar, inyectar y estampar no pesan igual, y el firme de una nave común no siempre alcanza. Elige un proceso y mira un ejemplo.</p></div>
       </article>
     </div>
     <div class="ind-tambien">
-      <h3 class="ind-chico">También cuidamos estos detalles.</h3>
-      <ul class="ind-lista"><li>Subestación y tableros por área</li><li>Aire comprimido</li><li>Extracción de humos y neblina</li><li>Luz pareja para inspección</li><li>Lugar para moldes y troqueles</li><li>Laboratorio y metrología</li><li>Pasillos para montacargas</li></ul>
+      <h3 class="ind-chico">También conviene prever.</h3>
+      <ul class="ind-lista"><li>Subestación y tableros por área</li><li>Aire comprimido</li><li>Extracción de humos</li><li>Luz pareja para inspección</li><li>Lugar para moldes y troqueles</li><li>Laboratorio de medición</li><li>Pasillos para montacargas</li></ul>
     </div>
   </section>
 
@@ -85,16 +85,16 @@
     <ol class="ind-preguntas">
       <li><button class="ind-pregunta" type="button"><span>¿Se le puede poner grúa a una nave que no la tiene?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>A veces. Un ingeniero revisa columnas, cimentación y altura antes de colgar nada. Si no alcanza, hay grúas que corren sobre sus propias columnas.</p></div></div></li>
       <li><button class="ind-pregunta" type="button"><span>¿Qué piso necesita una prensa de estampado?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Casi nunca el de la nave. Va en su propia cimentación, separada con una junta para que el golpe no llegue a lo demás.</p></div></div></li>
-      <li><button class="ind-pregunta" type="button"><span>¿Cuánta energía necesito?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>La suma de tus equipos, con lo que arranca al mismo tiempo, más lo que piensas crecer. Revísala primero: suele ser lo que más tarda en conseguirse.</p></div></div></li>
-      <li><button class="ind-pregunta" type="button"><span>¿Puedo empezar con una nave chica y crecer?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Sí, si se prevé desde el principio: terreno libre del lado correcto, un muro que se pueda quitar, y energía y drenaje con capacidad de sobra para la siguiente etapa.</p></div></div></li>
-      <li><button class="ind-pregunta" type="button"><span>¿Por dónde empezamos?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Por tu lista de máquinas, con su peso y su energía. Con eso sabemos qué nave te sirve o qué construir.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Cuántos andenes pide una entrega en secuencia?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Depende de cuántos camiones llegan en tu hora más cargada y de lo que tarda cada descarga. Deja al menos uno libre: si un camión se retrasa, los demás no lo esperan.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Puedo empezar con una nave chica y crecer?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Sí, si se prevé desde el principio: terreno libre del lado correcto, un muro que se pueda quitar, y energía y drenaje con capacidad de sobra. Se decide mejor cuando la nave se <a class="liga" href="/construccion/">construye a la medida</a>.</p></div></div></li>
+      <li><button class="ind-pregunta" type="button"><span>¿Por dónde empezamos?</span><i class="ind-galon" aria-hidden="true"></i></button><div class="ind-respuesta"><div><p>Por tu línea: qué piezas llegan, cada cuánto y qué máquina pesa más. Con eso vemos si te conviene <a class="liga" href="/naves/renta/">rentar</a>, <a class="liga" href="/naves/venta/">comprar</a> o <a class="liga" href="/construccion/">construir</a>.</p></div></div></li>
     </ol>
   </section>
 
   <section class="ind-cierre caja" aria-label="Sigue por aquí">
     <ol>
-      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Mira cómo construimos</span><span class="ind-salida-t">Trabajos</span><span class="ind-salida-t">Cómo se levanta una nave, etapa por etapa, del terreno a la entrega</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
-      <li><a class="ind-salida" href="/contacto/" data-contacto><span class="ind-salida-n">Cuéntanos qué vas a fabricar</span><span class="ind-salida-t">Contacto</span><span class="ind-salida-t">Dinos qué máquinas, su peso y la zona, y te decimos qué nave te sirve</span><span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/trabajos/"><span class="ind-salida-n">Mira cómo construimos</span> <span class="ind-salida-t">Así se levanta una nave</span> <span class="ind-salida-t">Etapa por etapa, del terreno a la entrega</span> <span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
+      <li><a class="ind-salida" href="/contacto/" data-contacto><span class="ind-salida-n">Cuéntanos qué vas a fabricar</span> <span class="ind-salida-t">Contacto</span> <span class="ind-salida-t">Dinos qué piezas llegan, cada cuánto y en qué zona, y te decimos qué nave te sirve</span> <span class="ind-salida-f" aria-hidden="true">{{icono sube-derecha}}</span></a></li>
     </ol>
   </section>
 </div>

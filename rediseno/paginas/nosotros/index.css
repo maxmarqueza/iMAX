@@ -27,6 +27,13 @@
 @container (max-width: 640px) { .nos-subtitulo { padding-bottom: 28px; } }   /* en el celular la frase pasa arriba de «Imagen ilustrativa» */
 .nos-toca { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; }
 .nos-toca:focus-visible { outline: none; }
+/* donde no hay cursor propio (pantalla táctil, menos movimiento) el botón se dibuja */
+.nos-ver, .nos-cierra { position: absolute; display: none; align-items: center; justify-content: center; color: var(--blanco); background: rgb(11 18 32 / .62); }
+.nos-ver { left: 50%; top: 50%; width: max-content; gap: 8px; height: 44px; padding: 0 18px 0 14px; translate: -50% -50%; border-radius: var(--r-control); font: 600 .9375rem/1 var(--letra); white-space: nowrap; }
+.nos-cierra { right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; }
+.nos-ver svg, .nos-cierra svg { flex: none; width: 20px; height: 20px; }
+@media not all and (hover: hover) and (pointer: fine) { .nos-video:not(.abierto) .nos-ver, .nos-video.abierto .nos-cierra { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .nos-video:not(.abierto) .nos-ver, .nos-video.abierto .nos-cierra { display: flex; } }
 .nos-video:has(.nos-toca:focus-visible) { outline: 2px solid var(--acento); outline-offset: 4px; }
 
 /* lo que entra al abrir */
@@ -47,7 +54,7 @@ html.js .nos-entrada:not(.ya) .nos-resumen { scale: 1.05; }
 .nos-razones > .nos-clave { margin-bottom: 8px; font: 400 clamp(1.35rem, 2vw, 1.875rem)/1.32 var(--letra); letter-spacing: -.018em; color: var(--tinta); }
 .nos-razones .liga { color: var(--tinta); }
 .nos-cuida { display: grid; grid-template-columns: repeat(6, max-content); justify-content: space-between; align-items: center; gap: 28px 16px; max-width: var(--lectura); margin-top: clamp(32px, 3.6vw, 52px); }
-.nos-cuida li { display: flex; align-items: center; gap: .4em; min-height: 1.4375rem; font: 700 clamp(.8125rem, 1.3vw, var(--c-s))/1.4 var(--letra); letter-spacing: -.015em; white-space: nowrap; opacity: .5; transition: opacity var(--rapido) var(--curva-ui); }
+.nos-cuida li { display: flex; align-items: center; gap: .4em; min-height: 1.4375rem; font: 700 clamp(.8125rem, 1.3vw, var(--c-s))/1.4 var(--letra); letter-spacing: -.015em; white-space: nowrap; opacity: .62; transition: opacity var(--rapido) var(--curva-ui); }
 .nos-cuida li:hover { opacity: 1; }
 .nos-cuida svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 2.1; }
 
@@ -75,6 +82,7 @@ html.js .nos-lista > .va > ul { max-height: 8rem; padding-bottom: 20px; visibili
 .nos-numeros dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col); border-top: 1px solid var(--tinta-3); }
 .nos-numeros dl > div { padding-top: 28px; }
 .nos-numeros dt { font: 400 var(--t-g)/1.05 var(--letra); letter-spacing: var(--junta-portada); }
+.nos-numeros .liga { color: var(--tinta); }
 .nos-numeros dd { max-width: 22rem; margin-top: 14px; font: 400 var(--c)/1.5 var(--letra); color: var(--tinta-2); text-wrap: pretty; }
 
 /* ——— Tira en movimiento ——— */
@@ -82,7 +90,7 @@ html.js .nos-lista > .va > ul { max-height: 8rem; padding-bottom: 20px; visibili
 .nos-tipos-t { margin-bottom: clamp(24px, 3.5vh, 40px); padding-inline: var(--margen); font: 400 var(--c-g)/1.5 var(--letra); text-align: center; color: var(--tinta-2); }
 .nos-tira { --entre: calc(clamp(48px, 6vw, 96px) * .9); display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .nos-tira ul { display: flex; flex: none; align-items: center; gap: var(--entre); padding-right: var(--entre); animation: nos-tira var(--vuelta, 52s) linear infinite; }
-.nos-tira li { display: flex; align-items: center; gap: .45em; height: 1.75rem; font: 600 1.2rem/1 var(--letra); letter-spacing: -.02em; white-space: nowrap; opacity: .55; transition: opacity var(--rapido) var(--curva-ui); }
+.nos-tira li { display: flex; align-items: center; gap: .45em; height: 1.75rem; font: 600 1.2rem/1 var(--letra); letter-spacing: -.02em; white-space: nowrap; opacity: .62; transition: opacity var(--rapido) var(--curva-ui); }
 .nos-tira li:hover { opacity: 1; }
 .nos-tira svg { flex: none; width: 1.35em; height: 1.35em; }
 .nos-tira:hover ul, .nos-tira.fuera ul { animation-play-state: paused; }

@@ -1,8 +1,9 @@
 @import "../../../comun/industria/industria.css";
 @import "./escenas/motor.css";
 
-/* Los tres caminos */
-.camino { stroke: var(--blanco); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--curva-ui); }
+/* Los tres caminos: en azul, porque el dibujo es claro */
+.camino { stroke: var(--acento); stroke-width: 3.5; filter: drop-shadow(0 0 1.5px var(--blanco)); stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--curva-ui); }
 .camino.ve { opacity: .92; stroke-dashoffset: 0; transition: opacity .2s var(--curva-ui), stroke-dashoffset 1.1s var(--curva); }
 .pt.listo { background: var(--bien-tinta); box-shadow: 0 0 0 3px rgb(255 255 255 / .85); }
-.baja-grados { color: var(--bien-tinta); font-weight: 600; }
+.let .cerrado { color: var(--bien-tinta); font-weight: 600; }
+@media (max-width: 640px) { #esc-caminos .tj { left: var(--aire); right: auto; } }

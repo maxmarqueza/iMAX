@@ -5,6 +5,18 @@
 .medida { stroke: rgb(255 255 255 / .9); stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .2s var(--curva-ui); }
 .medida.ve { opacity: 1; stroke-dashoffset: 0; transition: opacity .2s var(--curva-ui), stroke-dashoffset .6s var(--curva); }
 
+/* La tarjeta de la altura va a la derecha, para que se vea la punta del techo que señala; si el marco es angosto taparía la lámpara: ahí se queda a la izquierda y la punta solo se lee en la tarjeta */
+@container marco (max-width: 620px) { #esc-altura > .tj { left: var(--aire); right: auto; } #esc-altura > .esc-plano > [data-pt="punta"] { display: none; } }
+
+/* Rentar, comprar y construir: la tarjeta entera lleva a su página */
+.ind-tres { grid-template-rows: repeat(5, auto); } .ind-tres > li { position: relative; grid-row: span 5; }
+.tres-va { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 18px; font: 500 var(--c-s)/1.5 var(--letra); }
+.tres-va::after { content: ""; position: absolute; inset: 0; }
+.tres-va svg { width: 16px; height: 16px; stroke-width: 2; transition: translate var(--base) var(--curva); }
+.ind-tres h3 { transition: color var(--rapido) var(--curva-ui); }
+@media (hover: hover) { .ind-tres > li:hover h3 { color: var(--acento); } .ind-tres > li:hover .tres-va svg { translate: 3px 0; } }
+.tres-va:focus-visible { outline: 0; } .tres-va:focus-visible::after { outline: 2px solid var(--acento); outline-offset: -8px; border-radius: var(--r-tarjeta); }
+
 /* ¿Cuál te conviene?: el cuestionario vivo, armado con la tarjeta ancha de la plantilla (.ind-caso-*). Cada renglón se contesta con sus dos píldoras; con la tercera respuesta, los renglones dejan su lugar al resultado */
 .guia-tramo { padding-bottom: clamp(96px, 12vw, 170px); scroll-margin-top: 96px; }
 /* la tarjeta espera invisible, 28 px abajo, y entra completa al subir */

@@ -52,15 +52,13 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
   const FOCOS = ["--fx", "--fy", "--fx-m", "--fy-m"], deSiempre = FOCOS.map(k => marco.style.getPropertyValue(k));
   function ponFoco(e, suave) { const v = [...(e.foco || [, ,]), ...(e.focoCel || [, ,])], nuevos = FOCOS.map((k, i) => String(v[i] ?? deSiempre[i])); if (FOCOS.every((k, i) => marco.style.getPropertyValue(k) === nuevos[i]) && !marco.classList.contains("corre")) return; if (suave) { marco.classList.add("corre"); luego(520, () => { marco.classList.remove("corre"); acomoda(); }); } FOCOS.forEach((k, i) => marco.style.setProperty(k, nuevos[i])); }
 
-  // «Imagen ilustrativa» toma la primera esquina que dejan libre la tarjeta y las pestañas; si no hay, va pegada a una de ellas. Como es blanca, donde la foto es clara se cambia a otra orilla libre, y si todas son claras lleva más sombra
-  const sello = $(":scope > .ilustrativa", marco), CLARO = .36; let tonos = null;
-  function mideLuz() { if (!sello || !img?.naturalWidth) return; try { const g = Object.assign(document.createElement("canvas"), { width: 64, height: 36 }).getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, 64, 36); const d = g.getImageData(0, 0, 64, 36).data; tonos = Array.from({ length: 64 * 36 }, (_, i) => (.2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]) / 255); } catch { tonos = null; } }
-  function luz([x, y], a, h, R) { if (!tonos || !hoja) return 0; const P = hoja.getBoundingClientRect(), c = (v, n) => Math.min(n - 1, Math.max(0, Math.floor(v * n))), x0 = c((R.left + x - P.left) / P.width, 64), x1 = c((R.left + x + a - P.left) / P.width, 64), y0 = c((R.top + y - P.top) / P.height, 36), y1 = c((R.top + y + h - P.top) / P.height, 36), C = []; for (let i = x0; i <= x1; i++) { let s = 0; for (let j = y0; j <= y1; j++) s += tonos[j * 64 + i]; C.push(s / (y1 - y0 + 1)); } return (C.reduce((s, v) => s + v) / C.length + 2 * Math.max(...C)) / 3; }   // pesa más su parte más clara
+  // «Imagen ilustrativa» toma la primera esquina que dejan libre la tarjeta, las pestañas y los letreros, empezando por la de siempre: abajo a la derecha; si no hay, va pegada a una de ellas. Con su plaquita oscura se lee en cualquiera
+  const sello = $(":scope > .ilustrativa", marco);
   function esquina(R, topes) {
-    if (!sello) return; const a = sello.offsetWidth, h = sello.offsetHeight, m = 10, der = R.right - m - a, izq = R.left + m, arr = R.top + m, aba = R.bottom - m - h, choca = ([x, y]) => topes.some(t => x < t.right + 8 && x + a > t.left - 8 && y < t.bottom + 8 && y + h > t.top - 8);
+    if (!sello) return; const a = sello.offsetWidth, h = sello.offsetHeight, m = 8, der = R.right - m - a, izq = R.left + m, arr = R.top + m, aba = R.bottom - m - h, choca = ([x, y]) => topes.some(t => x < t.right + 8 && x + a > t.left - 8 && y < t.bottom + 8 && y + h > t.top - 8);
     const cabe = L => L.filter(p => p[0] >= izq && p[0] <= der && p[1] >= arr && p[1] <= aba && !choca(p)), junto = [c, grupo].filter(Boolean).map(e => e.getBoundingClientRect()).flatMap(t => [[t.right + 12, arr], [t.right + 12, aba], [t.left - 12 - a, arr], [t.left - 12 - a, aba]]);
     let L = cabe([[der, aba], [der, arr], [izq, aba], [izq, arr], ...junto]); if (!L.length) L = cabe(topes.flatMap(t => [[der, t.bottom + 10], [der, t.top - 10 - h]]));
-    const T = L.map(p => luz([p[0] - R.left, p[1] - R.top], a, h, R)), bien = T.findIndex(v => v <= CLARO), k = bien < 0 ? T.indexOf(Math.min(...T)) : bien, [x, y] = L[k] || [der, aba]; sello.classList.toggle("sobre-claro", T[k] > CLARO); Object.assign(sello.style, { left: x - R.left + "px", top: y - R.top + "px", right: "auto", bottom: "auto" });
+    const [x, y] = L[0] || [der, aba]; Object.assign(sello.style, { left: x - R.left + "px", top: y - R.top + "px", right: "auto", bottom: "auto" });
   }
 
   // ——— El letrero nunca se sale de la foto ni tapa la tarjeta, las pestañas u otro letrero: se recorre, y si no cabe de un lado prueba los demás ———
@@ -119,7 +117,6 @@ export function demo(donde, { estados, carta = "", pestanas = {}, tiempos = {}, 
     empezo = true; pieza.classList.add("cambia"); if ((e.foto || base) !== ahora) { img.style.opacity = 0; luego(160, () => ponFoto(e)); } else ponFoco(e, true); luego(CAMBIO, () => { escribe(e); pieza.classList.remove("cambia"); }); corre(e, CAMBIO);
   }
   elige(inicia); const mira = new ResizeObserver(acomoda); [marco, hoja, c, grupo, ...$$(".ind-letrero", marco)].forEach(e => e && mira.observe(e));   // también cuando terminan de cargar la letra o la foto
-  if (sello && img) { const ve = () => { mideLuz(); acomoda(); }; img.addEventListener("load", ve); if (img.complete) ve(); }
   if (!quieto()) alVer(marco, (_, ve) => { vista = ve; if (!ve) return; if (!empezo) { empezo = true; corre(estados[puesto], 0); } else if (sola && !tocada && !relojes.length) luego(sola / 3, () => vista && !tocada && elige((puesto + 1) % estados.length)); }, { una: false, umbral: .45 });
   return { elige, ctx };
 }

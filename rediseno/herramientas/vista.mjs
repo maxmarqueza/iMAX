@@ -1,8 +1,8 @@
 // Saca la vista previa privada del sitio completo, con todas sus rutas relativas, para recorrerlo fuera del dominio.
-//   node vista.mjs <carpeta de salida>        (antes hay que correr arma.mjs)
+//   node vista.mjs <carpeta de salida>        (antes hay que correr arma.mjs; si se armó con SALE, va también aquí)
 // No lleva las páginas de muestra ni la 404. Se puede ir de una página a otra; WhatsApp y la ventana de contacto funcionan.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-const pub = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publico"), [, , salida] = process.argv; if (!salida) { console.error("falta la carpeta de salida"); process.exit(1); }
+const pub = process.env.SALE ? path.resolve(process.env.SALE) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publico"), [, , salida] = process.argv; if (!salida) { console.error("falta la carpeta de salida"); process.exit(1); }
 const sal = path.resolve(salida); if (fs.existsSync(sal) && fs.readdirSync(sal).length && !fs.existsSync(path.join(sal, "index.html"))) { console.error("esa carpeta tiene otra cosa:", sal); process.exit(1); }
 fs.rmSync(sal, { recursive: true, force: true }); fs.mkdirSync(sal, { recursive: true });
 const hechos = new Set(); let peso = 0;
@@ -16,7 +16,7 @@ function pasa(u) {                                                         // co
   }
   else fs.copyFileSync(a, b); peso += fs.statSync(b).size; if (/\/heroe\.webp$/.test(u) && fs.existsSync(a.replace(".webp", "-ch.webp"))) pasa(u.replace(".webp", "-ch.webp"));
 }
-const paginas = []; (function busca(d) { for (const x of fs.readdirSync(path.join(pub, d), { withFileTypes: true })) if (x.isDirectory() && !/^(recursos|g|e|muestra)$/.test(x.name)) busca(d + x.name + "/"); else if (x.name === "index.html") paginas.push(d); })("/");
+const paginas = []; (function busca(d) { for (const x of fs.readdirSync(path.join(pub, d), { withFileTypes: true })) if (x.isDirectory() && !/^(recursos|g|e|muestra)$/.test(x.name)) busca(d + x.name + "/"); else if (x.name === "index.html" && !/http-equiv="refresh"/.test(fs.readFileSync(path.join(pub, d, x.name), "utf8"))) paginas.push(d); })("/");   // las hojas que solo desvían no van
 for (const ruta of paginas) {
   const sube = "../".repeat(ruta.split("/").length - 2); let h = fs.readFileSync(path.join(pub, ruta, "index.html"), "utf8").replace(/<meta property="og:[^>]*>\n?/g, "").replace(/<link rel="canonical"[^>]*>\n?/g, ""); for (const m of h.matchAll(REC)) pasa(m[0]);
   h = h.replace(", viewport-fit=cover", "").replace(/<head>/, `<head>\n<script>window.__base=new URL("${sube || "."}",document.baseURI).href;window.__raiz=new URL(window.__base).pathname</script>`)

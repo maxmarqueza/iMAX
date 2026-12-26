@@ -4,6 +4,7 @@
   --dos: minmax(0, 1.05fr) minmax(0, .95fr); --entre: clamp(24px, 4vw, 64px); --aire: clamp(80px, 10vw, 140px); --relleno: clamp(18px, 2.4vw, 28px);
 }
 .trabajos .hoja { padding-block: min(8vh, 96px); }
+.trabajos .ilustrativa--foto { color: rgb(255 255 255 / .94); text-shadow: 0 0 2px rgb(16 20 24 / .75), 0 0 7px rgb(16 20 24 / .6); }   /* se lee también sobre cielo, lámina y concreto claros */
 
 /* ——— Portada: título y datos a un lado, foto al otro ——— */
 .tr-portada { display: grid; grid-template-columns: var(--dos); gap: var(--entre); align-items: stretch; padding-block: clamp(110px, 15vh, 150px) clamp(40px, 6vh, 72px); }
@@ -153,7 +154,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 .tr-sigue--cielo { background: var(--cielo); color: var(--nube); box-shadow: none; }
 .tr-sigue--cielo:hover { box-shadow: none; }
 .tr-sigue--cielo:focus-visible { outline-color: var(--acento); }   /* el contorno cae fuera de la tarjeta, sobre el papel */
-.tr-sigue--cielo > b + span { color: var(--nube-2); }
+.tr-sigue--cielo > b + span { color: var(--nube-letra); }
 .tr-boton { align-self: flex-start; margin-top: auto; background: var(--nube); color: var(--tinta); }
 .tr-boton .boton-icono { background: var(--tinta); color: var(--blanco); }
 .tr-sigue:is(:hover, :focus-visible) .boton-icono svg { rotate: 45deg; }
@@ -172,14 +173,15 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
   .tr-flujo > li + li::before { display: none; }
   .tr-dos { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .tr-temas { flex-direction: row; justify-content: flex-start; gap: 22px; }
-  .tr-temas button { padding: 6px 0; }
+  .tr-temas button { padding: 10px 0; }
+  .tr-leyenda { gap: 22px 20px; margin-top: 24px; } .tr-leyenda button::after { inset: -11px -10px; }   /* 40 px o más para el dedo, sin que se encimen dos renglones */
   .tr-visor { aspect-ratio: 4 / 3; }
   .tr-mandos { left: 14px; right: 14px; bottom: 14px; max-width: none; justify-content: flex-end; }
   .tr-pestanas { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .tr-pestanas::-webkit-scrollbar { display: none; }
-  .tr-pestanas button { padding-inline: 10px; }
+  .tr-pestanas { border-radius: 24px; } .tr-pestanas button { padding: 14px 11px; }
 }
-@media (max-width: 760px) { .tr-visor > .ilustrativa { left: auto; right: 18px; bottom: 58px; } }   /* las pestañas ya ocupan todo el renglón: la etiqueta sube */
+@media (max-width: 760px) { .tr-visor > .ilustrativa { left: auto; right: 18px; bottom: 74px; } }   /* las pestañas ya ocupan todo el renglón: la etiqueta sube */
 @media (max-width: 640px) {
   .tr-linea { grid-template-columns: minmax(0, 1fr); }
   .tr-dice { order: 3; margin-top: 18px; text-align: left; }
@@ -193,7 +195,7 @@ html.js .ya .tr-par.aqui .listo .tr-marco { transition-delay: .45s; }
 }
 
 @media (max-width: 376px) { .tr-br { display: none; } }   /* aquí «una nave, del terreno» ya no cabe: que se reparta solo */
-@media (max-width: 356px) { .tr-cifra b { font-size: 2.4rem; } }   /* para que «1 responsable» quepa en un renglón */
+@media (max-width: 356px) { .tr-cifra b { font-size: 2.4rem; } }   /* para que el número y su palabra quepan en un renglón */
 
 /* quien pide menos movimiento lo ve todo ya en su lugar */
 @media (prefers-reduced-motion: reduce) {

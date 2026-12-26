@@ -23,9 +23,9 @@ export const energia = { dura: 5, dibuja(d, t) {
   if (Math.floor(t * 2.5) % 2 || t === 0) d.lleno(57, 49, 3, 3);
 } };
 
-// El sol recorre el cielo; adentro la luz baja pareja y nunca pega directo
+// El vidrio mira al norte y el sol sube y baja del otro lado, sobre la lámina: adentro la luz llega pareja
 export const luz = { dura: 7, dibuja(d, t) {
-  const p = t / 7, a = Math.PI * (1 + (p + .34) % 1), sx = 36 + 29 * Math.cos(a), sy = 32 + 25 * Math.sin(a); d.dentro(0, 0, 72, 24, () => { d.circulo(sx, sy, 3); for (let i = 0; i < 8; i++) { const g = i * Math.PI / 4; d.linea(sx + 5 * Math.cos(g), sy + 5 * Math.sin(g), sx + 6.4 * Math.cos(g), sy + 6.4 * Math.sin(g)); } });
+  const k = .5 - .5 * Math.cos(2 * Math.PI * (t / 7 + .36)), a = Math.PI * (1.17 + .25 * k), sx = 36 + 29 * Math.cos(a), sy = 32 + 25 * Math.sin(a); d.dentro(0, 0, 72, 24, () => { d.circulo(sx, sy, 3); for (let i = 0; i < 8; i++) { const g = i * Math.PI / 4; d.linea(sx + 5 * Math.cos(g), sy + 5 * Math.sin(g), sx + 6.4 * Math.cos(g), sy + 6.4 * Math.sin(g)); } });
   d.poli([[8, 58], [8, 34], [22, 24], [22, 34], [36, 24], [36, 34], [50, 24], [50, 34], [64, 24], [64, 58]]).linea(4, 58, 68, 58);
   for (const x of [22, 36, 50, 64]) { d.linea(x - 1, 26, x - 1, 33); for (let i = 0; i < 3; i++) { const f = (t * .55 + i * .34) % 1, y0 = 36 + f * 18; if (x < 64 || i < 9) d.linea(x - 4 - f * 5 - i, y0, x - 5 - f * 5 - i, y0 + 2); } }
   d.caja(18, 50, 12, 8).caja(40, 48, 14, 10).linea(44, 52, 50, 52);

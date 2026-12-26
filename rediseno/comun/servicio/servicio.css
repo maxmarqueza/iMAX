@@ -12,7 +12,7 @@
 .sv-barra { position: absolute; inset: 0 0 auto; height: calc(57.5svh + 34px); visibility: hidden; }
 
 /* ——— Portada ——— */
-.sv-rotulo { font: 500 var(--c)/1 var(--letra); opacity: .85; }
+.sv-rotulo { font: 500 var(--c)/1 var(--letra); color: #fff; }
 .sv-titulo { max-width: 7.08em; margin-top: .5rem; font: 500 var(--t-portada-2)/1 var(--letra); letter-spacing: var(--junta-portada); text-wrap: balance; }
 .sv-baja { position: relative; display: grid; place-items: center; flex: none; width: 50px; height: 50px; padding: 0; border: 0; border-radius: var(--r-pildora); background: var(--blanco); color: var(--tinta); overflow: hidden; pointer-events: auto; }
 .sv-baja svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: translate .5s var(--curva); }
@@ -173,4 +173,4 @@ html:not(.js) body.servicio .barra { position: absolute; }
   html:not(.js) :is(.sv-vista, .sv-texto) { grid-row: 2; }
 }
 @media (max-width: 900px) { html:not(.js) .sv-vista { position: relative; top: 0; height: 42svh; } }
-@media (prefers-reduced-motion: reduce) { .sv *, .sv *::before, .sv-cierre * { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sv *, .sv *::before, .sv-cierre * { transition: none !important; animation: none !important; } }   /* apagadas del todo: con una duración mínima, quien mide un ancho recién cambiado lee el anterior */

@@ -1,5 +1,5 @@
 import { escena } from "../industrias/alimentos/escenas/motor.js";
-import * as iconos from "../industrias/alimentos/escenas/naves/iconos.js";
+import * as iconos from "./escenas/iconos.js";
 import { industria } from "../../comun/industria/industria.js";
 import { $, $$, alVer, carga, espera, quieto } from "../../comun/guion/utiles.js";
 import { arma } from "../../comun/guion/cuadros.js";
@@ -22,16 +22,16 @@ function mide(E, d, primera, { pone, puntos, malo, tarde = 0 }) {
 }
 
 const UNIDADES = [
-  { h: "Tráiler", a: "1.20 m", b: "1.20 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
-  { h: "Torton", a: "1.20 m", b: "1.05 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
-  { h: "Camioneta", a: "1.20 m", b: "0.70 m", l: "no alcanza", r: ["Quedan muy lejos", "50 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda cincuenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
+  { h: "Tráiler", t: "Con tráiler", a: "1.20 m", b: "1.20 m", l: "sin escalón", r: ["Al ras", "pasa derecho"], n: "El montacargas ni lo siente", di: "Ejemplo: con un tráiler, el piso de la caja y el de la nave quedan a la misma altura y el montacargas pasa derecho." },
+  { h: "Torton", t: "Con torton", a: "1.20 m", b: "1.05 m", l: "baja 15 cm", r: ["La niveladora alcanza", "15 cm"], n: "Cubre la diferencia en cada carga", di: "Ejemplo: la caja de un torton queda quince centímetros más abajo y la niveladora cubre la diferencia." },
+  { h: "Camioneta", t: "Con camioneta", a: "1.20 m", b: "0.70 m", l: "no alcanza", r: ["Quedan muy lejos", "50 cm"], n: "Pide una puerta a nivel de piso", mal: true, di: "Ejemplo: la caja de una camioneta queda cincuenta centímetros más abajo. La niveladora no alcanza y conviene una puerta a nivel de piso." }
 ];
-escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("l", d.l); } }); });
+escena("#esc-ras", (E, i, primera) => { const d = UNIDADES[i]; mide(E, d, primera, { puntos: ["p"], malo: d.mal ? "b" : "", pone: () => { E.ya("h", d.h); E.ya("t", d.t); E.ya("l", d.l); } }); });
 
 const TOPES = [
-  { h: "con lámparas", lb: "A la lámpara", a: "11.5 m", b: "9.0 m", l: "Lámpara", y: 18.7, piso: 72, r: ["Altura libre", "9.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a once metros y medio, pero hay lámparas a nueve metros. La altura libre es de nueve metros." },
-  { h: "despejada", lb: "A la trabe", a: "11.5 m", b: "10.2 m", l: "Trabe", y: 25.4, piso: 67.6, r: ["Altura libre", "10.2 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a diez metros veinte. Esa es la altura libre." },
-  { h: "con estiba", lb: "A la última tarima", a: "11.5 m", b: "8.0 m", l: "Última tarima", y: 28, piso: 72, r: ["Estiba hasta", "8.0 m"], n: "Queda un metro bajo la lámpara", di: "Ejemplo: con la lámpara a nueve metros, se estiba hasta ocho. Queda un metro libre debajo de la lámpara." }
+  { h: "con lámparas", lb: "A la lámpara", a: "10.2 m", b: "6.0 m", l: "Lámpara", y: 18.7, piso: 72, r: ["Altura libre", "6.0 m"], n: "Lo de arriba no se puede usar", di: "Ejemplo: la punta del techo está a diez metros veinte, pero hay lámparas a seis metros. La altura libre es de seis metros." },
+  { h: "despejada", lb: "A la trabe", a: "10.2 m", b: "6.6 m", l: "Trabe", y: 25.4, piso: 67.6, r: ["Altura libre", "6.6 m"], n: "Manda la estructura más baja", di: "Ejemplo: sin nada colgado manda la trabe, a seis metros sesenta. Esa es la altura libre." },
+  { h: "con estiba", lb: "A la última tarima", a: "10.2 m", b: "5.0 m", l: "Última tarima", y: 28, piso: 72, r: ["Estiba hasta", "5.0 m"], n: "Queda un metro bajo la lámpara", di: "Ejemplo: con la lámpara a seis metros, se estiba hasta cinco. Queda un metro libre debajo de la lámpara." }
 ];
 escena("#esc-altura", (E, i, primera) => {
   const d = TOPES[i]; E.clase(".medida", "ve", false);
@@ -52,8 +52,8 @@ const guia = $("#guia"); if (guia) {
   const PORQUE = {
     "ya mio comun": ["venta", "Una nave terminada te deja operar sin esperar una obra, y se queda como patrimonio de tu empresa."],
     "ya mio especial": ["venta", "Empieza por una nave terminada que se pueda adecuar. Si ninguna aguanta lo que necesitas, el siguiente paso es construirla."],
-    "ya igual comun": ["renta", "Es lo más directo: escoges una nave terminada, firmas y te instalas."],
-    "ya igual especial": ["renta", "Primero busquemos una nave terminada que admita tus adecuaciones. Trae claro qué altura, peso y energía necesitas."],
+    "ya igual comun": ["renta", "Es lo más directo: la nave ya está terminada, firmas y te instalas."],
+    "ya igual especial": ["renta", "Lo primero es ver si una nave terminada admite tus adecuaciones. Ten claro qué altura, qué peso y cuánta energía necesitas."],
     "puedo mio comun": ["venta", "Compara antes de construir: si ya hay una nave que te sirve, comprarla es más corto. Si no aparece, la hacemos en tu terreno o en uno de los nuestros."],
     "puedo mio especial": ["obra", "Tienes tiempo y una operación que no cabe en cualquier lado. Conviene proyectarla desde el piso, en tu terreno o en uno de los nuestros."],
     "puedo igual comun": ["renta", "Con tiempo a favor puedes escoger mejor la zona y negociar con calma. No necesitas construir para lo que haces."],

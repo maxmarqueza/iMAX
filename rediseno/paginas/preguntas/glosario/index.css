@@ -14,6 +14,10 @@
 html.js .glosa:not(.ya) :is(.p, .f) { clip-path: inset(-4px 100% -4px -4px); }
 html.js .glosa.ya :is(.p, .f) { clip-path: inset(-4px); transition: clip-path var(--entrada) var(--curva) .15s; }
 
+/* salida: preguntar o seguir a las preguntas */
+.glosario-cierre { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--tinta-3); }
+.glosario-cierre > div { display: flex; flex-wrap: wrap; gap: 10px; }
+
 @media (min-width: 1430px) {
   .glosa { position: absolute; left: calc(100% + 3.8rem); top: calc(clamp(36px, 4.5vw, 56px) + 2px); width: 16.5rem; margin: 0; }
 }

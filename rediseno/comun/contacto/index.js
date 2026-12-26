@@ -1,4 +1,4 @@
-// Ventana de contacto de todo el sitio. Se abre con cualquier [data-contacto] (data-asunto="renta | venta | construccion | parque | terreno" es opcional).
+// Ventana de contacto de todo el sitio. Se abre con cualquier [data-contacto] (data-asunto="renta | venta | construccion | parque | terreno | otro" es opcional).
 // Nace del botón que se tocó y regresa a él. Cómo se usa: LEEME.md
 import { $, $$, raiz, quieto } from "../guion/utiles.js";
 import { cierra as cierraMenu } from "../guion/barra.js";
@@ -27,7 +27,7 @@ const HTML = `
       <div class="contacto-campos">
         ${campo("nombre", 0, `Nombre ${pide}`, linea("nombre", "Tu nombre", 'autocomplete="name" autocapitalize="words" required'))}
         ${campo("empresa", 1, `Empresa ${pide}`, linea("empresa", "Dónde trabajas", 'autocomplete="organization" required'))}
-        <fieldset class="contacto-campo ancho" data-campo style="--i:2" aria-describedby="ct-asunto-e"><legend>¿Qué necesitas? ${pide}</legend><div class="contacto-opciones">${Object.entries(ASUNTOS).map(([k, a]) => `<label><input type="radio" name="asunto" value="${k}" required><span>${a.nombre}<span class="contacto-resto"> ${a.resto}</span></span></label>`).join("")}</div><p class="contacto-error" id="ct-asunto-e" data-error aria-live="polite"></p></fieldset>
+        <fieldset class="contacto-campo ancho" data-campo style="--i:2" aria-describedby="ct-asunto-e"><legend>¿Qué necesitas? ${pide}</legend><div class="contacto-opciones">${Object.entries(ASUNTOS).map(([k, a]) => `<label><input type="radio" name="asunto" value="${k}" required><span>${a.nombre}${a.resto && `<span class="contacto-resto"> ${a.resto}</span>`}</span></label>`).join("")}</div><p class="contacto-error" id="ct-asunto-e" data-error aria-live="polite"></p></fieldset>
         ${campo("zona", 4, `Zona ${pide}`, linea("zona", "Ciudad, parque o carretera", 'autocomplete="off" required'))}
         ${campo("superficie", 5, `Superficie aproximada ${opcional}`, linea("superficie", "5,000 m²", 'autocomplete="off" inputmode="numeric"'), " extra")}
         ${campo("mensaje", 7, `Mensaje ${pide}`, '<textarea id="ct-mensaje" name="mensaje" placeholder="Qué vas a guardar, producir o mover, y para cuándo." aria-describedby="ct-mensaje-e" required></textarea>', " ancho")}
@@ -39,7 +39,7 @@ const HTML = `
       </div>
     </form>
     <div class="contacto-final" inert>
-      <h2 class="contacto-titulo" tabindex="-1">Tu mensaje está listo.</h2>
+      <h2 class="contacto-titulo" id="ct-listo" tabindex="-1">Tu mensaje está listo.</h2>
       <ol>
         <li><i class="lista" aria-hidden="true">${palomita}</i><b>Se abrió WhatsApp</b><span>Con lo que escribiste, ya acomodado.</span></li>
         <li><i aria-hidden="true">2</i><b>Tú lo mandas</b><span>Revísalo y envíalo. Mientras no lo hagas, no nos llega nada.</span></li>
@@ -68,13 +68,13 @@ function arma() {
     alFallar: c => { if (!quieto()) { ventana.classList.remove("sacude"); void ventana.offsetWidth; ventana.classList.add("sacude"); } c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); },
     alEnviar: url => { $("a.liga", final).href = url; caja.classList.add("envia"); clearTimeout(tFin); tFin = setTimeout(termina, quieto() ? 0 : 900); }
   });
-  adapta = () => { pon(); titulo.textContent = forma.dataset.tema === "terreno" ? "Hablemos de tu terreno." : "Hablemos de tu nave."; }; forma.addEventListener("change", adapta);
+  adapta = () => { pon(); titulo.textContent = { terreno: "Hablemos de tu terreno.", otro: "¿En qué te ayudamos?" }[forma.dataset.tema] ?? "Hablemos de tu nave."; }; forma.addEventListener("change", adapta);
   ventana.addEventListener("animationend", e => { if (e.target === ventana) ventana.classList.remove("sacude"); });
   // en el celular la hoja se acorta para que el teclado no tape el botón
   if (window.visualViewport) { const pon = () => abierta() && caja.style.setProperty("--teclado", Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + "px"); visualViewport.addEventListener("resize", pon); visualViewport.addEventListener("scroll", pon); }
 }
-function termina() { enviado = true; caja.classList.remove("envia"); caja.classList.add("enviada"); forma.inert = true; final.inert = false; $(".contacto-cuerpo", caja).scrollTop = 0; $(".contacto-titulo", final).focus({ preventScroll: true }); }
-function empieza() { enviado = false; clearTimeout(tFin); caja.classList.remove("envia", "enviada"); forma.reset(); forma.inert = false; final.inert = true; }
+function termina() { enviado = true; caja.classList.remove("envia"); caja.classList.add("enviada"); forma.inert = true; final.inert = false; ventana.setAttribute("aria-labelledby", "ct-listo"); $(".contacto-cuerpo", caja).scrollTop = 0; $(".contacto-titulo", final).focus({ preventScroll: true }); }
+function empieza() { enviado = false; clearTimeout(tFin); caja.classList.remove("envia", "enviada"); forma.reset(); forma.inert = false; final.inert = true; ventana.setAttribute("aria-labelledby", "ct-titulo"); }
 
 // de dónde nace: el centro y el ancho del botón, contados desde el centro de la ventana
 function desde(el) {

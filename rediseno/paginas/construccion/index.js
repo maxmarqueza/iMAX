@@ -4,16 +4,16 @@ import { maqueta, BASE } from "./index.maqueta.js";
 
 /* El plano vivo: el mismo modelo, visto como lo pide cada texto. Las medidas son de ejemplo. */
 const obra = { az: 32, el: 31, planta: 0, cotas: 0, ejes: 0, dx: -.02, dy: .01, esc: .0108, estr: 1, techo: 1, muros: 1, color: 1, corte: 0, camiones: 4 };
-const PLANTA = { ...BASE, traza: 1, esc: .0098, dx: -.02, dy: .03 }, grande = { largo: 72, andenes: 6 };
+const PLANTA = { ...BASE, traza: 1, esc: .0090, dx: -.02, dy: 0 }, grande = { largo: 72, andenes: 6 };
 const VISTAS = {
   plano: PLANTA, medido: PLANTA,
   estructura: { ...BASE, ...obra, techo: 0, muros: 0, color: 0, niveles: 0, puertas: 0, camiones: 0 },
-  nave: { ...BASE, ...obra }, real: { ...BASE, ...obra },
+  nave: { ...BASE, ...obra, camiones: 0 }, real: { ...BASE, ...obra, camiones: 0 },      // los tráileres llegan cuando la nave ya trabaja, no durante la obra
   uso: { ...BASE, ...obra, muros: .5, corte: 1, techo: 0, racks: 1, taller: 1, camiones: 0 },
-  medidas: { ...PLANTA, ...grande, esc: .0090, dy: .008 },
+  medidas: { ...PLANTA, ...grande },
   altura: { ...BASE, ...obra, ...grande, az: 22, el: 12, dx: .035, dy: .12, esc: .0112, corte: 1, techo: 0, racks: 1, alto: 12, cota: 1, camiones: 0 },
   andenes: { ...BASE, ...obra, ...grande, az: 26, el: 27, esc: .0115, dx: -.12, dy: -.12, camiones: 6 },
-  piso: { ...BASE, ...obra, ...grande, el: 36, esc: .0098, dx: -.03, estr: 0, techo: 0, muros: 0, niveles: 0, puertas: 0, camiones: 0, piso: 1, capas: 1, dy: -.05 },
+  piso: { ...BASE, ...obra, ...grande, el: 36, esc: .0098, dx: -.03, dy: .03, estr: .62, techo: 0, muros: 0, niveles: 0, puertas: 0, camiones: 0, patio: 0, piso: 1, capas: 1 },      // las columnas ya están en pie cuando se cuela
   oficinas: { ...BASE, ...obra, ...grande, az: 38, el: 24, esc: .0155, dx: .27, dy: -.2, niveles: 2 },
   luz: { ...BASE, ...obra, ...grande, esc: .0096, dx: .01, luz: 1, camiones: 6 }
 };
@@ -22,7 +22,7 @@ const camara = { az: [0, .7], el: [0, .7], dx: [0, .75], dy: [0, .75], esc: [0, 
 const RITMO = {
   plano: [1500, { ...camara, camiones: [0, .25], techo: [0, .45], muros: [.1, .6], color: [.1, .7], niveles: [.3, .8], cotas: [.6, 1], ejes: [.5, 1], planta: [.4, .9] }],
   estructura: [1900, { ...camara, estr: [.25, 1], niveles: [0, .4], puertas: [0, .4], techo: [0, .4], muros: [0, .4], color: [0, .5], camiones: [0, .2] }],
-  nave: [2100, { techo: [0, .6], muros: [.15, .65], color: [.1, .7], puertas: [.4, .7], niveles: [.4, .8], camiones: [.55, 1] }],
+  nave: [2100, { techo: [0, .6], muros: [.15, .65], color: [.1, .7], puertas: [.1, .4], niveles: [.4, .8] }],      // las cocheras quedan abiertas mientras suben los muros
   medidas: [1500, { ...camara, techo: [0, .3], racks: [0, .4], taller: [0, .3], cotas: [.6, 1], ejes: [.5, 1], largo: [.35, 1], andenes: [.55, 1], camiones: [0, .3] }],
   altura: [1700, { ...camara, techo: [0, .35], racks: [.3, 1], alto: [.35, 1], cota: [.45, .8], camiones: [0, .25] }],
   andenes: [1900, { ...camara, racks: [0, .4], corte: [.1, .5], cota: [0, .2], techo: [.25, .7], camiones: [.45, 1], andenes: [.3, .7] }],

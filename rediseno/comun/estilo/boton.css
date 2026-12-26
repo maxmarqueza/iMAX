@@ -45,7 +45,8 @@
 .liga::after { transform: scaleX(0); transform-origin: 0 50%; }
 @media (hover: hover) and (pointer: fine) { .liga:hover::before { transform: scaleX(0); transition-delay: 0s; } .liga:hover::after { transform: scaleX(1); transition-delay: .15s; } }
 /* «Ver más →» */
-.sigue { display: inline-flex; align-items: center; gap: .5em; font: 600 var(--c-nota)/1.2 var(--letra); }
+.sigue { position: relative; display: inline-flex; align-items: center; gap: .5em; font: 600 var(--c-nota)/1.2 var(--letra); }
+.sigue::before { content: ""; position: absolute; inset: -13px -8px; }   /* se toca más grande de lo que se ve: 40 px de alto */
 .sigue svg { width: .95em; height: .95em; transition: translate var(--base) var(--curva); }
 .sigue:hover svg { translate: 3px 0; }
 

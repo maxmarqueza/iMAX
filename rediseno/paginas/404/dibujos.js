@@ -1,4 +1,5 @@
 // Dibujos de cuadros del juego. «#» es un cuadro prendido; «=» es la cortina del andén (de frente y de lado), que se recoge al abrir.
+// En los tres camiones la caja queda a cuatro cuadros del suelo, lo mismo que baja la rampa: así llega al ras del piso de la nave.
 const lee = t => { const f = t.trim().split("\n").map(x => x.trim()), lista = [], cortina = []; f.forEach((r, y) => [...r].forEach((q, x) => { if (q === "#") lista.push([x, y]); else if (q === "=") cortina.push([x, y]); })); return { lista, cortina, ancho: Math.max(...f.map(r => r.length)), alto: f.length }; };
 export const NAVE = lee(`
 #......#......#......#......
@@ -39,24 +40,24 @@ export const CAMION = lee(`
 #...........#.#..##.
 #...........#.######
 #...........#.#....#
-####################
+#############.#....#
+..##################
 ...###........###...
 ...#.#........#.#...
 ...###........###...
 `);
-export const MONTACARGAS = lee(`
-.......######..
-.......#....#..
-.#.....#....#..
-.#.....#....#..
-.#.....#.#..#..
-####...#.####..
-#..#.#.#....###
-#..#.###......#
-####.##########
-.####.###..###.
-......#.#..#.#.
-......###..###.
+export const CAMIONETA = lee(`
+##########......
+#........#......
+#........#.###..
+#........#.#.#..
+#........#.#.##.
+#........#.#...#
+##########.#...#
+..##############
+..###.....###...
+..#.#.....#.#...
+..###.....###...
 `);
 export const CORAZON = lee(`
 .##.##.

@@ -2,7 +2,7 @@
 // Si llega y la cortina sigue abajo, se pierde un corazón. El récord y las iniciales se quedan en este navegador.
 import { acota, mezcla } from "../../comun/guion/utiles.js";
 import { cuadros } from "./letras.js";
-import { NAVE, TRAILER, CAMION, MONTACARGAS, CORAZON, HUECO } from "./dibujos.js";
+import { NAVE, TRAILER, CAMION, CAMIONETA, CORAZON, HUECO } from "./dibujos.js";
 const PALABRAS = "LOTE NAVE RACK PISO OBRA MURO VIGA ZONA PATIO ANDÉN RAMPA CLARO GRÚA FIRME CARGA ACERO TECHO JUNTA BODEGA TARIMA CORTINA COLUMNA LÁMINA ZAPATA TRÁILER CASETA ACCESO PARQUE TERRENO BÁSCULA ENERGÍA URBANO HANGAR LINDERO CUBIERTA CONCRETO ALMACÉN MANIOBRA LADRILLO ESTRUCTURA PLATAFORMA CIMENTACIÓN MONTACARGAS NIVELADORA SUBESTACIÓN INDUSTRIA REFACCIONES FACHADA DESCARGA VIALIDAD".split(" ");
 const BIEN = ["AL RAS DEL PISO", "BIEN ACOMODADO", "ANDÉN LIBRE", "A LA PRIMERA", "SIN RAYONES", "DESCARGADO", "PASE EL SIGUIENTE"], TABLA = "imax-404-tabla", AZUL = "#0065cc";
 const llano = t => t.normalize("NFD").replace(/[\u0300-\u0302\u0304-\u036f]/g, "").normalize("NFC").toUpperCase(), cifra = n => String(Math.round(n)).padStart(5, "0"), entre = (a, b) => a + Math.random() * (b - a), sale = t => 1 - (1 - t) ** 3, suave = t => t * t * (3 - 2 * t);
@@ -23,7 +23,7 @@ export function crea(mesa, { alCambiar, alDecir }) {
   const rampa = x => { const a = nx + caja().ancho, l = 30 * q; return x >= a + l ? 0 : Math.round(4 * q * suave(acota((a + l - x) / l))); };
 
   function nace() {
-    const usadas = new Set(camiones.map(c => llano(c.palabra)[0])), nivel = Math.min(1, cuenta / 22), tope = nivel < .15 ? 6 : nivel < .4 ? 8 : 12, lista = PALABRAS.filter(p => !usadas.has(llano(p)[0]) && p.length <= tope && p !== ultima); if (!lista.length) return; const palabra = ultima = lista[Math.floor(Math.random() * lista.length)], n = palabra.length, dib = n > 7 ? TRAILER : n > 4 ? CAMION : MONTACARGAS;
+    const usadas = new Set(camiones.map(c => llano(c.palabra)[0])), nivel = Math.min(1, cuenta / 22), tope = nivel < .15 ? 6 : nivel < .4 ? 8 : 12, lista = PALABRAS.filter(p => !usadas.has(llano(p)[0]) && p.length <= tope && p !== ultima); if (!lista.length) return; const palabra = ultima = lista[Math.floor(Math.random() * lista.length)], n = palabra.length, dib = n > 7 ? TRAILER : n > 4 ? CAMION : CAMIONETA;
     camiones.push({ palabra, llana: llano(palabra), dib, x: mesa.W + 12, vel: (mesa.dedo ? mezcla(38, 60, nivel) : mezcla(45, 130, nivel)) * entre(.92, 1.08), salto: entre(0, 6), sube: 0 }); cuentalo();
   }
   function descarga(c) { const p = q, y = mesa.piso - c.dib.alto * p + rampa(c.x); for (const [a, b] of c.dib.lista) vuelan.push({ x: c.x + a * p, y: y + b * p, t: -a * 9 - Math.random() * 90, x1: nx + caja().ancho - 4 * p, y1: mesa.piso - 5 * p + entre(-2, 2) * p, d: 520, adentro: true }); puerta = 900; }

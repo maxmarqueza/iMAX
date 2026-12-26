@@ -19,17 +19,26 @@ Para verlo todo junto: `node arma.mjs && node sirve.mjs` y abre `http://localhos
 - Una foto que todavía no existe se ve como un paisaje de prueba; escribe ya su ruta final.
 - `"borrador": true` en los datos: la página no sale en la versión final.
 
+## Lo que se agrega solo al publicar (`arma.mjs --final`)
+
+- Dirección oficial, `sitemap.xml` (con la fecha en que cambió cada página, según git), `robots.txt` y datos para buscadores: empresa y sitio en Inicio, ruta en las demás, servicio en Renta, Venta, Construcción y Parques, y preguntas en las que llevan `.ind-pregunta`.
+- Imagen al compartir, JPG de 1200×630 en `recursos/compartir/`: primero la de la página (`contacto.jpg`, `preguntas-glosario.jpg`) y, si no hay, la de su `imagen` (`industrias-logistica-heroe.jpg`). Si acaba usando la de Inicio, lo avisa.
+- `titulo` hasta 60 letras y `descripcion` hasta 160, distintos en cada página.
+- Direcciones que no son página, como `/industrias/`: `desvios` en `comun/mapa.json`.
+
 Componentes:
 
 ```html
 {{componente boton {"texto":"Contáctanos","ruta":"/contacto/","estilo":"tinta","contacto":true}}}
-{{componente boton-simple {"texto":"Ver trabajos","ruta":"/trabajos/","estilo":"linea","chico":true}}}
+{{componente boton-simple {"texto":"Ver cómo se levanta","ruta":"/trabajos/","estilo":"linea","chico":true}}}
 {{componente sigue {"texto":"Ver más","ruta":"/naves/renta/"}}}
 {{componente ventana-barra {"titulo":"IMAX: Obra"}}}
 {{componente ilustrativa}}
 ```
 
-`estilo`: `claro` (sobre azul o foto), `tinta` (sobre papel), `linea`, `fantasma`. `contacto: true` abre la ventana de contacto; `asunto` la abre ya con tema.
+`estilo`: `claro` (sobre azul o foto), `tinta` (sobre papel), `linea`, `fantasma`. `contacto: true` abre la ventana de contacto; `asunto` (`renta`, `venta`, `construccion`, `parque`, `terreno` u `otro`) la abre ya con tema.
+
+Una liga suelta a WhatsApp se escribe `<a href="{{whatsapp}}" target="_blank" rel="noopener">`: sale con un mensaje inicial de esa página. Los mensajes están en `comun/mapa.json` (`contacto.mensajes`); vale el de la ruta más parecida.
 
 ## Estilo
 
@@ -40,7 +49,8 @@ Colores, letra, medidas y tiempos son variables de `comun/estilo/medidas.css`. *
 - Piso: `.hoja` es el papel con granito y puntos cerca del cursor, y termina redondeada sobre el pie. `data-piso="cielo"` en cualquier bloque azul o con foto cambia los colores de lo que va encima (`--sobre`, `--sobre-2`, `--sobre-3`) y los de los botones.
 - Curvas: `--curva` (lo que se mueve), `--curva-ui` (color y opacidad), `--curva-paso` (entre páginas), `--curva-sube` (palabras). Tiempos: `--rapido --base --lento --entrada`.
 - Escenas: `.escena > .escena-fondo + .ventana > .ventana-barra + .ventana-vista`. La ventana se arrastra sola por su barra.
-- `.tarjeta`, `.pildora`, `.liga`, `.subraya`, `.sigue`, `.ilustrativa` y `.ilustrativa--foto`.
+- `.tarjeta`, `.pildora`, `.liga`, `.subraya`, `.sigue`, `.ilustrativa` y `.ilustrativa--foto` (plaquita oscura: se lee sobre cualquier foto; en tu página solo se cambia su lugar o su tamaño, no su color).
+- Letra secundaria: `--tinta-2` sobre papel o blanco; `--nube-letra` si es chica y va sobre azul. `--nube-2` y `--nube-3` son para letra grande o líneas: en letra chica no se leen.
 - El corte de celular del encabezado es 1023 px; el del pie, 900 px. Usa 900 px para tus columnas salvo que la referencia haga otra cosa.
 
 ## Movimiento sin escribir código

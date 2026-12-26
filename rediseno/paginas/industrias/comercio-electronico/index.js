@@ -6,7 +6,7 @@ import * as iconos from "./iconos.js";
 const crea = (tag, clase, html = "") => { const e = document.createElement(tag); e.className = clase; e.innerHTML = html; return e; };
 
 // ——— La hoja del turno ———
-const HORAS = [["09:00", "Pedidos de la noche"], ["10:00", "Primer corte"], ["11:00", "Tienda y redes"], ["12:00", "Hora más cargada"], ["13:00", "Segundo corte"], ["14:00", "Últimos envíos"]];
+const HORAS = [["09:00", "Lo de la noche"], ["10:00", "Primer corte"], ["11:00", "Tienda y redes"], ["12:00", "Hora más cargada"], ["13:00", "Segundo corte"], ["14:00", "Últimos envíos"]];
 const HOJA = [[.4895, .3445], [.747, .458], [.6055, .934], [.28, .725]], PICO = 3, miles = n => n.toLocaleString("es-MX");   // las cuatro esquinas del papel en la foto, de 0 a 1
 const alto = i => 150 + 46 * i;
 let renglones = [], lee = [], halla = [], sub, total;
@@ -16,7 +16,7 @@ function armaHoja(ctx, e) {
   const h = ctx.$(".com-hoja"); sub = h.querySelector(".com-hoja-s"); total = h.querySelector(".com-r--t [data-h]");
   renglones = HORAS.map((_, i) => { const r = crea("div", "com-r", '<span data-h></span><span data-h></span><span data-h></span><span data-h></span>'); r.style.top = alto(i) + "px"; h.append(r); return r; });
   const marca = (i, der, an) => { const m = crea("i", "com-marca"); m.style.cssText = `top:${alto(i) - 4}px; right:${der}px; width:${an}px`; h.append(m); return m; };
-  lee = HORAS.map((_, i) => marca(i, 82, 54)); halla = [marca(PICO, 82, 54), marca(PICO, 14, 46)]; imprime(e); acuesta(h, ctx.plano, HOJA);
+  lee = HORAS.map((_, i) => marca(i, 84, 49)); halla = [marca(PICO, 84, 49), marca(PICO, 14, 46)]; imprime(e); acuesta(h, ctx.plano, HOJA);
 }
 function revisa(e, ctx) {
   armaHoja(ctx, e); [...lee, ...halla].forEach(m => { m.className = "com-marca"; }); imprime(e);
@@ -33,9 +33,9 @@ const DIAS = [
 ];
 
 // ——— Las puertas: cada unidad se señala en su lugar de la foto ———
-const salida = (pestana, titulo, minutos, porHora, resultado, nota, letrero, [x, y]) => ({
+const salida = (pestana, titulo, minutos, porHora, resultado, nota, letrero, [x, y], antes = "Cargando") => ({
   pestana, titulo, a: ["Tarda en cargar", minutos], b: ["Salidas por hora", porHora], resultado, nota, marcas: { puerta: { x, y, a: 631, texto: avisa(resultado[0], letrero) } },
-  antes: { a: ["Tarda en cargar", minutos], b: ["Salidas por hora", "—"], resultado: ["", "Revisando", ""], nota: "Contando salidas por puerta", letreros: { puerta: "<b>Cargando</b>" } },
+  antes: { a: ["Tarda en cargar", minutos], b: ["Salidas por hora", "—"], resultado: ["", "Revisando", ""], nota: "Contando salidas por puerta", letreros: { puerta: `<b>${antes}</b>` } },
 });
 
 // ——— La ruta: sale por el portón de la nave y llega a la zona 1 ———
@@ -55,17 +55,17 @@ const hechas = industria({
       estados: [
         salida("Moto", "Reparto en moto, ejemplo", "5 min", "12", ["bien", "Basta una puerta chica", ""], ["bien", "A nivel de piso, sin andén"], "Sale en 5 min", [30.6, 61]),
         salida("Camioneta", "Reparto en camioneta, ejemplo", "15 min", "4", ["bien", "Puertas chicas en fila", ""], ["bien", "Cuatro salidas en cada una"], "Sale en 15 min", [63.2, 62.4]),
-        salida("Camión", "Envío en camión, ejemplo", "45 min", "1", ["aviso", "Ya pide andén", ""], ["aviso", "Con rampa, en otro costado"], "Va por el andén", [48.5, 60]),
+        salida("Camión", "Envío en camión, ejemplo", "45 min", "1", ["aviso", "Ya pide andén", ""], ["aviso", "Con rampa, en otro costado"], "Puerta sin rampa", [48.5, 60], "Revisando"),
       ],
     },
     "#cercania": {
       carta: "aviso cel-abajo", tiempos: { a: 3180, b: 3180, resultado: 4844 },
       estados: [{
-        titulo: "Zona 1, la más cercana", a: ["De la nave", "3 km"], b: ["Vueltas al día", "4"], resultado: ["bien", "Llega el mismo día", ""], nota: ["bien", "Con la misma camioneta"],
+        titulo: "Reparto a la zona 1, ejemplo", a: ["De la nave", "3 km"], b: ["Vueltas al día", "4"], resultado: ["bien", "Llega el mismo día", ""], nota: ["bien", "Con la misma camioneta"],
         antes: { titulo: "3 zonas de reparto, ejemplo", a: ["De la nave", "—"], b: ["Vueltas al día", "—"], resultado: ["", "Revisando", ""], nota: "Midiendo los recorridos" },
         marcas: { zona2: { a: 309 }, zona3: { a: 471 }, zona1: { a: 633, elegida: 3020 } },
         trazos: [{ puntos: RUTA, a: 3020, dura: 1200 }],
-        pasos: [[1806, ({ marcas }) => Object.values(marcas).forEach(m => m.classList.add("contada"))], [3020, ({ di }) => di({ titulo: "Zona 1, la más cercana", nota: "Contando las vueltas" })]],
+        pasos: [[1806, ({ marcas }) => Object.values(marcas).forEach(m => m.classList.add("contada"))], [3020, ({ di }) => di({ titulo: "Reparto a la zona 1, ejemplo", nota: "Contando las vueltas" })]],
       }],
       alPoner(e, { marcas, quieto }) { if (quieto) Object.values(marcas).forEach(m => m.classList.add("contada")); },
     },

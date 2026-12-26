@@ -13,6 +13,7 @@
 .proceso-marca { width: clamp(64px, 6vw, 96px); }
 .proceso-marca svg { width: auto; height: clamp(73px, 6.85vw, 109.5px); }
 .lista-pie { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 48px); }
+.lista-nota { margin-top: clamp(28px, 3vw, 48px); font: 400 var(--c-s)/1.6 var(--letra); color: var(--tinta-2); text-align: center; text-wrap: balance; } .lista-nota .liga { color: var(--tinta); } .lista-nota .junto { white-space: nowrap; }
 .lista-pie:not(:has(> :not([hidden]))) { display: none; }
 
 .lista { position: relative; }
@@ -93,8 +94,15 @@ html.js .renglones.sin-animar * { transition: none !important; }
 .visor .visor-foto { position: absolute; inset: 0; }
 .visor-foto img { width: 100%; height: 100%; object-fit: cover; }
 .visor.con-video .visor-foto, .visor:not(.con-video) :is(video, .visor-pausa, .visor-avance) { display: none; }
-.visor .ventana-puntos > button { cursor: pointer; }
+.visor .ventana-puntos > button { position: relative; cursor: pointer; } .visor .ventana-puntos > button::before { content: ""; position: absolute; inset: -9px -5px -9px -9px; }
 .visor .ventana-puntos > i { opacity: .55; }
+/* con el dedo: el punto que cierra se hace grande, enseña su cruz y se toca en 44 × 44 */
+@media (max-width: 900px), (hover: none) {
+  .visor .ventana-barra { height: 44px; padding: 0 0 0 12px; } .visor .ventana-puntos { align-items: center; }
+  .visor .ventana-puntos > button { width: 20px; height: 20px; }
+  .visor .ventana-puntos > button::before { inset: -12px; }
+  .visor .ventana-puntos > button::after { content: ""; position: absolute; inset: 6px; background: linear-gradient(45deg, transparent 42%, rgb(0 0 0 / .62) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, rgb(0 0 0 / .62) 42% 58%, transparent 58%); }
+}
 .visor video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; cursor: pointer; }
 .visor-avance { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--nube); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
 .visor-pausa { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--r-control); background: var(--vidrio); color: var(--nube); -webkit-backdrop-filter: blur(var(--vidrio-borroso)); backdrop-filter: blur(var(--vidrio-borroso)); transition: background-color var(--rapido) var(--curva-ui); }

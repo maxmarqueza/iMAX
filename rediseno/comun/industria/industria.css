@@ -13,6 +13,7 @@
 .ind-baja { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font: 500 var(--c-s)/1.5 var(--letra); }
 .ind-baja svg { width: 16px; height: 16px; stroke-width: 2; transition: translate var(--base) var(--curva); }
 .ind-baja:is(:hover, :focus-visible) svg { translate: 0 3px; }
+.ind-baja::after { content: ""; position: absolute; inset: -10px 0; }   /* se ve igual, pero el dedo atina: más de 40 px de alto */
 
 .ind-foto { grid-column: 1 / -1; position: relative; height: clamp(22rem, 62svh, 40rem); margin-top: clamp(48px, 5vw, 72px); overflow: hidden; border-radius: var(--r-escena); background: var(--tono, #3b3024); }
 .ind-foto > img, .ind-foto > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
@@ -72,7 +73,7 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-plano > svg * { vector-effect: non-scaling-stroke; }
 
 .ind-marco.corre > img, .ind-marco.corre > picture > img { transition: object-position .5s var(--curva); } .ind-marco.corre > .ind-plano { transition: left .5s var(--curva), top .5s var(--curva); }   /* la foto y lo que lleva encima se corren juntos (focoCel) */
-.ind-marco > .ilustrativa { transition: opacity .2s var(--curva-ui); } .ind-marco > .ilustrativa.sobre-claro { color: rgb(255 255 255 / .92); text-shadow: 0 0 2px rgb(11 18 32 / .75), 0 0 7px rgb(11 18 32 / .6); }
+.ind-marco > .ilustrativa { transition: opacity .2s var(--curva-ui); }
 
 /* Lo que va impreso sobre la foto (un letrero, una hoja) llega con ella, no antes; si el código no carga, no sale */
 .ind-impreso { transition: opacity .2s var(--curva-ui); } html.js .ind-marco:not(.ya) .ind-impreso { opacity: 0; } html:not(.js) .ind-impreso { display: none; }
@@ -163,12 +164,13 @@ html.js .ind-tres:not(.ya) > li:not(.ya) { opacity: 0; translate: 0 18px; }
 .ind-pestanas--velo { background: rgb(255 255 255 / .92); } .ind-pestanas--papel { background: var(--papel); } .ind-pestanas--papel button[aria-pressed="false"]:hover { background: var(--blanco); }
 .ind-pestanas--derecha { left: auto; right: var(--aire); } .ind-pestanas--arriba { bottom: auto; top: var(--aire); }
 @container (max-width: 720px) { .ind-pestanas--sube { bottom: auto; top: var(--aire); } }   /* pestañas largas: suben cuando ya no caben junto a la tarjeta */
-.ind-pestanas button { padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); white-space: nowrap; transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.ind-pestanas button { position: relative; padding: 7px 12px; border: 0; border-radius: var(--r-pildora); background: none; font: 500 12.5px/1 var(--letra); color: var(--tinta); white-space: nowrap; transition: background-color var(--rapido) var(--curva-ui), color var(--rapido) var(--curva-ui); }
+.ind-pestanas button::after { content: ""; position: absolute; inset: -9px 0; }   /* más de 40 px de alto para el dedo */
 .ind-pestanas button[aria-pressed="true"] { background: var(--tinta); color: var(--nube); }
 .ind-pestanas button[aria-pressed="false"]:hover { background: var(--papel); }
 .ind-pestanas button:focus-visible { outline-offset: 2px; border-radius: var(--r-pildora); }
 
-/* ——— También cuidamos ——— */
+/* ——— También conviene prever ——— */
 .ind-tambien, .ind-dudas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--hueco-columna); }
 .ind-tambien { margin-top: clamp(72px, 9vw, 130px); }
 .ind-chico { font: 400 var(--t-m)/1.15 var(--letra); letter-spacing: -.02em; text-wrap: balance; }
@@ -283,7 +285,7 @@ html.js .ind-caso-caja:has(> .ind-caso-vista):not(.ya) { opacity: 0; translate: 
 .ind-caso-vista > * { font-size: clamp(11px, 1.6cqw, 14px); }
 .ind-caso-foto { position: absolute; left: 4%; top: 50%; width: 33%; translate: 0 -50%; overflow: hidden; border-radius: 18px; background: var(--blanco); box-shadow: 0 0 0 1px var(--raya); }
 .ind-caso-toma { position: relative; } .ind-caso-foto img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.ind-caso-toma > .ilustrativa { right: 8px; bottom: 8px; font-size: .625rem; color: rgb(11 18 32 / .74); text-shadow: 0 0 5px rgb(255 255 255 / .55); }   /* aquí la foto es clara: la etiqueta va en tinta */
+.ind-caso-toma > .ilustrativa { right: 6px; bottom: 6px; font-size: .625rem; }
 .ind-caso-foto figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: clamp(8px, 1.4cqw, 12px) clamp(10px, 1.6cqw, 14px); line-height: 1.5; }
 .ind-caso-foto b { font-weight: 600; } .ind-caso-foto span { color: var(--tinta-2); }
 .ind-caso-plan, .ind-caso-fin { position: absolute; left: 41%; top: 8%; display: flex; flex-direction: column; justify-content: center; width: 55%; height: 84%; opacity: 0; transition: opacity .2s var(--curva-ui); }
@@ -308,7 +310,7 @@ html:not(.js) :is(.ind-caso-plan, .ind-caso-plan > li) { opacity: 1; translate: 
 @media (max-width: 640px) {
   .ind-caso-vista { aspect-ratio: 10 / 9; } .ind-caso-vista > * { font-size: min(3.5cqw, 16px); }
   .ind-caso-vista > .ind-caso-foto { left: 5%; top: 5%; display: flex; width: 90%; height: 29%; translate: none; font-size: min(4cqw, 17px); }
-  .ind-caso-toma { flex: none; width: 52%; height: 100%; } .ind-caso-toma > .ilustrativa { right: 6px; bottom: 6px; } .ind-caso-foto img { height: 100%; aspect-ratio: auto; } .ind-caso-foto figcaption { flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; }
+  .ind-caso-toma { flex: none; width: 52%; height: 100%; } .ind-caso-foto img { height: 100%; aspect-ratio: auto; } .ind-caso-foto figcaption { flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 8px 10px; }
   .ind-caso-plan, .ind-caso-fin { left: 5%; top: 37%; width: 90%; height: 59%; } .ind-caso-plan { gap: 6px; }
   .ind-caso-plan > li { grid-template-columns: 2.1em minmax(0, 1fr) auto; padding: 7px 12px; } .ind-caso-plan > li > i { width: 2.1em; height: 2.1em; }
   .ind-caso-num b { font-size: min(17cqw, 88px); } .ind-caso-num span { font-size: min(4.2cqw, 18px); } .ind-caso-dice { padding: 0 4px; } .ind-caso-dice h2 { font-size: 1.25rem; }

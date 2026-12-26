@@ -5,7 +5,7 @@
     <div class="caja">
       <div class="nos-cabeza">
         <h1 class="titulo-portada nos-titulo" id="nos-titulo"><span class="nos-renglon" style="--i:0"><span>Hacemos el lugar donde</span></span> <span class="nos-renglon" style="--i:1"><span>trabaja la industria.</span></span></h1>
-        <p class="texto-g nos-texto">Rentamos, vendemos y construimos naves y parques industriales. Un solo equipo responde del terreno a la entrega.</p>
+        <p class="texto-g nos-texto">Rentamos y vendemos naves, las construimos en tu terreno o en uno nuestro, y desarrollamos parques industriales.</p>
       </div>
       <div class="nos-video" id="nos-video">
         <video class="nos-resumen" muted loop playsinline preload="auto" poster="/recursos/nosotros/resumen.webp" width="1600" height="900" aria-hidden="true" tabindex="-1">
@@ -23,9 +23,9 @@
         <p class="nos-subtitulo" aria-hidden="true"></p>
         <i class="nos-avance" aria-hidden="true"></i>
         {{componente ilustrativa}}
-        <button class="nos-toca" type="button" aria-pressed="false" aria-describedby="nos-que-se-ve" data-cursor="juega" data-cursor-texto=" "><span class="solo-lector">Ver cómo se levanta una nave, de principio a fin</span></button>
+        <button class="nos-toca" type="button" aria-describedby="nos-que-se-ve" data-cursor="juega" data-cursor-texto=" "><span class="solo-lector">Ver la obra completa</span><span class="nos-ver" aria-hidden="true">{{icono juega}}Ver la obra completa</span><span class="nos-cierra" aria-hidden="true">{{icono cierra}}</span></button>
       </div>
-      <p class="solo-lector" id="nos-que-se-ve">Video sin sonido, hecho con imágenes ilustrativas: el terreno, el trazo con estacas, la plataforma, los cimientos, la bomba de concreto, la grúa con las armaduras, la estructura, el colado del piso, la cubierta, la fachada, el patio con sus andenes, la entrega de llaves, el tráiler al ras del piso y un parque visto desde arriba.</p>
+      <p class="solo-lector" id="nos-que-se-ve">Video sin sonido, hecho con imágenes ilustrativas: el terreno, el trazo con estacas, la plataforma, los cimientos, la bomba de concreto, la grúa con las armaduras, la estructura, el colado del piso, la cubierta, los muros con sus rampas de andén, el patio y el jardín, la entrega de llaves, el tráiler al ras del piso y un parque visto desde arriba.</p>
     </div>
   </section>
 
@@ -33,8 +33,8 @@
     <div class="nos-fijo"><h2 class="nos-t" id="nos-porque-t">¿Por qué IMAX?</h2></div>
     <div class="nos-razones">
       <p class="nos-clave">Una nave suele pasar por muchas manos: uno consigue el terreno, otro la proyecta, otro la construye y otro la renta o la vende. En cada cambio se pierde información, y lo que nadie avisó aparece cuando ya estás operando.</p>
-      <p>En IMAX todo eso lo hace el mismo equipo. Quien te renta o te vende la nave también sabe construirla, y quien la construye sabe desde el principio qué vas a mover, cuánto tiene que cargar el piso y dónde va cada andén.</p>
-      <p>Construimos a la medida, en tu terreno o en uno nuestro, y cuidamos lo que no se ve desde la calle. Mira <a class="liga" href="/trabajos/">cómo se levanta una nave</a> o <a class="liga" href="/contacto/" data-contacto>cuéntanos qué necesitas</a>.</p>
+      <p>En IMAX todo eso lo hace un solo equipo. Quien te renta o te vende la nave también sabe construirla, y quien la construye sabe desde el principio qué vas a mover, cuánto tiene que cargar el piso y dónde va cada andén.</p>
+      <p>Construimos a la medida y cuidamos lo que no se ve desde la calle. Mira <a class="liga" href="/trabajos/">cómo se levanta una nave</a> o <a class="liga" href="/contacto/" data-contacto>cuéntanos qué necesitas</a>.</p>
       <ul class="nos-cuida" aria-label="Lo que cuidamos y no se ve desde la calle">
         <li>{{incluye iconos/piso.svg}}<span>Piso</span></li>
         <li>{{incluye iconos/andenes.svg}}<span>Andenes</span></li>
@@ -58,7 +58,7 @@
       </figure>
       <ol class="nos-lista">
         <li><h3><button type="button" aria-expanded="false" aria-controls="giro-1"><span class="nos-nombre">Inmobiliaria</span><span class="nos-puesto">Renta y venta</span></button></h3>
-          <ul id="giro-1"><li>Entiende qué necesita tu operación</li><li>Te renta o te vende la nave y lleva el contrato</li><li>Te atiende mientras la ocupas</li></ul></li>
+          <ul id="giro-1"><li>Entiende qué necesita tu operación</li><li>Te renta o te vende la nave y lleva el contrato</li><li>Atiende tu contrato mientras ocupas la nave</li></ul></li>
         <li><h3><button type="button" aria-expanded="false" aria-controls="giro-2"><span class="nos-nombre">Desarrolladora</span><span class="nos-puesto">Parques</span></button></h3>
           <ul id="giro-2"><li>Revisa uso de suelo, acceso y servicios</li><li>Traza calles, redes y lotes</li><li>Lleva los permisos del predio y los del parque</li></ul></li>
         <li><h3><button type="button" aria-expanded="false" aria-controls="giro-3"><span class="nos-nombre">Constructora</span><span class="nos-puesto">Obra</span></button></h3>
@@ -69,9 +69,9 @@
 
   <section class="nos-numeros caja" aria-label="IMAX en tres datos">
     <dl>
-      <div><dt>Un equipo</dt><dd>que conoce tu nave de principio a fin</dd></div>
-      <div><dt>3 giros</dt><dd>en una misma empresa, para que nada se pierda en el camino</dd></div>
-      <div><dt>6 etapas</dt><dd>de obra con el mismo equipo: de preparar el terreno a darte las llaves</dd></div>
+      <div><dt>3 giros</dt><dd>en una misma empresa: inmobiliaria, desarrolladora y constructora</dd></div>
+      <div><dt>4 servicios</dt><dd><a class="liga" href="/naves/renta/">renta</a>, <a class="liga" href="/naves/venta/">venta</a>, <a class="liga" href="/construccion/">construcción a la medida</a> y <a class="liga" href="/parques/">parques</a></dd></div>
+      <div><dt>6 etapas</dt><dd>de obra, <a class="liga" href="/construccion/proceso/">del terreno a la entrega</a></dd></div>
     </dl>
   </section>
 
@@ -92,4 +92,4 @@
   </section>
 
 </div>
-<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "AboutPage", "name": "Nosotros", "inLanguage": "es-MX", "url": "https://grupoimax.mx/nosotros/", "about": { "@type": "Organization", "name": "IMAX", "url": "https://grupoimax.mx/", "description": "Inmobiliaria, desarrolladora y constructora de naves y parques industriales" } }</script>
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "AboutPage", "name": "Nosotros", "inLanguage": "es-MX", "url": "https://grupoimax.mx/nosotros/", "about": { "@id": "https://grupoimax.mx/#empresa" } }</script>

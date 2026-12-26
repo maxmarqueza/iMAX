@@ -14,7 +14,7 @@ industria({
     "#piso": {
       carta: "llana abajo cel-sobre", pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige qué va encima del piso" }, tiempos, inicia: 2,
       estados: [
-        { pestana: "Mesas", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Con las juntas fuera de las mesas", focoCel: [0], marcas: { ensamble: { tono: "bien" } } },
+        { pestana: "Mesas", titulo: "Mesas de ensamble, ejemplo", a: ["Peso", "300 kg"], b: ["Piso", "15 cm"], resultado: ["bien", "Basta el firme corrido", ""], nota: "Sin juntas debajo de las mesas", focoCel: [0], marcas: { ensamble: { tono: "bien" } } },
         { pestana: "Maquinado", titulo: "Centro de maquinado, ejemplo", a: ["Peso", "8 t"], b: ["Piso", "20 cm"], resultado: ["bien", "Se refuerza esa zona", ""], nota: "A nivel, para no perder medida", focoCel: [.55], marcas: { maquinado: { tono: "bien" } } },
         { pestana: "Prensa", titulo: "Prensa de 200 toneladas, ejemplo", a: ["Peso", "25 t"], b: ["Piso", "Aparte", "aviso"], resultado: ["aviso", "No va sobre el firme", ""], nota: "Lleva su propio cimiento, aislado", marcas: { prensa: { tono: "aviso" } } },
         { pestana: "Pasillo", titulo: "Paso de montacargas, ejemplo", a: ["Con carga", "6.5 t"], b: ["Piso", "18 cm"], resultado: ["bien", "Endurecido en el paso", ""], nota: "Ahí se gastan antes las juntas", marcas: { pasillo: { texto: "<b>Paso diario</b>" } } },
@@ -23,7 +23,7 @@ industria({
     "#energia": {
       carta: "llana abajo cel-arriba", pestanas: { lado: "derecha papel cel-ancho", nombre: "Elige un tipo de planta" }, tiempos,
       estados: [
-        { pestana: "Ensamble", titulo: "Planta de ensamble, ejemplo", a: ["Tus máquinas", "90 kW"], b: ["Transformador", "150 kVA"], resultado: ["bien", "Subestación chica", ""], nota: "Cabe junto a la barda, en su malla", marcas: { tablero: { texto: "<b>Tablero</b><span>Un solo circuito</span>" }, transformador: { texto: "<b>Transformador</b><span>150 kVA</span>", elegida: true } } },
+        { pestana: "Ensamble", titulo: "Planta de ensamble, ejemplo", a: ["Tus máquinas", "90 kW"], b: ["Transformador", "150 kVA"], resultado: ["bien", "Subestación chica", ""], nota: "Cabe junto al poste, en su malla", marcas: { tablero: { texto: "<b>Tablero</b><span>Uno general</span>" }, transformador: { texto: "<b>Transformador</b><span>150 kVA</span>", elegida: true } } },
         { pestana: "Maquinado", titulo: "Taller de maquinado, ejemplo", a: ["Tus máquinas", "360 kW"], b: ["Transformador", "500 kVA"], resultado: ["bien", "Subestación propia", ""], nota: "Con tableros cerca de cada línea", marcas: { tablero: { texto: "<b>Tableros</b><span>Uno por línea</span>" }, transformador: { texto: "<b>Transformador</b><span>500 kVA</span>", elegida: true } } },
         { pestana: "Inyección", titulo: "Inyección de plástico, ejemplo", a: ["Tus máquinas", "900 kW"], b: ["Transformador", "1,500 kVA"], resultado: ["aviso", "Se pide antes que la obra", ""], nota: "Puede tardar más que la nave", marcas: { tablero: { texto: "<b>Tableros</b><span>Cuarto aparte</span>" }, transformador: { texto: "<b>Transformador</b><span>1,500 kVA</span>", elegida: true } } },
       ],

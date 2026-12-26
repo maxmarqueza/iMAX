@@ -17,7 +17,7 @@ Con los componentes de la base:
 {{componente boton {"texto":"Contáctanos","ruta":"/contacto/","estilo":"tinta","contacto":true,"asunto":"venta"}}}
 ```
 
-- `data-asunto`: `renta`, `venta`, `construccion`, `parque` o `terreno` (quien ofrece tierra: pide dónde está y cuánto mide, y la empresa es opcional). La ventana llega con esa respuesta elegida. Si no lo pones, en `/naves/renta/`, `/naves/venta/`, `/construccion/`, `/parques/` y `/parques/desarrollo/` se elige solo el de la página.
+- `data-asunto`: `renta`, `venta`, `construccion`, `parque`, `terreno` (quien ofrece tierra: pide dónde está y cuánto mide, y la empresa es opcional) u `otro` (cualquier otra cosa: solo nombre y mensaje). La ventana llega con esa respuesta elegida. Si no lo pones, en `/naves/renta/`, `/naves/venta/`, `/construccion/`, `/parques/` y `/parques/desarrollo/` se elige solo el de la página.
 - La ventana nace del elemento que lleva `data-contacto` y regresa a él. Ponlo en el botón, no en un contenedor grande.
 - Con Ctrl, Cmd o Mayúsculas la liga abre `/contacto/` en otra pestaña, como cualquier otra.
 
@@ -40,7 +40,9 @@ Revisa los datos, arma el mensaje y abre WhatsApp (33 1467 1188) con el texto li
 |---|---|
 | `index.js` | la ventana: abre, cierra, amplía, teclado y estado final |
 | `forma.js` | lo que comparten la ventana y la página `/contacto/`: revisar, señalar lo que falta y abrir WhatsApp |
-| `mensaje.js` | los cinco temas y el texto que se manda |
+| `mensaje.js` | los seis temas y el texto que se manda |
 | `index.css` | los estilos de la ventana |
 
-Para volver opcional un campo, quítale `required` en `index.js` (y en `paginas/contacto/index.html`) y cambia el asterisco por «Opcional».
+Para volver opcional un campo, quítale `required` en `index.js` (y en `paginas/contacto/index.html`) y cambia el asterisco por «Opcional». Lo que cambia según el tema (letreros, ejemplos, campos opcionales o que no se preguntan) está en `TEMAS`, en `forma.js`, y vale para la ventana y para la página.
+
+Las ligas sueltas a WhatsApp (barra, menú, pie y `{{whatsapp}}`) no pasan por aquí: llevan el mensaje de la página donde están, que se escribe en `comun/mapa.json` (`contacto.mensajes`).

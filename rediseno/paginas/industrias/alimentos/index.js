@@ -11,26 +11,25 @@ escena("#esc-piso", E => {
   E.en(4300, () => { E.pon("v", "Listo para lavarse a diario", "bien"); E.pon("n", "Zoclo curvo y sin juntas abiertas", "", true); });
 }, { arranca: .4 });
 
-/* ——— 2 · El andén: cada hueco que se cierra baja la temperatura ——— */
+/* ——— 2 · El andén: antes de cargar se revisa hueco por hueco. Los huecos no enfrían: solo dejan escapar el frío que ya trae la caja ——— */
 escena("#esc-anden", E => {
-  const grados = v => `${Math.round(v)} °C`, cierra = (ms, punto, dato, texto, antes) => { E.en(ms, () => { E.ya(dato, texto); E.clase(E.$(`[data-g=${dato}]`), "baja-grados"); if (antes) E.letrero(antes, false); }); E.en(ms + 200, () => E.letrero(punto)); };
+  const revisa = (ms, punto, dato, texto, quedan, antes) => { E.en(ms, () => { E.ya(dato, texto); E.clase(E.$(`[data-g=${dato}]`), "cerrado"); if (antes) E.letrero(antes, false); }); E.en(ms + 200, () => E.letrero(punto)); E.en(ms + 700, () => E.pon("b", String(quedan), quedan ? "" : "bien")); };
   E.en(1400, () => E.pon("n", "La caja queda al ras del piso"));
   E.en(1600, () => E.letrero("niveladora"));
-  E.en(3400, () => { E.letrero("niveladora", false); E.pon("n", "Quedan huecos en las orillas"); });
+  E.en(3400, () => { E.letrero("niveladora", false); E.pon("n", "Falta ver las orillas"); });
   E.en(3600, () => { E.letrero("sello"); E.letrero("tiras"); });
-  E.en(5810, () => { E.letrero("sello", false); E.letrero("tiras", false); E.pon("a", "32 °C"); E.pon("v", "Tres huecos abiertos"); E.pon("n", "Por ahí se escapa el frío"); });
-  E.en(7600, () => { E.pon("v", "Cerrando"); E.pon("n", "Uno por uno"); });
-  E.en(8000, () => E.pon("b", "32 °C")); E.en(8170, () => E.cifra("b", 32, 8, 2600, grados));
-  cierra(8000, "niveladora", "c1", "−6 °C"); cierra(9000, "sello", "c2", "−11 °C", "niveladora"); cierra(10000, "tiras", "c3", "−7 °C", "sello");
-  E.en(11000, () => { E.letrero("tiras", false); E.pon("v", "Listo para cargar", "bien"); E.pon("n", "El frío se queda adentro", "", true); });
+  E.en(5810, () => { E.letrero("sello", false); E.letrero("tiras", false); E.pon("a", "4 °C"); E.pon("b", "3"); E.pon("v", "Tres huecos por revisar"); E.pon("n", "Por ahí se escapa el frío"); });
+  E.en(7600, () => { E.pon("v", "Revisando"); E.pon("n", "Uno por uno"); });
+  revisa(8000, "niveladora", "c1", "al ras", 2); revisa(9000, "sello", "c2", "pegado a la caja", 1, "niveladora"); revisa(10000, "tiras", "c3", "en su lugar", 0, "sello");
+  E.en(11200, () => { E.letrero("tiras", false); E.pon("v", "Listo para cargar", "bien"); E.pon("n", "El frío se queda adentro", "", true); });
 }, { arranca: .4 });
 
 /* ——— 3 · Tres caminos que nunca se cruzan ——— */
 {
   const CAMINOS = [
-    { r: [[.44, .955], [.49, .89], [.55, .843], [.62, .812], [.7, .795], [.78, .768], [.85, .73], [.893, .675], [.905, .625]], k: 3, t: "Camino del producto", a: "Recibo", lb: "Sale por", b: "Embarque", v: "Va en un solo sentido", n: "Nunca regresa por donde entró", let: "Producto", di: "El producto entra por recibo, sale por embarque y va en un solo sentido." },
-    { r: [[.245, .508], [.268, .53], [.289, .562], [.302, .6], [.295, .64], [.268, .668]], k: 3, lado: "izq", t: "Camino del personal", a: "Vestidor", lb: "Llega a", b: "Proceso", v: "Pasa antes por el filtro", n: "Lavado de manos y de botas", let: "Personal", di: "El personal entra por el vestidor, pasa por el filtro y llega a proceso." },
-    { r: [[.485, .672], [.462, .64], [.444, .605], [.437, .565], [.434, .525]], k: 2, lado: "izq", t: "Camino de los residuos", a: "Proceso", lb: "Salen a", b: "Patio", v: "No tocan lo terminado", n: "Salen por su propia puerta", let: "Residuos", di: "Los residuos salen de proceso al patio por su propia puerta, sin tocar lo terminado." }
+    { r: [[.1605, .5028], [.2406, .4164], [.2556, .3502], [.3043, .3002], [.3704, .2665], [.4243, .2884], [.4718, .3125], [.5376, .3179], [.5898, .2921], [.6816, .3462], [.7603, .4253], [.8030, .4644], [.8147, .5362], [.7889, .5899], [.7305, .6843], [.6765, .7797], [.6063, .8122], [.5216, .9149]], k: 1, t: "Producto, recorrido de ejemplo", a: "Recibo", lb: "Sale por", b: "Embarque", v: "Va en un solo sentido", n: "Nunca regresa por donde entró", let: "Producto", di: "Ejemplo: el producto entra por recibo, sale por embarque y va en un solo sentido." },
+    { r: [[.2740, .6933], [.3305, .6237], [.3547, .5589], [.3672, .5184], [.3978, .4953], [.4408, .4897], [.4723, .4842], [.5076, .4416]], k: 3, lado: "izq", t: "Personal, recorrido de ejemplo", a: "Vestidor", lb: "Llega a", b: "Proceso", v: "Pasa antes por el filtro", n: "Lavado de manos y de botas", let: "Personal", di: "Ejemplo: el personal entra por el vestidor, pasa por el filtro y llega a proceso." },
+    { r: [[.5118, .2770], [.5317, .2427], [.5582, .2102], [.5804, .1772], [.6017, .1482]], k: 2, lado: "izq", t: "Residuos, recorrido de ejemplo", a: "Proceso", lb: "Salen a", b: "Patio", v: "No tocan lo terminado", n: "Salen por su propia puerta", let: "Residuos", di: "Ejemplo: los residuos salen de proceso al patio por su propia puerta, sin tocar lo terminado." }
   ];
   const caja = document.querySelector("#esc-caminos .esc-plano"), svg = caja?.querySelector("svg");
   if (caja) {

@@ -14,6 +14,8 @@
 .sv-liga svg { width: 1.05em; height: 1.05em; transition: translate var(--base) var(--curva); }
 .sv-liga:hover svg { translate: 3px 0; }
 .sv-tramo > .sv-liga { margin-top: 14px; }
+.sv-liga::before { content: ""; position: absolute; inset: -9px -8px; }   /* se toca fácil con el dedo */
+.sv-liga--tierra { display: flex; width: fit-content; } .sv-tramo > .sv-liga--tierra { margin-top: 18px; }
 
 @media (min-width: 900px) {
   .sv-cuerpo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); }
@@ -29,7 +31,7 @@
   .sv-abre { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--lento) var(--curva), visibility 0s .6s; }
   .sv-abre > div { min-height: 0; overflow: hidden; }
   .sv-abre p { margin: 10px 0 12px; font: 400 var(--c)/1.5 var(--letra); color: var(--tinta-2); opacity: 0; translate: 0 10px; transition: opacity var(--base) var(--curva-ui), translate var(--base) var(--curva-ui); }
-  .sv-abre .sv-liga { margin-bottom: 24px; opacity: 0; transition: opacity var(--base) var(--curva-ui); }
+  .sv-abre .sv-liga:has(+ .sv-liga) { margin-bottom: 10px; } .sv-abre .sv-liga { margin-bottom: 24px; opacity: 0; transition: opacity var(--base) var(--curva-ui); }
   .sv-indice li.va .sv-abre { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--lento) var(--curva), visibility 0s; }
   .sv-indice li.va p { opacity: 1; translate: 0 0; transition: opacity var(--lento) var(--curva-ui) .18s, translate var(--lento) var(--curva-ui) .18s; }
   .sv-indice li.va .sv-liga { opacity: 1; transition: opacity var(--base) var(--curva-ui) .24s; }
@@ -52,7 +54,6 @@ html:not(.js) :is(.sv-indice, .sv-escenario) { display: none; }
 html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-escena > .ilustrativa { right: auto; left: 10px; bottom: 9px; z-index: 0; font-size: .625rem; transition: opacity .25s var(--curva-ui); }
 .sv-escena.pisada > .ilustrativa { opacity: 0; }
-.sv-escena > .ilustrativa::before { content: ""; position: absolute; inset: -16px -30px -14px -20px; z-index: -1; background: radial-gradient(closest-side, rgb(8 18 2 / .55), rgb(8 18 2 / .3) 55%, transparent); }   /* sombra chica para que se lea sobre el campo dorado o un camino */
 .sv-escena :focus-visible { outline-color: var(--nube); }   /* sin data-piso: sobre la tarjeta el punto del cursor se invierte, igual que sobre el papel */
 
 /* ——— La película: un mundo de 1600×1300 visto por una cámara ——— */
@@ -73,7 +74,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-cur { position: absolute; left: 0; top: 0; z-index: 30; width: 52px; height: 52px; margin: -1.2px 0 0 -1.2px; opacity: 0; transform-origin: 10.2px 8.5px; pointer-events: none; }
 .sv-cur svg { width: 100%; height: 100%; }
 .sv-otra { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--nube); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--rapido) var(--curva-ui), visibility var(--rapido); }
-.sv-otra svg { width: 19px; height: 19px; }
+.sv-otra::before { content: ""; position: absolute; inset: -6px; } .sv-otra svg { width: 19px; height: 19px; }
 .sv-peli.fin .sv-otra { opacity: .85; visibility: visible; pointer-events: auto; } .sv-peli.fin .sv-otra:is(:hover, :focus-visible) { opacity: 1; }
 .sv-ficha { position: absolute; border-radius: 20px; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .09); }
 .sv-ficha ul { margin: 0; }
@@ -114,9 +115,9 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-panel > b { display: block; font: 500 28px/1.2 var(--letra); letter-spacing: -.025em; } .sv-panel > p { margin: 8px 0 16px; font: 400 18px/1.48 var(--letra); color: rgb(11 18 32 / .72); }
 .sv-panel li { display: flex; align-items: center; justify-content: space-between; height: 42.6px; margin: 0 -4px; padding: 0 6px 0 4px; border-top: 1px solid rgb(11 18 32 / .07); font: 500 17px/1 var(--letra); } .sv-panel li i { width: 7px; height: 7px; border: solid rgb(11 18 32 / .45); border-width: 1.6px 1.6px 0 0; rotate: 45deg; }
 .sv-tache { position: absolute; right: 27px; top: 33px; width: 15px; height: 15px; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.8px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.8px 100% no-repeat; rotate: 45deg; color: rgb(11 18 32 / .6); }
-.sv-alta .sv-recibes { left: 24px; top: 20px; width: 592px; height: 162px; padding: 24px 24px 0; } .sv-alta .sv-recibes ul { display: grid; grid-template-columns: 1fr 1fr; } .sv-alta .sv-recibes li { font-size: 19px; } .sv-alta .sv-recibes > b { font-size: 23px; padding-bottom: 20px; }
-.sv-alta .sv-panel { left: 0; top: 560px; width: 640px; height: 204px; border-radius: 0; box-shadow: 0 -1px 0 rgb(11 18 32 / .08); padding: 20px 28px; } .sv-alta .sv-panel ul { display: flex; flex-wrap: wrap; gap: 8px; } .sv-alta .sv-panel li { height: 34px; margin: 0; padding: 0 12px; gap: 10px; border: 0; border-radius: 9px; background: #f1f2f5; font-size: 16.5px; } .sv-alta .sv-panel > p { margin: 6px 0 14px; }
-.sv-alta .sv-letrero small { font-size: 16px; } .sv-alta .sv-letrero b { font-size: 24px; } .sv-alta .sv-nombrecito { font-size: 19px; }
+.sv-alta .sv-recibes { left: 24px; top: 20px; width: 592px; height: 162px; padding: 24px 24px 0; } .sv-alta .sv-recibes ul { display: grid; grid-template-columns: 1fr 1fr; } .sv-alta .sv-recibes li { font-size: 21px; } .sv-alta .sv-recibes > b { font-size: 23px; padding-bottom: 20px; }
+.sv-alta .sv-panel { left: 0; top: 560px; width: 640px; height: 204px; border-radius: 0; box-shadow: 0 -1px 0 rgb(11 18 32 / .08); padding: 20px 28px; } .sv-alta .sv-panel ul { display: flex; flex-wrap: wrap; gap: 8px; } .sv-alta .sv-panel li { height: 34px; margin: 0; padding: 0 12px; gap: 10px; border: 0; border-radius: 9px; background: #f1f2f5; font-size: 22.5px; } .sv-alta .sv-panel li i { display: none; } .sv-alta .sv-panel > p { margin: 4px 0 12px; font-size: 22.5px; }
+.sv-alta .sv-letrero { padding-block: 7px 9px; } .sv-alta .sv-letrero small { font-size: 20.5px; line-height: 1.3; } .sv-alta .sv-letrero b { font-size: 24px; } .sv-alta .sv-nombrecito { font-size: 22.5px; padding-block: 4px 5px; } .sv-r.sv-alta .sv-nombre { font-size: 22.5px; }   /* en el celular ninguna letra baja de 10 px reales */
 
 /* ——— Movimiento reducido ——— */
 @media (prefers-reduced-motion: reduce) { .sv-peli, .sv-peli.seca { transition: none; } .sv-abre, .sv-indice li.va .sv-abre { transition: none; } }
@@ -131,7 +132,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-pie { left: 48px; top: 194px; font: 400 16px/1 var(--letra); color: var(--tinta-2); } .sv-pie b { font-weight: 600; color: var(--tinta); }
 .sv-st { top: 88px; display: flex; align-items: center; gap: 8px; font: 400 14px/1.5 var(--letra); color: var(--tinta-2); } .sv-st .r { width: 16px; height: 2.5px; border-radius: 2px; background: var(--tinta); } .sv-st .r.azul { background: var(--acento); }
 .sv-s1 { left: 48px; } .sv-s2 { left: 293px; } .sv-cont > .sv-s3 { left: 536px; top: 46px; display: block; } .sv-s3 b { display: block; font: 600 34px/1 var(--letra); letter-spacing: -.035em; color: var(--tinta); transition: color .3s var(--curva-ui); } .sv-s3 small { display: block; margin-top: 8px; font: 400 14px/1.5 var(--letra); } .sv-s3.ya b { color: var(--bien-tinta); }
-.sv-ejemplo { right: 62px; top: 122px; font: 400 13px/1.4 var(--letra); color: var(--tinta-2); }
+.sv-ejemplo { right: 62px; top: 120px; font: 400 14.5px/1.4 var(--letra); color: var(--tinta-2); }
 .sv-predio { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .sv-parte { opacity: 0; } .sv-f-pasto { fill: #e1ede7; } .sv-surcos { stroke: #2a6253; stroke-opacity: .13; stroke-width: 1; } .sv-f-lamina { fill: #fff; } .sv-f-vidrio { fill: #bcd7f2; } .sv-cumbre { stroke: #026dcc; stroke-opacity: .55; stroke-width: 1.1; }
 .sv-eje.a { opacity: 1; stroke: #6e5420; stroke-opacity: .5; } .sv-caseta { fill: #fff; stroke: #6e5420; stroke-width: 1.4; } .sv-pluma { stroke: #8a3a41; stroke-width: 2; }
@@ -144,12 +145,12 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-lista li { display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 10px; border-radius: 11px; font: 500 16.5px/1 var(--letra); letter-spacing: -.01em; transition: background-color .2s var(--curva-ui); } .sv-lista li.aqui { background: #ebf3fc; }
 .sv-lista li i { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; box-shadow: inset 0 0 0 1.4px rgb(11 18 32 / .24); color: transparent; transition: background-color .2s, box-shadow .2s, color .2s; } .sv-lista li i svg { width: 14px; height: 14px; } .sv-lista li.va i { background: var(--acento); box-shadow: none; color: #fff; }
 .sv-lista li b { margin-left: auto; font-weight: 500; }
-.sv-cont > .sv-juntas { left: 0; width: 708px; top: 112px; text-align: right; font: 600 21px/1.4 var(--letra); letter-spacing: -.012em; }
+.sv-cont > .sv-juntas { left: 418px; width: 290px; top: 112px; display: flex; justify-content: space-between; align-items: baseline; font: 600 21px/1.4 var(--letra); letter-spacing: -.012em; } .sv-juntas small { font: 400 14px/1.4 var(--letra); color: var(--tinta-2); }
 .sv-boton { position: absolute; right: 20px; bottom: 12px; display: grid; height: 36px; padding: 0 20px; border-radius: 999px; overflow: hidden; background: linear-gradient(var(--acento), var(--acento)) 0 0 / 0 100% no-repeat var(--tinta); color: #fff; font: 600 14.5px/36px var(--letra); transition: background-size .45s var(--curva), scale .16s var(--curva-ui); } .sv-boton.va { background-size: 100% 100%; }
 .sv-boton i { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-style: normal; transition: opacity .2s var(--curva-ui); } .sv-boton .b { opacity: 0; } .sv-boton .b svg { width: 15px; height: 15px; } .sv-boton.va .a { opacity: 0; } .sv-boton.va .b { opacity: 1; }
 .sv-v.sv-alta .sv-num { font-size: 58px; } .sv-v.sv-alta .sv-g1 { left: 30px; } .sv-v.sv-alta .sv-g2 { left: 250px; } .sv-v.sv-alta .sv-gr { font-size: 16px; } .sv-v.sv-alta .sv-pelo { left: 228px; height: 92px; } .sv-v.sv-alta .sv-pie { left: 30px; top: 158px; }
-.sv-v.sv-alta .sv-st { top: 78px; } .sv-v.sv-alta .sv-s1 { left: 26px; } .sv-v.sv-alta .sv-s2 { left: 180px; } .sv-v.sv-alta .sv-s3 { left: 340px; top: 46px; } .sv-v.sv-alta .sv-s3 b { font-size: 24px; }  .sv-v.sv-alta .sv-ejemplo { right: 24px; top: 110px; }
-.sv-v.sv-alta .sv-lista { left: 110px; top: 100px; width: 350px; height: 261px; padding-top: 40px; } .sv-v.sv-alta .sv-lista li { height: 33px; font-size: 17px; } .sv-v.sv-alta .sv-juntas { width: 440px; top: 106px; } .sv-v.sv-alta .sv-boton { height: 38px; line-height: 38px; font-size: 15.5px; }
+.sv-v.sv-alta .sv-st { top: 78px; } .sv-v.sv-alta .sv-s1 { left: 26px; } .sv-v.sv-alta .sv-s2 { left: 180px; } .sv-v.sv-alta .sv-s3 { left: 340px; top: 46px; } .sv-v.sv-alta .sv-s3 b { font-size: 24px; }  .sv-v.sv-alta .sv-ejemplo { right: 24px; top: 109px; font-size: 15px; } .sv-v.sv-alta :is(.sv-st, .sv-s3 small) { font-size: 15px; } .sv-v.sv-alta .sv-num u { font-size: .62em; } .sv-v.sv-alta .sv-et b { font-size: 15.5px; } .sv-v.sv-alta .sv-et small { font-size: 15px; }
+.sv-v.sv-alta .sv-lista { left: 110px; top: 100px; width: 350px; height: 261px; padding-top: 40px; } .sv-v.sv-alta .sv-lista li { height: 33px; font-size: 17px; } .sv-v.sv-alta .sv-juntas { left: 130px; width: 310px; top: 106px; } .sv-v.sv-alta .sv-juntas small { font-size: 16px; } .sv-v.sv-alta .sv-boton { height: 38px; line-height: 38px; font-size: 15.5px; }
 
 /* ——— Escena 3 · Construcción ——— */
 .sv-c .sv-barra { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
@@ -172,6 +173,7 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-cual { position: absolute; left: 16px; top: 13px; font: 500 14px/1.4 var(--letra); color: rgb(11 18 32 / .66); } .sv-ej { position: absolute; right: 16px; top: 14px; font: 400 13px/1.4 var(--letra); color: var(--tinta-2); }
 .sv-cota { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px 4px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgb(163 85 26 / .4); color: #a3551a; font: 600 15px/1.3 var(--letra); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: color .3s, box-shadow .3s; } .sv-cota.ya { color: var(--bien); box-shadow: 0 0 0 1px rgb(20 124 115 / .4); }
 .sv-c.sv-alta .sv-pide p { padding: 24px 40px 20px 30px; font-size: 31px; line-height: 43px; } .sv-c.sv-alta .sv-raya { height: 32px; } .sv-c.sv-alta .sv-manda { width: 41px; height: 41px; right: 20px; bottom: 18px; } .sv-c.sv-alta .sv-manda svg { width: 19px; height: 19px; } .sv-c.sv-alta header span b { font-size: 34px; }
+.sv-c.sv-alta :is(.sv-obra header small, .sv-detalle .t, .sv-detalle span small, .sv-detalle p, .sv-detalle .sv-boton, .sv-cual, .sv-ej, .sv-cota, .sv-dato s) { font-size: 17px; } .sv-c.sv-alta .sv-ren span b { font-size: 17.5px; line-height: 1.2; } .sv-c.sv-alta .sv-ren span small { font-size: 17px; line-height: 1.2; } .sv-c.sv-alta .sv-ico em { font-size: 17px; }
 
 /* ——— Escena 4 · Parques ——— */
 .sv-q { left: 0; top: 0; border-radius: 56px; } .sv-q .sv-barra { height: 105px; padding: 0 41px; } .sv-q .sv-puntos { gap: 17px; } .sv-q .sv-puntos > * { width: 28px; height: 28px; } .sv-q .sv-x::after { font-size: 24px; } .sv-q .sv-nombre { font-size: 32px; }
@@ -179,13 +181,13 @@ html.js .sv-paisaje:not(.ya) img { visibility: hidden; }
 .sv-q-tit { position: absolute; left: 116px; right: 0; top: 105px; z-index: 2; height: 118px; background: var(--blanco); } .sv-q-tit b { position: absolute; left: 33px; top: 37px; font: 600 44px/1 var(--letra); letter-spacing: -.025em; white-space: nowrap; }
 .sv-q-area { position: absolute; left: 116px; right: 0; top: 223px; bottom: 0; overflow: hidden; border-radius: 22px 0 0; background: #f3f4f6; }
 .sv-fila { position: absolute; left: 0; height: 244px; } .sv-q-area.abierta .sv-fila { visibility: hidden; }
-.sv-mini { position: absolute; top: 0; width: 400px; height: 244px; border-radius: 18px; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .06); } .sv-mini > svg:first-child { position: absolute; left: 10px; top: 10px; width: 380px; height: 188px; overflow: hidden; border-radius: 11px; box-shadow: 0 0 0 1px rgb(11 18 32 / .07); } .sv-mini > b { position: absolute; left: 16px; bottom: 11px; font: 600 17.5px/1.5 var(--letra); letter-spacing: -.01em; white-space: nowrap; }
+.sv-mini { position: absolute; top: 0; width: 400px; height: 244px; border-radius: 18px; background: var(--blanco); box-shadow: 0 0 0 1px rgb(11 18 32 / .06); } .sv-mini > svg:first-child { position: absolute; left: 10px; top: 10px; width: 380px; height: 188px; overflow: hidden; border-radius: 11px; box-shadow: 0 0 0 1px rgb(11 18 32 / .07); } .sv-mini > b { position: absolute; left: 16px; bottom: 6px; font: 600 26px/1.3 var(--letra); letter-spacing: -.015em; white-space: nowrap; } .sv-alta .sv-mini > b { font-size: 30px; bottom: 5px; }
 .sv-mini.mia { z-index: 1; overflow: hidden; transition: background-color .2s var(--curva-ui); } .sv-mini.mia.toca { background: #dfeafa; } .sv-lona { position: absolute; overflow: hidden; border-radius: 11px; background: var(--blanco); } .sv-lona canvas { max-width: none; transform-origin: 0 0; }
 .sv-capas { left: 32px; top: 58px; width: 480px; padding: 18px 20px; border-radius: 38px; opacity: 0; box-shadow: 0 0 0 1.6px rgb(11 18 32 / .1); } .sv-capas li { display: flex; align-items: center; gap: 18px; height: 60px; padding: 0 20px; border-radius: 17px; font: 500 27px/1 var(--letra); letter-spacing: -.01em; color: var(--tinta-quieta); transition: color .3s var(--curva-ui), background-color .3s var(--curva-ui); }
 .sv-capas li i { width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 2px rgb(11 18 32 / .16); transition: background-color .3s, box-shadow .3s; } .sv-capas li.va { color: var(--tinta); } .sv-capas li.va i { background: #d3bb6e; box-shadow: inset 0 0 0 2px #b8983c; } .sv-capas li.aqui { background: var(--aviso-fondo); color: var(--aviso); }
-.sv-datos { overflow: hidden; margin-top: 0; border-radius: 24px; background: var(--aviso-fondo); color: var(--aviso); transition: background-color .4s, color .4s; } .sv-datos.ya { background: #eeeff1; color: var(--tinta-2); } .sv-datos p { display: flex; justify-content: space-between; padding: 0 22px; font: 400 25px/1.4 var(--letra); } .sv-datos p:first-child { padding-top: 25px; } .sv-datos p + p { padding-top: 12px; } .sv-datos b { font-weight: 600; color: var(--tinta); }
+.sv-datos { overflow: hidden; margin-top: 0; border-radius: 24px; background: var(--aviso-fondo); color: var(--aviso); transition: background-color .4s, color .4s; } .sv-datos.ya { background: #eeeff1; color: var(--tinta-2); } .sv-datos p { display: flex; justify-content: space-between; padding: 0 22px; font: 400 27px/1.3 var(--letra); } .sv-datos p:first-child { padding-top: 25px; } .sv-datos p + p { padding-top: 12px; } .sv-datos b { font-weight: 600; color: var(--tinta); }
 .sv-lleva { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .sv-lleva path { fill: none; stroke: rgb(11 18 32 / .45); stroke-width: 2; opacity: 0; }
-.sv-aqui { position: absolute; transform: translate(-50%, -50%); padding: 7px 17px 9px; border-radius: 13px; background: var(--blanco); box-shadow: 0 0 0 1.6px rgb(11 18 32 / .13); font: 500 25px/1.3 var(--letra); white-space: nowrap; opacity: 0; } .sv-mini .sv-ej { right: 34px; top: 24px; font-size: 24px; opacity: 0; }
+.sv-aqui { position: absolute; transform: translate(-50%, -50%); padding: 7px 17px 9px; border-radius: 13px; background: var(--blanco); box-shadow: 0 0 0 1.6px rgb(11 18 32 / .13); font: 500 27px/1.3 var(--letra); white-space: nowrap; opacity: 0; } .sv-mini .sv-ej { right: 34px; top: 24px; font-size: 27px; opacity: 0; }
 .sv-q.sv-alta .sv-q-lado { width: 100px; } .sv-q.sv-alta :is(.sv-q-tit, .sv-q-area) { left: 100px; } .sv-q.sv-alta .sv-capas { left: 24px; top: auto; bottom: 26px; width: 612px; padding: 16px; border-radius: 30px; } .sv-q.sv-alta .sv-capas ul { display: flex; flex-wrap: wrap; gap: 6px 8px; } .sv-q.sv-alta .sv-capas li { height: 50px; padding: 0 16px; gap: 12px; font-size: 26px; } .sv-q.sv-alta .sv-datos p:first-child { padding-top: 14px; } .sv-q.sv-alta .sv-datos p + p { padding-top: 4px; } .sv-q.sv-alta .sv-datos { border-radius: 18px; }
 
 /* ——— Por tu cuenta: lo que se ve al cerrar la ventana ——— */

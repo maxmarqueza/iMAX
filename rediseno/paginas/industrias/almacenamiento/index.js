@@ -18,8 +18,8 @@ const hechas = industria({
       carta: "suelta abajo cel-ancha", pestanas: { lado: "derecha velo cel-arriba cel-izquierda cel-chica", nombre: "Elige la altura libre" }, tiempos, sola: SOLA, puestas: true,
       estados: [
         { pestana: "7 metros", titulo: "Nave de 7 m libres", dato: "Ejemplo", a: ["Niveles", "3"], b: ["Tarimas en 1,000 m²", "790"], resultado: ["bien", "La alcanza un montacargas común", ""], nota: "Con la tarima de 1.50 m ya cargada", marcas: niveles(3) },
-        { pestana: "9 metros", titulo: "Nave de 9 m libres", dato: "Ejemplo", a: ["Niveles", "4"], b: ["Tarimas en 1,000 m²", "1,060"], resultado: ["bien", "Una tercera parte más", ""], nota: "Pide un montacargas retráctil", marcas: niveles(4) },
-        { pestana: "12 metros", titulo: "Nave de 12 m libres", dato: "Ejemplo", a: ["Niveles", "6"], b: ["Tarimas en 1,000 m²", "1,580"], resultado: ["bien", "El doble que con 7 metros", ""], nota: "Pide mástil alto y piso más plano", marcas: niveles(6) },
+        { pestana: "9 metros", titulo: "Nave de 9 m libres", dato: "Ejemplo", a: ["Niveles", "4"], b: ["Tarimas en 1,000 m²", "1,060"], resultado: ["bien", "Una tercera parte más", ""], nota: "Pide un mástil más alto", marcas: niveles(4) },
+        { pestana: "12 metros", titulo: "Nave de 12 m libres", dato: "Ejemplo", a: ["Niveles", "6"], b: ["Tarimas en 1,000 m²", "1,580"], resultado: ["bien", "El doble que con 7 metros", ""], nota: "Pide retráctil y piso más plano", marcas: niveles(6) },
       ],
     },
     "#pasillo": {

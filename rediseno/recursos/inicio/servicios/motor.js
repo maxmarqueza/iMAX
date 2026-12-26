@@ -71,7 +71,8 @@ export function pelicula(escena, guion) {
 }
 
 // ——— Trayectorias de un tráiler visto desde arriba ———
-// Regresa n posiciones del perno rey con el rumbo de la caja y del tractor. Al frente la caja sigue al tractor; de reversa manda la caja.
+// Regresa n posiciones del perno rey con el rumbo de la caja y del tractor. Al frente la caja sigue al tractor; de reversa manda la caja
+// y el último tramo (recta) va derecho, para que caja y tractor acaben alineados con su rampa.
 export const L = 85;                                                                                                   // del perno a los ejes de la caja
 const bez = (a, b, c, d) => t => { const u = 1 - t; return [0, 1].map(i => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t * t * t * d[i]); };
 const parejo = (f, n) => { const Q = [f(0)], S = [0]; for (let i = 1; i <= 400; i++) { const q = f(i / 400); S.push(S.at(-1) + Math.hypot(q[0] - Q.at(-1)[0], q[1] - Q.at(-1)[1])); Q.push(q); } const s = S.at(-1), R = []; for (let i = 0, k = 0; i <= n; i++) { const m = s * i / n; while (k < 399 && S[k + 1] < m) k++; const p = (m - S[k]) / (S[k + 1] - S[k] || 1); R.push([mezcla(Q[k][0], Q[k + 1][0], p), mezcla(Q[k][1], Q[k + 1][1], p)]); } return R; };
@@ -80,8 +81,8 @@ export function alFrente(tramos, rumbo0, n = 90) {
   const K = []; for (const s of tramos) { const f = s.length === 2 ? t => [mezcla(s[0][0], s[1][0], t), mezcla(s[0][1], s[1][1], t)] : bez(...s), largo = s.length === 2 ? Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) : 0; K.push(...parejo(f, Math.max(12, Math.round(n * (largo ? largo / 300 : .7)))).slice(K.length ? 1 : 0)); }
   let th = rumbo0; const R = []; for (let i = 0; i < K.length; i++) { const a = K[Math.max(0, i - 1)], b = K[Math.min(K.length - 1, i + 1)], f = Math.atan2(b[1] - a[1], b[0] - a[0]); if (i) { const d = Math.hypot(K[i][0] - K[i - 1][0], K[i][1] - K[i - 1][1]); for (let k = 0; k < 4; k++) th += Math.sin(f - th) * d / 4 / L; } R.push([K[i][0], K[i][1], th, f]); } return R;
 }
-export function deReversa(pose, puerta, n = 90, a = 74, b = 92) {
-  const [kx, ky, th] = pose, r = [kx - L * Math.cos(th), ky - L * Math.sin(th)], fin = [puerta[0], puerta[1] + 21], E = parejo(bez(r, [r[0] - a * Math.cos(th), r[1] - a * Math.sin(th)], [fin[0], fin[1] + b], fin), n), T = E.map((_, i) => { const p = E[Math.max(0, i - 1)], q = E[Math.min(n, i + 1)]; return Math.atan2(p[1] - q[1], p[0] - q[0]); }); T[0] = th;
+export function deReversa(pose, puerta, n = 90, a = 74, b = 92, recta = 45) {
+  const [kx, ky, th] = pose, r = [kx - L * Math.cos(th), ky - L * Math.sin(th)], fin = [puerta[0], puerta[1] + 21], alto = [fin[0], fin[1] + recta], vuelta = bez(r, [r[0] - a * Math.cos(th), r[1] - a * Math.sin(th)], [fin[0], fin[1] + b], alto), E = parejo(t => t < .8 ? vuelta(t / .8) : [fin[0], mezcla(alto[1], fin[1], (t - .8) / .2)], n), T = E.map((_, i) => { const p = E[Math.max(0, i - 1)], q = E[Math.min(n, i + 1)]; return Math.atan2(p[1] - q[1], p[0] - q[0]); }); T[0] = th;
   const K = E.map((e, i) => [e[0] + L * Math.cos(T[i]), e[1] + L * Math.sin(T[i])]), F = K.map((_, i) => { const p = K[Math.max(0, i - 1)], q = K[Math.min(n, i + 1)]; return Math.atan2(p[1] - q[1], p[0] - q[0]); }); return K.map((k, i) => [k[0], k[1], T[i], F[i]]);
 }
 export function une(A, B) { const n = A.length, R = [...A, ...B], F = lima(R.map(q => q[3]), 9); return { P: R.map((q, i) => [q[0], q[1], q[2], F[i]]), corte: n - 1, total: R.length - 1 }; }

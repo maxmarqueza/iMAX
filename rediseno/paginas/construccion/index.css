@@ -1,12 +1,12 @@
 /* Construcción a la medida: lo propio de esta página. Lo demás viene de la plantilla de servicio. */
 @import "../../comun/servicio/servicio.css";
-.cn-iconos { position: absolute; }
+.cn-iconos { position: absolute; } .cn-junto { white-space: nowrap; }   /* la coma no se separa de su liga */
 .cn-iconos symbol, .construccion svg:has(> use) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* portada */
 .cn-medidas { display: grid; justify-items: end; } .cn-medidas > span { grid-area: 1 / 1; }
 .cn-total { display: grid; justify-items: end; grid-template-columns: auto auto; column-gap: .22em; }
-.cn-total s { grid-column: 1 / -1; height: 0; overflow: hidden; font: 400 var(--c-s)/1.4 var(--letra); letter-spacing: 0; color: rgb(11 18 32 / .4); opacity: 0; transition: height .5s var(--curva), opacity .3s var(--curva-ui); }
+.cn-total s { grid-column: 1 / -1; height: 0; overflow: hidden; font: 400 var(--c-s)/1.4 var(--letra); letter-spacing: 0; color: var(--tinta-2); opacity: 0; transition: height .5s var(--curva), opacity .3s var(--curva-ui); }
 [data-cuadro="4"] .cn-total s { height: 1.4em; opacity: 1; }
 [data-cuadro="3"] .cn-andenes { color: var(--mal); }
 @media (max-width: 640px) { .sv-tarjeta--fila .sv-apilado { flex-basis: 100%; } }   /* en celular el aviso baja a su propio renglón */
@@ -23,12 +23,12 @@
 .sv-pieza.cn-plano { background: var(--blanco) linear-gradient(#e3eefb, #f6faff) no-repeat; background-size: 100% 100%; } .cn-plano::before { content: ""; position: absolute; inset: 0; background: var(--blanco) radial-gradient(circle, rgb(11 18 32 / .13) .5px, transparent .9px) 0 0 / calc(2.2 * var(--u)) calc(2.2 * var(--u)); opacity: 0; transition: opacity .7s var(--curva-ui); }
 :is([data-cuadro="plano"], [data-cuadro="medido"], [data-cuadro="medidas"], [data-cuadro="estructura"]) .cn-plano::before { opacity: 1; }
 .cn-plano canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cn-nota { position: absolute; left: 1.6em; bottom: 1.3em; font-size: .68em; color: rgb(11 18 32 / .42); }
+.cn-nota { position: absolute; left: 1.6em; bottom: 1.3em; font-size: .68em; color: var(--tinta-2); }
 .cn-nota--plano { left: auto; right: 1.4em; bottom: 1.1em; padding: .15em .35em; background: var(--blanco); } .cn-nota--cel { display: none; }
 @media (max-width: 640px) { .cn-nota--cel { display: block; } .sv-pieza[data-pieza="nota"] { display: none; } }   /* en celular el letrero de abajo taparía la nave del paisaje: la nota va dentro del plano */
 
 /* línea de las seis etapas */
-.cn-linea { display: grid; grid-template-columns: repeat(6, 1fr); height: 100%; padding: 1.2em .5em 0; font-size: .66em; line-height: 1.25; text-align: center; color: rgb(11 18 32 / .42); }
+.cn-linea { display: grid; grid-template-columns: repeat(6, 1fr); height: 100%; padding: 1.2em .5em 0; font-size: .66em; line-height: 1.25; text-align: center; color: var(--tinta-2); }
 .cn-linea li { position: relative; display: grid; justify-items: center; align-content: start; gap: .85em; padding: 0 .3em; transition: color .35s var(--curva-ui) .2s; }
 .cn-linea li + li::before, .cn-linea li + li::after { content: ""; position: absolute; top: 1.12em; right: calc(50% + 1.5em); left: calc(-50% + 1.5em); height: 1.5px; border-radius: 1px; background: var(--tinta-3); }
 .cn-linea li + li::after { background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--curva-pieza); }
@@ -50,6 +50,22 @@
 .cn-lote { margin: 0 .7em .3em; border-radius: .75em; overflow: hidden; } .cn-lote svg { width: 100%; height: auto; }
 .cn-lote .campo { fill: #e9efd9; } .cn-lote .parque { fill: #eaf0f7; } .cn-lote .nivel { fill: none; stroke: #c5d1a4; stroke-width: 1; }
 .cn-lote .calle { fill: none; stroke: #fff; stroke-width: 9; } .cn-lote .lote { fill: rgb(2 109 204 / .1); stroke: var(--acento); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.cn-lote .patio { fill: #d9dfe7; } .cn-lote .nave { fill: #fff; stroke: var(--tinta); stroke-width: 1.2; } .cn-lote .diente { fill: none; stroke: #6aa9e4; stroke-width: 2; }
+.cn-lote .patio { fill: #d9dfe7; } .cn-lote .patio--vecino { opacity: .6; } .cn-lote .boca { fill: #aab6c4; } .cn-lote .caja { fill: #fff; stroke: var(--tinta); stroke-width: .5; } .cn-lote .tracto { fill: var(--acento); } .cn-lote .nave { fill: #fff; stroke: var(--tinta); stroke-width: 1.2; } .cn-lote .diente { fill: none; stroke: #6aa9e4; stroke-width: 2; }
 .cn-lote .vecino { fill: #dde5ee; stroke: #c4cfdc; stroke-width: .8; } .cn-lote .arbol { fill: #9db36b; }
-.cn-donde .sv-lista > li { height: 2.7em; } .cn-donde .sv-lista .sv-lado b { font-size: .84em; color: var(--tinta); }
+.cn-donde .sv-lista > li { height: 2.7em; } .cn-donde .sv-lista .sv-lado b { font-size: max(10px, .84em); color: var(--tinta); }
+
+/* en celular el tablero se encoge con la pantalla, pero la letra que hay que leer no baja de 10 px */
+@media (max-width: 640px) {
+  .construccion .sv-tablero { --leer: 10.5px; }
+  .construccion .sv-tablero :is(.sv-cab > b, .sv-fila > b, .cn-dice > b) { font-size: max(var(--leer), .95em); }
+  .construccion .sv-tablero :is(.sv-lado > *, .sv-ficha, .sv-relato, .sv-resumen, .sv-lista span, .sv-lista b, .sv-inter > span, .cn-nota, .cn-linea) { font-size: var(--leer); }
+  .construccion .cn-foto .ilustrativa { font-size: 10px; }
+  .cn-nota { margin: -.15em -.4em; padding: .15em .4em; border-radius: .4em; background: rgb(246 250 255 / .84); color: var(--tinta-2); }
+  .cn-nota--plano { width: min-content; margin: 0; background: var(--blanco); line-height: 1.25; text-align: right; }   /* en dos renglones, para no tapar los andenes */
+  .construccion .sv-tablero .sv-lista .sv-lado { font-size: inherit; }
+  /* seis nombres no caben a ese tamaño: se escribe solo el de la etapa en que va la obra */
+  .cn-linea { grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: center; padding-block: 0; } .cn-linea li { height: 3.65em; }
+  .cn-linea i { width: 2.1em; height: 2.1em; } .cn-linea i::after { inset: .7em; } .cn-linea li + li::before, .cn-linea li + li::after { top: 1.02em; }
+  .cn-linea li > span { position: absolute; top: 2.4em; left: calc(var(--i) * -100%); width: 600%; opacity: 0; transition: opacity .2s var(--curva-ui); }
+  .cn-linea li:is(.aqui, .hecha:last-child) > span { opacity: 1; font-weight: 600; color: var(--tinta); transition-delay: .2s; }
+}

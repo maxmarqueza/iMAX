@@ -8,4 +8,6 @@ function abre(id) {                                                        // si
 }
 $$(".duda-boton").forEach(b => b.setAttribute("aria-expanded", "false"));
 const d = abre(decodeURIComponent(location.hash.slice(1)) || llegada?.seccion); if (d && !llegada?.seccion) document.fonts.ready.then(() => d.scrollIntoView({ behavior: "instant" }));
+// una liga de esta misma página a otra pregunta: el scroll lo hace la base, aquí solo se abre
+document.addEventListener("click", e => { const a = e.target.closest("a[href]"); if (a?.hash && a.pathname === location.pathname) abre(decodeURIComponent(a.hash.slice(1))); }, true);
 addEventListener("hashchange", () => abre(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());

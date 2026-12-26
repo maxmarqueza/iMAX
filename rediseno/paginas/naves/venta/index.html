@@ -1,6 +1,6 @@
-<!-- { "titulo": "Venta de naves industriales para operar o invertir | IMAX", "descripcion": "Qué compras cuando compras una nave industrial: terreno, accesos, patio, nave y oficinas. Qué revisar si es para operarla o para invertir, y qué papeles pedir antes de firmar.", "piso": "cielo", "clase": "servicio", "paisaje": "venta", "imagen": "/recursos/paisajes/venta.webp" } -->
+<!-- { "titulo": "Venta de naves industriales para operar o invertir | IMAX", "descripcion": "Qué compras cuando compras una nave industrial: terreno, accesos, patio, nave y oficinas. Qué revisar para operarla o invertir, y qué papeles pedir.", "piso": "cielo", "clase": "servicio", "paisaje": "venta", "imagen": "/recursos/paisajes/venta.webp" } -->
 {{incluye iconos.html}}
-<div class="hoja sv" style="--foco: 12%; --foco-cel: 50%; --z0: .028; --z1: .917; --tablero-tab: min(43.5rem, 84vw)">
+<div class="hoja sv" style="--foco: 12%; --foco-cel: 50%; --z0: -.02; --z1: .965; --tablero-tab: min(43.5rem, 84vw)">
   {{incluye ../../../comun/servicio/arranque.html}}
   <header class="sv-portada" data-piso="cielo">
     {{incluye ../../../comun/servicio/fondo.html}}
@@ -22,12 +22,12 @@
     <div class="sv-hueco" data-paso="inicio" aria-hidden="true"></div>
 
     <section class="sv-bloque">
-      <h2>De cinco piezas a un solo patrimonio.</h2>
+      <h2>Terreno, nave y papeles: un solo patrimonio.</h2>
       <ol class="sv-pasos">
         <li data-paso="terreno"><h3>El terreno</h3><p>Es la parte que no se desgasta. Pesa dónde está, qué permite construir y cómo entra un tráiler.</p>
           <ul class="sv-fichas"><li><svg aria-hidden="true"><use href="#i-ubicacion"/></svg>Ubicación</li><li><svg aria-hidden="true"><use href="#i-suelo"/></svg>Uso de suelo</li><li><svg aria-hidden="true"><use href="#i-linderos"/></svg>Linderos</li><li><svg aria-hidden="true"><use href="#i-accesos"/></svg>Accesos</li><li><svg aria-hidden="true"><use href="#i-agua"/></svg>Agua</li><li><svg aria-hidden="true"><use href="#i-energia"/></svg>Energía</li><li><svg aria-hidden="true"><use href="#i-drenaje"/></svg>Drenaje</li></ul></li>
         <li data-paso="nave"><h3>La nave</h3><p>Altura, piso, luz natural, patio y andenes. Se revisa con tu operación en mente, no solo con los ojos.</p></li>
-        <li data-paso="papeles"><h3>Los papeles</h3><p>La escritura y los permisos lo amarran todo: lo que ves construido es lo que queda a tu nombre.</p></li>
+        <li data-paso="papeles"><h3>Los papeles</h3><p>La escritura y los permisos lo amarran todo, para que lo que ves construido sea lo que queda a tu nombre.</p></li>
       </ol>
     </section>
 
@@ -47,29 +47,31 @@
         <h3 class="sv-sub">En medio de todo, la nave.</h3>
         <p>Si la operas, pide altura, piso y luz para hoy y para cuando crezcas. Si la rentas, una de medidas comunes le sirve a más inquilinos que una muy especial.</p>
         <ul class="sv-lista-simple"><li><b>Altura</b> libre, desde el piso hasta lo más bajo del techo</li><li><b>Piso</b> parejo, para tu carga y tus montacargas</li><li><b>Luz</b> natural, que entra por el diente de sierra</li></ul>
+        <p class="sv-nota">Mira cada parte en <a class="liga" href="/naves/">la nave por dentro</a>. Si es para rentarla, lee <a class="liga" href="/preguntas/#comprar-para-rentar">de qué depende que se rente bien</a>.</p>
       </div>
     </section>
 
     <section class="sv-bloque" data-paso="lista" id="papeles">
       <h2>Los papeles, antes de firmar.</h2>
-      <p>Una nave se compra con los ojos y con los documentos. Aplica para cualquier inmueble industrial, sea de quien sea.</p>
+      <p>Una nave se compra con los ojos y con los documentos. Son ocho, seis legales y dos técnicos, para cualquier inmueble industrial, sea de quien sea.</p>
       <ul class="sv-dos sv-dos--blanca vt-papeles">
-        <li><b>Escritura</b><span>Que quien vende sea el dueño y que las medidas coincidan con el terreno.</span></li>
-        <li><b>Libertad de gravamen</b><span>El certificado que dice si hay hipoteca, embargo u otra carga registrada.</span></li>
+        <li><b>Escritura</b><span>Inscrita en el Registro Público, a nombre de quien vende y con las medidas reales del terreno. Si vende una empresa, también el poder de quien firma.</span></li>
+        <li><b>Libertad de gravamen</b><span>Un certificado reciente, que dice si hay hipoteca, embargo u otra carga registrada.</span></li>
         <li><b>Uso de suelo</b><span>Que permita tu giro en particular, no solo «industrial» en general.</span></li>
         <li><b>Predial y agua</b><span>Recibos al corriente. Un adeudo puede quedarse con el inmueble.</span></li>
         <li><b>Licencia y terminación de obra</b><span>Que lo construido sea lo que se autorizó.</span></li>
+        <li><b>Reglamento y cuotas</b><span>Si está en un parque: qué se permite, cuánto se paga y si hay cuotas pendientes.</span></li>
         <li><b>Planos</b><span>De estructura e instalaciones, como quedaron. Sirven para cualquier cambio.</span></li>
-        <li><b>Energía</b><span>El contrato de luz y la capacidad que de verdad tiene.</span></li>
-        <li><b>Reglamento y cuotas</b><span>Si está en un parque: qué se permite, cuánto se paga y quién lo administra.</span></li>
+        <li><b>Energía</b><span>El contrato de luz, sin adeudos, y la capacidad que de verdad tiene.</span></li>
       </ul>
       <p class="sv-nota">Es una guía general. Que tu notario y tu abogado la revisen con los documentos de la nave antes de dar cualquier anticipo.</p>
+      <p class="sv-nota">El precio no es lo único: hay impuestos, notario, avalúo y registro. Lee <a class="liga" href="/preguntas/#gastos-de-compra">qué se paga además del precio</a>.</p>
     </section>
 
     <section class="sv-bloque" data-paso="pregunta" id="pregunta">
-      <h2>Pregunta por naves en venta.</h2>
-      <p>Lo que hay en venta cambia. Completa la frase y te contestamos con lo que tenemos en este momento.</p>
-      <form class="vt-pide" action="{{whatsapp}}" method="get" target="_blank">
+      <h2>Dinos qué nave quieres comprar.</h2>
+      <p>Completa la frase y te decimos si tenemos algo así.</p>
+      <form class="vt-pide" action="https://wa.me/523314671188" method="get" target="_blank">
         <p class="vt-frase">Hola, quiero comprar una nave en <label><span class="solo-lector">Ciudad o zona</span><input name="zona" type="text" placeholder="ciudad o zona" maxlength="40" autocomplete="off" enterkeyhint="next"></label> de unos <span class="vt-junto"><label><span class="solo-lector">Superficie en metros cuadrados</span><input name="superficie" type="text" inputmode="numeric" placeholder="cuántos" maxlength="9" autocomplete="off" enterkeyhint="done"></label> m².</span> <span class="vt-junto">Es para <label><span class="solo-lector">Para qué la quieres</span><select name="uso"><option>operar mi empresa</option><option>invertir y rentarla</option><option>operar y rentar una parte</option></select></label>.</span></p>
         {{componente boton {"texto":"Enviar por WhatsApp","ruta":"https://wa.me/523314671188?text=Hola%2C%20quiero%20comprar%20una%20nave.","estilo":"tinta","fuera":true}}}
         <p class="vt-aviso">Se abre WhatsApp con tu mensaje listo. Tú decides si lo mandas.</p>

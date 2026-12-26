@@ -11,6 +11,7 @@
 .pasos-icono { width: clamp(5.5rem, 7vw, 6.5rem); aspect-ratio: 1; image-rendering: pixelated; }
 .pasos-tarjeta h3 { margin: auto 0 12px; text-wrap: balance; }
 .pasos-tarjeta p { max-width: 20.4rem; min-height: 4.5em; opacity: .78; }
+.pasos-tarjeta--cielo :is(p, .pasos-num) { opacity: .94; }
 
 /* las tres entran juntas, una tras otra */
 .pasos-lista { overflow-anchor: none; }   /* esperan 56 px abajo: que el navegador no las tome de guía al regresar a este punto de la página */

@@ -1,8 +1,11 @@
 /* Las escenas de renta. Todo se mide en em del tablero (1em = 2.5 % de su lado), así la escena crece y se encoge completa */
 .rt-defs { position: absolute; }
-.rt-tablero { --clara: #cce2f5; --fuerte: var(--acento); --ambar: #b18410; --gris: #7892b1; --muro: #26344c; --apagado: #c9d1dc; }
+.rt-tablero { --ux: var(--u); --clara: #cce2f5; --fuerte: var(--acento); --ambar: #b18410; --gris: #7892b1; --muro: #26344c; --apagado: #c9d1dc; }
 .rt-tablero b { font-weight: 600; }
 .rt-tablero :is(em, i) { font-style: normal; }
+/* a lo alto mandan las centésimas del tablero (--u) y a lo ancho, --ux: en celular las tarjetas ocupan siempre el mismo ancho de la pantalla, aunque la escena salga bajita porque el navegador enseña sus barras */
+@media (max-width: 640px) { .rt-tablero { --ux: max(var(--u), .966cqw, min(3.63px, 1.06cqw)); } }
+.rt-tablero .sv-pieza { width: calc(var(--w, 0) * var(--ux)); transform: translate(calc(50 * var(--u) + (var(--x, 50) - 50) * var(--ux)), calc(var(--y, 50) * var(--u))); }
 .rt-tablero svg { max-width: none; overflow: visible; }
 
 /* ——— Cuándo entra y cómo se va cada tarjeta ———
@@ -50,6 +53,7 @@
 .rt-mensaje-icono { flex: none; width: 1.15em; height: 1.15em; color: var(--fuerte); }
 .rt-mensaje-icono svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .rt-dice { display: grid; font-size: .98em; white-space: nowrap; }
+.rt-ejemplo { position: absolute; right: 2em; font-size: .74em; color: var(--tinta-2); white-space: nowrap; }
 .rt-dice > span { grid-area: 1 / 1; }
 .rt-tablero .rt-dice > [data-en] { transition-duration: .15s; } .rt-tablero .rt-dice > .va { transition-delay: .16s; }
 /* lo que se pide aparece por partes y se quita en la visita y en el mensaje propio */
@@ -68,7 +72,7 @@
 .rt-tablero:is([data-cuadro="m0"], [data-cuadro="m1"]) .rt-cifra .rt-chip { opacity: 0; scale: .9; }
 .rt-plano { position: relative; flex: 1; min-height: 0; margin-top: 1em; overflow: hidden; }
 .rt-plano svg { position: absolute; left: 0; width: 100%; }
-.rt-ficha .rt-plano svg { height: 19.06em; top: calc((100% - 19.06em) * .56); }   /* al bajar de alto se queda viendo los andenes */
+.rt-ficha .rt-plano svg { --al: calc(47.65 * var(--ux)); height: var(--al); top: calc((100% - var(--al)) * var(--baja, .41)); }   /* al bajar de alto se queda viendo los andenes */
 .rt-pie { position: relative; display: flex; justify-content: space-between; padding-top: .6em; font-size: .72em; color: var(--tinta-2); }
 .rt-pie b { font-weight: 500; color: var(--tinta); }
 .rt-pie-andenes { height: 2em; } .rt-pie-andenes > * { position: absolute; left: var(--l); translate: -50% 0; }
@@ -89,6 +93,7 @@
 .rt-llegan use { fill: #9cc6ec; transition: transform .9s var(--curva) calc(var(--i, 0) * 80ms), opacity .3s var(--curva-ui) calc(var(--i, 0) * 80ms); }
 .rt-llegan .rt-tuyo { fill: var(--fuerte); }
 .rt-tablero:is([data-cuadro="m0"], [data-cuadro="m1"]) .rt-ficha .rt-llegan use { transform: translateY(20px); opacity: 0; }   /* llegan de reversa, uno tras otro */
+.rt-tablero:is([data-cuadro="v0"], [data-cuadro="v1"]) .rt-zona .rt-llegan use { transform: translateY(20px); opacity: 0; }   /* en la visita tu camión entra al final */
 /* tres señas del mismo color que sus renglones */
 .rt-senas circle { stroke: var(--blanco); stroke-width: .5; opacity: 0; scale: .4; transform-box: fill-box; transform-origin: center; transition: opacity .2s var(--curva-ui), scale .5s var(--curva); }
 .rt-tablero:is([data-cuadro="s0"], [data-cuadro="s1"]) .rt-senas circle { opacity: 1; scale: 1; transition-delay: calc(.35s + var(--i, 0) * 90ms); }
@@ -138,7 +143,7 @@
 .rt-zona-cifra { margin-top: .25em; font-size: 1.9em; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rt-estado { display: grid; justify-items: start; margin-top: .55em; } .rt-estado > * { grid-area: 1 / 1; }
 .rt-zona .rt-plano { border-radius: .35em; }
-.rt-zona .rt-plano svg { height: 12.95em; top: calc((100% - 12.95em) * .5); }
+.rt-zona .rt-plano svg { --al: calc(32.375 * var(--ux)); height: var(--al); top: calc((100% - var(--al)) * .5); }
 .rt-camino { fill: none; stroke: var(--fuerte); stroke-width: .42; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .rt-anda { fill: var(--fuerte); stroke: var(--blanco); stroke-width: .45; }
 .rt-zona .rt-pie span { transition: color .2s var(--curva-ui); } .rt-zona .rt-pie .va { color: var(--tinta); font-weight: 500; }
@@ -152,7 +157,7 @@
 .rt-mitad b { margin: .12em 0 .18em; font-size: 2.7em; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
 .rt-contrato { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; padding: 0 1.5em; }
 .rt-contrato > div:first-child b { display: block; margin: .1em 0 .14em; font-size: 3.3em; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
-.rt-contrato-lado { display: grid; gap: .6em; min-width: 12em; }
+.rt-contrato-lado { display: grid; flex: none; gap: .6em; min-width: 12em; }
 .rt-contrato-lado p { display: flex; justify-content: space-between; align-items: center; gap: 1.2em; } .rt-contrato-lado b { font-size: 1.1em; white-space: nowrap; }
 .rt-entrega { display: flex; flex-direction: column; justify-content: space-between; padding: 1.3em 1.5em 1.2em; }
 .rt-entrega-arriba { display: flex; gap: .85em; } .rt-entrega-arriba > span:nth-child(2) { display: grid; gap: .25em; } .rt-entrega-arriba b { font-size: 1.15em; } .rt-entrega-arriba span span { font-size: .92em; color: var(--tinta-2); } .rt-entrega-arriba em { margin-left: auto; font-size: .74em; color: var(--tinta-2); white-space: nowrap; }
@@ -175,11 +180,24 @@
 .rt-datos p > strong { max-width: 23em; overflow: hidden; text-overflow: ellipsis; color: var(--tinta-2); }
 .rt-datos > p.ya:not(.rt-medidas-arriba) { --c: var(--bien); } .rt-datos p.ya > strong { color: var(--tinta); }
 
-/* en celular ninguna letra baja de 8 px (salvo pantallas muy chicas) */
+/* en celular ninguna letra baja de 10 px (salvo pantallas muy chicas) */
+@media (max-width: 1180px) { .rt-tablero :is(.rt-chip, .rt-pie, .rt-arriba span, .rt-medidas-arriba, .rt-camion p span, .rt-mitad p, .rt-contrato > div:first-child p, .rt-entrega-arriba em, .rt-renglones > p:first-child, .rt-chat-pie, .rt-ejemplo) { font-size: max(min(10px, 1.42em), .74em); } }
 @media (max-width: 900px) {
-  .rt-tablero :is(.rt-chip, .rt-pie, .rt-arriba span, .rt-medidas-arriba, .rt-camion p span, .rt-mitad p, .rt-contrato > div:first-child p, .rt-entrega-arriba em, .rt-renglones > p:first-child, .rt-chat-pie) { font-size: max(min(8px, 1em), .74em); }
-  .rt-contrato { gap: 1em; } .rt-contrato-lado { min-width: 11.4em; }
+  .rt-tablero :is(.rt-dice, .rt-arriba b, .rt-zona-que, .rt-medidas > p:not(.rt-medidas-arriba), .rt-renglon, .rt-cierra span, .rt-camion b, .rt-entrega-arriba span span, .rt-entrega-abajo) { font-size: max(min(10px, 1.42em), .98em); }
+  .rt-medidas p > em { font-size: 1em; } .rt-medidas { padding-block: .5em; } .rt-medidas > p:not(.rt-medidas-arriba) { min-height: 2em; }
+  .rt-contrato { gap: 1em; } .rt-contrato-lado { min-width: 0; } .rt-contrato-lado p { gap: .7em; }
+  .rt-tablero :is(.rt-contrato-lado b, .rt-globo) { font-size: max(min(10px, 1.42em), 1.05em); } .rt-entrega-arriba b { font-size: max(min(10px, 1.42em), 1.15em); } .rt-tablero .rt-renglon .rt-chip { font-size: 1em; }
+  .rt-zona .rt-pie i { display: none; }   /* los números del recorrido no caben junto a los nombres */
   .rt-corte text { display: none; }
+}
+/* escena bajita: la letra se queda de 10 px y se aprietan los renglones */
+@container (min-aspect-ratio: 5 / 4) and (max-width: 640px) {
+  .rt-medidas { gap: .1em; padding-block: .35em; } .rt-medidas-arriba { padding-bottom: .15em; } .rt-medidas > p:not(.rt-medidas-arriba) { min-height: 1.62em; }
+  /* la planta no cabe completa: primero se ven los tráileres enteros y, al compararse, los andenes */
+  .rt-ficha { --baja: .37; padding-block: 1em .75em; } .rt-tablero[data-cuadro^="m"] .rt-ficha { --baja: 1; } .rt-ficha .rt-plano { margin-top: .55em; } .rt-ficha .rt-plano svg { transition: top .75s var(--curva-pieza) .2s; }
+  .rt-zona { padding-block: .9em .7em; } .rt-estado { margin-top: .4em; } .rt-zona .rt-plano { margin-top: .7em; }
+  .rt-contrato > div:first-child b { font-size: 2.8em; } .rt-contrato > div:first-child p { line-height: 1.25; }
+  .rt-entrega { padding-block: .85em .75em; } .rt-renglones { gap: .15em; padding-block: .5em; } .rt-renglones > p:first-child { padding-bottom: 0; } .rt-renglon { min-height: 2em; }
 }
 @media (min-width: 641px) and (max-width: 900px) { .rt-corte text { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .rt-tablero .sv-pieza.va, .rt-tablero * { transition: none !important; animation: none !important; } .rt-aro { opacity: 1; } }

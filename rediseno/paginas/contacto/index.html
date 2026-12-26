@@ -1,11 +1,11 @@
-<!-- { "titulo": "Contacto: cuéntanos qué nave necesitas | IMAX", "descripcion": "Escríbenos por WhatsApp al 33 1467 1188 para rentar, comprar o construir una nave industrial, o para desarrollar un parque. Qué pasa después y qué conviene tener a la mano.", "piso": "papel", "clase": "escribenos" } -->
+<!-- { "titulo": "Contacto: cuéntanos qué nave necesitas | IMAX", "descripcion": "Escríbenos por WhatsApp al 33 1467 1188 para rentar, comprar o construir una nave, hacer un parque u ofrecer tu terreno. Qué pasa después y qué tener a la mano.", "piso": "papel", "clase": "escribenos" } -->
 <div class="hoja">
   <section class="caja escribenos-arriba">
     <a class="escribenos-regresa subraya" href="/">Inicio</a>
     <h1 class="escribenos-titulo" data-palabras>Hablemos de tu nave.</h1>
     <dl class="escribenos-datos">
       <div><dt>WhatsApp</dt><dd><a class="subraya" href="{{whatsapp}}" target="_blank" rel="noopener">{{whatsappTexto}}</a></dd></div>
-      <div><dt>Para</dt><dd>Rentar, comprar, construir o hacer un parque</dd></div>
+      <div><dt>Para</dt><dd>Rentar, comprar, construir, hacer un parque u ofrecer un terreno</dd></div>
     </dl>
     <div class="escribenos-botones">
       <a class="boton boton--tinta escribenos-baja" href="#escribe"><span class="boton-texto">Escribir</span><span class="boton-icono">{{icono sube-derecha}}</span></a>
@@ -20,29 +20,38 @@
     </section>
     <section>
       <h2>Para qué puedes escribirnos</h2>
-      <p>Para rentar o comprar una nave, para construir la tuya en tu terreno o en uno nuestro, o para desarrollar un parque industrial. También si solo tienes una duda: qué revisar antes de firmar, qué pide tu operación o por dónde empezar.</p>
+      <p>Para rentar o comprar una nave, para construir la tuya en tu terreno o en uno nuestro, o para desarrollar un parque industrial. Si tienes tierra y quieres saber si sirve para industria, también. Y si solo es una duda, las más comunes ya están contestadas en <a class="liga" href="/preguntas/">preguntas</a>.</p>
     </section>
     <section>
       <h2>Qué pasa después de escribir</h2>
       <ol>
         <li>Se abre WhatsApp con tu mensaje ya escrito. Lo revisas y tú decides si lo mandas.</li>
         <li>Nos llega al <span class="escribenos-junto">{{whatsappTexto}}</span>, con lo que pusiste y nada más.</li>
-        <li>Te preguntamos lo que falte para entender tu operación: altura, andenes, piso, energía o fecha.</li>
-        <li>Con eso vemos si te sirve una nave ya construida o si conviene construir.</li>
+        <li>Te preguntamos lo que falte. De una nave: altura, andenes, piso, energía o fecha. De un terreno: dónde está, de quién es y qué papeles hay.</li>
+        <li>Con eso vemos si tenemos algo así, si conviene construir o si el terreno sirve.</li>
         <li>Acordamos el siguiente paso: ver opciones, revisar un terreno o empezar un proyecto.</li>
         <li>Todo sigue en la misma conversación, para que no tengas que repetir nada.</li>
       </ol>
     </section>
     <section>
       <h2>Qué conviene tener a la mano</h2>
+      <h3>Si buscas una nave</h3>
       <ul>
         <li>La zona: ciudad, parque industrial o carretera que te sirve.</li>
         <li>La superficie aproximada, aunque sea un rango.</li>
         <li>Qué vas a guardar, producir o mover, y en qué cantidad.</li>
         <li>La altura que necesitas, si usas racks, grúa o maquinaria alta.</li>
         <li>Cuántos andenes te hacen falta y cuál es el camión más largo que recibes.</li>
-        <li>La energía que pide tu operación, en kVA, si ya la conoces.</li>
+        <li>La energía que pide tu operación, en <a class="liga" href="/preguntas/glosario/#kva">kVA</a>, si ya la conoces.</li>
         <li>Para cuándo la necesitas.</li>
+      </ul>
+      <h3>Si tienes un terreno</h3>
+      <ul>
+        <li>Dónde está: el punto en el mapa, el municipio o la carretera.</li>
+        <li>Cuánto mide y cuánto da de frente.</li>
+        <li>De quién es: un dueño, varios, un ejido o una empresa.</li>
+        <li>Qué papeles hay: escritura, plano, predial o uso de suelo.</li>
+        <li>Qué quieres hacer: venderlo, asociarte, conservar una parte o todavía no sabes.</li>
       </ul>
       <p>Si te falta algún dato, escribe de todos modos: lo vemos en la conversación. Y si una palabra no te suena, está en el <a class="liga" href="/preguntas/glosario/">glosario</a>.</p>
     </section>
@@ -68,7 +77,7 @@
           <div class="escribenos-campo" data-campo><label for="ec-empresa">Empresa</label><input id="ec-empresa" name="empresa" type="text" autocomplete="organization" enterkeyhint="next" aria-describedby="ec-empresa-e" required><p id="ec-empresa-e" data-error aria-live="polite"></p></div>
           <fieldset class="escribenos-campo ancho" data-campo aria-describedby="ec-asunto-e">
             <legend>¿Qué necesitas?</legend>
-            <div class="escribenos-opciones"><label><input type="radio" name="asunto" value="renta" required><span>Rentar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="venta"><span>Comprar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="construccion"><span>Construir<span class="escribenos-resto"> a la medida</span></span></label><label><input type="radio" name="asunto" value="parque"><span>Parque<span class="escribenos-resto"> industrial</span></span></label><label><input type="radio" name="asunto" value="terreno"><span>Tengo un terreno<span class="escribenos-resto"> para industria</span></span></label></div>
+            <div class="escribenos-opciones"><label><input type="radio" name="asunto" value="renta" required><span>Rentar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="venta"><span>Comprar<span class="escribenos-resto"> una nave</span></span></label><label><input type="radio" name="asunto" value="construccion"><span>Construir<span class="escribenos-resto"> a la medida</span></span></label><label><input type="radio" name="asunto" value="parque"><span>Parque<span class="escribenos-resto"> industrial</span></span></label><label><input type="radio" name="asunto" value="terreno"><span>Tengo un terreno<span class="escribenos-resto"> para industria</span></span></label><label><input type="radio" name="asunto" value="otro"><span>Otra cosa</span></label></div>
             <p id="ec-asunto-e" data-error aria-live="polite"></p>
           </fieldset>
           <div class="escribenos-campo" data-campo><label for="ec-zona">Zona</label><input id="ec-zona" name="zona" type="text" autocomplete="off" enterkeyhint="next" placeholder="Ciudad, parque o carretera" aria-describedby="ec-zona-e" required><p id="ec-zona-e" data-error aria-live="polite"></p></div>

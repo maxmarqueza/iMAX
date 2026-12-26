@@ -1,4 +1,4 @@
-<!-- { "titulo": "Glosario de naves industriales: andén, claro, rampa y más | IMAX", "descripcion": "Las 24 palabras de una nave industrial, dibujadas y en claro: andén, rampa, claro, altura libre, firme, subestación, uso de suelo y más.", "piso": "papel", "clase": "glosario" } -->
+<!-- { "titulo": "Glosario de naves industriales: andén, claro, rampa | IMAX", "descripcion": "Las palabras de una nave industrial, dibujadas y en claro: andén, rampa, niveladora, claro, altura libre, firme, kVA, factibilidad, uso de suelo y más.", "piso": "papel", "clase": "glosario" } -->
 <div class="hoja">
   <div class="documento caja" data-documento>
     <aside class="documento-lado" aria-label="Índice y buscador">
@@ -8,7 +8,7 @@
       <nav class="documento-indice" aria-label="Palabras"></nav>
     </aside>
     <article class="documento-texto">
-      <p class="documento-fecha">24 palabras, en dos temas</p>
+      <p class="documento-fecha"><span data-cuantas>31</span> palabras, en dos temas</p>
       <h1>Glosario</h1>
       <p class="documento-entrada">Las palabras de una nave industrial, en claro, para que entiendas cada renglón de una cotización o de un plano antes de firmarlo.</p>
       <p><b>En cada dibujo:</b> la pieza que se nombra va en azul.</p>
@@ -21,13 +21,13 @@
       </section>
       <section id="altura-libre">
         <h2>Altura libre</h2>
-        <p>Distancia del piso a lo primero que estorba arriba: una trabe, una lámpara o un rociador. Define hasta dónde se puede estibar.</p>
+        <p>Distancia del piso a lo primero que estorba arriba: una trabe, una lámpara o un <a class="liga" href="#rociador">rociador</a>. Define hasta dónde se puede estibar.</p>
         <ul><li><b>Qué preguntar.</b> A qué altura queda eso que estorba, no la punta del techo.</li></ul>
         {{incluye? dibujos/altura-libre.svg}}
       </section>
       <section id="anden">
         <h2>Andén</h2>
-        <p>El lugar donde el tráiler se acomoda para cargar y descargar. El piso de la caja queda al nivel del de la nave y el montacargas pasa derecho.</p>
+        <p>El lugar donde el tráiler se acomoda para cargar y descargar. El piso de la caja queda al nivel del de la nave y el montacargas pasa derecho, sobre la <a class="liga" href="#niveladora">niveladora</a>.</p>
         <ul><li><b>También se dice.</b> Muelle de carga, dock.</li><li><b>Qué preguntar.</b> Cuántos hay y si el muro quedó preparado para abrir más.</li></ul>
         {{incluye? dibujos/anden.svg}}
       </section>
@@ -51,7 +51,7 @@
       </section>
       <section id="firme">
         <h2>Firme</h2>
-        <p>El piso de concreto de la nave, colado sobre una base compactada. Se calcula para los racks, los montacargas y las máquinas que va a cargar.</p>
+        <p>El piso de concreto de la nave. Se cuela por tramos sobre una base compactada, con la estructura ya en pie, y se calcula para los racks, los montacargas y las máquinas que va a cargar.</p>
         <ul><li><b>También se dice.</b> Piso industrial.</li><li><b>Qué preguntar.</b> Para qué carga se calculó, y compárala con la de tus racks llenos.</li></ul>
         {{incluye? dibujos/firme.svg}}
       </section>
@@ -73,11 +73,23 @@
         <ul><li><b>También se dice.</b> Volado.</li><li><b>Qué preguntar.</b> Cuánto sale del muro y a qué altura queda, para que la caja quepa debajo.</li></ul>
         {{incluye? dibujos/marquesina.svg}}
       </section>
+      <section id="nave-de-inventario">
+        <h2>Nave de inventario</h2>
+        <p>Nave que se construye antes de tener quién la ocupe, con medidas que les sirven a muchas empresas. Ya está hecha: solo se adapta a lo tuyo.</p>
+        <ul><li><b>También se dice.</b> Nave especulativa, spec.</li><li><b>Qué preguntar.</b> Qué trae ya puesto: energía, alumbrado, niveladoras y oficinas.</li></ul>
+        {{incluye? dibujos/nave-de-inventario.svg}}
+      </section>
       <section id="nave-modular">
         <h2>Nave modular</h2>
-        <p>Nave dividida en módulos iguales, cada uno con su acceso. Una empresa puede tomar uno solo o varios juntos.</p>
+        <p>Nave dividida en módulos iguales, cada uno con su puerta y su andén. Una empresa puede tomar uno solo o varios juntos.</p>
         <ul><li><b>Qué preguntar.</b> Si el módulo de junto está libre y si el muro que los separa se puede quitar.</li></ul>
         {{incluye? dibujos/nave-modular.svg}}
+      </section>
+      <section id="niveladora">
+        <h2>Niveladora</h2>
+        <p>Plataforma en la orilla del <a class="liga" href="#anden">andén</a> que se tiende sobre la caja del tráiler. Cubre el hueco y la diferencia de altura para que el montacargas pase sin escalón.</p>
+        <ul><li><b>También se dice.</b> Rampa niveladora, dock leveler.</li><li><b>Qué preguntar.</b> Si ya viene puesta, cuánto peso aguanta y si es manual o hidráulica.</li></ul>
+        {{incluye? dibujos/niveladora.svg}}
       </section>
       <section id="patio-de-maniobras">
         <h2>Patio de maniobras</h2>
@@ -87,9 +99,15 @@
       </section>
       <section id="rampa">
         <h2>Rampa</h2>
-        <p>Pendiente que baja hasta el <a class="liga" href="#anden">andén</a> para que el piso de la caja quede al ras del piso de la nave. También hay rampas que suben, para meter vehículos.</p>
+        <p>Pendiente que baja hasta el <a class="liga" href="#anden">andén</a> para que el piso de la caja quede al ras del piso de la nave. La calle y la nave están al mismo nivel; lo único que baja es la rampa.</p>
         <ul><li><b>Qué preguntar.</b> Qué pendiente tiene y a dónde se va el agua cuando llueve.</li></ul>
         {{incluye? dibujos/rampa.svg}}
+      </section>
+      <section id="rociador">
+        <h2>Rociador</h2>
+        <p>Boquilla de la red contra incendio que va bajo el techo. Se abre con el calor y moja lo que tiene abajo. Cuántos lleva la nave y cuánta agua piden depende de lo que guardas.</p>
+        <ul><li><b>También se dice.</b> Sprinkler, aspersor.</li><li><b>Qué preguntar.</b> Para qué mercancía y para qué altura de racks se calculó la red.</li></ul>
+        {{incluye? dibujos/rociador.svg}}
       </section>
       <section id="rodapie">
         <h2>Rodapié</h2>
@@ -99,7 +117,7 @@
       </section>
       <section id="sello-de-anden">
         <h2>Sello de andén</h2>
-        <p>Cojines de espuma alrededor del vano. La caja se recarga en ellos y se cierra el hueco por donde entrarían polvo, lluvia y calor.</p>
+        <p>Cojines de hule alrededor de la puerta, por fuera. La caja se recarga en ellos y se cierra el hueco por donde entrarían polvo, lluvia y calor.</p>
         <ul><li><b>También se dice.</b> Dock seal.</li><li><b>Qué preguntar.</b> Si le queda a las cajas que usas: no todas miden lo mismo.</li></ul>
         {{incluye? dibujos/sello-de-anden.svg}}
       </section>
@@ -123,15 +141,39 @@
         <ul><li><b>Qué preguntar.</b> Cuántos litros guarda y cuántos son solo para incendio.</li></ul>
         {{incluye? dibujos/cisterna.svg}}
       </section>
+      <section id="factibilidad">
+        <h2>Factibilidad</h2>
+        <p>Respuesta por escrito de quien da el servicio: dice si hay agua, drenaje o energía para tu terreno y qué obra falta para conectarlo.</p>
+        <ul><li><b>También se dice.</b> Carta de factibilidad.</li><li><b>Qué preguntar.</b> Cuánto te autorizan, hasta cuándo vale y quién paga la conexión.</li></ul>
+        {{incluye? dibujos/factibilidad.svg}}
+      </section>
+      <section id="kva">
+        <h2>kVA</h2>
+        <p>Kilovolt-ampere: la medida de cuánta energía puede dar de una vez una <a class="liga" href="#subestacion">subestación</a>. Se compara con lo que piden juntas tus máquinas, el alumbrado y el clima.</p>
+        <ul><li><b>También se dice.</b> Kilovoltampere.</li><li><b>Qué preguntar.</b> Cuántos hay contratados hoy. No siempre son los mismos que aguanta el equipo.</li></ul>
+        {{incluye? dibujos/kva.svg}}
+      </section>
+      <section id="libertad-de-gravamen">
+        <h2>Libertad de gravamen</h2>
+        <p>Certificado del Registro Público de la Propiedad que dice si el inmueble tiene hipoteca, embargo u otra carga. Se pide antes de comprar, para no heredar una deuda.</p>
+        <ul><li><b>También se dice.</b> Certificado de gravámenes.</li><li><b>Qué preguntar.</b> De qué fecha es. Que sea reciente y lo revisen tu notario y tu abogado.</li></ul>
+        {{incluye? dibujos/libertad-de-gravamen.svg}}
+      </section>
+      <section id="mecanica-de-suelos">
+        <h2>Mecánica de suelos</h2>
+        <p>Estudio que perfora el terreno y saca muestras para saber cuánto peso aguanta. De ahí salen la plataforma y las <a class="liga" href="#zapata">zapatas</a>.</p>
+        <ul><li><b>También se dice.</b> Estudio de suelos, geotecnia.</li><li><b>Qué preguntar.</b> Cuántas perforaciones se hicieron, a qué profundidad y si salió agua o relleno.</li></ul>
+        {{incluye? dibujos/mecanica-de-suelos.svg}}
+      </section>
       <section id="subestacion">
         <h2>Subestación</h2>
         <p>Equipo que recibe la energía en media tensión y la baja al voltaje que usan las máquinas y el alumbrado.</p>
-        <ul><li><b>Qué preguntar.</b> Cuántos kVA tiene y cuántos quedan libres.</li></ul>
+        <ul><li><b>Qué preguntar.</b> Cuántos <a class="liga" href="#kva">kVA</a> tiene y cuántos quedan libres.</li></ul>
         {{incluye? dibujos/subestacion.svg}}
       </section>
       <section id="terraceria">
         <h2>Terracería</h2>
-        <p>Movimiento de tierra que deja el terreno a nivel: se corta donde sobra, se rellena donde falta y se compacta por capas. Sobre ella se cuela el <a class="liga" href="#firme">firme</a>.</p>
+        <p>Movimiento de tierra que deja el terreno a nivel: se corta donde sobra, se rellena donde falta y se compacta por capas. Encima van las <a class="liga" href="#zapata">zapatas</a>, la estructura y, ya bajo techo, el <a class="liga" href="#firme">firme</a>.</p>
         <ul><li><b>Qué preguntar.</b> Por las pruebas de compactación: dicen si el terreno quedó listo para cargar.</li></ul>
         {{incluye? dibujos/terraceria.svg}}
       </section>
@@ -155,12 +197,16 @@
       </section>
       <section id="zapata">
         <h2>Zapata</h2>
-        <p>Base de concreto, bajo tierra, que recibe el peso de una columna y lo reparte en el terreno. Su tamaño sale del estudio de mecánica de suelos.</p>
+        <p>Base de concreto, bajo tierra, que recibe el peso de una columna y lo reparte en el terreno. Su tamaño sale del estudio de <a class="liga" href="#mecanica-de-suelos">mecánica de suelos</a>.</p>
         <ul><li><b>Qué preguntar.</b> Qué dijo ese estudio. De ahí salen el tamaño y el costo de la cimentación.</li></ul>
         {{incluye? dibujos/zapata.svg}}
       </section>
       </div>
+      <div class="glosario-cierre">
+        <p><b>¿Te falta una palabra, o un renglón de tu cotización no se entiende?</b> Pregúntanos.</p>
+        <div>{{componente boton-simple {"texto":"Contáctanos","ruta":"/contacto/","estilo":"tinta","chico":true,"contacto":true}}}{{componente boton-simple {"texto":"Ver preguntas frecuentes","ruta":"/preguntas/","estilo":"linea","chico":true}}}</div>
+      </div>
     </article>
   </div>
 </div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","@id":"https://grupoimax.mx/preguntas/glosario/","name":"Glosario de naves industriales","inLanguage":"es-MX","hasDefinedTerm":[{"@type":"DefinedTerm","name":"A la medida","description":"Nave que se proyecta y se construye para una sola empresa. La superficie, los andenes y la energía salen de su operación, no al revés.","url":"https://grupoimax.mx/preguntas/glosario/#a-la-medida","alternateName":["Build to suit","BTS"]},{"@type":"DefinedTerm","name":"Altura libre","description":"Distancia del piso a lo primero que estorba arriba: una trabe, una lámpara o un rociador. Define hasta dónde se puede estibar.","url":"https://grupoimax.mx/preguntas/glosario/#altura-libre"},{"@type":"DefinedTerm","name":"Andén","description":"El lugar donde el tráiler se acomoda para cargar y descargar. El piso de la caja queda al nivel del de la nave y el montacargas pasa derecho.","url":"https://grupoimax.mx/preguntas/glosario/#anden","alternateName":["Muelle de carga","dock"]},{"@type":"DefinedTerm","name":"Caseta","description":"El punto de control del acceso. Se registra quién entra y quién sale, y se separa a los tráileres de los autos.","url":"https://grupoimax.mx/preguntas/glosario/#caseta","alternateName":["Caseta de vigilancia"]},{"@type":"DefinedTerm","name":"Cisterna","description":"Depósito de agua, casi siempre enterrado. Guarda la del servicio diario y, cuando se pide, una reserva para la red contra incendio.","url":"https://grupoimax.mx/preguntas/glosario/#cisterna"},{"@type":"DefinedTerm","name":"Claro","description":"Distancia libre entre una columna y la siguiente. Mientras más grande, más libertad para acomodar racks, máquinas y pasillos.","url":"https://grupoimax.mx/preguntas/glosario/#claro"},{"@type":"DefinedTerm","name":"Cortina","description":"Puerta metálica que se enrolla arriba del vano. Abre completa sin quitar espacio adentro ni afuera.","url":"https://grupoimax.mx/preguntas/glosario/#cortina","alternateName":["Puerta enrollable"]},{"@type":"DefinedTerm","name":"Diente de sierra","description":"Techo de tramos inclinados con una ventana vertical en cada escalón. Con el vidrio hacia el norte entra luz pareja y casi nada de sol directo.","url":"https://grupoimax.mx/preguntas/glosario/#diente-de-sierra"},{"@type":"DefinedTerm","name":"Firme","description":"El piso de concreto de la nave, colado sobre una base compactada. Se calcula para los racks, los montacargas y las máquinas que va a cargar.","url":"https://grupoimax.mx/preguntas/glosario/#firme","alternateName":["Piso industrial"]},{"@type":"DefinedTerm","name":"Larguero","description":"Pieza ligera de acero que va de un marco al siguiente. Sostiene la lámina del techo y de los muros.","url":"https://grupoimax.mx/preguntas/glosario/#larguero","alternateName":["Polín","monten"]},{"@type":"DefinedTerm","name":"Marco rígido","description":"Columnas y trabes de acero unidas como una sola pieza. Cruza la nave de lado a lado, carga el techo y se repite a lo largo.","url":"https://grupoimax.mx/preguntas/glosario/#marco-rigido"},{"@type":"DefinedTerm","name":"Marquesina","description":"Techo corrido que sale del muro, arriba de los andenes. Cubre la carga del sol y de la lluvia.","url":"https://grupoimax.mx/preguntas/glosario/#marquesina","alternateName":["Volado"]},{"@type":"DefinedTerm","name":"Nave modular","description":"Nave dividida en módulos iguales, cada uno con su acceso. Una empresa puede tomar uno solo o varios juntos.","url":"https://grupoimax.mx/preguntas/glosario/#nave-modular"},{"@type":"DefinedTerm","name":"Patio de maniobras","description":"La explanada frente a los andenes. Ahí el tráiler entra, gira y se echa de reversa sin estorbar en la calle.","url":"https://grupoimax.mx/preguntas/glosario/#patio-de-maniobras"},{"@type":"DefinedTerm","name":"Rampa","description":"Pendiente que baja hasta el andén para que el piso de la caja quede al ras del piso de la nave. También hay rampas que suben, para meter vehículos.","url":"https://grupoimax.mx/preguntas/glosario/#rampa"},{"@type":"DefinedTerm","name":"Rodapié","description":"La parte baja del muro, de ladrillo, block o concreto. Aguanta los golpes y la humedad que la lámina no.","url":"https://grupoimax.mx/preguntas/glosario/#rodapie"},{"@type":"DefinedTerm","name":"Sello de andén","description":"Cojines de espuma alrededor del vano. La caja se recarga en ellos y se cierra el hueco por donde entrarían polvo, lluvia y calor.","url":"https://grupoimax.mx/preguntas/glosario/#sello-de-anden","alternateName":["Dock seal"]},{"@type":"DefinedTerm","name":"Subestación","description":"Equipo que recibe la energía en media tensión y la baja al voltaje que usan las máquinas y el alumbrado.","url":"https://grupoimax.mx/preguntas/glosario/#subestacion"},{"@type":"DefinedTerm","name":"Terracería","description":"Movimiento de tierra que deja el terreno a nivel: se corta donde sobra, se rellena donde falta y se compacta por capas. Sobre ella se cuela el firme.","url":"https://grupoimax.mx/preguntas/glosario/#terraceria"},{"@type":"DefinedTerm","name":"Tragaluz","description":"Tramo de techo translúcido por donde entra la luz del día. Con más luz natural hay menos lámparas encendidas.","url":"https://grupoimax.mx/preguntas/glosario/#tragaluz","alternateName":["Domo","lámina translúcida"]},{"@type":"DefinedTerm","name":"Urbanización","description":"Las obras que convierten un terreno en lotes listos para construir: vialidades, banquetas, agua, drenaje, energía y alumbrado.","url":"https://grupoimax.mx/preguntas/glosario/#urbanizacion"},{"@type":"DefinedTerm","name":"Uso de suelo","description":"Lo que el municipio permite hacer en un predio: vivienda, comercio o industria. Antes de comprar un terreno se revisa que admita la actividad de la empresa.","url":"https://grupoimax.mx/preguntas/glosario/#uso-de-suelo"},{"@type":"DefinedTerm","name":"Vialidad","description":"Calle interna del parque. Tiene el ancho, las curvas y el pavimento que piden los tractocamiones.","url":"https://grupoimax.mx/preguntas/glosario/#vialidad"},{"@type":"DefinedTerm","name":"Zapata","description":"Base de concreto, bajo tierra, que recibe el peso de una columna y lo reparte en el terreno. Su tamaño sale del estudio de mecánica de suelos.","url":"https://grupoimax.mx/preguntas/glosario/#zapata"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","@id":"https://grupoimax.mx/preguntas/glosario/","name":"Glosario de naves industriales","inLanguage":"es-MX","hasDefinedTerm":[{"@type":"DefinedTerm","name":"A la medida","description":"Nave que se proyecta y se construye para una sola empresa. La superficie, los andenes y la energía salen de su operación, no al revés.","url":"https://grupoimax.mx/preguntas/glosario/#a-la-medida","alternateName":["Build to suit","BTS"]},{"@type":"DefinedTerm","name":"Altura libre","description":"Distancia del piso a lo primero que estorba arriba: una trabe, una lámpara o un rociador. Define hasta dónde se puede estibar.","url":"https://grupoimax.mx/preguntas/glosario/#altura-libre"},{"@type":"DefinedTerm","name":"Andén","description":"El lugar donde el tráiler se acomoda para cargar y descargar. El piso de la caja queda al nivel del de la nave y el montacargas pasa derecho, sobre la niveladora.","url":"https://grupoimax.mx/preguntas/glosario/#anden","alternateName":["Muelle de carga","dock"]},{"@type":"DefinedTerm","name":"Caseta","description":"El punto de control del acceso. Se registra quién entra y quién sale, y se separa a los tráileres de los autos.","url":"https://grupoimax.mx/preguntas/glosario/#caseta","alternateName":["Caseta de vigilancia"]},{"@type":"DefinedTerm","name":"Cisterna","description":"Depósito de agua, casi siempre enterrado. Guarda la del servicio diario y, cuando se pide, una reserva para la red contra incendio.","url":"https://grupoimax.mx/preguntas/glosario/#cisterna"},{"@type":"DefinedTerm","name":"Claro","description":"Distancia libre entre una columna y la siguiente. Mientras más grande, más libertad para acomodar racks, máquinas y pasillos.","url":"https://grupoimax.mx/preguntas/glosario/#claro"},{"@type":"DefinedTerm","name":"Cortina","description":"Puerta metálica que se enrolla arriba del vano. Abre completa sin quitar espacio adentro ni afuera.","url":"https://grupoimax.mx/preguntas/glosario/#cortina","alternateName":["Puerta enrollable"]},{"@type":"DefinedTerm","name":"Diente de sierra","description":"Techo de tramos inclinados con una ventana vertical en cada escalón. Con el vidrio hacia el norte entra luz pareja y casi nada de sol directo.","url":"https://grupoimax.mx/preguntas/glosario/#diente-de-sierra"},{"@type":"DefinedTerm","name":"Factibilidad","description":"Respuesta por escrito de quien da el servicio: dice si hay agua, drenaje o energía para tu terreno y qué obra falta para conectarlo.","url":"https://grupoimax.mx/preguntas/glosario/#factibilidad","alternateName":["Carta de factibilidad"]},{"@type":"DefinedTerm","name":"Firme","description":"El piso de concreto de la nave. Se cuela por tramos sobre una base compactada, con la estructura ya en pie, y se calcula para los racks, los montacargas y las máquinas que va a cargar.","url":"https://grupoimax.mx/preguntas/glosario/#firme","alternateName":["Piso industrial"]},{"@type":"DefinedTerm","name":"kVA","description":"Kilovolt-ampere: la medida de cuánta energía puede dar de una vez una subestación. Se compara con lo que piden juntas tus máquinas, el alumbrado y el clima.","url":"https://grupoimax.mx/preguntas/glosario/#kva","alternateName":["Kilovoltampere"]},{"@type":"DefinedTerm","name":"Larguero","description":"Pieza ligera de acero que va de un marco al siguiente. Sostiene la lámina del techo y de los muros.","url":"https://grupoimax.mx/preguntas/glosario/#larguero","alternateName":["Polín","monten"]},{"@type":"DefinedTerm","name":"Libertad de gravamen","description":"Certificado del Registro Público de la Propiedad que dice si el inmueble tiene hipoteca, embargo u otra carga. Se pide antes de comprar, para no heredar una deuda.","url":"https://grupoimax.mx/preguntas/glosario/#libertad-de-gravamen","alternateName":["Certificado de gravámenes"]},{"@type":"DefinedTerm","name":"Marco rígido","description":"Columnas y trabes de acero unidas como una sola pieza. Cruza la nave de lado a lado, carga el techo y se repite a lo largo.","url":"https://grupoimax.mx/preguntas/glosario/#marco-rigido"},{"@type":"DefinedTerm","name":"Marquesina","description":"Techo corrido que sale del muro, arriba de los andenes. Cubre la carga del sol y de la lluvia.","url":"https://grupoimax.mx/preguntas/glosario/#marquesina","alternateName":["Volado"]},{"@type":"DefinedTerm","name":"Mecánica de suelos","description":"Estudio que perfora el terreno y saca muestras para saber cuánto peso aguanta. De ahí salen la plataforma y las zapatas.","url":"https://grupoimax.mx/preguntas/glosario/#mecanica-de-suelos","alternateName":["Estudio de suelos","geotecnia"]},{"@type":"DefinedTerm","name":"Nave de inventario","description":"Nave que se construye antes de tener quién la ocupe, con medidas que les sirven a muchas empresas. Ya está hecha: solo se adapta a lo tuyo.","url":"https://grupoimax.mx/preguntas/glosario/#nave-de-inventario","alternateName":["Nave especulativa","spec"]},{"@type":"DefinedTerm","name":"Nave modular","description":"Nave dividida en módulos iguales, cada uno con su puerta y su andén. Una empresa puede tomar uno solo o varios juntos.","url":"https://grupoimax.mx/preguntas/glosario/#nave-modular"},{"@type":"DefinedTerm","name":"Niveladora","description":"Plataforma en la orilla del andén que se tiende sobre la caja del tráiler. Cubre el hueco y la diferencia de altura para que el montacargas pase sin escalón.","url":"https://grupoimax.mx/preguntas/glosario/#niveladora","alternateName":["Rampa niveladora","dock leveler"]},{"@type":"DefinedTerm","name":"Patio de maniobras","description":"La explanada frente a los andenes. Ahí el tráiler entra, gira y se echa de reversa sin estorbar en la calle.","url":"https://grupoimax.mx/preguntas/glosario/#patio-de-maniobras"},{"@type":"DefinedTerm","name":"Rampa","description":"Pendiente que baja hasta el andén para que el piso de la caja quede al ras del piso de la nave. La calle y la nave están al mismo nivel; lo único que baja es la rampa.","url":"https://grupoimax.mx/preguntas/glosario/#rampa"},{"@type":"DefinedTerm","name":"Rociador","description":"Boquilla de la red contra incendio que va bajo el techo. Se abre con el calor y moja lo que tiene abajo. Cuántos lleva la nave y cuánta agua piden depende de lo que guardas.","url":"https://grupoimax.mx/preguntas/glosario/#rociador","alternateName":["Sprinkler","aspersor"]},{"@type":"DefinedTerm","name":"Rodapié","description":"La parte baja del muro, de ladrillo, block o concreto. Aguanta los golpes y la humedad que la lámina no.","url":"https://grupoimax.mx/preguntas/glosario/#rodapie"},{"@type":"DefinedTerm","name":"Sello de andén","description":"Cojines de hule alrededor de la puerta, por fuera. La caja se recarga en ellos y se cierra el hueco por donde entrarían polvo, lluvia y calor.","url":"https://grupoimax.mx/preguntas/glosario/#sello-de-anden","alternateName":["Dock seal"]},{"@type":"DefinedTerm","name":"Subestación","description":"Equipo que recibe la energía en media tensión y la baja al voltaje que usan las máquinas y el alumbrado.","url":"https://grupoimax.mx/preguntas/glosario/#subestacion"},{"@type":"DefinedTerm","name":"Terracería","description":"Movimiento de tierra que deja el terreno a nivel: se corta donde sobra, se rellena donde falta y se compacta por capas. Encima van las zapatas, la estructura y, ya bajo techo, el firme.","url":"https://grupoimax.mx/preguntas/glosario/#terraceria"},{"@type":"DefinedTerm","name":"Tragaluz","description":"Tramo de techo translúcido por donde entra la luz del día. Con más luz natural hay menos lámparas encendidas.","url":"https://grupoimax.mx/preguntas/glosario/#tragaluz","alternateName":["Domo","lámina translúcida"]},{"@type":"DefinedTerm","name":"Urbanización","description":"Las obras que convierten un terreno en lotes listos para construir: vialidades, banquetas, agua, drenaje, energía y alumbrado.","url":"https://grupoimax.mx/preguntas/glosario/#urbanizacion"},{"@type":"DefinedTerm","name":"Uso de suelo","description":"Lo que el municipio permite hacer en un predio: vivienda, comercio o industria. Antes de comprar un terreno se revisa que admita la actividad de la empresa.","url":"https://grupoimax.mx/preguntas/glosario/#uso-de-suelo"},{"@type":"DefinedTerm","name":"Vialidad","description":"Calle interna del parque. Tiene el ancho, las curvas y el pavimento que piden los tractocamiones.","url":"https://grupoimax.mx/preguntas/glosario/#vialidad"},{"@type":"DefinedTerm","name":"Zapata","description":"Base de concreto, bajo tierra, que recibe el peso de una columna y lo reparte en el terreno. Su tamaño sale del estudio de mecánica de suelos.","url":"https://grupoimax.mx/preguntas/glosario/#zapata"}]}</script>

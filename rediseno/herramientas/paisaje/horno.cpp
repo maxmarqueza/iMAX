@@ -36,7 +36,7 @@ struct Cam { V o; f giro, sube, campo; }; struct Escena { function<Cam(f)> cam; 
 // ——— Terreno: malla de alturas y de surcos ———
 static const int NX = 2200, NZ = 2700; static const f X0 = -1100, Z0 = -150; static vector<f> Hg, Rg, Sg; // 1 m
 struct Nave { f x, z, giro, largo, fondo, alto; int dientes; f piso; int andenes; bool logo; f obra; int cajas; }; static vector<Nave> NAVES; struct Arbol { f x, z, alto, ancho; uint32_t s; }; static vector<Arbol> ARBOLES;
-struct Calle { f x0, z0, x1, z1, ancho; int raya; }; static vector<Calle> CALLES; static function<void()> EXTRA; // calles de un parque y lo que se levanta aparte (caseta, tráileres en camino)
+struct Calle { f x0, z0, x1, z1, ancho; int raya; }; static vector<Calle> CALLES; static V CALLE0 = {98, 108, 126}, CALLE1 = {214, 211, 202}, CALLEB = {250, 247, 238}; static function<void()> EXTRA; // calles de un parque y lo que se levanta aparte (caseta, tráileres en camino)
 static vector<V> ENTRADA; // eje del camino de entrada, en el mundo (x, ·, z)
 static inline f camino(f x, f z) { f m = 1e9f; for (size_t i = 1; i < ENTRADA.size(); i++) { f ax = ENTRADA[i - 1].x, az = ENTRADA[i - 1].z, bx = ENTRADA[i].x - ax, bz = ENTRADA[i].z - az, px = x - ax, pz = z - az, t = cl((px * bx + pz * bz) / (bx * bx + bz * bz)); f dx = px - bx * t, dz = pz - bz * t; m = min(m, dx * dx + dz * dz); } return sqrtf(m); }
 static inline void local(const Nave &n, f x, f z, f &u, f &w) { f c = cosf(n.giro), s = sinf(n.giro), a = x - n.x, b = z - n.z; u = a * c + b * s; w = -a * s + b * c; } // u a lo largo del frente, w hacia el fondo; el frente mira a -w
@@ -70,7 +70,8 @@ static void sombras(V centro, f medio) {
     for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) { f x = i + .5f, y = j + .5f, u = ((a[1] - x) * (b[2] - y) - (a[2] - x) * (b[1] - y)) / A, v = ((a[2] - x) * (b[0] - y) - (a[0] - x) * (b[2] - y)) / A, w = 1 - u - v; if (u >= -.001f && v >= -.001f && w >= -.001f) pon(x, y, u * d[0] + v * d[1] + w * d[2]); } }
   for (auto &c : COPAS) for (auto &h : c) { f a, b, d; P(h.p, a, b, d); int r = max(1, (int)(h.r * SK * 1.1f)); for (int j = -r; j <= r; j++) for (int i = -r; i <= r; i++) if (i * i + j * j <= r * r) pon(a + i, b + j, d); }
 }
-static f sombra(V p, f sesgo = .35f, f ancho = 1.4f) { V q = p - SO; f a = dot(q, SA) * SK + SM / 2, b = dot(q, SB) * SK + SM / 2, d = dot(q, SOL) + sesgo; if (a < 4 || b < 4 || a > SM - 5 || b > SM - 5) return 1; int n = 0; static const f K[8][2] = {{-.9f, -.3f}, {.3f, -.9f}, {.9f, .3f}, {-.3f, .9f}, {-.5f, .45f}, {.5f, -.45f}, {.1f, .1f}, {-.1f, -.5f}}; for (auto &k : K) if (Som[(size_t)(int)(b + k[1] * ancho) * SM + (int)(a + k[0] * ancho)] <= d) n++; return n / 8.f; }
+static function<f(V)> TRAZA;   // las vistas de cerca (../dibujo) ponen aquí su propia sombra, trazada con rayos
+static f sombra(V p, f sesgo = .35f, f ancho = 1.4f) { if (TRAZA) return TRAZA(p); V q = p - SO; f a = dot(q, SA) * SK + SM / 2, b = dot(q, SB) * SK + SM / 2, d = dot(q, SOL) + sesgo; if (a < 4 || b < 4 || a > SM - 5 || b > SM - 5) return 1; int n = 0; static const f K[8][2] = {{-.9f, -.3f}, {.3f, -.9f}, {.9f, .3f}, {-.3f, .9f}, {-.5f, .45f}, {.5f, -.45f}, {.1f, .1f}, {-.1f, -.5f}}; for (auto &k : K) if (Som[(size_t)(int)(b + k[1] * ancho) * SM + (int)(a + k[0] * ancho)] <= d) n++; return n / 8.f; }
 
 // ——— La nave ———
 enum { LAMINA, VIDRIO, LADRILLO, BLANCO, CORTINA, TECHO, OSCURO, ACERO, LOGO, CONCRETO, GRUA, MARINO, LLANTA, CAJA };
@@ -135,10 +136,11 @@ static V nube(const Nube &n, const Tela &t, f X, f Y, V c, f fin) { const f a = 
 // ——— Pintar un cuadro ———
 struct Lienzo { int W, H; vector<f> z; vector<V> c; }; static Lienzo L; static V AD, AR, AU, CO; static f FOC;
 static inline bool aPantalla(V p, f &x, f &y, f &z) { V q = p - CO; z = dot(q, AD); if (z < .5f) return false; x = dot(q, AR) / z * FOC + L.W * .5f; y = -dot(q, AU) / z * FOC + L.H * .5f; return true; }
-static inline f orilla(V p, V n0) { return E.orilla <= 0 ? 0 : (1 - ss(.02f, .31f, -dot(uni(p - CO), n0))) * (1 - ss(E.orilla, E.orilla + 40, p.z)); }
+static function<f(f, f)> HONDURA; static inline f hondo(f x, f z) { return HONDURA ? HONDURA(x, z) : z; }   // qué tan lejos queda un punto cuando la cámara no mira hacia el fondo del mundo (../dibujo)
+static inline f orilla(V p, V n0) { return E.orilla <= 0 ? 0 : (1 - ss(.02f, .31f, -dot(uni(p - CO), n0))) * (1 - ss(E.orilla, E.orilla + 40, hondo(p.x, p.z))); }
 static inline V ocre(V c) { return mz(c, V{c.x * 1.16f + 6, c.y * .93f, c.z * .72f}, OCR); }
-static inline f zacate(f x, f z) { return E.orilla <= 0 ? 0 : 1 - ss(E.orilla - 6, E.orilla + 34, z + 12 * vn(x * .06f, z * .06f, 3)); }
-static V luzCampo(f x, f z, f gx, f gz, V p, f &e, f filo = 0) { V n = uni({-gx, 1, -gz}); f nl = dot(n, SOLT) - SOLT.y, so = sombra(p + V{0, .25f, 0}), s = lee(Sg, x, z) * so, cla = 0; f man = fbm(x * .012f, z * .012f, 401, 3) * E.mancha; e = cl(E.medioTono + nl / E.relieve + man + E.banco * zacate(x, z) + (E.cresta > 0 ? E.cresta * ss(E.orilla - 62, E.orilla + 4, z + 14 * vn(x * .035f, z * .035f, 77)) * zacate(x, z) : 0)); for (auto &c : CLAROS) { f q = cosf(c.g), r = sinf(c.g), u = ((x - c.x) * q + (z - c.z) * r) / c.a, w = (-(x - c.x) * r + (z - c.z) * q) / c.b, d = u * u + w * w; if (d < 6) cla += c.k * expf(-d * 1.2f); } e = cl(cl(e + filo * .42f) * (.10f + .90f * s) + cla * (.25f + .75f * so)); return n; }
+static inline f zacate(f x, f z) { return E.orilla <= 0 ? 0 : 1 - ss(E.orilla - 6, E.orilla + 34, hondo(x, z) + 12 * vn(x * .06f, z * .06f, 3)); }
+static V luzCampo(f x, f z, f gx, f gz, V p, f &e, f filo = 0) { V n = uni({-gx, 1, -gz}); f nl = dot(n, SOLT) - SOLT.y, so = sombra(p + V{0, .25f, 0}), s = lee(Sg, x, z) * so, cla = 0; f man = fbm(x * .012f, z * .012f, 401, 3) * E.mancha; e = cl(E.medioTono + nl / E.relieve + man + E.banco * zacate(x, z) + (E.cresta > 0 ? E.cresta * ss(E.orilla - 62, E.orilla + 4, hondo(x, z) + 14 * vn(x * .035f, z * .035f, 77)) * zacate(x, z) : 0)); for (auto &c : CLAROS) { f q = cosf(c.g), r = sinf(c.g), u = ((x - c.x) * q + (z - c.z) * r) / c.a, w = (-(x - c.x) * r + (z - c.z) * q) / c.b, d = u * u + w * w; if (d < 6) cla += c.k * expf(-d * 1.2f); } e = cl(cl(e + filo * .42f) * (.10f + .90f * s) + cla * (.25f + .75f * so)); return n; }
 static V pisoColor(V p, f t, f pix) {
   f gx, gz; liso(Hg, p.x, p.z, &gx, &gz); V d = uni(p - CO), n0 = uni({-gx, 1, -gz}); f filo = 1 - ss(.012f, E.filo, -dot(d, n0)); filo *= ss(40, 160, t); f pasto = zacate(p.x, p.z); filo = max(filo, orilla(p, n0) * 2.1f); f e; V n = luzCampo(p.x, p.z, gx, gz, p, e, filo);
   // surcos: siempre con la misma finura en pantalla; al acercarse nacen renglones nuevos entre los que ya había
@@ -150,7 +152,7 @@ static V pisoColor(V p, f t, f pix) {
   for (auto &m : NAVES) { f u, w; local(m, p.x, p.z, u, w); f A = m.largo / 2, B = m.fondo / 2, fr = m.andenes ? 36 : 22; if (fabsf(u) < A + 9 && w < B + 9 && w > -B - fr - 3) { f r = 11, qx = fabsf(u) - (A + 6) + r, qw = fabsf(w - (6 - fr) / 2) - (B + (6 + fr) / 2) + r, dd = sqrtf(max(qx, 0.f) * max(qx, 0.f) + max(qw, 0.f) * max(qw, 0.f)) + min(max(qx, qw), 0.f) - r; if (m.obra > 0) dd += 2.4f * fbm(p.x * .16f, p.z * .16f, 19, 3); if (dd < 0) losa(-dd, m.obra > 0, u, w); } }
   if (!ENTRADA.empty() && p.x > ENTRADA[0].x - 8) { f d2 = 4.8f - camino(p.x, p.z); if (d2 > 0) { const V pasto = c; losa(d2, false, 1, 1); c = mz(pasto, mz(c, V{168, 146, 96}, .5f), .62f); } }   // el camino de entrada, de tierra: que no brinque entre el pasto
   if (!CALLES.empty()) { f mejor = -9, borde = -9, largo = 0, lado = 0; int ry = 0; for (auto &q : CALLES) { f ux = q.x1 - q.x0, uz = q.z1 - q.z0, l = sqrtf(ux * ux + uz * uz), k = ((p.x - q.x0) * ux + (p.z - q.z0) * uz) / l, kk = cl(k, 0, l), dx = p.x - q.x0 - ux / l * kk, dz = p.z - q.z0 - uz / l * kk, dd = sqrtf(dx * dx + dz * dz), bo = q.ancho / 2 - dd; if (bo > mejor) { mejor = bo; borde = bo; largo = k; lado = dd; ry = q.raya; } }
-    if (borde > -.9f) { f sm = sombra(p + V{0, .2f, 0}, .15f, 1.2f), px1 = t * pix; V cc = mz(V{98, 108, 126}, V{214, 211, 202}, sm) * (1 + .03f * vn(p.x * .5f, p.z * .5f, 9)); f guar = 1 - ss(.35f, .35f + max(.15f, px1), fabsf(borde - .1f)); cc = mz(cc, mz(V{128, 136, 150}, V{250, 247, 238}, sm), guar); if (ry == 1 && fmodf(largo + 900, 10) < 5) cc = mz(cc, V{246, 246, 240}, (1 - ss(.10f, .10f + max(.10f, px1), lado)) * .8f * cl(.35f / max(.05f, px1))); if (ry == 2) cc = mz(c, mz(cc, V{168, 146, 96}, .5f), .62f); c = mz(c, cc, ss(-.6f, .1f, borde)); } }
+    if (borde > -.9f) { f sm = sombra(p + V{0, .2f, 0}, .15f, 1.2f), px1 = t * pix; V cc = mz(CALLE0, CALLE1, sm) * (1 + .03f * vn(p.x * .5f, p.z * .5f, 9)); f guar = 1 - ss(.35f, .35f + max(.15f, px1), fabsf(borde - .1f)); cc = mz(cc, mz(V{128, 136, 150}, CALLEB, sm), guar); if (ry == 1 && fmodf(largo + 900, 10) < 5) cc = mz(cc, V{246, 246, 240}, (1 - ss(.10f, .10f + max(.10f, px1), lado)) * .8f * cl(.35f / max(.05f, px1))); if (ry == 2) cc = mz(c, mz(cc, V{168, 146, 96}, .5f), .62f); c = mz(c, cc, ss(-.6f, .1f, borde)); } }
   f nb = 1 - expf(-max(0.f, t - 300) / 2100); return mz(c, V{44, 112, 112}, nb * .60f); }
 static V cieloColor(V d, f p) {
   f alt = d.y / sqrtf(d.x * d.x + d.z * d.z); V c = mz(E.cieloBajo, E.cielo, ss(-.02f, .24f, alt)); f fin = 1 - ss(E.nubeFin0, E.nubeFin1, p); if (fin > 0) for (size_t i = 0; i < NUBES.size(); i++) { auto &n = NUBES[i]; f t = (n.z - CO.z) / d.z; if (t < 10) continue; f X = CO.x + d.x * t, Y = CO.y + d.y * t; const f va = fin * ss(n.nace0, n.nace1, p); if (va > 0) c = nube(n, TELAS[i], X, Y, c, va); } return c; }
@@ -196,6 +198,7 @@ static void pinta(f p, int W, int H, int M, vector<uint8_t> &sale) {
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) { V s = {0, 0, 0}; for (int b = 0; b < M; b++) for (int a = 0; a < M; a++) s = s + lin(L.c[(size_t)(j * M + b) * L.W + i * M + a]); s = s * inv; uint8_t *o = &sale[((size_t)j * W + i) * 3]; o[0] = SRG[(int)(cl(s.x) * 4096)]; o[1] = SRG[(int)(cl(s.y) * 4096)]; o[2] = SRG[(int)(cl(s.z) * 4096)]; }
 }
+#ifndef SIN_MAIN
 int main(int n, char **a) {
   if (n < 8) { fprintf(stderr, "horno foto <escena> <avance> <ancho> <alto> <muestras> <sale.ppm> | horno cinta <escena> <desde> <hasta> <total> <ancho> <alto> <muestras>\n"); return 1; }
   tablas(); prepara(a[2]); malla(); TRIS.clear(); for (auto &m : NAVES) { size_t k = TRIS.size(); levanta(m); for (; k < TRIS.size(); k++) TRIS[k].piso = m.piso; } if (EXTRA) { size_t k = TRIS.size(); EXTRA(); for (; k < TRIS.size(); k++) TRIS[k].piso = NAVES[0].piso; } copas(); nubes(); if (E.alta) RENGLON *= 1.3f; sombras(E.centro, E.medio); vector<uint8_t> s;
@@ -204,3 +207,4 @@ int main(int n, char **a) {
   else { int de = atoi(a[3]), ha = atoi(a[4]), to = atoi(a[5]), W = atoi(a[6]), H = atoi(a[7]), M = atoi(a[8]); for (int k = de; k < ha; k++) { pinta(k / (f)(to - 1), W, H, M, s); fwrite(s.data(), 1, s.size(), stdout); fflush(stdout); fprintf(stderr, "\r%d", k); } }
   return 0;
 }
+#endif

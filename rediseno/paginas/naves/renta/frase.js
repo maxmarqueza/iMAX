@@ -1,7 +1,7 @@
 // La frase arma el mensaje de WhatsApp y lo enseña en la escena mientras se escribe.
 import { $, $$ } from "../../../comun/guion/utiles.js";
-import { metros as cifra } from "../../../comun/contacto/mensaje.js";
-const WA = "https://wa.me/523314671188?text=";
+import { NUMERO, metros as cifra } from "../../../comun/contacto/mensaje.js";
+const WA = `https://wa.me/${NUMERO}?text=`;
 export function frase(form, escena) {
   const C = Object.fromEntries($$("input, select", form).map(e => [e.name, e])), boton = $(".boton", form), globo = $("[data-mensaje]", escena), filas = Object.fromEntries($$("[data-dato]", escena).map(e => [e.dataset.dato, e])), falta = $("[data-faltan]", escena);
   // cada campo mide lo que lleva escrito

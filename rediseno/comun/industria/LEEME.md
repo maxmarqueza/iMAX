@@ -71,7 +71,7 @@ Una página pone sus textos, sus fotos, sus tres íconos y sus demostraciones. L
       <!-- las demás demostraciones: se alternan solas de lado -->
     </div>
     <div class="ind-tambien">
-      <h3 class="ind-chico">También cuidamos.</h3>
+      <h3 class="ind-chico">También conviene prever.</h3>
       <ul class="ind-lista"><li>…</li></ul>
     </div>
   </section>
@@ -98,12 +98,14 @@ import * as iconos from "./iconos.js";
 industria({ iconos, demos: { "#primera": { estados: [ /* ver abajo */ ] } } });
 ```
 
+«También conviene prever» y no «También cuidamos», si lo de la lista no está respaldado como servicio de IMAX. En las respuestas, las ligas van con la clase `liga`.
+
 Cada bloque funciona solo: una página puede quitar los que no use, o tener más o menos demostraciones, preguntas y cierres.
 
 - **Fotos en dos medidas:** cada foto lleva su versión ligera para el celular (`…-ch.webp`) dentro de un `<picture>`. La condición del `<source>` se copia tal cual: es la misma con la que el menú trae la foto, y así no se baja dos veces. La plantilla también acepta la `<img>` sola. La de arriba lleva `fetchpriority="high"`: la base la adelanta desde el clic.
 - **Foto de arriba:** con el punto y su tarjeta dentro de `.ind-plano`, `--x` y `--y` son del punto **en la foto completa**, así que no se despega de su objeto en ninguna pantalla; `--fx` y `--fy` (0 a 1) dicen qué parte se ve al recortar y `--fx-m` y `--fy-m`, lo mismo en celular. Sin `.ind-plano` sigue valiendo la forma anterior: `--x` y `--y` dentro de lo que se ve, con `--foco` y `--foco-m`. La tarjeta sale 56 px a la derecha del punto y 40 arriba; si no cabe, se angosta hasta quedar a 16 de la orilla, y en celular no se ve. Pon el punto donde la foto no sea blanca, porque es blanco.
 - **`data-recibe`** hace que la foto que viene del menú aterrice ahí.
-- **«Imagen ilustrativa»** va en toda foto generada. En las demostraciones toma sola una esquina libre de tarjeta, pestañas y letreros, y si ahí la foto es clara se cambia a la más oscura.
+- **«Imagen ilustrativa»** va en toda foto generada. Lleva su plaquita oscura (`comun/estilo/piso.css`), así que se lee igual en claro que en sombra. En las demostraciones toma sola la primera esquina libre de tarjeta, pestañas y letreros, empezando por abajo a la derecha.
 
 ## Demostraciones
 
@@ -151,7 +153,7 @@ Todo lo que se escribe aquí es un ejemplo. No prometas medidas, plazos ni resul
 
 En cada estado una marca puede llevar: `texto` (vacío = solo el punto; `avisa("mal", "Se detiene")` le pone banderita y color), `x`, `y`, `an`, `al`, `lado`, `numero`, `tono`, `elegida` (`true` la pinta de azul junto con el resultado; un número, en esa milésima) y `a` (en qué milésima aparece). La marca que un estado no nombra se esconde. El letrero se recorre solo si se sale de la foto o topa con la tarjeta.
 
-**Trazos** que se dibujan solos sobre la foto (el camino de un camión, el recorrido de un proceso): `trazos: [{ puntos: [[.1, .9], [.4, .6]], a: 400, dura: 1100, punta: true }]`. Los puntos van de 0 a 1 en la foto completa, `a` es cuándo empieza y `punta` le pone flecha al final.
+**Trazos** que se dibujan solos sobre la foto (el camino de un camión, el recorrido de un proceso): `trazos: [{ puntos: [[.1, .9], [.4, .6]], a: 400, dura: 1100, punta: true }]`. Los puntos van de 0 a 1 en la foto completa, `a` es cuándo empieza y `punta` le pone flecha al final. Van en blanco; si el piso de la foto es claro, esa demostración los pone en azul (así está `#patio` en `logistica/index.css`).
 
 **Más movimiento:**
 

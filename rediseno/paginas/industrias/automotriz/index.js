@@ -9,11 +9,11 @@ industria({ iconos });
 const vacia = (E, primera, ms, puntos) => { const v = () => E.clase("[data-x]", "esperando"); if (primera) { E.en(ms, v); E.en(380, () => E.clase(puntos, "ve")); } else v(); };
 if (!quieto()) document.querySelectorAll(":is(#esc-maquina, #esc-secuencia, #esc-crece) .pt").forEach(p => p.classList.remove("ve"));
 
-/* ——— 1 · Un piso para cada máquina: se pregunta, se calcula y se contesta ——— */
+/* ——— 3 · Lo que va debajo de cada proceso: se teclea el caso, se calcula y se contesta ——— */
 const PISOS = [
-  { q: "¿Qué piso pide el ensamble?", la: "Máquina", a: 2, ua: " t", lb: "Firme", b: 15, ub: " cm", p: "Firme corrido", e: "", r: "La máquina se ancla directo", hi: "", di: "Ejemplo de ensamble: para una máquina de dos toneladas basta un firme corrido de quince centímetros." },
-  { q: "¿Qué piso pide una inyectora?", la: "Máquina", a: 25, ua: " t", lb: "Firme", b: 25, ub: " cm", p: "Firme reforzado", e: "", r: "Más acero bajo cada apoyo", hi: "b", di: "Ejemplo de inyección: una inyectora de veinticinco toneladas pide un firme reforzado de veinticinco centímetros." },
-  { q: "¿Qué piso pide una prensa?", la: "Máquina", a: 180, ua: " t", lb: "Cimentación", b: 2.5, ub: " m", p: "Cimentación propia", e: "aviso", r: "Separada del firme con una junta", hi: "b", di: "Ejemplo de estampado: una prensa de ciento ochenta toneladas pide su propia cimentación, separada del firme con una junta." }
+  { q: "Ejemplo: piso de ensamble", la: "Pesa", a: 2, ua: " t", lb: "Firme", b: 15, ub: " cm", p: "Firme corrido", e: "", r: "La máquina se ancla directo", hi: "", di: "Ejemplo de ensamble: para una máquina de dos toneladas basta un firme corrido de quince centímetros." },
+  { q: "Ejemplo: piso de una inyectora", la: "Pesa", a: 12, ua: " t", lb: "Firme", b: 20, ub: " cm", p: "Firme reforzado", e: "", r: "Más acero bajo cada apoyo", hi: "b", di: "Ejemplo de inyección: una inyectora de doce toneladas pide un firme reforzado de veinte centímetros." },
+  { q: "Ejemplo: base de una prensa", la: "Pesa", a: 40, ua: " t", lb: "Cimentación", b: 1.5, ub: " m", p: "Cimentación propia", e: "aviso", r: "Separada del firme con una junta", hi: "b", di: "Ejemplo de estampado: una prensa que pesa cuarenta toneladas pide su propia cimentación, de metro y medio de fondo y separada del firme con una junta." }
 ];
 escena("#esc-maquina", (E, i, primera) => {
   const d = PISOS[i], q = primera ? 480 : 180, T = q + d.q.length * 26 + 160, dec = d.b % 1 ? 1 : 0; vacia(E, primera, 300, ".pt"); E.$$(".pt").forEach(p => { E.letrero(p, false); p.classList.add("baja"); });
@@ -39,11 +39,11 @@ const crece = escena("#esc-crece", (E, i, primera) => {
 // al señalar un módulo sale su letrero, y se queda hasta la siguiente vuelta
 crece?.E.$$(".pt").forEach(p => ["pointerenter", "click"].forEach(x => p.addEventListener(x, () => { if (!p.classList.contains("ve") || p.classList.contains("con")) return; crece.E.clase(".pt", "con", false); crece.E.letrero(p); })));
 
-/* ——— 3 · Entregas en secuencia: dos letreros, uno tras otro, y la cuenta ——— */
+/* ——— 1 · Entregas en secuencia: qué trae el tráiler, a dónde va, y la cuenta ——— */
 const PIEZAS = [
-  { t: "Asientos, entrega de ejemplo", l1: "Andén 2", l2: "Estación 14", la: "Llegan cada", a: 40, ua: " min", lb: "Se guardan", b: 0, ub: " h", p: "En secuencia", e: "bien", r: "Del tráiler a la línea, sin almacén", hi: "", di: "Ejemplo de asientos: llegan cada cuarenta minutos en el orden en que la línea arma y van del tráiler a la línea, sin almacén." },
-  { t: "Tableros, entrega de ejemplo", l1: "Andén 5", l2: "Estación 8", la: "Llegan cada", a: 2, ua: " h", lb: "Se guardan", b: 4, ub: " h", p: "Justo a tiempo", e: "", r: "Una fila corta junto a la línea", hi: "", di: "Ejemplo de tableros: llegan cada dos horas y esperan cuatro en una fila corta junto a la línea." },
-  { t: "Tornillería, entrega de ejemplo", l1: "Andén 7", l2: "Racks de línea", la: "Llega cada", a: 7, ua: " días", lb: "Se guarda", b: 10, ub: " días", p: "Con almacén", e: "aviso", r: "Racks cerca, surtidos a mano", hi: "b", di: "Ejemplo de tornillería: llega cada siete días y se guarda diez en racks cercanos, para surtir a mano." }
+  { t: "Asientos, entrega de ejemplo", l1: "Trae asientos", l2: "Directo a la línea", la: "Llegan cada", a: 40, ua: " min", lb: "Se guardan", b: 0, ub: " h", p: "En secuencia", e: "bien", r: "Sin pasar por almacén", hi: "", di: "Ejemplo de asientos: llegan cada cuarenta minutos en el orden en que la línea arma y van del tráiler a la línea, sin almacén." },
+  { t: "Tableros, entrega de ejemplo", l1: "Trae tableros", l2: "A la línea en 4 h", la: "Llegan cada", a: 2, ua: " h", lb: "Se guardan", b: 4, ub: " h", p: "Justo a tiempo", e: "", r: "Esperan en una fila corta", hi: "", di: "Ejemplo de tableros: llegan cada dos horas y esperan cuatro en una fila corta junto a la línea." },
+  { t: "Tornillería, entrega de ejemplo", l1: "Trae tornillería", l2: "A la línea, a mano", la: "Llega cada", a: 7, ua: " días", lb: "Se guarda", b: 10, ub: " días", p: "Con almacén", e: "aviso", r: "En racks, cerca de la línea", hi: "b", di: "Ejemplo de tornillería: llega cada siete días y se guarda diez en racks cercanos, para surtir a mano." }
 ];
 escena("#esc-secuencia", (E, i, primera) => {
   const d = PIEZAS[i], q = primera ? 480 : 180; vacia(E, primera, 300, ".pt"); E.letrero("anden", false); E.letrero("linea", false); if (!primera) E.pon("t", d.t);

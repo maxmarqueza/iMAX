@@ -33,13 +33,15 @@ html.barra-espera .barra > * { pointer-events: none; }
 .pestana[aria-expanded="false"]:hover svg { translate: 0 2px; }
 .barra-contacto { margin-left: calc(32px + 3rem); }
 .barra-wa { margin-left: 40px; }
-/* la página en la que estás queda entera; lo demás, más tenue */
-.barra-ligas:has(.aqui) .pestana:not(.aqui), .barra-ligas:has(.aqui) ~ :is(.barra-contacto, .barra-wa) { opacity: .62; }
+/* la página en la que estás queda entera; lo demás, más tenue. Sobre el cielo de las fotos no se atenúa y va en blanco pleno: con menos ya no se lee bien */
+.barra-ligas:has(.aqui) .pestana:not(.aqui), .barra-ligas:has(.aqui) ~ :is(.barra-contacto, .barra-wa) { opacity: .7; }
+:where(.barra[data-piso="cielo"]) .barra-ligas:has(.aqui) .pestana:not(.aqui), :where(.barra[data-piso="cielo"]) .barra-ligas:has(.aqui) ~ :is(.barra-contacto, .barra-wa) { opacity: 1; }
+.barra[data-piso="cielo"]:has(.aqui):not([data-modo]) { color: #fff; }
 .barra[data-modo="pasa"] .pestana:not([aria-expanded="true"]), .barra[data-modo="pasa"] :is(.barra-contacto, .barra-wa) { opacity: .6; }
 .barra-lado :is(a, button):hover { opacity: 1 !important; }
 
-.barra-lado .barra-menu { display: none; height: 36px; padding: 0; overflow: hidden; }
-.barra-menu span { grid-area: 1 / 1; justify-self: end; height: 36px; line-height: 36px; transition: translate var(--lento) var(--curva), opacity var(--base) var(--curva-ui); }
+.barra-lado .barra-menu { display: none; height: 44px; margin: 0 -12px; padding: 0 12px; overflow: hidden; }   /* 44 px para el dedo; se ve igual */
+.barra-menu span { grid-area: 1 / 1; justify-self: end; height: 44px; line-height: 44px; transition: translate var(--lento) var(--curva), opacity var(--base) var(--curva-ui); }
 .barra-menu span:last-child { translate: 0 110%; opacity: 0; }
 .barra[data-modo="clic"] .barra-menu span:first-child { translate: 0 -110%; opacity: 0; }
 .barra[data-modo="clic"] .barra-menu span:last-child { translate: 0 0; opacity: 1; transition-delay: 60ms; }
@@ -84,7 +86,7 @@ html.barra-espera .barra > * { pointer-events: none; }
   .panel:not(.abierto) { opacity: 1; transition: clip-path var(--base) var(--curva-ui) 90ms, visibility 0s linear calc(var(--base) + 90ms), background-color var(--base) var(--curva); }
   .panel:not(.abierto) .panel-grupo { transition-duration: 90ms; }
   .panel-grupo { width: 100%; padding-inline: calc(var(--margen) - 6px); }
-  .panel-atras { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-bottom: 4px; padding: 0 6px; border: 0; background: none; color: var(--sobre-2); font: 600 var(--c-ante)/1 var(--letra); letter-spacing: var(--junta-ante); text-transform: uppercase; }
+  .panel-atras { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-bottom: 4px; padding: 0 6px; border: 0; background: none; color: color-mix(in srgb, var(--sobre) 90%, transparent); font: 600 var(--c-ante)/1 var(--letra); letter-spacing: var(--junta-ante); text-transform: uppercase; }
   .panel-atras span { display: grid; place-items: center; width: 26px; height: 26px; color: var(--sobre); font-size: .875rem; letter-spacing: 0; }
   .panel-pie { display: block; margin-top: 20px; padding: 16px 6px 0; border-top: 1px solid var(--sobre-3); font-size: var(--c-s); }
   .panel-contacto { display: flex; align-items: center; justify-content: center; height: 44px; margin: 20px 6px 0; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--sobre-3); font: 500 var(--c-s)/1 var(--letra); }

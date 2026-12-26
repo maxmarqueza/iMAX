@@ -1,1 +1,3 @@
 @import "../../../comun/industria/industria.css";
+/* el patio es de concreto claro: ahí el recorrido va en azul, para que no se pierda entre las rayas blancas de los cajones */
+#patio .ind-plano > .ind-trazos { stroke: var(--acento); stroke-width: 2; filter: drop-shadow(0 0 1.5px rgb(255 255 255 / .9)); }

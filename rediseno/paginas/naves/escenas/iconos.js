@@ -1,5 +1,5 @@
 // Los tres íconos de La nave por dentro: rentar (la cortina se abre), comprar (el lote se cierra) y construir (se levanta).
-import { trazo, L, P, R, B, parte, tramo, suave } from "../trazos.js";
+import { trazo, L, P, R, B, parte, tramo, suave } from "../../industrias/alimentos/escenas/trazos.js";
 
 const sierra = x => P([x, 30], [x, 19], [x + 16, 30]);
 export const rentar = trazo({ pose: 0.5, ciclo: 5000, quieto: [P([8, 60], [8, 13], [36, 24], [36, 13], [64, 24], [64, 60]), L(3, 60, 69, 60), P([22, 60], [22, 34], [50, 34], [50, 60])],

@@ -18,8 +18,8 @@ const cuadros = {
   p: { mensaje: arriba, chat: media, datos: tercia }
 };
 
-// El recorrido, en metros sobre la planta: entra por oficinas, pasa al tablero, cruza la nave y sale por el andén 6 al patio
-const CAMINO = "M5.4 62V47.9A1 1 0 0 1 6.4 46.9H13.2A1 1 0 0 0 14.2 45.9V44.4A1 1 0 0 1 15.2 43.4H29A1 1 0 0 1 30 44.4V46A1 1 0 0 0 31 47H55A1 1 0 0 1 56 48V55.4", PARADAS = [[5.4, 47.9], [14.2, 44.6], [27.4, 43.4], [36, 47], [48.6, 47], [56, 55.4]];
+// El recorrido, en metros sobre la planta: entra por oficinas, pasa al tablero, cruza la nave, se asoma al andén 5 y sale al patio por la puerta de personal
+const CAMINO = "M5.4 62V47.9A1 1 0 0 1 6.4 46.9H13.2A1 1 0 0 0 14.2 45.9V44.4A1 1 0 0 1 15.2 43.4H29A1 1 0 0 1 30 44.4V46A1 1 0 0 0 31 47H51.5A1 1 0 0 1 52.5 48V55.4", PARADAS = [[5.4, 47.9], [14.2, 44.6], [27.4, 43.4], [36, 47], [48.75, 47], [52.5, 55.4]];
 
 export function escenas(tablero) {
   const caminos = $$(".rt-camino", tablero), puntos = $$(".rt-anda", tablero), rotulos = $$("[data-p]", tablero); caminos.forEach(c => c.setAttribute("d", CAMINO));

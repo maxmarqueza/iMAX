@@ -1,26 +1,25 @@
-/* Tarjetas de la portada: cuatro piezas sueltas que se alinean, se unen a la nave y quedan en una sola escritura. Los cuadros los corre la plantilla. */
+/* Tarjetas de la portada: dentro del panel, cinco piezas sueltas que se revisan y se conectan a tu nave. Es el mismo esquema con el que empieza la escena. Los cuadros los corre la plantilla. */
 .vt-tj svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .vt-mapa { padding: 22px; border-radius: var(--r-tarjeta); }
-.vt-red { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; max-width: 28rem; margin-inline: auto; }
-.vt-nodo { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: var(--r-tarjeta); background: var(--papel); transition: translate .8s var(--curva), opacity .45s var(--curva-ui), background-color .4s var(--curva-ui); }
-.vt-nodo .sv-mi { background: var(--blanco); color: var(--tinta-2); transition: color .4s var(--curva-ui); }
-.vt-nodo > div { min-width: 0; }
-.vt-nodo b { display: block; font: 500 var(--c-s)/1.5 var(--letra); white-space: nowrap; }
-.vt-nodo p { display: grid; margin-top: 2px; font: 400 var(--c-nota)/1.5 var(--letra); color: var(--tinta-2); }
-.vt-nodo p > span { grid-area: 1 / 1; transition: opacity .2s var(--curva-ui); } .vt-nodo p > span:last-child { color: var(--cielo); }
-.vt-union { position: absolute; background: var(--cielo); opacity: .55; transition: scale .6s var(--curva); }
-.vt-union:nth-of-type(1) { left: calc(50% - 16px); top: 2rem; width: 32px; height: 2px; margin-top: -1px; transform-origin: left; }
-.vt-union:nth-of-type(2) { left: 75%; top: calc(50% - 22px); width: 2px; height: 44px; transform-origin: top; transition-delay: .25s; }
-.vt-union:nth-of-type(3) { left: calc(50% - 16px); bottom: 2rem; width: 32px; height: 2px; margin-bottom: -1px; transform-origin: right; transition-delay: .5s; }
-/* sueltas */
-html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"]) { .vt-nodo:nth-child(1) { translate: -6px 10px; } .vt-nodo:nth-child(2) { translate: 10px -8px; } .vt-nodo:nth-child(4) { translate: -14px 6px; } .vt-nodo p > span:last-child { opacity: 0; } }
-html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"], [data-cuadro="2"]) { .vt-nodo:nth-child(3) { opacity: 0; translate: 0 10px; } .vt-union { transition-duration: .2s; transition-delay: 0s; } .vt-union:is(:nth-of-type(1), :nth-of-type(3)) { scale: 0 1; } .vt-union:nth-of-type(2) { scale: 1 0; } }
-.vt-tj:is(:not([data-cuadro]), [data-cuadro="2"], [data-cuadro="3"], [data-cuadro="4"]) { .vt-nodo p > span:first-child { opacity: 0; } .vt-nodo .sv-mi { color: var(--cielo); } }
-.vt-tj[data-cuadro="4"] .vt-nodo:nth-child(1) { background: #dfebf8; }
+.vt-red { max-width: 30rem; margin-inline: auto; }
+/* arriba, tu nave */
+.vt-raiz { display: flex; align-items: center; gap: 10px; width: min(19.5rem, 100%); height: 56px; margin-inline: auto; padding: 0 12px 0 10px; border-radius: 16px; background: var(--papel); }
+.vt-raiz-s { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--cielo); color: var(--blanco); } .vt-tj .vt-raiz-s svg { width: auto; height: 19px; fill: currentColor; stroke: none; }
+.vt-raiz > b { font: 500 var(--c-s)/1.5 var(--letra); white-space: nowrap; }
+.vt-raiz-e { display: grid; justify-items: end; margin-left: auto; }
+.vt-raiz-e em { grid-area: 1 / 1; padding: 4px 11px; border-radius: var(--r-pildora); background: #e6effb; color: var(--cielo); font: 500 var(--c-nota)/1.5 var(--letra); white-space: nowrap; } .vt-raiz-e .bien { background: var(--bien-fondo); color: var(--bien-tinta); }
+/* los hilos bajan de tu nave a cada pieza */
+.vt-tj .vt-hilos { display: block; width: 100%; height: 56px; stroke: var(--cielo); stroke-width: 1.5; stroke-dasharray: 3 4; clip-path: inset(0 0 0 0); transition: clip-path .9s var(--curva-ui); }
+.vt-hilos path { vector-effect: non-scaling-stroke; }
+/* abajo, las cinco piezas */
+.vt-hojas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vt-hojas p { display: grid; justify-items: center; align-content: center; gap: 8px; height: 92px; margin-inline: 5px; border-radius: 16px; background: var(--papel); transition: translate .8s var(--curva) calc(var(--k) * 50ms), background-color .35s var(--curva-ui) calc(var(--k) * 240ms); }
+.vt-hojas span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blanco); color: var(--cielo); transition: color .35s var(--curva-ui) calc(var(--k) * 240ms); } .vt-hojas svg { width: 18px; height: 18px; }
+.vt-hojas b { font: 500 .75rem/1.2 var(--letra); white-space: nowrap; }
+/* sueltas, y luego revisadas de una en una */
+html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"]) { .vt-hojas span { color: var(--tinta-2); } .vt-hojas p { translate: 0 var(--y, 0); } .vt-hojas p:nth-child(1) { --y: -9px; } .vt-hojas p:nth-child(2) { --y: 5px; } .vt-hojas p:nth-child(3) { --y: -4px; } .vt-hojas p:nth-child(4) { --y: 8px; } .vt-hojas p:nth-child(5) { --y: -7px; } }
+html.js .vt-tj:is(:not([data-cuadro]), [data-cuadro="0"], [data-cuadro="1"], [data-cuadro="2"]) .vt-hilos { clip-path: inset(0 0 100% 0); transition-duration: .2s; }
+.vt-tj[data-cuadro="4"] .vt-hojas p { background: #e9f1fb; transition-delay: 0s; }
 .vt-una > p { font: 400 var(--c-s)/1.5 var(--letra); text-wrap: pretty; } .vt-una { min-height: 65px; padding-right: 20px; gap: 12px; } .vt-una b { font-weight: 500; } .vt-una .sv-mi { background: #e0ecfa; }
-@media (max-width: 900px) {
-  .vt-mapa { padding: 14px; } .vt-red { max-width: 24.125rem; gap: 28px; }
-  .vt-nodo { gap: 8px; padding: 8px 10px 8px 8px; } .vt-nodo .sv-mi { width: 28px; height: 28px; } .vt-nodo .sv-mi svg { width: 15px; height: 15px; } .vt-nodo b { font-size: .8125rem; } .vt-nodo p { font-size: .75rem; }
-  .vt-union:nth-of-type(1), .vt-union:nth-of-type(3) { left: calc(50% - 14px); width: 28px; } .vt-union:nth-of-type(1) { top: 28px; } .vt-union:nth-of-type(3) { bottom: 28px; } .vt-union:nth-of-type(2) { top: calc(50% - 14px); height: 28px; }
-}
-@media (max-width: 480px) { .vt-nodo { min-height: 74px; } .vt-union:nth-of-type(1) { top: 37px; } .vt-union:nth-of-type(3) { bottom: 37px; } }
+@media (max-width: 900px) { .vt-mapa { padding: 16px; } .vt-raiz { height: 50px; } .vt-tj .vt-hilos { height: 48px; } .vt-hojas p { height: 86px; } }
+@media (max-width: 480px) { .vt-mapa { padding: 14px 11px; } .vt-raiz { height: 46px; border-radius: 14px; } .vt-raiz-s { width: 28px; height: 28px; } .vt-tj .vt-raiz-s svg { height: 16px; } .vt-tj .vt-hilos { height: 40px; } .vt-hojas p { height: 74px; gap: 6px; margin-inline: 3px; border-radius: 14px; } .vt-hojas span { width: 32px; height: 32px; } .vt-hojas svg { width: 17px; height: 17px; } .vt-hojas b { font-size: .6875rem; } }

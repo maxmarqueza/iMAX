@@ -19,7 +19,7 @@
 .documento-busca input { flex: 1; min-width: 0; height: 100%; padding: 0 2px; border: 0; outline: 0; background: none; font: 400 var(--c-s)/1 var(--letra); color: var(--tinta); appearance: none; -webkit-appearance: none; }
 .documento-busca input::placeholder { color: #757575; opacity: 1; }
 .documento-busca input::-webkit-search-cancel-button { display: none; }
-@media (hover: none) { .documento-busca input { font-size: 16px; } }  /* con menos, el iPhone acerca la pantalla al tocar */
+@media (hover: none) { .documento-busca input { font-size: 16px; } .documento-temas > a { min-height: 40px; } .documento-busca { height: 44px; } }  /* con letra de menos de 16, el iPhone acerca la pantalla al tocar; lo que se toca mide 40 o más */
 
 .documento-cuenta { min-height: 1.2em; margin: -4px 0 0; font: 400 .78125rem/1.2 var(--letra); color: var(--tinta-2); }
 

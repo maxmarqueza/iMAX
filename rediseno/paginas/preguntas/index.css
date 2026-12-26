@@ -62,4 +62,15 @@ html.js .dudas.sin-animar * { transition: none !important; }
   .duda-galon { grid-area: 1 / 2; }
   .duda-cuerpo { margin-left: 0; }
 }
+/* la comparación, en celular: una ficha por renglón, con las tres opciones abajo (antes se cortaba en la segunda) */
+@media (max-width: 700px) {
+  .duda-cuerpo .documento-tabla { overflow: visible; }
+  .duda-cuerpo .documento-tabla table { display: block; min-width: 0; }
+  .duda-cuerpo .documento-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .duda-cuerpo .documento-tabla tbody { display: grid; gap: 12px; }
+  .duda-cuerpo .documento-tabla tbody tr { display: block; border: 1px solid var(--tinta-3); }
+  .duda-cuerpo .documento-tabla tbody th[scope="row"] { display: block; width: auto; border: 0; }
+  .duda-cuerpo .documento-tabla tbody td { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 10px; border: 0; border-top: 1px solid var(--tinta-3); }
+  .duda-cuerpo .documento-tabla tbody td::before { content: attr(data-en); font-weight: 600; color: var(--tinta); }
+}
 @media (prefers-reduced-motion: reduce) { html.js :is(.duda, .duda *) { transition: none !important; } }

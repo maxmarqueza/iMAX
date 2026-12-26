@@ -3,7 +3,7 @@ import { $, $$, raiz, quieto, espera, siguiente, carga, foco } from "./utiles.js
 import { barra, barraLista, cierra, ponEscena, enciendeEscena, laEscena } from "./barra.js";
 import { irA } from "./rueda.js";
 const LLAVE = "imax-paso", igual = (a, b) => a.replace(/index\.html$/, "") === b.replace(/index\.html$/, "");
-const baja = s => { const y = s.getBoundingClientRect().top + scrollY - 96; return irA(y, Math.min(1500, Math.max(600, 450 + Math.abs(y - scrollY) * .375))); };   // más lejos, más despacio
+const baja = s => { const y = s.getBoundingClientRect().top + scrollY - Math.max(96, parseFloat(getComputedStyle(s).scrollMarginTop) || 0); return irA(y, Math.min(1500, Math.max(600, 450 + Math.abs(y - scrollY) * .375))); };   // más lejos, más despacio
 let yendo = false; const traidas = new Map();
 const trae = ruta => { if (!traidas.has(ruta)) traidas.set(ruta, fetch(ruta, { credentials: "same-origin" }).then(r => r.ok ? r.text() : "").catch(() => "")); return traidas.get(ruta); };  // la siguiente página ya viene en camino
 // y desde el clic, también su foto principal (la que lleva fetchpriority="high"), en la medida que le toca a esta pantalla
@@ -58,7 +58,7 @@ export function inicia() {
   // desde que el cursor o el dedo tocan una liga ya vienen en camino la página y la foto con la que sube la cortina
   const pronto = e => { const a = e.target.closest?.("a[href]"); if (!a || a.origin !== location.origin || igual(a.pathname, location.pathname) || /\.\w+$/.test(a.pathname)) return; if (!a.hash) trae(a.pathname); if (navigator.connection?.saveData || quieto() || a.hasAttribute("data-directo")) return; const f = laFoto(a), d = f ? f.naturalWidth && deTarjeta(f) : conQue(a, new URL(a.href)); if (d?.imagen && !hechas.has(cual(d))) carga(d.imagen).then(i => (window.requestIdleCallback || setTimeout)(() => chica(i, d))).catch(() => {}); };
   addEventListener("pointerover", pronto, { passive: true }); addEventListener("pointerdown", pronto, { passive: true });
-  if (!navigator.connection?.saveData) $("#barra-menu")?.addEventListener("click", () => $$(".panel-liga[data-escena]").forEach(a => fetch(vertical({ imagen: a.dataset.escena }).imagen, { priority: "low" }).catch(() => {})), { once: true });   // al abrir el menú del celular ya vienen en camino las imágenes de las páginas que ofrece
+  if (!navigator.connection?.saveData) for (const b of $$("#panel button[data-abre]")) b.addEventListener("click", () => $$(".panel-liga[data-escena]:not([aria-current])", document.getElementById("grupo-" + b.dataset.abre)).forEach(a => fetch(vertical({ imagen: a.dataset.escena }).imagen, { priority: "low" }).catch(() => {})), { once: true });   // en el celular, al abrir un grupo del menú ya vienen en camino las imágenes de sus páginas (solo las de ese grupo)
   document.addEventListener("click", e => {
     const a = e.target.closest?.("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-contacto") || a.hasAttribute("data-directo") || a.origin !== location.origin || /^(mailto|tel|javascript):/i.test(a.getAttribute("href"))) return;
     const url = new URL(a.href); if (igual(url.pathname, location.pathname)) { if (url.hash) { const s = document.getElementById(url.hash.slice(1)); if (!s) return; e.preventDefault(); baja(s); history.pushState(null, "", url.hash); } else { e.preventDefault(); irA(0, 700); } cierra(); return; }

@@ -1,15 +1,20 @@
 // Los tres íconos de Logística: el tráiler que baja a su andén, la vuelta en el patio y la carga que cruza la nave.
 import { va, recto, punta } from "../../../comun/industria/iconos.js";
 
-// De lado: la rampa baja hacia la cortina y la caja queda al ras del piso de la nave
+// De lado: el patio y el piso de la nave están al mismo nivel; la rampa baja hacia la cortina y ahí la caja queda al ras
+const PISO = 49, HONDO = 6, suelo = x => PISO + HONDO * recto(x, 10, 30);
 export const andenes = { dura: 8.4, dibuja(d, t) {
-  const sale = va(t, 3, 1.5), entra = va(t, 5, 2.1), lejos = t < 4.9 ? sale : 1 - entra, x = -46 * lejos, sube = -6 * Math.min(1, 46 * lejos / 15);
-  d.linea(3, 53, 29, 53).linea(29, 53, 45, 59).linea(45, 59, 45, 45).linea(45, 45, 68, 45);                          // patio, rampa y piso
-  d.poli([[45, 26], [45, 15], [53, 9], [53, 15], [61, 9], [61, 15], [68, 10]]).lleno(39, 25, 7, 2);                  // techo de sierra y marquesina
-  d.dentro(2, 0, 43, LADO, () => d.mueve(x, sube, () => { d.poli([[44, 28], [16, 28], [16, 45], [44, 45]]).circulo(37, 50, 3).circulo(29, 50, 3); d.poli([[14, 48], [4, 48], [4, 40], [8, 33], [14, 33], [14, 48]]).circulo(9, 50, 3).linea(15, 48, 25, 48); }));
-  const a = va(t, .5, 1), b = va(t, 1.7, 1), dentro = t < 4.6;                                                       // dos tarimas pasan derecho a la caja
-  d.dentro(17, 28, 51, 17, () => { if (dentro) d.mueve(x, sube, () => d.taza(48 - 28 * a + 1, 38, 7, 7)); if (dentro) d.mueve(b >= 1 ? x : 0, b >= 1 ? sube : 0, () => d.taza(59 - 29 * b, 38, 7, 7)); });
-  if (t > 6.2) { const c = recto(t, 6.6, 1.2); d.taza(70 - 21 * c, 38, 7, 7); d.dentro(46, 30, 22, 15, () => d.taza(80 - 21 * c, 38, 7, 7)); }
+  const s = 46 * (t < 4.9 ? va(t, 3, 1.5) : 1 - va(t, 5, 2.1)), y0 = suelo(20 - s), m = (suelo(34 - s) - y0) / 14, caja = x => y0 - HONDO + m * (x - 20 + s);   // s: cuánto se ha alejado; la caja se inclina con sus llantas
+  d.poli([[45, 30], [45, 19], [53, 13], [53, 19], [61, 13], [61, 19], [68, 14]]).lleno(39, 29, 7, 2);                // techo de sierra y marquesina
+  d.dentro(2, 0, 43, LADO, () => {
+    const a = 16 - s, b = 44 - s; d.poli([[b, caja(b) - 15], [a, caja(a) - 15], [a, caja(a)], [b, caja(b)]], s > .5);   // atracada va abierta; al salir, cerrada
+    d.mueve(-s, Math.round(suelo(9 - s)) - 53, () => d.poli([[14, 50], [4, 50], [4, 41], [8, 34], [14, 34], [14, 50]]));
+    for (const l of [8, 20, 31, 37]) { const x = Math.round(l - s), y = Math.round(suelo(x)) - 3; d.borra(x - 2, y - 2, 5, 5).circulo(x, y, 2); }
+  });
+  for (const k of [0, 1]) d.poli([[3, PISO + k], [10, PISO + k], [40, PISO + HONDO + k], [45 + k, PISO + HONDO + k], [45 + k, PISO + k], [68, PISO + k]]);         // patio, rampa y piso
+  const a = va(t, .5, 1), b = va(t, 1.7, 1), tarima = (x, llego) => { const z = llego ? x - s : x; d.taza(z, Math.round(z > 41 ? PISO : caja(z + 3)) - 7, 7, 7); };
+  if (t < 4.6) d.dentro(2, 0, 67, PISO, () => { tarima(49 - 28 * a, a >= 1); tarima(59 - 29 * b, b >= 1); });         // dos tarimas pasan derecho a la caja y se van con ella
+  if (t > 6.2) { const c = 21 * recto(t, 6.6, 1.2); d.dentro(46, 0, 23, PISO, () => d.taza(70 - c, PISO - 7, 7, 7).taza(80 - c, PISO - 7, 7, 7)); }
 } };
 const LADO = 72;
 

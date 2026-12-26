@@ -53,7 +53,7 @@ export const dibujos = {
     const r = Math.max(2, 5.5 * Math.abs(Math.cos(a * .82))); p.sigue([[38, y - r], [41, y - r], [41, y + r], [38, y + r]], true);
     for (const R of [12.2, 6.4]) { const q = Math.max(1.4, R * Math.abs(Math.cos(a * .9))); p.sigue(arco(40, 0, TAU, b => [53 + R * Math.cos(b), y + q * Math.sin(b)])); }
   } },
-  // un solo equipo: el casco de obra
+  // la obra completa: el casco
   casco: { frente: "sube", dura: 1640, pinta(p, t) {
     const g = gira(vaiven(t, 24) - 1.12, .27, 51), R = 21, H = 24, W = 16.5;
     p.sigue(arco(52, 0, TAU, a => { const z = Math.sin(a); return g(Math.cos(a) * W * 1.16, 0, z * R * (z > 0 ? 1.5 : 1.12)); }));
@@ -67,12 +67,13 @@ export const dibujos = {
     const a = perfil(Z), b = perfil(-Z); p.sigue(a, true); p.sigue(b); for (const i of [0, 1, 3, 5, 6, 7]) p.linea(a[i], b[i]); p.linea(b[b.length - 1], b[0]);
     const y = B - 8.5, m = [[-X, Z], [X, Z], [X, -Z]]; p.sigue(m.map(([x, z]) => g(x, y, z))); for (const [x, z] of m) p.linea(g(x, y + 2.5, z), g(x, y - 2.5, z));
   } },
-  // andén a ras de piso: la rampa baja y la caja del tráiler queda al nivel de la nave
+  // andén a ras de piso: la rampa baja desde el patio hacia la cortina; la caja se inclina igual que ella y su piso queda al nivel de la nave
   anden: { frente: "avanza", dura: 1540, pinta(p, t) {
-    const g = gira(vaiven(t, 32), .14, C + 2), q = (x, y) => g(x, y, 0), rueda = (x, y, r) => p.sigue(arco(14, 0, TAU, a => q(x + r * Math.cos(a), y + r * Math.sin(a))));
-    p.sigue([q(-30, -5), q(-15, -5), q(-15, -15.5), q(30, -11)]); p.sigue([q(-15, 13), q(-15, 21), q(-1, 21)]); p.linea(q(-30, 21), q(-15, 21));
-    p.sigue([q(-13, -5), q(15, -5), q(15, 14), q(-13, 14)], true); p.sigue([q(18, -8), q(29, -8), q(29, 0), q(26, 8), q(18, 8)], true); p.sigue([q(21, 0), q(28, 0)]); p.linea(q(15, -6), q(18, -6));
-    rueda(-7, -10.2, 3.6); rueda(1, -9.4, 3.6); rueda(23, -7.6, 3.6);
+    const g = gira(vaiven(t, 32), .035, C + 2), q = (x, y) => g(x, y, 0), suelo = x => x < 19 ? -11.4 + 6.4 * (x + 15) / 34 : -5, rueda = x => p.sigue(arco(16, 0, TAU, a => q(x + 3 * Math.cos(a), suelo(x) + 3.1 + 3 * Math.sin(a))));
+    p.sigue([q(-31, -5), q(-15, -5), q(-15, -11.4), q(19, -5), q(31, -5)]); p.sigue([q(-15, 12), q(-15, 21), q(-1, 21)]); p.linea(q(-31, 21), q(-15, 21));
+    p.sigue([[-13.4, 6.4], [12, 6.4], [12, 18.6], [-13.4, 18.6]].map(([x, h]) => q(x, suelo(x) + h)), true);
+    p.sigue([q(15, -1.4), q(15, 11.5), q(21.5, 11.5), q(23, 5), q(29.8, 4), q(29.8, -1.4)], true); p.linea(q(18, 5), q(23, 5));
+    for (const x of [-9, -2, 10, 25.6]) rueda(x);
   } },
   // luz natural: el techo en diente de sierra y los rayos que entran por sus vidrios
   sierra: { frente: "sube", dura: 1300, pinta(p, t) {
