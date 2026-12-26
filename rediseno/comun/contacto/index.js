@@ -1,4 +1,4 @@
-// Ventana de contacto de todo el sitio. Se abre con cualquier [data-contacto] (data-asunto="renta | venta | construccion | parque" es opcional).
+// Ventana de contacto de todo el sitio. Se abre con cualquier [data-contacto] (data-asunto="renta | venta | construccion | parque | terreno" es opcional).
 // Nace del botón que se tocó y regresa a él. Cómo se usa: LEEME.md
 import { $, $$, raiz, quieto } from "../guion/utiles.js";
 import { cierra as cierraMenu } from "../guion/barra.js";
@@ -7,7 +7,7 @@ import { ASUNTOS, asunto } from "./mensaje.js";
 import { conecta } from "./forma.js";
 
 // si la página ya habla de un servicio, la ventana llega con él elegido
-const POR_RUTA = [["/naves/renta/", "renta"], ["/naves/venta/", "venta"], ["/construccion/", "construccion"], ["/parques/", "parque"]];
+const POR_RUTA = [["/naves/renta/", "renta"], ["/naves/venta/", "venta"], ["/construccion/", "construccion"], ["/parques/desarrollo/", "terreno"], ["/parques/", "parque"]];
 const flecha = '<span class="boton-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>';
 const palomita = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg>';
 const pide = '<i aria-hidden="true">*</i>', opcional = "<small>Opcional</small>";
@@ -50,7 +50,7 @@ const HTML = `
   </div>
 </section>`;
 
-let caja, ventana, forma, final, origen = null, tFin = 0, tFuera = 0, enviado = false;
+let caja, ventana, forma, final, adapta, origen = null, tFin = 0, tFuera = 0, enviado = false;
 const abierta = () => !!caja?.classList.contains("abierta");
 const resto = () => [...document.body.children].filter(e => e !== caja && !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.matches(".cursor-punto, .cursor-marco"));
 
@@ -64,10 +64,11 @@ function arma() {
     const l = $$("button, input, textarea, a[href]", ventana).filter(x => x.offsetParent && !x.closest("[inert]") && (x.type !== "radio" || x.checked || (!forma.elements.asunto.value && x === forma.elements.asunto[0]))), a = l[0], z = l.at(-1), d = document.activeElement;
     if (e.shiftKey ? d === a || !l.includes(d) : d === z) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
   });
-  conecta(forma, {
+  const titulo = $("#ct-titulo", caja), pon = conecta(forma, {
     alFallar: c => { if (!quieto()) { ventana.classList.remove("sacude"); void ventana.offsetWidth; ventana.classList.add("sacude"); } c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); },
     alEnviar: url => { $("a.liga", final).href = url; caja.classList.add("envia"); clearTimeout(tFin); tFin = setTimeout(termina, quieto() ? 0 : 900); }
   });
+  adapta = () => { pon(); titulo.textContent = forma.dataset.tema === "terreno" ? "Hablemos de tu terreno." : "Hablemos de tu nave."; }; forma.addEventListener("change", adapta);
   ventana.addEventListener("animationend", e => { if (e.target === ventana) ventana.classList.remove("sacude"); });
   // en el celular la hoja se acorta para que el teclado no tape el botón
   if (window.visualViewport) { const pon = () => abierta() && caja.style.setProperty("--teclado", Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + "px"); visualViewport.addEventListener("resize", pon); visualViewport.addEventListener("scroll", pon); }
@@ -83,7 +84,7 @@ function desde(el) {
 }
 export function abre(el = null, tema = "") {
   if (!caja) arma(); if (abierta()) return; clearTimeout(tFuera); if (enviado) empieza();
-  origen = el; caja.hidden = false; const a = asunto(tema) || (!forma.elements.asunto.value && POR_RUTA.find(([r]) => location.pathname.startsWith(r))?.[1]); if (a) forma.elements.asunto.value = a;
+  origen = el; caja.hidden = false; const a = asunto(tema) || (!forma.elements.asunto.value && POR_RUTA.find(([r]) => location.pathname.startsWith(r))?.[1]); if (a) forma.elements.asunto.value = a; adapta();
   caja.classList.add("mide"); desde(el); void ventana.offsetWidth; caja.classList.remove("mide"); void ventana.offsetWidth;                                   // primero queda puesta en el botón, sin moverse; luego crece
   detente(); raiz.classList.add("fija"); caja.classList.add("abierta"); $("#ct-nombre", caja).focus({ preventScroll: true }); cierraMenu();
   tFuera = setTimeout(() => resto().forEach(e => { if (!e.inert) { e.inert = true; e.dataset.fuera = ""; } }), 650);

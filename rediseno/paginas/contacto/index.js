@@ -17,7 +17,7 @@ $(".escribenos-baja").addEventListener("click", async e => {
 });
 
 const pide = $(".escribenos-pide"), forma = $("form", pide), final = $(".escribenos-final", pide); forma.elements.text.name = "mensaje";   // sin JavaScript viaja como «text», que es lo que lee WhatsApp
-const tema = asunto(new URLSearchParams(location.search).get("asunto")); if (tema) forma.elements.asunto.value = tema;
+const tema = asunto(new URLSearchParams(location.search).get("asunto")); if (tema) forma.elements.asunto.value = tema;   // conecta() acomoda los campos al tema
 const aLaVista = (el, bloque = "center") => { const r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 20) el.scrollIntoView({ block: bloque, behavior: quieto() ? "auto" : "smooth" }); };
 conecta(forma, {
   alFallar: c => aLaVista(c),

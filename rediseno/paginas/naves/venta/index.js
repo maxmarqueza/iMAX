@@ -1,5 +1,6 @@
 import { $, $$ } from "../../../comun/guion/utiles.js";
 import { servicio } from "../../../comun/servicio/servicio.js";
+import { metros as cifra } from "../../../comun/contacto/mensaje.js";
 import { cuadros, pasos, alPoner } from "./escena.js";
 
 const E = servicio({ cuadros, pasos, cuadro: alPoner });
@@ -9,7 +10,6 @@ $$(".vt-modo input").forEach(i => i.addEventListener("change", () => { if (!i.ch
 
 // La frase: se escribe a la vez en la conversación de la escena y en el mensaje de WhatsApp
 const f = $(".vt-pide"), liga = $(".boton", f), campo = n => f.elements[n], dato = n => campo(n).value.trim().replace(/\s+/g, " ");
-const cifra = t => { const n = t.replace(/[^\d]/g, ""); return n ? (+n).toLocaleString("es-MX") : ""; };
 function escribe() {
   const zona = dato("zona"), m2 = cifra(dato("superficie")), uso = dato("uso"), pon = (n, t) => { const m = $(`[data-frase="${n}"]`, E.tablero); if (m.textContent !== t) m.textContent = t; };
   pon("zona", zona || "una zona por definir"); pon("superficie", m2 ? `${m2} m²` : "m² por definir"); pon("uso", uso);
