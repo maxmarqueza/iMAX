@@ -1,11 +1,13 @@
 // Junta el sitio en rediseno/publico/.  node arma.mjs [--mira] [--final]   (--mira lo vuelve a juntar con cada cambio; --final deja fuera los borradores)
 // Página: rediseno/paginas/<ruta>/index.html, que empieza con un comentario con sus datos:
 //   <!-- { "titulo": "…", "descripcion": "…", "piso": "cielo | papel", "clase": "…" } -->
+// Para probar varios a la vez sin estorbarse, cada quien arma en su propia carpeta, que debe llamarse «publico»:  SALE=/otra/publico node arma.mjs  y  SALE=/otra/publico node sirve.mjs 4201
 // Dentro se puede escribir:  {{incluye archivo.html}}  (relativo a la página)   {{icono nombre}}   {{componente nombre {"dato":"…"}}}
 // Si existen, index.css e index.js de esa carpeta se juntan solos. Lo compartido se importa desde comun/ y no se duplica.
 import { build } from "esbuild";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import crypto from "node:crypto";
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), sal = path.join(raiz, "publico"), lee = f => fs.readFileSync(f, "utf8"), hay = f => fs.existsSync(f);
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), sal = process.env.SALE ? path.resolve(process.env.SALE) : path.join(raiz, "publico"), lee = f => fs.readFileSync(f, "utf8"), hay = f => fs.existsSync(f);
+if (path.basename(sal) !== "publico") { console.error("la carpeta de salida debe llamarse «publico», porque se borra y se vuelve a hacer:", sal); process.exit(1); }
 const mapa = () => JSON.parse(lee(path.join(raiz, "comun/mapa.json")));
 const paginas = (d = path.join(raiz, "paginas"), r = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) paginas(f, r); else if (e.name === "index.html") r.push(path.dirname(f)); } return r; };
 const rutaDe = d => { const r = path.relative(path.join(raiz, "paginas"), d).split(path.sep).join("/"); return r === "inicio" ? "/" : r === "404" ? "/404.html" : `/${r}/`; };
@@ -28,7 +30,7 @@ async function arma() {
   // guiones: uno común y uno por página; lo compartido queda en un solo archivo
   const ent = { comun: path.join(raiz, "comun/guion/index.js") }, est = { comun: path.join(raiz, "comun/estilo/index.css") };
   // de cada página: su index.css / index.js y, si incluye pedazos (servicios.html), también servicios.css y servicios.js
-  const tmp = path.join(raiz, "herramientas/.entradas"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+  const tmp = process.env.SALE ? sal + ".entradas" : path.join(raiz, "herramientas/.entradas"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
   for (const d of L) {
     const k = path.relative(path.join(raiz, "paginas"), d).split(path.sep).join("-"), ped = ["index", ...[...lee(path.join(d, "index.html")).matchAll(/\{\{incluye\?? ([\w-]+)\.html\}\}/g)].map(m => m[1])];
     for (const [x, o] of [["js", ent], ["css", est]]) { const f = ped.map(n => path.join(d, `${n}.${x}`)).filter(hay); if (f.length) { const e = path.join(tmp, `${k}.${x}`); fs.writeFileSync(e, f.map(a => x === "js" ? `import ${JSON.stringify(a)};` : `@import ${JSON.stringify(a)};`).join("\n")); o[k] = e; } }

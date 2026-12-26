@@ -1,6 +1,6 @@
 // Servidor local con saltos de video y sin caché.  node sirve.mjs [puerto]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publico"), puerto = +(process.argv[2] || 4180);
+const raiz = process.env.SALE ? path.resolve(process.env.SALE) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publico"), puerto = +(process.argv[2] || 4180);
 const T = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", json: "application/json", svg: "image/svg+xml", webp: "image/webp", avif: "image/avif", png: "image/png", jpg: "image/jpeg", mp4: "video/mp4", webm: "video/webm", woff2: "font/woff2", bin: "application/octet-stream" };
 http.createServer((q, r) => {
   let u = decodeURIComponent(new URL(q.url, "http://x").pathname), f = path.join(raiz, path.normalize(u)), c = 200; if (!f.startsWith(raiz)) { r.writeHead(403).end(); return; }
