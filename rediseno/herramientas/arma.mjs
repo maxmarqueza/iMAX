@@ -43,7 +43,7 @@ const desvio = (r, a, M) => `<!doctype html>\n<html lang="es-MX">\n<head>\n<meta
 // cuándo cambió cada página por última vez, según lo guardado en git
 function fechas(L) { const F = {}, D = new Set(L); try { let f = ""; for (const l of execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=:%cs", "--name-only", "--no-renames", "--relative", "--", "paginas"], { cwd: raiz, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }).split("\n")) { if (l[0] === ":") f = l.slice(1); else if (l) { let d = path.dirname(path.join(raiz, l)); while (d.length > raiz.length && !D.has(d)) d = path.dirname(d); F[d] ??= f; } } } catch { /* sin git a la mano, va la fecha de hoy */ } return F; }
 const corto = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8);
-const borrador = d => /"borrador"\s*:\s*true/.test(lee(path.join(d, "index.html")).slice(0, 600));
+const borrador = d => /^\s*<!--\s*\{[^}]*"borrador"\s*:\s*true/.test(lee(path.join(d, "index.html")));      // solo cuenta en el encabezado de la página
 async function arma() {
   const t0 = Date.now(), M = mapa(), L = paginas().filter(d => !(FINAL && borrador(d))), privacidad = L.some(d => rutaDe(d) === "/privacidad/");   // el pie y los formularios enlazan el aviso de privacidad solo si la página sale
   if (FINAL && privacidad && /\[/.test(Object.values(M.empresa).join(""))) throw new Error("falta completar los datos de la empresa en comun/mapa.json: el aviso de privacidad no se publica con huecos");

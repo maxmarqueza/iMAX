@@ -47,7 +47,7 @@ Qué página nuestra se construye con cuál de la referencia, con qué informaci
 - Etapas de una obra: terreno, plataforma, cimentación, estructura, cubierta y muros, acabados y entrega.
 - Las fotos y los videos reales de obra que ya había **no se usan** ni sirven de base para dibujar (Max, 2026-12-24).
 - WhatsApp 33 1467 1188.
-- Razón social: Grupo Imax, S.A. de C.V. Domicilio: Periférico Norte 33 (**faltan** colonia, municipio, estado y código postal). Asuntos de privacidad: Maximiliano Márquez. (Max, 2026-12-26.) Son solo para el aviso de privacidad y su versión corta; están en `comun/mapa.json`, «empresa».
+- Razón social: Grupo Imax, S.A. de C.V. Domicilio: Periférico Norte 33, colonia El Vigía, C.P. 45140, Zapopan, Jalisco (el código postal es el de esa colonia; Max dio lo demás). Asuntos de privacidad: Maximiliano Márquez. (Max, 2026-12-26.) Son solo para el aviso de privacidad y su versión corta; están en `comun/mapa.json`, «empresa».
 - **No se sabe, y no se escribe:** años de experiencia, metros construidos, número de naves o parques, ciudades, clientes, certificaciones, precios, plazos, inventario disponible, correo ni nombres del equipo.
 
 Los textos ya aprobados por Max están en `sitio/` (una carpeta por página). Úsalos como base de información; el acomodo sale de la referencia. Textos generales de orientación (qué revisar en una nave, qué papeles pedir, qué necesita cada operación) sí se pueden escribir, como guía y sin atribuirlos a resultados de IMAX.
