@@ -26,7 +26,7 @@ const SITIO = "https://grupoimax.mx", EMPRESA = { "@type": "Organization", "@id"
 const compartir = d => { const f = n => `/recursos/compartir/${n}.jpg`, suya = f(d.ruta.split("/").filter(Boolean).join("-") || "inicio"), foto = f(d.imagen.replace("/recursos/", "").replace(/\.\w+$/, "").replace(/\//g, "-")), x = [suya, foto].find(x => hay(path.join(raiz, x))); if (!x) console.warn("falta la imagen para compartir", foto); else if (d.ruta !== "/" && /\/paisajes-inicio\.jpg$/.test(x)) console.log(`aviso: ${d.ruta} se comparte con la foto de Inicio; la suya iría en rediseno${suya}`); return x ?? f("paisajes-inicio"); };
 // lo que leen los buscadores (schema.org): la empresa en Inicio; en las demás, dónde están, el servicio si lo es y sus preguntas si las trae en acordeón
 const SERVICIOS = { "/naves/renta/": "Renta de naves industriales", "/naves/venta/": "Venta de naves industriales", "/construccion/": "Construcción de naves industriales a la medida", "/parques/": "Desarrollo de parques industriales" };
-const nombres = M => ({ ...Object.fromEntries([...M.pie, ...M.menu].flatMap(g => g.ligas).filter(l => l.ruta).map(l => [l.ruta, l.titulo])), "/": "Inicio", "/naves/": "Naves industriales", "/industrias/": "Industrias", "/contacto/": "Contacto" });
+const nombres = M => ({ ...Object.fromEntries([...M.pie, ...M.menu].flatMap(g => g.ligas).filter(l => l.ruta).map(l => [l.ruta, l.titulo])), "/": "Inicio", "/naves/": "Naves industriales", "/industrias/": "Industrias", "/contacto/": "Contacto", "/privacidad/": "Aviso de privacidad" });
 const llano = t => t.replace(/<\/(p|li|div|h\d)>|<br[^>]*>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;|\u00a0/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 function esquema(M, d, h) {
   const g = [], url = SITIO + d.ruta, N = nombres(M);
@@ -43,8 +43,11 @@ const desvio = (r, a, M) => `<!doctype html>\n<html lang="es-MX">\n<head>\n<meta
 // cuándo cambió cada página por última vez, según lo guardado en git
 function fechas(L) { const F = {}, D = new Set(L); try { let f = ""; for (const l of execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=:%cs", "--name-only", "--no-renames", "--relative", "--", "paginas"], { cwd: raiz, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }).split("\n")) { if (l[0] === ":") f = l.slice(1); else if (l) { let d = path.dirname(path.join(raiz, l)); while (d.length > raiz.length && !D.has(d)) d = path.dirname(d); F[d] ??= f; } } } catch { /* sin git a la mano, va la fecha de hoy */ } return F; }
 const corto = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8);
+const borrador = d => /"borrador"\s*:\s*true/.test(lee(path.join(d, "index.html")).slice(0, 600));
 async function arma() {
-  const t0 = Date.now(), M = mapa(), L = paginas().filter(d => !(FINAL && /"borrador"\s*:\s*true/.test(lee(path.join(d, "index.html")).slice(0, 600)))); fs.rmSync(sal, { recursive: true, force: true }); fs.mkdirSync(sal, { recursive: true });
+  const t0 = Date.now(), M = mapa(), L = paginas().filter(d => !(FINAL && borrador(d))), privacidad = L.some(d => rutaDe(d) === "/privacidad/");   // el pie y los formularios enlazan el aviso de privacidad solo si la página sale
+  if (FINAL && privacidad && /\[/.test(Object.values(M.empresa).join(""))) throw new Error("falta completar los datos de la empresa en comun/mapa.json: el aviso de privacidad no se publica con huecos");
+  fs.rmSync(sal, { recursive: true, force: true }); fs.mkdirSync(sal, { recursive: true });
   // guiones: uno común y uno por página; lo compartido queda en un solo archivo
   const ent = { comun: path.join(raiz, "comun/guion/index.js") }, est = { comun: path.join(raiz, "comun/estilo/index.css") };
   // de cada página: su index.css / index.js y, si incluye pedazos (servicios.html), también servicios.css y servicios.js
@@ -60,7 +63,7 @@ async function arma() {
   const usados = new Set(), apunta = t => { for (const m of t.matchAll(/\/recursos\/[\w./@%-]+/g)) usados.add(decodeURIComponent(m[0])); };
   for (const d of L) {
     const s = lee(path.join(d, "index.html")), m = s.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/), dat = m ? JSON.parse(m[1]) : {}, ruta = rutaDe(d), k = path.relative(path.join(raiz, "paginas"), d).split(path.sep).join("-");
-    const datos = { titulo: "IMAX", descripcion: "", piso: "papel", clase: "", imagen: "/recursos/paisajes/inicio.webp", nombre: k, whatsapp: wa(M, ruta), whatsappTexto: M.contacto.whatsappTexto, anio: new Date().getFullYear(), ...dat, ruta };
+    const datos = { titulo: "IMAX", descripcion: "", piso: "papel", clase: "", imagen: "/recursos/paisajes/inicio.webp", nombre: k, whatsapp: wa(M, ruta), whatsappTexto: M.contacto.whatsappTexto, anio: new Date().getFullYear(), ...M.empresa, privacidad, sinPrivacidad: !privacidad, ...dat, ruta };
     const cont = rellena(m ? s.slice(m[0].length) : s, d, datos);
     datos.colorBarra ??= datos.piso === "cielo" ? "#0065cc" : "#f3f4f6"; let h = plantilla.replace("{{{pestanas}}}", () => pestanas(M, ruta)).replace("{{{raices}}}", () => raices(M)).replace("{{{menus}}}", () => menus(M, ruta)).replace("{{{pie}}}", () => pie(M, ruta)).replace("{{{previo}}}", () => previo).replace("{{{estilos}}}", () => [E.comun, E[k]].filter(Boolean).map(x => `<link rel="stylesheet" href="${x}">`).join("")).replace("{{{guiones}}}", () => [J.comun, J[k]].filter(Boolean).map(x => `<script type="module" src="${x}"></script>`).join("")).replace("{{{contenido}}}", () => cont);
     h = rellena(h, path.join(raiz, "comun"), datos); if (FINAL) h = publica(h, datos, M); const f = ruta.endsWith(".html") ? path.join(sal, ruta) : path.join(sal, ruta, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, h); apunta(h);

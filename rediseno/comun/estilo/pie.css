@@ -16,10 +16,11 @@
 .pie-raya { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin-top: clamp(56px, 8vh, 96px); padding-top: 20px; border-top: 1px solid rgb(243 246 251 / .35); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--nube-letra); }
 .pie-firma { display: inline-flex; align-items: center; gap: 16px; }
 .pie-firma svg { width: auto; height: 1.25rem; color: var(--nube); }
+.pie-legales { display: inline-flex; flex-wrap: wrap; gap: 10px clamp(20px, 2.4vw, 32px); }
 @media (max-width: 900px) {
   .pie-arriba { grid-template-columns: minmax(0, 1fr); }
   .pie-columnas { row-gap: 32px; }
   .pie-columnas > div { gap: 16px; } .pie-columnas h2 { margin-bottom: 0; }
-  .pie-columnas a { position: relative; } .pie-columnas a::before { content: ""; position: absolute; inset: -8px -10px; }   /* se toca más grande de lo que se ve: 40 px de alto, sin encimarse */
+  :is(.pie-columnas, .pie-legales) a { position: relative; } :is(.pie-columnas, .pie-legales) a::before { content: ""; position: absolute; inset: -8px -10px; }   /* se toca más grande de lo que se ve: 40 px de alto, sin encimarse */
   .pie.cerca .pie-cielo { background: linear-gradient(to bottom, rgb(0 101 204 / 0) 0 32vw, #0065cc 40vw), var(--pie-imagen, url(/recursos/paisajes/pie.webp)) center top / 100% auto no-repeat, var(--cielo-pie); }
 }

@@ -52,9 +52,10 @@
       </div>
       <nav class="pie-columnas" aria-label="Pie de página">{{{pie}}}</nav>
     </div>
-    <div class="pie-raya"><span class="pie-firma">{{icono simbolo}} © {{anio}} IMAX</span><span>Naves y parques industriales</span></div>
+    <div class="pie-raya"><span class="pie-firma">{{icono simbolo}} © {{anio}} IMAX</span>{{si privacidad}}<span class="pie-legales"><a class="subraya" href="/privacidad/">Aviso de privacidad</a><a class="subraya" href="/privacidad/#terminos">Términos de uso</a></span>{{fin}}{{si sinPrivacidad}}<span>Naves y parques industriales</span>{{fin}}</div>
   </div>
 </footer>
-{{{guiones}}}
+{{si privacidad}}<template id="aviso-corto">{{componente aviso-corto}}</template>
+{{fin}}{{{guiones}}}
 </body>
 </html>

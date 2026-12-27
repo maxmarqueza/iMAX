@@ -45,7 +45,8 @@ export function documento(caja = $("[data-documento]")) {
     if (temas.includes(d)) return cambio(d, () => { history.pushState(history.state, "", a.hash); if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" }); }); const s = d.closest("section[id]"); if (s) llega(s, { suave: !indice.contains(a) });
   });
   const deLaDireccion = () => { const id = decodeURIComponent(location.hash.slice(1) || llegada?.seccion || ""), d = id && document.getElementById(id); return d && texto.contains(d) ? d : null; };
-  addEventListener("popstate", () => { const d = deLaDireccion(); if (d) cambio(temas.includes(d) ? d : temaDe(d)); else if (temas.length) cambio(temas[0]); });
+  // al regresar a una sección de la otra pestaña, el navegador no la alcanza (seguía escondida): se llega desde aquí
+  addEventListener("popstate", () => { const d = deLaDireccion(); if (!d) { if (temas.length) cambio(temas[0]); return; } if (temas.includes(d)) return cambio(d); const s = d.closest("section[id]"); if (s && temaDe(d) !== tema) llega(s, { anota: false }); });
 
   // ——— Buscador: desde dos letras, sin importar acentos ni mayúsculas, en todos los temas
   let hallados = [], voy = -1, pausa = 0;

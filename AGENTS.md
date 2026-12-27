@@ -28,7 +28,7 @@ Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mu
 8. **Etiqueta:** toda foto generada o escena 3D que parezca real lleva «Imagen ilustrativa», chica y discreta. Como ya no hay tomas reales, ninguna foto se presenta como trabajo hecho por IMAX: se dice «así se levanta una nave», no «esta obra es nuestra». En la portada no va.
 9. **Naves como las de IMAX:** lámina blanca, techo en diente de sierra, rodapié de ladrillo, columnas blancas, escala mexicana. En los andenes la rampa **baja** hacia la cortina, para que la caja del tráiler quede al ras del piso de la nave.
 10. **Logo:** solo el símbolo (`rediseno/recursos/simbolo.svg`; en blanco, `simbolo-blanco.svg`). No se adelgaza, no se rediseña, no lleva letras.
-11. **Contacto:** WhatsApp 33 1467 1188 (`https://wa.me/523314671188`). No hay correo, teléfono fijo ni domicilio por publicar.
+11. **Contacto:** WhatsApp 33 1467 1188 (`https://wa.me/523314671188`). No hay correo ni teléfono fijo. La razón social, el domicilio y quién atiende los asuntos de privacidad (Max, 2026-12-26) salen solo en el aviso de privacidad y en su versión corta, junto a los formularios; se cambian en `rediseno/comun/mapa.json`, «empresa».
 12. Textos en español de México, tuteando, claros y sin palabras de relleno. No menciones la referencia en el sitio.
 
 ## Cómo trabaja cada agente (obligatorio, en este orden)

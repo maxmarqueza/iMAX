@@ -1,17 +1,9 @@
 <!-- { "titulo": "Aviso de privacidad y términos de uso | IMAX", "descripcion": "Qué datos nos das cuando escribes a IMAX, para qué los usamos, con quién se comparten y cómo consultarlos, corregirlos, cancelarlos u oponerte a su uso.", "piso": "papel", "clase": "privacidad", "borrador": true } -->
-<!-- BORRADOR: no sale en la versión final (arma.mjs --final la deja fuera) y ninguna página la enlaza.
-     Falta que Max dé (cada hueco lleva class="privacidad-falta"):
-       1. Razón social completa (1 lugar).
-       2. Domicilio completo para recibir solicitudes: calle, número, colonia, municipio, estado y código postal (1 lugar).
-       3. Persona o área que atiende los asuntos de privacidad (1 lugar).
-       4. Correo para esos asuntos (3 lugares). Hoy el único contacto público es WhatsApp: si no habrá correo, se quitan esos tres.
-       5. Ciudad y estado de los tribunales (1 lugar).
-       6. Fecha en que se publica (2 lugares).
-     Falta que Max confirme, porque el texto ya lo afirma: que los datos no se usan para publicidad; que no se venden ni se pasan a nadie sin permiso
-     (tampoco a un socio, un asesor o el dueño de una nave); que se borran cuando ya no hacen falta; y que las imágenes son de IMAX o tienen licencia.
-     Para publicarla: llenar los huecos, que un abogado revise las dos pestañas, quitar la nota de vista previa, quitar "borrador" de arriba
-     y pedir la liga en el pie. En la ventana de contacto y en /contacto/, junto al botón de enviar, va este aviso corto:
-       «[Razón social], IMAX, usa estos datos solo para atender lo que nos pides. Lee el aviso de privacidad.» (liga a /privacidad/) -->
+<!-- BORRADOR: no sale en la versión final (arma.mjs --final la deja fuera) y, mientras lo sea, ninguna página publicada la enlaza.
+     Falta que Max dé el resto del domicilio: colonia, municipio, estado y código postal (comun/mapa.json, «empresa»).
+     Para publicarla: completar el domicilio, poner la fecha del día en las dos pestañas, quitar "borrador" de arriba y la nota de vista previa. El pie, la ventana
+     de contacto y /contacto/ la enlazan solos en cuanto deja de ser borrador. Los datos de la empresa los dio Max el 2026-12-26. Se revisó contra la ley vigente (última reforma del 14-11-2025):
+     artículos 15 (qué lleva el aviso), 16 (el corto, junto al formulario: comun/componentes/aviso-corto.html), 28, 31, 34 y 40. -->
 <div class="hoja">
   <div class="documento caja" data-documento>
     <aside class="documento-lado" aria-label="Índice y buscador">
@@ -22,15 +14,15 @@
     </aside>
     <article class="documento-texto">
       <div class="documento-tema" id="aviso">
-        <p class="documento-fecha">Última actualización: <span class="privacidad-falta">[fecha en que se publica]</span></p>
+        <p class="documento-fecha">Última actualización: 26 de diciembre de 2026</p>
         <h1>Aviso de privacidad</h1>
         <p class="documento-entrada">Pedimos pocos datos y para una sola cosa: atender lo que nos solicitas.</p>
         <p>Lo que escribes en este sitio no se guarda ni se envía desde aquí. Se abre tu WhatsApp con el mensaje escrito, tú lo revisas y decides si lo mandas. Este aviso explica qué pasa con tus datos a partir de ese momento.</p>
 
         <section id="responsable" data-indice="1. Responsable de tus datos">
           <h2>1. Responsable de tus datos</h2>
-          <p><span class="privacidad-falta">[Razón social]</span>, conocida comercialmente como IMAX, con domicilio en <span class="privacidad-falta">[calle, número, colonia, municipio, estado y código postal]</span>, es responsable del uso y la protección de tus datos personales.</p>
-          <p>Los asuntos de privacidad los atiende <span class="privacidad-falta">[persona o área encargada]</span> en <span class="privacidad-falta">[correo electrónico]</span>.</p>
+          <p>{{razon}}, conocida comercialmente como IMAX, con domicilio en {{domicilio}}, es responsable del uso y la protección de tus datos personales.</p>
+          <p>Los asuntos de privacidad los atiende {{atiende}}, en ese domicilio o por WhatsApp al {{whatsappTexto}}.</p>
         </section>
 
         <section id="datos">
@@ -78,7 +70,7 @@
 
         <section id="como-pedirlo">
           <h2>7. Cómo pedirlo y qué sigue</h2>
-          <p>Escribe a <span class="privacidad-falta">[correo electrónico]</span> o al domicilio del responsable. También puedes iniciarlo por <a class="liga" href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp {{whatsappTexto}}</a>. Tu solicitud debe llevar:</p>
+          <p>Escríbenos por <a class="liga" href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp al {{whatsappTexto}}</a> o entrega tu solicitud en el domicilio del responsable, a la atención de {{atiende}}. Debe llevar:</p>
           <ul>
             <li>Tu nombre y un domicilio u otro medio para responderte.</li>
             <li>Una copia de tu identificación o, si alguien actúa por ti, el documento que lo acredite.</li>
@@ -98,7 +90,7 @@
 
         <section id="limitar" data-indice="8. Limitar el uso o retirar tu consentimiento">
           <h2>8. Limitar el uso o retirar tu consentimiento</h2>
-          <p>Pídelo en <span class="privacidad-falta">[correo electrónico]</span> o por WhatsApp, cuando quieras. Dejaremos de usar tus datos, salvo los que debamos conservar por ley o por un contrato vigente contigo.</p>
+          <p>Pídelo por WhatsApp o en nuestro domicilio, cuando quieras. Dejaremos de usar tus datos, salvo los que debamos conservar por ley o por un contrato vigente contigo.</p>
         </section>
 
         <section id="cookies">
@@ -114,7 +106,7 @@
 
         <section id="autoridad">
           <h2>11. Si no quedas conforme</h2>
-          <p>Puedes acudir a la Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días hábiles siguientes a nuestra respuesta, o al día en que venció el plazo para dártela.</p>
+          <p>Puedes acudir a la Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días hábiles siguientes a nuestra respuesta. Si no te respondemos, puedes hacerlo desde que venza el plazo.</p>
         </section>
 
         <section id="fundamento">
@@ -124,7 +116,7 @@
       </div>
 
       <div class="documento-tema" id="terminos">
-        <p class="documento-fecha">Última actualización: <span class="privacidad-falta">[fecha en que se publica]</span></p>
+        <p class="documento-fecha">Última actualización: 26 de diciembre de 2026</p>
         <h2 class="documento-titulo">Términos de uso</h2>
         <p class="documento-entrada">Lo que puedes esperar de este sitio y lo que se confirma por escrito.</p>
 
@@ -148,13 +140,13 @@
           <h2>5. Ligas a otros servicios</h2>
           <p>Desde aquí puedes abrir WhatsApp, que no depende de nosotros y tiene sus propias reglas.</p>
         </section>
-        <section id="contenido">
+        <section id="uso-del-contenido">
           <h2>6. El contenido del sitio</h2>
           <p>El nombre, el símbolo, los textos, los dibujos y las imágenes son de IMAX o se usan con licencia. Puedes compartir la liga de cualquier página. Para reproducir el contenido, pídenos permiso.</p>
         </section>
         <section id="ley">
           <h2>7. Ley aplicable</h2>
-          <p>Estos términos se rigen por las leyes de México. Cualquier diferencia se resuelve ante los tribunales competentes de <span class="privacidad-falta">[ciudad y estado]</span>.</p>
+          <p>Estos términos se rigen por las leyes de México. Cualquier diferencia se resuelve ante los tribunales que correspondan según esas leyes.</p>
         </section>
         <section id="actualizaciones">
           <h2>8. Cambios</h2>
@@ -164,4 +156,4 @@
     </article>
   </div>
 </div>
-<p class="privacidad-previa"><b>Vista previa.</b> Faltan los datos marcados en ámbar y la revisión de un abogado. Hasta entonces no se publica.</p>
+<p class="privacidad-previa"><b>Vista previa.</b> Falta completar el domicilio. Hasta entonces esta página no se publica.</p>

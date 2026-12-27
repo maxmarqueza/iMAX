@@ -44,6 +44,7 @@ documento();
 - **Índice:** se deja vacío y se arma solo con el `h2` de cada `section[id]`. Un nombre más corto se pone con `data-indice="Responsable"` en la sección. También puedes escribir tú las ligas; entonces no se toca.
 - **Sin pestañas:** quita `.documento-temas` y los `.documento-tema`; las secciones van directo en `.documento-texto`. Un encabezado común a todas las pestañas también puede ir suelto, arriba de ellas (así está el glosario).
 - **Pestañas que son otra página:** pon la ruta en lugar del ancla (`href="/terminos/"`) y `aria-current="page"` en la de esta página. La pastilla se desliza, el texto se va y la otra página lo trae.
+- **Nombres de sección:** no uses `contenido` como `id`: es el del `<main>` de todas las páginas y esa sección no sale en el índice.
 - **Dentro del texto:** `p`, `ul`, `ol` (a, b, c y adentro i, ii, iii), `h3`, `b` para el arranque en negritas y `<a class="liga">`. Las tablas, dentro de `<div class="documento-tabla"><table>…`: en celular se deslizan solas.
 
 ## Qué hace solo

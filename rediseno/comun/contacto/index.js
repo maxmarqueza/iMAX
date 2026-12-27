@@ -57,6 +57,7 @@ const resto = () => [...document.body.children].filter(e => e !== caja && !/^(SC
 function arma() {
   caja = document.createElement("div"); caja.className = "contacto"; caja.hidden = true; caja.innerHTML = HTML; document.body.append(caja);
   ventana = $(".contacto-ventana", caja); forma = $(".contacto-forma", caja); final = $(".contacto-final", caja);
+  const aviso = $("#aviso-corto"); if (aviso) forma.append(aviso.content.cloneNode(true));      // el aviso corto de privacidad, igual que en /contacto/ (componentes/aviso-corto.html)
   $(".contacto-velo", caja).addEventListener("click", cierra);
   caja.addEventListener("click", e => { const b = e.target.closest("[data-hace]"); if (!b) return; if (b.dataset.hace === "cierra") cierra(); else if (b.dataset.hace === "amplia") b.setAttribute("aria-pressed", caja.classList.toggle("ancha")); else { caja.classList.add("completa"); $("#ct-superficie", caja).focus(); } });
   caja.addEventListener("keydown", e => {                                  // el teclado no se sale de la ventana

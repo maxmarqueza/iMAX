@@ -61,6 +61,7 @@
         <li>Este sitio no guarda ni envía lo que escribes en el formulario.</li>
         <li>El mensaje sale de tu WhatsApp, y solo cuando tú lo mandas.</li>
         <li>Lo usamos para responderte y darle seguimiento a tu solicitud.</li>
+        {{si privacidad}}<li>Cómo los cuidamos, y cómo pedir que los corrijamos o los borremos, está en el <a class="liga" href="/privacidad/">aviso de privacidad</a>.</li>{{fin}}
       </ul>
     </section>
   </div>
@@ -86,6 +87,7 @@
         </div>
         <noscript><p class="escribenos-nota">Sin JavaScript, a WhatsApp solo llega lo que escribas en «Mensaje». Pon ahí todos tus datos.</p></noscript>
         <button class="boton boton--tinta escribenos-envia" type="submit"><span class="boton-texto">Enviar por WhatsApp</span><span class="boton-icono">{{icono sube-derecha}}</span></button>
+        {{si privacidad}}{{componente aviso-corto}}{{fin}}
       </form>
       <div class="escribenos-final" hidden>
         <h3 tabindex="-1">Tu mensaje está listo.</h3>

@@ -34,6 +34,8 @@ Mientras está abierta, `<html>` lleva la clase `fija`: la rueda no mueve la pá
 
 Revisa los datos, arma el mensaje y abre WhatsApp (33 1467 1188) con el texto listo. **El sitio no guarda ni envía nada.** Lo que se escribió se conserva mientras no se cambie de página.
 
+Al final de los dos formularios va el aviso de privacidad corto (`comun/componentes/aviso-corto.html`: quién es el responsable, su domicilio, qué datos usa, para qué y cómo limitarlo, como pide el artículo 16 de la ley). La ventana lo toma del `<template id="aviso-corto">` que `comun/pagina.html` pone en cada página. Solo sale cuando `/privacidad/` se publica.
+
 ## Archivos
 
 | Archivo | Qué lleva |
