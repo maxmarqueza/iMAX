@@ -7,6 +7,15 @@
 
 Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
 
+## Para retomar (2026-12-27)
+
+- El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 227d1b9). Todo está en `main`; no quedó ningún encargo a medias.
+- Forma de trabajar. Max: «siempre reparte el trabajo entre agentes para terminar mas rapido y mejor todo».
+- **Propuesto, sin respuesta de Max y sin hacer:** dar de alta unoimax.com y grupoimax.mx en Google Search Console con su cuenta, desde su Chrome, con un registro TXT de verificación en GoDaddy; después, enviar `https://unoimax.com/sitemap.xml` y avisar ahí del cambio de dirección.
+- **Falta de Max:** naves o lotes disponibles, ciudades e industrias que atiende, condiciones de renta y venta, y de preferencia que un abogado vea el aviso de privacidad y los términos.
+- La portada se queda como está (Max: «Déjala así»).
+- Las pruebas del sitio en vivo están solo en la Mac de Max, en `rediseno/capturas/pruebas-en-vivo/` (git las ignora).
+
 ## Configuración de todos los agentes
 
 | Qué | Cómo |
