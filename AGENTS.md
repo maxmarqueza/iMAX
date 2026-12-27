@@ -1,4 +1,4 @@
-# AGENTS.md — Rediseño integral de grupoimax.mx
+# AGENTS.md — Rediseño integral del sitio de IMAX (unoimax.com)
 
 Instrucciones para cualquier agente o chat que trabaje en esta rama. Léelo completo antes de tocar nada.
 Lo que decía este archivo antes del rediseño está en `docs/AGENTS-anterior.md`: es historia. **De ahí sirven los datos y el material, no el diseño.**
@@ -12,6 +12,7 @@ Lo que decía este archivo antes del rediseño está en `docs/AGENTS-anterior.md
   - «La fidelidad al sitio de referencia será el principal criterio de aceptación de todo el proyecto.»
   - «No quiero que todas nuestras secciones terminen utilizando ilustraciones, dibujos, fondos blancos o diseños en blanco y negro. Quiero conservar la riqueza, variedad y diversidad visual del sitio de referencia.»
   - «Evita reinterpretaciones creativas innecesarias, simplificaciones, diseños genéricos, plantillas convencionales». «No agregues efectos arbitrarios que no correspondan con la experiencia original.»
+- **Dirección: unoimax.com, desde el 2026-12-26.** Max la compró en GoDaddy y pidió usarla (la escribió «1imax.com», que no está registrada; la suya es unoimax.com). grupoimax.mx, la anterior, solo manda a la nueva. La dirección se cambia en un solo lugar: `rediseno/comun/mapa.json`, «sitio».
 - **Terminado y publicado en grupoimax.mx el 2026-12-25**, con permiso de Max: «cuando ya esté todo en main, no haya quedado nada en ramas, se publica y quiero borrar los chats». Lo hicieron un coordinador y doce chats, uno por sección; ya no existen. Todo quedó en `main`, y lo que hay que saber, en `rediseno/docs/`.
 
 Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mueve la referencia, con medidas), `rediseno/docs/MAPA.md` (qué página nuestra corresponde a cuál, menú, pie, datos y textos), `rediseno/docs/MAESTRO.md` (quién hace qué y en qué va) y `rediseno/docs/agentes/NN-*.md` (tus instrucciones).

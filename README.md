@@ -1,7 +1,7 @@
-# IMAX — grupoimax.mx
+# IMAX — unoimax.com
 
 Sitio de **IMAX / i-MAX**, inmobiliaria, desarrolladora y constructora de naves y parques industriales.
-En línea en https://grupoimax.mx (GitHub Pages, rama `gh-pages`).
+En línea en https://unoimax.com (GitHub Pages, rama `gh-pages`). La dirección anterior, grupoimax.mx, manda a la nueva.
 
 - **Para agentes de código (Codex, Claude):** empieza por [`AGENTS.md`](AGENTS.md).
 - Estado y estructura: [`docs/PROYECTO.md`](docs/PROYECTO.md)

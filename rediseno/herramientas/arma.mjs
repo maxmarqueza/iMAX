@@ -21,7 +21,7 @@ function rellena(t, dir, datos) {
   return t.replace(/\{\{icono (\S+?)\}\}/g, (m, n) => icono(n)).replace(/\{\{si (\w+)\}\}([\s\S]*?)\{\{fin\}\}/g, (m, k, b) => datos[k] ? b : "").replace(/\{\{(\w+)\}\}/g, (m, k) => k in datos ? limpio(datos[k]) : m).replace(/\{\{\{(\w+)\}\}\}/g, (m, k) => datos[k] ?? "");
 }
 const FINAL = process.argv.includes("--final");   // para publicar: sin borradores, visible para buscadores, con dirección oficial, imagen para compartir y mapa del sitio
-const SITIO = "https://grupoimax.mx", EMPRESA = { "@type": "Organization", "@id": SITIO + "/#empresa", name: "IMAX", url: SITIO + "/" };
+const SITIO = mapa().sitio, EMPRESA = { "@type": "Organization", "@id": SITIO + "/#empresa", name: "IMAX", url: SITIO + "/" };
 // en JPG de 1200×630: WhatsApp no siempre enseña las WebP. Primero la propia de la página (contacto.jpg, preguntas-glosario.jpg) y, si no hay, la de su foto principal
 const compartir = d => { const f = n => `/recursos/compartir/${n}.jpg`, suya = f(d.ruta.split("/").filter(Boolean).join("-") || "inicio"), foto = f(d.imagen.replace("/recursos/", "").replace(/\.\w+$/, "").replace(/\//g, "-")), x = [suya, foto].find(x => hay(path.join(raiz, x))); if (!x) console.warn("falta la imagen para compartir", foto); else if (d.ruta !== "/" && /\/paisajes-inicio\.jpg$/.test(x)) console.log(`aviso: ${d.ruta} se comparte con la foto de Inicio; la suya iría en rediseno${suya}`); return x ?? f("paisajes-inicio"); };
 // lo que leen los buscadores (schema.org): la empresa en Inicio; en las demás, dónde están, el servicio si lo es y sus preguntas si las trae en acordeón
@@ -63,7 +63,7 @@ async function arma() {
   const usados = new Set(), apunta = t => { for (const m of t.matchAll(/\/recursos\/[\w./@%-]+/g)) usados.add(decodeURIComponent(m[0])); };
   for (const d of L) {
     const s = lee(path.join(d, "index.html")), m = s.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/), dat = m ? JSON.parse(m[1]) : {}, ruta = rutaDe(d), k = path.relative(path.join(raiz, "paginas"), d).split(path.sep).join("-");
-    const datos = { titulo: "IMAX", descripcion: "", piso: "papel", clase: "", imagen: "/recursos/paisajes/inicio.webp", nombre: k, whatsapp: wa(M, ruta), whatsappTexto: M.contacto.whatsappTexto, anio: new Date().getFullYear(), ...M.empresa, privacidad, sinPrivacidad: !privacidad, ...dat, ruta };
+    const datos = { titulo: "IMAX", descripcion: "", piso: "papel", clase: "", imagen: "/recursos/paisajes/inicio.webp", nombre: k, whatsapp: wa(M, ruta), whatsappTexto: M.contacto.whatsappTexto, anio: new Date().getFullYear(), ...M.empresa, sitio: SITIO, privacidad, sinPrivacidad: !privacidad, ...dat, ruta };
     const cont = rellena(m ? s.slice(m[0].length) : s, d, datos);
     datos.colorBarra ??= datos.piso === "cielo" ? "#0065cc" : "#f3f4f6"; let h = plantilla.replace("{{{pestanas}}}", () => pestanas(M, ruta)).replace("{{{raices}}}", () => raices(M)).replace("{{{menus}}}", () => menus(M, ruta)).replace("{{{pie}}}", () => pie(M, ruta)).replace("{{{previo}}}", () => previo).replace("{{{estilos}}}", () => [E.comun, E[k]].filter(Boolean).map(x => `<link rel="stylesheet" href="${x}">`).join("")).replace("{{{guiones}}}", () => [J.comun, J[k]].filter(Boolean).map(x => `<script type="module" src="${x}"></script>`).join("")).replace("{{{contenido}}}", () => cont);
     h = rellena(h, path.join(raiz, "comun"), datos); if (FINAL) h = publica(h, datos, M); const f = ruta.endsWith(".html") ? path.join(sal, ruta) : path.join(sal, ruta, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, h); apunta(h);
@@ -77,7 +77,7 @@ async function arma() {
   if (FINAL) {
     const hoy = new Date().toISOString().slice(0, 10), F = fechas(L), R = L.filter(d => rutaDe(d) !== "/404.html").map(d => [rutaDe(d), F[d] ?? hoy]).sort();
     fs.writeFileSync(path.join(sal, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${R.map(([r, f]) => `  <url><loc>${SITIO + r}</loc><lastmod>${f}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-    fs.writeFileSync(path.join(sal, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}/sitemap.xml\n`); fs.writeFileSync(path.join(sal, "CNAME"), "grupoimax.mx\n"); fs.writeFileSync(path.join(sal, ".nojekyll"), "");
+    fs.writeFileSync(path.join(sal, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}/sitemap.xml\n`); fs.writeFileSync(path.join(sal, "CNAME"), new URL(SITIO).host + "\n"); fs.writeFileSync(path.join(sal, ".nojekyll"), "");
   }
   for (const x of ligas(M)) if (!rutas.has(x)) faltan.add(x);
   console.log(`listo: ${L.length} páginas, ${usados.size} recursos (${(peso / 1e6).toFixed(1)} MB) en ${Date.now() - t0} ms` + (faltan.size ? `\npor hacer: ${[...faltan].join(" ")}` : "")); faltan.clear();

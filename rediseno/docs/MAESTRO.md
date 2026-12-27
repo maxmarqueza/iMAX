@@ -1,9 +1,9 @@
-# Documento maestro · Rediseño integral de grupoimax.mx
+# Documento maestro · Rediseño integral del sitio de IMAX (unoimax.com)
 
 **Referencia obligatoria:** https://primero.com/?lang=es. Es la especificación visual, de estructura, de movimiento y de navegación. Solo cambian la información, la identidad y los recursos gráficos, que son de IMAX.
 **Criterio principal de aceptación (Max):** «La fidelidad al sitio de referencia será el principal criterio de aceptación de todo el proyecto.»
 **Coordinador general:** el chat «imax». Hace la portada, la base compartida, la integración, la revisión de cada entrega y la auditoría final.
-**Publicación:** publicado en grupoimax.mx el 2026-12-25, con permiso de Max. Se publica con `bash rediseno/herramientas/publica.sh "qué cambió"`, solo cuando Max lo pida.
+**Publicación:** publicado el 2026-12-25, con permiso de Max, en grupoimax.mx; desde el 2026-12-26, en **unoimax.com** (`comun/mapa.json`, «sitio»). Se publica con `bash rediseno/herramientas/publica.sh "qué cambió"`, solo cuando Max lo pida.
 
 Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
 
@@ -145,3 +145,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-26. Aviso de privacidad. Max: «ración social Grupo Imax S.A de C.V , domicilio Periferico Norte 33, atiende Maximiliano Marquez». Quedó lleno con eso y sin correo, porque no hay: se atiende por WhatsApp o en el domicilio. Se revisó contra la ley vigente (LFPDPPP del 20-03-2025, última reforma del 14-11-2025). Junto a los dos formularios va el aviso corto que pide el artículo 16 (`comun/componentes/aviso-corto.html`) y, en la raya del pie, las ligas al aviso y a los términos, como en la referencia. Ese mismo día Max completó el domicilio («Colonia El Vigía, Zapopan, Jalisco»; el código postal, 45140, es el de esa colonia) y la página dejó de ser borrador: ya sale en la versión final (21 páginas, 20 en el mapa del sitio) con sus ligas. `arma.mjs --final` se detiene si alguna vez quedan huecos en esos datos.
 - 2026-12-26. En los dos formularios, Safari no contaba el hueco entre «¿Qué necesitas?» y sus opciones; ahora mide lo mismo que en Chrome (6 y 7 px). Medido en WebKit y visto en iPhone simulado (iOS 18.3).
 - 2026-12-26. Publicado con permiso de Max («Sí, publica.»): las quince fotos nuevas, la película de la obra, Venta con el esquema en su panel, el formulario con terreno e industria, y el aviso de privacidad con los datos de la empresa. Lo que estaba antes en `gh-pages` es a03191e, por si hay que regresar (`publica.sh` dice cómo).
+- 2026-12-26. Cambio de dirección. Max: «Compro otro dominio en GoDaddy. Se llama 1imax.com y es el que quiero usar. Así que haz todo lo necesario para que quede listo.» La captura de su cuenta dice unoimax.com, registrada el 25 de diciembre; 1imax.com no está registrada por nadie. En GoDaddy, unoimax.com quedó con cuatro registros A (185.199.108.153 a 111.153) y `www` hacia `maxmarqueza.github.io`. El sitio toma la dirección de `comun/mapa.json`, «sitio»: de ahí salen el archivo CNAME, las direcciones oficiales, la imagen para compartir, el mapa del sitio y los datos para buscadores.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publica en grupoimax.mx lo que está en main: arma la versión final y la pone en la rama gh-pages, encima de la anterior (no borra historia).
+# Publica en unoimax.com (la dirección sale de comun/mapa.json, «sitio») lo que está en main: arma la versión final y la pone en la rama gh-pages, encima de la anterior (no borra historia).
 # Solo cuando Max lo pida.  bash rediseno/herramientas/publica.sh "qué cambió para quien ve el sitio"
 # Para volver a una versión de antes:  git push origin "$(git commit-tree "<commit de gh-pages>^{tree}" -p origin/gh-pages -m "Regresa la versión anterior"):refs/heads/gh-pages"
 set -e; cd "$(git rev-parse --show-toplevel)"; git fetch -q origin main gh-pages
