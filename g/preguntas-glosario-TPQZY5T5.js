@@ -1,0 +1,1 @@
+import{a as m}from"./c-RDMSIUSO.js";import"./c-EHY6BQ3R.js";import"./c-TOGUHTKC.js";import{c as a,d as t,r as o}from"./c-TGXZHG2G.js";m();var n=a("[data-cuantas]");n&&(n.textContent=t(".documento-tema section[id]").length);o(t(".glosa"),e=>e.classList.add("ya"),{umbral:.4});
