@@ -1,6 +1,8 @@
 # Dibujador de vistas de cerca
 
-Dibuja por código, con la misma mano que la portada (`../paisaje/`), las naves, patios, andenes y etapas de obra del sitio. No usa fotos ni imágenes generadas.
+Dibuja por código, con la misma mano que la portada (`../paisaje/`), naves, patios, andenes y etapas de obra, a escala. No usa fotos ni imágenes generadas.
+
+**En el sitio ya solo salen de aquí los paisajes `renta`, `venta` y `parques`.** Max prefirió fotos para lo demás (2026-12-26): los otros dibujos son la guía a escala con la que se pide cada foto (`../fotos/guiadas.py`). La guía manda en la geometría; por eso se corrige aquí antes de gastar.
 
 ```bash
 ./haz.sh /tmp/dibujo
@@ -8,7 +10,7 @@ Dibuja por código, con la misma mano que la portada (`../paisaje/`), las naves,
 ./pon.sh /tmp/grandes log-heroe etapas
 ```
 
-| Dibujo | Escena | Va en |
+| Dibujo | Escena | Página (el dibujo o la foto que guía) |
 |---|---|---|
 | `renta`, `venta`, `parques` (y `-alto`, `-tab`) | la del mismo nombre | `recursos/paisajes/` |
 | `logistica-heroe`, `logistica-1`, `logistica-2` | `rampa`, `patio`, `anochecer` | Logística |
@@ -22,4 +24,4 @@ Dibuja por código, con la misma mano que la portada (`../paisaje/`), las naves,
 - `obra.h` lleva la obra completa como una sola función del avance, de 1 (terreno) a 6 (terminada).
 - Si se mueve la cámara, los letreros de la página se vuelven a colocar con el `.txt` de marcas.
 - `./dibujo cinta <escena> <desde> <hasta> <total> <ancho> <alto> <muestras>` saca cuadros crudos (rgb24) para video.
-- `./dibujo obra <desde> <hasta> <ancho> <alto> <muestras>` filma la obra completa: 522 cuadros a 30 por segundo (17.4 s), del terreno a la nave terminada. Con esa toma se arman los videos de Nosotros y Proceso (`../pelicula/LEEME.md`).
+- `./dibujo obra <desde> <hasta> <ancho> <alto> <muestras>` filma la obra completa: 522 cuadros a 30 por segundo (17.4 s), del terreno a la nave terminada. La película ya no la usa: sale de las fotos (`../pelicula/LEEME.md`).
