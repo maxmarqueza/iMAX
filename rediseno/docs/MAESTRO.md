@@ -7,16 +7,18 @@
 
 Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
 
-## Para retomar (2026-12-27)
+## Para retomar (2026-12-28)
 
 - El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 227d1b9). Todo está en `main`; no quedó ningún encargo a medias.
-- Forma de trabajar. Max: «siempre reparte el trabajo entre agentes para terminar mas rapido y mejor todo».
-- **Propuesto, sin respuesta de Max y sin hacer:** dar de alta unoimax.com y grupoimax.mx en Google Search Console con su cuenta, desde su Chrome, con un registro TXT de verificación en GoDaddy; después, enviar `https://unoimax.com/sitemap.xml` y avisar ahí del cambio de dirección.
+- Forma de trabajar (Max, 2026-12-27): todo se hace entre dos, quien coordina y un solo subagente, el mismo durante todo el chat y con el mismo razonamiento, Máx: se reparten el trabajo, avanzan a la vez y no se revisan el uno al otro. Entran más agentes solo si los dos no alcanzan o si llega otra tarea mientras están ocupados. Manda el método de su configuración general; sustituye a «siempre reparte el trabajo entre agentes».
+- **Google Search Console, hecho el 2026-12-28:** solo unoimax.com, como pidió Max, con su cuenta de Google. El registro TXT `google-site-verification` de GoDaddy no se quita: con él Google comprueba que el dominio es suyo. Se envió `https://unoimax.com/sitemap.xml` y se pidió que revise la portada; falta que Google lo lea y meta las páginas a su buscador (ese día la portada todavía no estaba). grupoimax.mx no se da de alta.
 - **Falta de Max:** naves o lotes disponibles, ciudades e industrias que atiende, condiciones de renta y venta, y de preferencia que un abogado vea el aviso de privacidad y los términos.
 - La portada se queda como está (Max: «Déjala así»).
 - Las pruebas del sitio en vivo están solo en la Mac de Max, en `rediseno/capturas/pruebas-en-vivo/` (git las ignora).
 
 ## Configuración de todos los agentes
+
+Así se trabajó el 24 y 25 de diciembre de 2026, con doce chats que ya no existen. Hoy vale lo de «Para retomar».
 
 | Qué | Cómo |
 |---|---|
@@ -157,3 +159,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-26. Cambio de dirección. Max: «Compro otro dominio en GoDaddy. Se llama 1imax.com y es el que quiero usar. Así que haz todo lo necesario para que quede listo.» La captura de su cuenta dice unoimax.com, registrada el 25 de diciembre; 1imax.com no está registrada por nadie. En GoDaddy, unoimax.com quedó con cuatro registros A (185.199.108.153 a 111.153) y `www` hacia `maxmarqueza.github.io`. El sitio toma la dirección de `comun/mapa.json`, «sitio»: de ahí salen el archivo CNAME, las direcciones oficiales, la imagen para compartir, el mapa del sitio y los datos para buscadores.
 - 2026-12-26. grupoimax.mx, la dirección anterior, manda a la nueva sin perder la página: `grupoimax.mx/naves/renta/` abre `unoimax.com/naves/renta/`, con y sin `www`, con candado. El reenvío de GoDaddy no sirvió: solo mandaba la portada (las páginas de adentro daban 404) y su candado tarda horas; se quitó. En su lugar, grupoimax.mx y `www` apuntan al proyecto `grupoimax-mx` de la cuenta de Vercel de Max (equipo imaxmx), que no guarda ningún sitio: solo la regla `/(.*)` → `https://unoimax.com/$1` (301). Registros en GoDaddy: A `@` 216.150.1.1 y 216.150.16.1; CNAME `www` 1f2b71fc8d066323.vercel-dns-016.com. Los de antes: A `@` 185.199.108.153 a 111.153 y `www` maxmarqueza.github.io. Para volver a la dirección anterior: regresar esos registros, poner grupoimax.mx en «sitio» y publicar.
 - 2026-12-26. unoimax.com, revisado en vivo: los 304 archivos son idénticos a lo armado; las 21 rutas, en 1440×900, 820×1180 y 390×844, sin errores, desbordes ni imágenes rotas; los dos formularios arman bien el mensaje de WhatsApp (sin enviarlo); la película corre; siempre abre con candado («Enforce HTTPS» encendido en GitHub) y sin `www`; el mapa del sitio, robots y las direcciones oficiales ya dicen unoimax.com. Lo publicado es 227d1b9 en `gh-pages`; lo anterior, con la dirección de antes, cedabc6.
+- 2026-12-28. Google Search Console. Max: «solo unoimax.com». Quedó como propiedad de dominio, verificada con un TXT nuevo en `@` en GoDaddy; los demás registros y el sitio siguen igual. Se envió el mapa del sitio (20 páginas, todas abren). Recién enviado, su estado decía «No se ha podido obtener» y sin fecha de lectura, pero la prueba en tiempo real de Google sí abre el mapa y la portada («La URL está disponible para Google»). Sin problemas de seguridad ni acciones manuales. Con permiso de Max («Sí, pídelo») se pidió la indexación de la portada: quedó en la fila de rastreo prioritaria; pedirla más veces no la adelanta.
