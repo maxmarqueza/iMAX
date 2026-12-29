@@ -10,8 +10,9 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 ## Para retomar (2026-12-28)
 
 - El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 227d1b9). Todo está en `main`; no quedó ningún encargo a medias.
-- Forma de trabajar (Max, 2026-12-27): todo se hace entre dos, quien coordina y un solo subagente, el mismo durante todo el chat y con el mismo razonamiento, Máx: se reparten el trabajo, avanzan a la vez y no se revisan el uno al otro. Entran más agentes solo si los dos no alcanzan o si llega otra tarea mientras están ocupados. Manda el método de su configuración general; sustituye a «siempre reparte el trabajo entre agentes».
+- Forma de trabajar (Max, 2026-12-28): manda el método de su configuración general (`~/.claude/CLAUDE.md`): lo chico lo hace solo quien coordina; lo grande se reparte entre los agentes que hagan falta, sin límite, con razonamiento medio, y al cierre prueba quien no construyó. Sustituye a «todo se hace entre dos».
 - **Google Search Console, hecho el 2026-12-28:** solo unoimax.com, como pidió Max, con su cuenta de Google. El registro TXT `google-site-verification` de GoDaddy no se quita: con él Google comprueba que el dominio es suyo. Se envió `https://unoimax.com/sitemap.xml` y se pidió que revise la portada; falta que Google lo lea y meta las páginas a su buscador (ese día la portada todavía no estaba). grupoimax.mx no se da de alta.
+- **Lo que sigue:** a partir del 2027-01-04, entrar a Search Console y ver si Google ya leyó el mapa del sitio y si la portada ya sale en su buscador. Si el mapa sigue en «No se ha podido obtener», enviarlo otra vez. No proponer dar de alta otros sitios: Max ya decidió que solo unoimax.com.
 - **Falta de Max:** naves o lotes disponibles, ciudades e industrias que atiende, condiciones de renta y venta, y de preferencia que un abogado vea el aviso de privacidad y los términos.
 - La portada se queda como está (Max: «Déjala así»).
 - Las pruebas del sitio en vivo están solo en la Mac de Max, en `rediseno/capturas/pruebas-en-vivo/` (git las ignora).

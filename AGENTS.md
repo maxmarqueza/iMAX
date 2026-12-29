@@ -34,7 +34,7 @@ Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mu
 
 ## Cómo trabaja cada agente (obligatorio, en este orden)
 
-Desde el 2026-12-27 todo se hace entre dos, quien coordina y un solo subagente, y entran más solo si los dos no alcanzan o si llega otra tarea mientras están ocupados, con el método de la configuración general de Max (`rediseno/docs/MAESTRO.md`, «Para retomar»). Donde este archivo dice «agente», es cualquiera de ellos.
+Desde el 2026-12-28 lo chico lo hace solo quien coordina y lo grande se reparte entre los agentes que hagan falta, sin límite y con razonamiento medio, con el método de la configuración general de Max (`rediseno/docs/MAESTRO.md`, «Para retomar»). Donde este archivo dice «agente», es cualquiera de ellos.
 
 1. **Comprensión global.** Recorre **toda** la referencia, no solo tu parte: inicio, los cuatro productos, las industrias, el caso, nosotros, vacantes, recursos, seguridad, legales, 404, menús, ventana de contacto, celular. Baja lento, sube, pasa el cursor, haz clic. Las capturas quietas no bastan.
 2. **Investigación especializada.** Regresa a tu sección y estúdiala las veces que haga falta: antes, durante y después del scroll, qué aparece, qué se superpone, qué se transforma, cuánto dura y cómo se desacelera, en 1440×900, 820×1180 y 390×844.
