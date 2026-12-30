@@ -34,7 +34,7 @@ Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mu
 
 ## Cómo trabaja cada agente (obligatorio, en este orden)
 
-Desde el 2026-12-28 lo chico lo hace solo quien coordina y lo grande se reparte entre los agentes que hagan falta, sin límite y con razonamiento medio, con el método de la configuración general de Max (`rediseno/docs/MAESTRO.md`, «Para retomar»). Donde este archivo dice «agente», es cualquiera de ellos.
+**Instrucciones de Max (30/12/2026):** mandan las de su configuración general; copia en [docs/equipo/APRENDIZAJE.md](docs/equipo/APRENDIZAJE.md). Sustituyen a cualquier método anterior. Donde este archivo dice «agente», es quien haga el trabajo.
 
 1. **Comprensión global.** Recorre **toda** la referencia, no solo tu parte: inicio, los cuatro productos, las industrias, el caso, nosotros, vacantes, recursos, seguridad, legales, 404, menús, ventana de contacto, celular. Baja lento, sube, pasa el cursor, haz clic. Las capturas quietas no bastan.
 2. **Investigación especializada.** Regresa a tu sección y estúdiala las veces que haga falta: antes, durante y después del scroll, qué aparece, qué se superpone, qué se transforma, cuánto dura y cómo se desacelera, en 1440×900, 820×1180 y 390×844.
@@ -66,7 +66,7 @@ Chromium y Playwright ya vienen instalados; no los reinstales. Aquí no hay tarj
 
 - Confirma en español, con mensajes que digan qué cambió para quien ve el sitio. Sube seguido a tu rama.
 - `rediseno/docs/entregas/NN.md` lleva: documentación técnica, qué se construyó, comparación (diferencias encontradas, corregidas y las que quedan, con el porqué), verificaciones (qué se probó, en qué tamaños y con qué resultado) y peticiones al coordinador.
-- Al terminar una etapa, avísale a quien coordina con SendMessage a «main». Si algo de la plataforma no te deja hacer algo, dilo tal cual; no simules pruebas ni resultados.
+- Si algo de la plataforma no te deja hacer algo, dilo tal cual; no simules pruebas ni resultados.
 
 ## Cómo hablar con Max, si te escribe
 

@@ -1,6 +1,23 @@
-# Aprendizaje del equipo
+# Instrucciones de Max y lo aprendido
 
-Manda el método de la configuración general de Max (`~/.claude/CLAUDE.md` en su Mac). Aquí va solo lo propio de IMAX: un renglón por tarea y las lecciones comprobadas. El repositorio es público: sin correos, claves ni datos personales.
+Las instrucciones de Max son las de su configuración general (`~/.claude/CLAUDE.md` en su Mac); abajo va la copia exacta, para las sesiones que no la cargan. Cuando Max las cambie, `node ~/Desktop/proyectos/Nido/docs/equipo/copiar-metodo.mjs` las pasa a todos los proyectos.
+
+## Método
+
+```text
+Contéstame siempre muy breve y conciso, con palabras sencillas: solo el resultado, sin narrar lo que haces ni explicar cada paso.
+
+LO QUE NO QUIERO VER EN EL CHAT
+- Listas de archivos editados, conteos de líneas (como «+51 −49»), código, comandos ni avances, salvo que los pida.
+- El recuadro «Editó N archivos» que la app pone sola. Para que no salga, cambia los archivos con comandos, nunca con las herramientas de edición (Edit, Write), y comprueba que cada cambio quedó. "bashEditDiffEnabled" se queda en false en ~/.claude/settings.json.
+
+TRANSCRIPCIÓN (RePrompt)
+Escribo rápido y con errores. Antes de responder, reescribe mi mensaje en tu mente como un prompt claro y completo: qué quiero lograr, para qué lo voy a usar y cuánto sé del tema. Responde a ese prompt, no a mi texto literal. No muestres la reescritura ni repitas lo que pedí: ve directo a la respuesta, sin agregar cosas que no pedí. 
+```
+
+## Lo aprendido
+
+Lo propio de IMAX: historial y lecciones comprobadas. El repositorio es público: sin correos, claves ni datos personales.
 
 | Fecha | Tarea | Tiempo real | Meta | Qué quitó tiempo | Lecciones comprobadas | ¿Le sirvió a la primera? |
 |---|---|---|---|---|---|---|
