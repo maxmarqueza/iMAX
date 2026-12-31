@@ -1,10 +1,10 @@
 // De qué está hecha cada cosa y cómo se pinta
 #pragma once
 #include "motor.h"
-enum { LOSA = 20, CALLE, RAMPA, AMARILLO, GOMA, PUERTA, TIERRA, PULIDO, MADERA, CARTON, NARANJA, MEZCLILLA, PIEL, CASCO, LIMA, ROJO, AZUL, GRIS, VARILLA, FRESCO, PINTURA, LUZ, FARO, CALAVERA, BARDA, CESPED, CINTA, BANQUETA, MALLA, CRISTAL, SUELTA, INTERIOR, PLASTICO, MONTE };
+enum { LOSA = 20, CALLE, RAMPA, AMARILLO, GOMA, PUERTA, TIERRA, PULIDO, MADERA, CARTON, NARANJA, MEZCLILLA, PIEL, CASCO, LIMA, ROJO, AZUL, GRIS, VARILLA, FRESCO, PINTURA, LUZ, FARO, CALAVERA, BARDA, CESPED, CINTA, BANQUETA, MALLA, CRISTAL, SUELTA, INTERIOR, PLASTICO, MONTE, ASFALTO, GRAVA };
 static const V BASE[] = {   // en el orden de los materiales de horno.cpp y luego los de aquí
   {244, 246, 248}, {60, 110, 160}, {178, 92, 62}, {249, 250, 251}, {228, 232, 236}, {238, 241, 244}, {40, 46, 56}, {238, 241, 245}, {12, 34, 73}, {208, 202, 192}, {250, 184, 38}, {28, 66, 132}, {32, 34, 38}, {248, 249, 251}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
-  {214, 208, 196}, {186, 187, 186}, {190, 185, 175}, {250, 188, 28}, {30, 32, 37}, {126, 140, 156}, {200, 162, 114}, {204, 201, 194}, {200, 154, 96}, {206, 162, 106}, {244, 110, 32}, {56, 82, 124}, {178, 120, 84}, {250, 250, 250}, {198, 222, 44}, {204, 50, 38}, {28, 94, 178}, {152, 160, 168}, {128, 76, 50}, {160, 160, 156}, {250, 250, 247}, {255, 240, 208}, {252, 252, 246}, {214, 42, 36}, {216, 210, 198}, {92, 124, 46}, {236, 236, 236}, {224, 219, 208}, {150, 160, 168}, {24, 38, 58}, {178, 138, 92}, {226, 228, 230}, {214, 226, 236}, {96, 112, 44}};
+  {214, 208, 196}, {186, 187, 186}, {190, 185, 175}, {250, 188, 28}, {30, 32, 37}, {126, 140, 156}, {200, 162, 114}, {204, 201, 194}, {200, 154, 96}, {206, 162, 106}, {244, 110, 32}, {56, 82, 124}, {178, 120, 84}, {250, 250, 250}, {198, 222, 44}, {204, 50, 38}, {28, 94, 178}, {152, 160, 168}, {128, 76, 50}, {160, 160, 156}, {250, 250, 247}, {255, 240, 208}, {252, 252, 246}, {214, 42, 36}, {216, 210, 198}, {92, 124, 46}, {236, 236, 236}, {224, 219, 208}, {150, 160, 168}, {24, 38, 58}, {178, 138, 92}, {226, 228, 230}, {214, 226, 236}, {96, 112, 44}, {108, 110, 114}, {176, 162, 132}};
 static vector<V> TBASE;                                                                // color parejo de las pinturas propias de cada modelo (1000 en adelante)
 static V color(int m) { return m >= 1000 ? TBASE[m - 1000] : m >= 100 ? PAL[m - 100] : BASE[m]; }
 static f LAMPARA = 0;                                                                  // cuánto brillan las lámparas y los faros

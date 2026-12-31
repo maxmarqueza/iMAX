@@ -12,8 +12,9 @@ static int simbolo(V c) { char k[40]; snprintf(k, 40, "simbolo%d,%d", (int)c.x, 
 static void emblema(f u, f y, f w, f r, V c = {12, 34, 73}) { Entra _(u, y, w); X.u = X.u; const f R = r * 1.18f; nueva(); placa({R / r, -R / r, 0}, {-R / r, -R / r, 0}, {-R / r, R / r, 0}, {R / r, R / r, 0}, simbolo(c)); }
 static V enCam(f a, f b) { return V{OJO.x, 0, OJO.z} + CR * a + CF * b; }
 #include "paisajes.h"
+#include "portada.h"
 static void mundo_(const string &n, f av) {
-  luzDia(); MARCAS.clear(); X = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}; if (paisaje_(n)) return;
+  luzDia(); MARCAS.clear(); X = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}; X0 = -1100; Z0 = -150; CIELOP = nullptr; BERMA = nullptr; ASFALTA = nullptr; COPA = 0; PISOFLOR = -.6f; if (paisaje_(n) || portada_(n, av)) return;
   if (n.substr(0, 6) == "prueba") { losa({-30, 30, -30, 30}, {}, LOSA); PREDIOS = {{-31, 31, -31, 31}}; const int k = atoi(n.c_str() + 6); FINO = 1;
     if (k < 5) enPatio(0, -8, 0, {28, 66, 132}, 0); if (k == 5) for (int i = 0; i < 6; i++) { Entra _(-2.4f + i * .95f, 0, 0, i == 1 ? 60 : i == 2 ? 20 : i == 3 ? 40 : 15); if (i != 3) gente(i, i & 1 ? V{206, 230, 40} : V{250, 118, 34}, i == 4 ? V{250, 196, 30} : V{252, 252, 252}); else gente(3); } if (k == 6) { for (int i = 0; i < 3; i++) { Entra _(-4 + i * 4.f, 0, 0, 25); auto2(i, i == 0 ? V{180, 36, 34} : i == 1 ? V{206, 212, 220} : V{34, 62, 110}); } } if (k == 7) { { Entra _(-1.6f, 0, 0, 40); monta(.12f); } { Entra _(2.2f, 0, 0, 150); monta(.6f); { Entra b(0, .6f, 1.86f); tarima(1, 1.2f, 7); } } } lomas(46, 3); NUBES.clear();
     E.cam = [k](f) { return k == 0 ? mira({-11, 3.2f, 21}, {0, 1.6f, 9.5f}, 34) : k == 1 ? mira({-26, 4, 2}, {0, 1.8f, 3.5f}, 48) : k == 2 ? mira({-9, 3.4f, -20}, {0, 1.8f, -5}, 34) : k == 3 ? mira({-7, 2.4f, 17}, {0, 1.5f, 12}, 30) : k == 4 ? mira({-60, 14, 60}, {0, 1.6f, 2}, 20) : k == 5 ? mira({0, 1.7f, 8.5f}, {0, .95f, 0}, 40) : k == 6 ? mira({1, 3.4f, 17}, {0, .7f, 0}, 42) : mira({0, 2.6f, 9.5f}, {0, 1.0f, 0}, 42); }; return; }

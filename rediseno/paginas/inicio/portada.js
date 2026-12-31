@@ -1,4 +1,4 @@
-// La portada: puntitos que dibujan el paisaje, vuelo atado al scroll, frase palabra por palabra, onda y estela sobre el cielo, y la hoja que sube encima.
+// La portada: puntitos que dibujan el paisaje, la nave que se arma con el scroll, frase palabra por palabra, onda y estela sobre el cielo, y la hoja que sube encima.
 import { $, $$, raiz, quieto, fino, acota, suave, tramo, mezcla, cuadro, espera, copiable, foco } from "../../comun/guion/utiles.js";
 import { irA, detente, alRodar } from "../../comun/guion/rueda.js";
 import { estela, trama } from "../../comun/guion/estela.js";
@@ -7,20 +7,21 @@ import { pasoListo, llegada } from "../../comun/guion/paso.js";
 import { viva } from "./viva.js";
 import cielos from "./cielos.json";
 
-const por = $("#portada"), escena = $(".portada-escena", por), medio = $(".portada-medio", por), foto = $("#portada-foto"), film = $("#vuelo"), liso = $(".portada-liso", por), suelo = $(".portada-suelo", por), grano = $(".portada-grano", por), texto = $(".portada-texto", por), baja = $(".portada-baja", por), caja = $(".portada-frase", por), frase = $("#frase"), hoja = $("#hoja"), clase = raiz.classList;
-const CPS = 48, CUADROS = 609;                                            // el vuelo completo
-const VUELO = .94, PAUSA = .55, CASI = .985, FINAL = .2;                  // en pantallas de scroll: el vuelo, el descanso con la frase completa y el cielo liso
-const cinta = v => v <= VUELO ? v * .8 / VUELO : v <= CASI ? .8 + (v - VUELO) / (CASI - VUELO) * .16 : .96 + (v - CASI) / (1 - CASI) * .04;   // el video guarda más cuadros para el final, donde la cámara casi se detiene
-const calma = quieto(), alto = matchMedia("(max-aspect-ratio: 62/100)"), chico = matchMedia("(max-width: 900px)");
+const por = $("#portada"), escena = $(".portada-escena", por), medio = $(".portada-medio", por), foto = $("#portada-foto"), film = $("#vuelo"), fin = $("#portada-fin"), suelo = $(".portada-suelo", por), grano = $(".portada-grano", por), texto = $(".portada-texto", por), baja = $(".portada-baja", por), caja = $(".portada-frase", por), frase = $("#frase"), hoja = $("#hoja"), clase = raiz.classList;
+const CPS = 48, CUADROS = 480;                                            // el video completo
+const ARMA = 1, DICHA = 1.2, FIN = 1.9, CORTE = .72;                      // en cuántas pantallas de scroll se arma la nave; luego, en veces de eso: cuándo queda completa la frase y hasta dónde llega el video. CORTE: la parte del video que es el armado (la misma que en herramientas/dibujo/portada.h)
+const cinta = v => v <= 1 ? v * CORTE : CORTE + (v - 1) / (FIN - 1) * (1 - CORTE);   // el video guarda más cuadros para el final, donde la cámara casi se detiene
+const calma = quieto(), alto = matchMedia("(max-aspect-ratio: 4/5)"), chico = matchMedia("(max-width: 900px)");
 
 /* ——— Medidas ——— */
 let arriba = 0, pantalla = innerHeight; const regla = Object.assign(document.createElement("i"), { ariaHidden: "true" }); regla.style.cssText = "position:absolute;visibility:hidden;width:0;height:100svh"; por.append(regla);
-function mide() { arriba = por.offsetTop; pantalla = regla.offsetHeight || innerHeight; acomoda(); }
-export const parada = () => arriba + pantalla * VUELO - 32;                // aquí la frase ya está completa
-/* en celular la frase queda al centro del cielo que deja libre el horizonte */
+function mide() { arriba = por.offsetTop; pantalla = regla.offsetHeight || innerHeight; const h = escena.clientHeight, H = escena.clientWidth * cielos.ancho.alto / cielos.ancho.ancho; y0 = foco(getComputedStyle(foto).objectPosition)[1]; y1 = alto.matches || H < h + 2 ? y0 : acota((.935 * H - h) / (H - h), Math.max(y0, .5), 1); acomoda(); }
+/* en ventanas muy anchas o muy bajas el video se recorta de arriba y de abajo: la ventana va bajando para que la nave terminada se vea entera */
+let y0 = .5, y1 = .5; const encuadre = v => y1 - y0 < .004 ? "" : `50% ${(mezcla(y0, y1, suave(tramo(v, .4, 1.1))) * 100).toFixed(2)}%`;
+export const parada = () => arriba + pantalla * ARMA * DICHA + 4;          // aquí la frase ya está completa
+/* la frase queda al centro del cielo que dejan libre la barra y las lomas */
 function acomoda() {
-  if (!chico.matches) { caja.style.removeProperty("--frase-arriba"); caja.style.removeProperty("--frase-abajo"); return; }
-  const h = escena.clientHeight, w = escena.clientWidth, t = cielos[alto.matches ? "alto" : "ancho"], v = film.videoWidth || t.ancho, a = film.videoHeight || t.alto, k = Math.max(w / v, h / a), y = (h - a * k) / 2 + t.horizonte * a * k, f = frase.offsetHeight, techo = 68, aire = acota(h * .04, 24, 32), min = techo + f / 2, max = y - aire - f / 2, c = min > max ? (techo + y - aire) / 2 : acota(((techo + y) / 2 + h / 2) / 2, min, max);
+  const h = escena.clientHeight, w = escena.clientWidth, t = cielos[alto.matches ? "alto" : "ancho"], v = film.videoWidth || t.ancho, a = film.videoHeight || t.alto, k = Math.max(w / v, h / a), y = (h - a * k) * y1 + t.horizonte * a * k, f = frase.offsetHeight, techo = 68, aire = acota(h * .04, 24, 32), min = techo + f / 2, max = y - aire - f / 2, c = min > max ? (techo + y - aire) / 2 : acota((techo + y) / 2, min, max);
   caja.style.setProperty("--frase-arriba", Math.max(0, Math.round(2 * c - h)) + "px"); caja.style.setProperty("--frase-abajo", Math.max(0, Math.round(h - 2 * c)) + "px");
 }
 
@@ -65,20 +66,17 @@ function dice(w) {
   if (w >= 1 && !completa) { completa = true; rastro.ola(); } if (w < .4) completa = false; frase.classList.toggle("completa", w >= 1); dicho = w;
 }
 
-/* ——— Con la tableta de pie el vuelo se ve por una ventana angosta: la ventana sigue primero a la nave y luego a la que está en obra ——— */
-const angosto = matchMedia("(min-aspect-ratio: 62/100) and (max-aspect-ratio: 11/10)"), PANEO = [[0, .71], [.34, .72], [.62, .04], [.76, .04], [.86, .11], [1, .16]];
-const paneo = v => { let i = 0; while (i < PANEO.length - 2 && v > PANEO[i + 1][0]) i++; const [a, x] = PANEO[i], [b, y] = PANEO[i + 1]; return `${(mezcla(x, y, suave(tramo(v, a, b))) * 100).toFixed(2)}% 50%`; };
-
 /* ——— Un cuadro ——— */
 const pon = (el, k, v) => { const m = el.__p ||= {}; if (m[k] !== v) el.style[k] = m[k] = v; };
-let ahora = 0, dormida = false, sinVideo = 0, anda = false;
-const avanzado = () => { const a = (scrollY - arriba) / pantalla; return a <= VUELO ? acota(a, 0, VUELO) : a <= VUELO + PAUSA ? VUELO + (CASI - VUELO) * (a - VUELO) / PAUSA : CASI + (1 - CASI) * suave(tramo(a - VUELO - PAUSA, 0, FINAL)); };
+let ahora = 0, dormida = false, sinVideo = 0, anda = false, finListo = false;
+const pideFin = () => { if (fin.hasAttribute("src")) return; const s = fin.previousElementSibling; s.srcset = s.dataset.srcset; fin.addEventListener("load", () => { finListo = true; }); fin.src = fin.dataset.src; };   // la nave terminada, en foto: solo si el video no llega o se pidió menos movimiento
+const avanzado = () => acota((scrollY - arriba) / (pantalla * ARMA), 0, FIN);
 function mueve(t, dt) {
-  const v = avanzado(); ahora = v; if (anda !== v > .035) por.classList.toggle("anda", anda = !anda); cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", angosto.matches ? paneo(v) : ""); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(cinta(v) * dura, dura - .001); busca(meta);
-  const s = suave(tramo(v, 0, .22)); pon(texto, "opacity", (1 - s).toFixed(3)); pon(texto, "translate", `0 ${(-s * 70).toFixed(1)}px`); pon(texto, "pointerEvents", s > .6 ? "none" : ""); pon(texto, "visibility", s >= 1 ? "hidden" : ""); pon(suelo, "opacity", (1 - s).toFixed(3));
-  sinVideo = acota(sinVideo + ((!lista || frenado || calma) && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .3, .62));   // si el video todavía no llega, el azul liso hace su lugar
-  pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(liso, "opacity", Math.max(suave(tramo(v, .97, .998)), f).toFixed(3));
-  dice(calma ? +(v > .62) : tramo(v, .71, .89)); pon(baja, "opacity", (suave(tramo(v, .88, .93)) * (1 - suave(tramo(v, .945, .965))) * .85).toFixed(3));
+  const v = avanzado(); ahora = v; if (anda !== v > .035) por.classList.toggle("anda", anda = !anda); cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", encuadre(v)); pon(fin, "objectPosition", encuadre(FIN)); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(cinta(v) * dura, dura - .001); busca(meta);
+  const s = suave(tramo(v, 0, .2)); pon(texto, "opacity", (1 - s).toFixed(3)); pon(texto, "translate", `0 ${(-s * 70).toFixed(1)}px`); pon(texto, "pointerEvents", s > .6 ? "none" : ""); pon(texto, "visibility", s >= 1 ? "hidden" : ""); pon(suelo, "opacity", (1 - s).toFixed(3));
+  const video = lista && !frenado && !calma; if (!video && (calma || v > .02)) pideFin(); sinVideo = acota(sinVideo + (!video && finListo && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .38, .64));   // si el video todavía no llega, la foto de la nave terminada hace su lugar
+  pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(fin, "opacity", (video ? f : +(f > 0)).toFixed(3));
+  dice(calma ? +(v > .75) : tramo(v, .97, DICHA)); pon(baja, "opacity", (suave(tramo(v, 1.18, 1.24)) * (1 - suave(tramo(v, 1.27, 1.33))) * .85).toFixed(3));
   nubes?.(t, foto.style.opacity === "" ? 1 : +foto.style.opacity, v);
   if (scrollY > arriba + por.offsetHeight + pantalla * .3) { dormida = true; return false; }
 }
@@ -89,15 +87,15 @@ addEventListener("scroll", despierta, { passive: true }); addEventListener("resi
 const muestra = document.createElement("canvas"), lee = muestra.getContext("2d", { willReadFrequently: true }), vistos = new Map(); let celda = null, marco = null, cw = 128, ch = 80, cual = "";
 function miraCielo() {
   const r = marco ||= medio.getBoundingClientRect(); if (!lista || !film.videoWidth || !r.width) return null; const n = Math.floor(film.currentTime * CPS + .001), id = `${n}:${Math.round(r.width)}x${Math.round(r.height)}`; if (id === cual) return celda; cual = id; cw = 128; ch = Math.max(1, Math.round(128 * r.height / r.width)); if (vistos.has(id)) return celda = vistos.get(id);
-  try { const a = film.videoWidth, b = film.videoHeight, sw = Math.min(a, b * r.width / r.height), sh = Math.min(b, a * r.height / r.width); if (muestra.width !== cw || muestra.height !== ch) { muestra.width = cw; muestra.height = ch; } const [fx, fy] = foco(getComputedStyle(film).objectPosition); lee.drawImage(film, (a - sw) * fx, (b - sh) * fy, sw, sh, 0, 0, cw, ch); const d = lee.getImageData(0, 0, cw, ch).data; celda = new Uint8Array(cw * ch); for (let i = 0; i < celda.length; i++) { const R = d[i * 4], G = d[i * 4 + 1], B = d[i * 4 + 2]; celda[i] = +(B > 100 && B > R + 45 && B > G + 15); } vistos.set(id, celda); } catch { celda = null; }
+  try { const a = film.videoWidth, b = film.videoHeight, sw = Math.min(a, b * r.width / r.height), sh = Math.min(b, a * r.height / r.width); if (muestra.width !== cw || muestra.height !== ch) { muestra.width = cw; muestra.height = ch; } const [fx, fy] = foco(getComputedStyle(film).objectPosition); lee.drawImage(film, (a - sw) * fx, (b - sh) * fy, sw, sh, 0, 0, cw, ch); const d = lee.getImageData(0, 0, cw, ch).data; celda = new Uint8Array(cw * ch); for (let x = 0; x < cw; x++) for (let i = x, tierra = false; i < celda.length; i += cw) { const R = d[i * 4], G = d[i * 4 + 1], B = d[i * 4 + 2]; tierra ||= G >= B; celda[i] = +(!tierra && B > 100 && B > R + 45 && B > G + 15); } vistos.set(id, celda); } catch { celda = null; }
   return celda;
 }
 addEventListener("scroll", () => { marco = null; }, { passive: true }); addEventListener("resize", () => { marco = null; vistos.clear(); cual = ""; });
-const cabeAbajo = (x, y) => { if (ahora > .965 || calma) return 1; const c = miraCielo(); if (!c) return 1; const r = marco ||= medio.getBoundingClientRect(), i = acota(Math.round((x - r.left) / r.width * cw - .5), 0, cw - 1), j = acota(Math.round((y - r.top) / r.height * ch - .5), 0, ch - 1); return c[j * cw + i]; };
-const perfil = { ancho: null, alto: null };                               // el horizonte de la foto fija: en cada columna, hasta dónde baja el cielo
-for (const k in perfil) perfil[k] = cielos[k].perfil;
+const cabeAbajo = (x, y) => { const c = calma ? null : miraCielo(); if (!c) return 0; const r = marco ||= medio.getBoundingClientRect(), i = acota(Math.round((x - r.left) / r.width * cw - .5), 0, cw - 1), j = acota(Math.round((y - r.top) / r.height * ch - .5), 0, ch - 1); return c[j * cw + i]; };
+const perfil = { ancho: null, alto: null };                               // en cada columna de la foto fija, hasta dónde baja el cielo libre: las lomas o lo que está en obra
+for (const k in perfil) perfil[k] = cielos[k].cosas || cielos[k].perfil;
 const cabeArriba = (x, y) => { if (scrollY > 8 || !foto.naturalWidth) return 0; const r = foto.getBoundingClientRect(), k = Math.max(r.width / foto.naturalWidth, r.height / foto.naturalHeight), [fx, fy] = foco(getComputedStyle(foto).objectPosition), u = (x - r.left - (r.width - foto.naturalWidth * k) * fx) / (foto.naturalWidth * k), v = (y - r.top - (r.height - foto.naturalHeight * k) * fy) / (foto.naturalHeight * k), p = perfil[alto.matches ? "alto" : "ancho"]; return u < 0 || u > 1 ? 0 : +(v < p[Math.min(p.length - 1, Math.floor(u * p.length))]); };
-const rastro = estela($("#portada-estela"), { activa: () => !clase.contains("puntos") && (ahora > .85 || ahora < .02), cabe: (x, y) => ahora > .85 ? cabeAbajo(x, y) : cabeArriba(x, y) });
+const rastro = estela($("#portada-estela"), { activa: () => !clase.contains("puntos") && (ahora > .97 || ahora < .02), cabe: (x, y) => ahora > .97 ? cabeAbajo(x, y) : cabeArriba(x, y) });
 
 /* ——— La foto fija se mueve apenas, en contra del cursor ——— */
 if (fino() && !calma) {
@@ -119,12 +117,12 @@ async function entraTira() {
   tira.classList.add("entra"); void tira.offsetWidth; tira.classList.remove("espera"); await espera(2600); tira.classList.remove("entra"); $$("li", tira).forEach(l => { l.style.transitionDelay = ""; });
 }
 
-/* ——— «Cómo trabajamos»: baja solo hasta que la frase queda completa; cualquier gesto lo suelta ——— */
+/* ——— «Cómo trabajamos»: baja solo, la nave se arma a paso parejo y se detiene con la frase completa; cualquier gesto lo suelta ——— */
 $(".portada-flecha", por).append($(".portada-flecha svg", por).cloneNode(true));
 $(".portada-mas", por).addEventListener("click", async e => {
   e.preventDefault(); e.stopPropagation(); if (calma) return scrollTo(0, parada()); const suelta = () => detente(), G = ["wheel", "touchstart", "keydown"]; G.forEach(g => addEventListener(g, suelta, { capture: true, passive: true, once: true }));
   if (scrollY < 2) scrollTo(0, 2); const t = performance.now(); while (lista && !frenado && modo !== "vuelo" && performance.now() - t < 400) await espera(16);
-  await irA(parada(), chico.matches ? 2000 : 3200, n => n < .3 ? 5.128 * n * n : 1 - 2.2426 * (1 - n) ** 4); G.forEach(g => removeEventListener(g, suelta, { capture: true }));
+  await irA(parada(), chico.matches ? 3200 : 4200, n => n < .12 ? 5.274 * n * n : n < .7 ? 1.2658 * (n - .06) : 1 - 2.1097 * (1 - n) ** 2); G.forEach(g => removeEventListener(g, suelta, { capture: true }));
 });
 
 /* ——— Un empujón fuerte de la rueda no se salta la frase: se detiene cuando está completa y sigue con el siguiente empujón ——— */
