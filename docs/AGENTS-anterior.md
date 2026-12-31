@@ -9,17 +9,6 @@ y `docs/PATRON-DIBUJOS.md` (las texturas y los efectos que lleva todo dibujo de 
 ## Quién es el cliente y cómo trabajar con él
 
 - El cliente es **Max** (correo ventas@gruporebimo.com, GitHub `maxmarqueza`). Habla español de México. **No es técnico.**
-- **Respuestas siempre breves y concisas** (regla firme, la pidió dos veces): 2 a 5 líneas. Qué cambió en una frase,
-  una pregunta si hace falta, y el siguiente paso. Sin tablas, sin términos técnicos (códecs, fps, archivos, commits)
-  salvo que los pida. No recapitular lo ya hecho.
-- **Hacer, no instruir.** Max quiere que el agente haga el trabajo (editar, publicar, verificar), no que le dé pasos.
-  Solo pedirle algo cuando sea imposible para el agente (escribir sus contraseñas, CAPTCHA, iniciar sesión, pagar).
-- **Siempre cerrar con el siguiente paso.**
-- **El sitio completo se hace con un chat por sección (Max, 2026-12-24):** «Quiero que hagas un un plan para todas las paginas, sub paginas y menus del sitio web […] Y quiero que deleges a
-  distintos agentes/chats secciones del sitio web. Cada agente/chat para cada seccion debe trabajar con razonamiento Extra. Y no debe parar hasta terminar a la perfeccion todo. Se tienen que auto analizar la
-  seccion y si hay algo que corregir y mejorar lo hacen hasta dejarlo perfecto. Quiero que sean diseños sumamente limpios con diseño/formato institucional . Se tiene que ver muy avanzado, profesional e impactante.»
-  Plan, menús y reparto: `docs/SITIO.md`. Reglas, piezas y revisión para esos chats: `sitio/GUIA.md` (donde difiera de este archivo, manda la guía). Sustituye a «sección por sección» y a las opciones A/B/C, salvo que Max pida opciones de algo.
-- Ir anotando en `docs/` cada decisión nueva (bitácora y pendientes) sin que lo pida.
 - **Créditos:** nunca generar video (ni gastos grandes en Higgsfield) sin que Max lo autorice explícitamente;
   decirle antes el costo en créditos. Un «listo» al mandar material no es autorización.
 

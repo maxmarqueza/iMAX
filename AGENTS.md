@@ -32,18 +32,6 @@ Documentos, en este orden: `rediseno/docs/REFERENCIA.md` (cómo es y cómo se mu
 11. **Contacto:** WhatsApp 33 1467 1188 (`https://wa.me/523314671188`). No hay correo ni teléfono fijo. La razón social, el domicilio y quién atiende los asuntos de privacidad (Max, 2026-12-26) salen solo en el aviso de privacidad y en su versión corta, junto a los formularios; se cambian en `rediseno/comun/mapa.json`, «empresa».
 12. Textos en español de México, tuteando, claros y sin palabras de relleno. No menciones la referencia en el sitio.
 
-## Cómo trabaja cada agente (obligatorio, en este orden)
-
-**Instrucciones de Max (30/12/2026):** mandan las de su configuración general; copia en [docs/equipo/APRENDIZAJE.md](docs/equipo/APRENDIZAJE.md). Sustituyen a cualquier método anterior. Donde este archivo dice «agente», es quien haga el trabajo.
-
-1. **Comprensión global.** Recorre **toda** la referencia, no solo tu parte: inicio, los cuatro productos, las industrias, el caso, nosotros, vacantes, recursos, seguridad, legales, 404, menús, ventana de contacto, celular. Baja lento, sube, pasa el cursor, haz clic. Las capturas quietas no bastan.
-2. **Investigación especializada.** Regresa a tu sección y estúdiala las veces que haga falta: antes, durante y después del scroll, qué aparece, qué se superpone, qué se transforma, cuánto dura y cómo se desacelera, en 1440×900, 820×1180 y 390×844.
-3. **Documentación técnica** en `rediseno/docs/entregas/NN.md`, antes de construir: estructura, medidas, letra, colores, recursos, animaciones con tiempos, interacciones, scroll, transiciones y versión de celular.
-4. **Desarrollo** con las piezas de `rediseno/comun/` y la misma estructura, proporciones y comportamiento que tu referencia.
-5. **Control de calidad.** Compara lado a lado con el mismo tamaño de pantalla y en la misma posición (`compara.cjs`), escribe las diferencias, corrígelas y repite hasta que no queden diferencias importantes. Prueba también al subir, en tableta, en celular, con teclado y con «reducir movimiento».
-
-No entregues algo solo porque funciona: tiene que verse y moverse como la referencia, con nuestra información.
-
 ## Cómo se arma y se prueba
 
 La base compartida (`rediseno/comun/`) ya está terminada y todo está en `main`: no hay ramas por agente que traer. Se trabaja en la misma carpeta, nunca dos en el mismo archivo a la vez.
@@ -60,6 +48,8 @@ node toca.cjs primero / menu guion.js            # graba mientras corre un guion
 
 Opciones de tamaño: `1440 900`, `820 1180 cel`, `390 844 cel`. Todo sale en `rediseno/capturas/`. Una página a la vez y sin prisa: no satures el sitio de referencia.
 
+Antes de dar algo por bueno se compara con la referencia (`compara.cjs`) en 1440×900, 820×1180 y 390×844, y se prueba también al subir, con teclado y con «reducir movimiento».
+
 Chromium y Playwright ya vienen instalados; no los reinstales. Aquí no hay tarjeta de video: los efectos con WebGL corren lento, no los juzgues por la fluidez de la captura.
 
 ## Entrega
@@ -67,7 +57,3 @@ Chromium y Playwright ya vienen instalados; no los reinstales. Aquí no hay tarj
 - Confirma en español, con mensajes que digan qué cambió para quien ve el sitio. Sube seguido a tu rama.
 - `rediseno/docs/entregas/NN.md` lleva: documentación técnica, qué se construyó, comparación (diferencias encontradas, corregidas y las que quedan, con el porqué), verificaciones (qué se probó, en qué tamaños y con qué resultado) y peticiones al coordinador.
 - Si algo de la plataforma no te deja hacer algo, dilo tal cual; no simules pruebas ni resultados.
-
-## Cómo hablar con Max, si te escribe
-
-Español de México, sin tecnicismos, 2 a 5 líneas y siempre con el siguiente paso. No es técnico: haz el trabajo, no le des instrucciones. Si pide un cambio global, pásaselo al coordinador.

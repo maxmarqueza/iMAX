@@ -10,8 +10,8 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 ## Para retomar (2026-12-29)
 
 - El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 227d1b9). Todo está en `main`; no quedó ningún encargo a medias.
-- Instrucciones de Max (2026-12-30): solo valen las de su configuración general, en versión corta; copia en `docs/equipo/APRENDIZAJE.md`.
 - **Google Search Console, hecho el 2026-12-28:** solo unoimax.com, como pidió Max, con su cuenta de Google. El registro TXT `google-site-verification` de GoDaddy no se quita: con él Google comprueba que el dominio es suyo. Se envió `https://unoimax.com/sitemap.xml` y se pidió que revise la portada; falta que Google lo lea y meta las páginas a su buscador (ese día la portada todavía no estaba). grupoimax.mx no se da de alta.
+- **Aprendido con Google:** en Search Console, «Cualquier proveedor de DNS» da el registro para ponerlo a mano, sin darle a Google acceso a GoDaddy. Al día siguiente del alta es muy pronto para revisar.
 - **Lo que sigue:** a partir del 2027-01-04, entrar a Search Console y ver si Google ya leyó el mapa del sitio y si la portada ya sale en su buscador. Si el mapa sigue en «No se ha podido obtener», enviarlo otra vez. No proponer dar de alta otros sitios: Max ya decidió que solo unoimax.com.
 - **Revisado el 2026-12-29:** las 20 páginas del mapa abren bien y el mapa está sano; Google todavía no lo lee («No se ha podido obtener») y su informe de páginas sigue en proceso. No se reenvió nada.
 - **Falta de Max:** naves o lotes disponibles, ciudades e industrias que atiende, condiciones de renta y venta, y de preferencia que un abogado vea el aviso de privacidad y los términos.
