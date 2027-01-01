@@ -50,14 +50,14 @@ const guia = $("#guia"); if (guia) {
   const QUE = { renta: ["rentar", "Renta de naves", "/recursos/paisajes/renta.webp"], venta: ["comprar", "Venta de naves", "/recursos/paisajes/venta.webp"], obra: ["construir a la medida", "Construcción", "/recursos/paisajes/construccion.webp"] };
   const GRANDE = { renta: ["Rentar", "Con contrato", "en vez de compra", "Sin obra", "la nave ya existe"], venta: ["Comprar", "Tuya", "la nave y su terreno", "Sin obra", "la nave ya existe"], obra: ["Construir", "A tu medida", "desde el piso", "Con tiempo", "primero se proyecta"] };
   const PORQUE = {
-    "ya mio comun": ["venta", "Una nave terminada te deja operar sin esperar una obra, y se queda como patrimonio de tu empresa."],
-    "ya mio especial": ["venta", "Empieza por una nave terminada que se pueda adecuar. Si ninguna aguanta lo que necesitas, el siguiente paso es construirla."],
-    "ya igual comun": ["renta", "Es lo más directo: la nave ya está terminada, firmas y te instalas."],
-    "ya igual especial": ["renta", "Lo primero es ver si una nave terminada admite tus adecuaciones. Ten claro qué altura, qué peso y cuánta energía necesitas."],
-    "puedo mio comun": ["venta", "Compara antes de construir: si ya hay una nave que te sirve, comprarla es más corto. Si no aparece, la hacemos en tu terreno o en uno de los nuestros."],
-    "puedo mio especial": ["obra", "Tienes tiempo y una operación que no cabe en cualquier lado. Conviene proyectarla desde el piso, en tu terreno o en uno de los nuestros."],
-    "puedo igual comun": ["renta", "Con tiempo a favor puedes escoger mejor la zona y negociar con calma. No necesitas construir para lo que haces."],
-    "puedo igual especial": ["obra", "Se puede construir a tu medida y que la ocupes con un contrato de renta. A cambio suele firmarse por más tiempo."]
+    "ya mio comun": ["venta", "Operas sin esperar una obra y la nave se queda en tu empresa."],
+    "ya mio especial": ["venta", "Busca una que se pueda adecuar. Si ninguna sirve, se construye."],
+    "ya igual comun": ["renta", "Es lo más directo: firmas y te instalas."],
+    "ya igual especial": ["renta", "Primero, ver si la nave admite tus adecuaciones."],
+    "puedo mio comun": ["venta", "Si ya hay una que te sirve, comprarla es más corto."],
+    "puedo mio especial": ["obra", "Tienes tiempo y una operación especial. Conviene desde cero."],
+    "puedo igual comun": ["renta", "Con tiempo escoges mejor la zona y negocias con calma."],
+    "puedo igual especial": ["obra", "Se construye a tu medida y la rentas, casi siempre a mayor plazo."]
   };
   const n = g => $(`[data-g=${g}]`, guia), marco = $(".guia-marco", guia), foto = $("img", marco), va = $(".guia-va", guia), vale = k => guia.elements[k].value; let turno = 0, camino = "renta";
   // al contestar la tercera, las preguntas dejan su lugar al resultado; con teclado se quedan, para no quitarle el foco a nadie
