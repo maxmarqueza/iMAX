@@ -7,7 +7,7 @@
 
 Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/entregas/<su número>.md`.
 
-## Para retomar (2026-12-29)
+## Para retomar (2026-12-31)
 
 - El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 2fe6fa2, 2026-12-31). Todo está en `main`; no quedó ningún encargo a medias.
 - **Google Search Console, hecho el 2026-12-28:** solo unoimax.com, como pidió Max, con su cuenta de Google. El registro TXT `google-site-verification` de GoDaddy no se quita: con él Google comprueba que el dominio es suyo. Se envió `https://unoimax.com/sitemap.xml` y se pidió que revise la portada; falta que Google lo lea y meta las páginas a su buscador (ese día la portada todavía no estaba). grupoimax.mx no se da de alta.
@@ -16,6 +16,7 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 - **Revisado el 2026-12-29:** las 20 páginas del mapa abren bien y el mapa está sano; Google todavía no lo lee («No se ha podido obtener») y su informe de páginas sigue en proceso. No se reenvió nada.
 - **Falta de Max:** naves o lotes disponibles (el 2026-12-31 dijo «Aún no hay naves» y que el inventario queda para después), condiciones de renta y venta, y de preferencia que un abogado vea el aviso de privacidad y los términos.
 - **Portada nueva, publicada el 2026-12-31:** la nave se arma con el scroll una carretera llega hasta su portón y al final la vista sube al cielo, donde sale la frase. Max la pidió ese día; ya no vale el «Déjala así» de la anterior. Max dio su visto bueno: «Sí, publícala». Cómo es: `docs/entregas/00.md`; cómo se dibuja: `herramientas/dibujo/LEEME.md`, «La portada».
+- **Portada, tercera vuelta (2026-12-31, sin publicar):** cielo con nubes dibujadas en vivo, aire que mueve el cursor, sin vehículos y con la obra que arranca sola. Está en `main` y en la vista previa privada de Max; falta que diga si se publica.
 - Las pruebas del sitio en vivo están solo en la Mac de Max, en `rediseno/capturas/pruebas-en-vivo/` (git las ignora).
 
 ## Configuración de todos los agentes
@@ -168,3 +169,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-31. Textos. Max: «Entre menos texto y más conciso sea mejor.» Se acortaron los de Inicio, Nosotros y la pregunta nueva. Sin publicar.
 - 2026-12-31. Textos de todo el sitio. Con su «Sí, recórtalos. Acorto todas las páginas y te las enseño; no publico todavía», se acortaron todas las páginas: de unas 13,100 a unas 8,700 palabras. El aviso de privacidad y los términos se quedan enteros. En Preguntas y Glosario, los datos para buscadores llevan el mismo texto que la página: si cambia uno, cambia el otro. Revisado en los tres tamaños, sin errores ni desbordes. Sin publicar: falta su permiso.
 - 2026-12-31. Con su «Sí, publícalos», se publicaron los textos cortos de todo el sitio y la cobertura en todo México (`gh-pages` 2fe6fa2; lo anterior, 9571413). En vivo: archivos idénticos a los armados y 19 páginas sin errores en 1440×900 y 390×844.
+- 2026-12-31. Portada, el cielo y la obra. Max: «que puedes mejorar de la portada. Me gustaría que mejoraras mucho más el detalle del cielo, las partículas, cuando mueves el cursor como en la pantalla de la portada de primero.com. Es importante que quede impresionante. Y no quiero que haya movimiento de carros y trailers. Quiero que el enfoque sea en la nave industrial, que se vea el proceso de cómo se va construyendo.» Se volvió a filmar con programa propio y sin créditos, sin camiones, tráileres ni revolvedora y con el cielo limpio; al abrir la página, la obra arranca sola, de las columnas a las armaduras. Las nubes se dibujan en vivo, trazo por trazo (`paginas/inicio/cielo.js`), y el cursor mueve el aire: deja un cometa de cuadritos y deshace las nubes por donde pasa. Si el navegador no puede, quedan en foto. Cómo es: `docs/entregas/00.md`. Sin publicar: falta su permiso.

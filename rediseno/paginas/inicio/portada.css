@@ -8,8 +8,8 @@
 .portada-medio :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco); }
 .portada-vuelo { opacity: 0; } .portada-vuelo.lista { opacity: 1; } .portada-fin { opacity: 0; }
 .portada-foto { z-index: 1; }
-.portada-viva { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; max-width: none; opacity: 0; pointer-events: none; }
-.portada-medio > .estela { z-index: 2; }
+.portada-arranque { z-index: 1; opacity: 0; }
+.portada-nubes { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .portada-sombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #00266924, #00266900 18%); }
 /* al empezar a bajar pasa una nube por detrás de la barra: se atenúa ahí para que las ligas se lean, hasta que la barra trae su propia franja o se esconde */
 .portada-sombra::before { content: ""; position: absolute; inset: 0 0 auto; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 94 186 / .74) 46%, rgb(1 96 190 / 0)); opacity: 0; transition: opacity .35s var(--curva-ui); }
@@ -17,6 +17,7 @@ html:has(.barra:not(.suelta, .recogida)) .portada.anda .portada-sombra::before {
 /* en ventanas más anchas que altas la nube grande queda detrás de «WhatsApp»: se deshace hacia arriba para que las ligas de la derecha se lean */
 @media (min-aspect-ratio: 5/4) { .portada-sombra::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 46%; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 93 185 / .74) 44px, rgb(1 96 190 / 0)); -webkit-mask: linear-gradient(to right, transparent, #000 44%); mask: linear-gradient(to right, transparent, #000 44%); transition: opacity .35s var(--curva-ui); } .portada.anda .portada-sombra::after { opacity: 0; } }
 .portada-suelo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #0a16006b, #0a16001f 14%, #0a160000 26%); }
+@media (min-width: 901px) and (min-aspect-ratio: 19/10) { .portada-suelo { background: linear-gradient(to top, #0a1600c7, #0a160099 9%, #0a160033 15%, #0a160000 21%); } .portada-tira-nota { position: absolute; clip-path: inset(50%); } }   /* en ventanas bajas la tira cae sobre la tierra clara: ahí la sombra es más fuerte, y el letrero de la tira no se encima en la nave */
 .portada-grano { position: absolute; inset: -256px; pointer-events: none; mix-blend-mode: overlay; opacity: .06; }
 .portada-grano::before { content: ""; position: absolute; inset: 0; background-image: var(--grano-cielo, none); background-size: var(--grano-t, 128px) var(--grano-t, 128px); animation: portada-grano 1s steps(1) infinite; }
 @keyframes portada-grano { 0% { translate: 0 0 } 10% { translate: -58px 41px } 20% { translate: 91px -104px } 30% { translate: -133px -52px } 40% { translate: 31px 147px } 50% { translate: 149px 26px } 60% { translate: -22px -158px } 70% { translate: 112px 127px } 80% { translate: -166px -13px } 90% { translate: 67px -79px } }
@@ -30,6 +31,9 @@ html.puntos .portada-puntos { display: block; }
 .portada-texto::before { content: ""; flex: 1 1 0; order: -1; }
 .portada-texto::after { content: ""; flex: 1.1 1 0; min-height: 24px; order: 1; }
 @media (min-width: 641px) and (max-aspect-ratio: 4/5) { .portada-texto::before { flex-grow: .42; } }   /* en tableta parada el título va en el cielo, arriba de la obra */
+@media (min-width: 901px) and (min-aspect-ratio: 5/4) and (max-width: 1640px) { .portada-texto::after { flex-grow: 1.4; } }   /* en laptops el texto sube un poco: los botones no tocan la grúa */
+@media (min-width: 901px) and (min-aspect-ratio: 5/4) and (max-height: 740px) { .portada-texto { row-gap: 18px; padding-top: calc(56px + 2vh); } .portada-texto::after { flex-grow: 1.7; } }
+@media (min-width: 901px) and (min-aspect-ratio: 19/10) { .portada-texto::after { flex-grow: 1.5; } } @media (min-width: 901px) and (min-aspect-ratio: 19/10) and (max-height: 800px) { .portada-texto::after { flex-grow: 2.4; } }
 .portada-titulo { font: 400 clamp(2.4rem, calc(2.9vw + 26px), 6.4rem)/.94 var(--letra); letter-spacing: -.025em; text-wrap: balance; max-width: 16.5em; transition: opacity .9s var(--curva) .1s, translate 1.1s var(--curva) .1s; }
 .portada-lado { display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vh, 30px); max-width: 46rem; margin-top: -.4em; }
 .portada-nota { max-width: 26rem; font-size: 1.0625rem; line-height: 1.35; text-wrap: balance; transition: opacity .9s var(--curva) .35s, translate 1.1s var(--curva) .35s; }
@@ -118,6 +122,7 @@ html.js .frase:not(.partida) { visibility: hidden; }
   .frase { font-size: clamp(1.7rem, min(8.2vw, 4.5svh), 2.6rem); }
 }
 @media (min-width: 641px) and (max-width: 900px) and (orientation: landscape) { .portada-texto::after { flex-grow: 2.5; } }
+@media (max-height: 430px) and (orientation: landscape) { .portada { --foco: 50% 75%; } .portada-tira { display: none; } .portada-nota { max-width: none; } .portada-suelo { background: radial-gradient(130% 50% at 50% 30%, #0034966b, #0034962e 60%, #00349600); } .portada-suelo::after { display: none; } .portada-texto { row-gap: 12px; padding-top: 50px; } .portada-texto::after { flex-grow: 8; } .portada-titulo { font-size: 2.2rem; } .portada-lado { gap: 14px; } }   /* teléfono acostado: sin la tira, para que se vea la obra, y con la liga sobre el cielo */
 @media (max-height: 500px) and (orientation: landscape) { .frase { font-size: 1.4rem; } .frase-parte + .frase-parte { margin-top: .4em; } }
 
 @media (prefers-reduced-motion: reduce) {

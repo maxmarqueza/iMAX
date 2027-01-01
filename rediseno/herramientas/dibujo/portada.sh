@@ -1,15 +1,16 @@
 #!/bin/bash
 # portada.sh <binario de haz.sh> <carpeta de trabajo> paso…   la portada completa, sin créditos
-# pasos: fotos (un minuto) · ancha y alta (las dos películas, de 25 a 40 minutos cada una; si se cortan, siguen donde iban) · pon (deja todo en el sitio)
+# pasos: fotos (un minuto) · arranque (la obra que empieza sola al abrir la página, en los dos formatos) · ancha y alta (las dos películas del scroll, de media hora a hora y media cada una según qué tan ocupada esté la máquina; si se cortan, siguen donde iban) · pon (deja todo en el sitio)
+# El cielo sale limpio a propósito: las nubes se dibujan en vivo en la página (paginas/inicio/cielo.js). Si cambia la cámara, hay que volver a sacar hacia dónde mira: <binario> angulos 64 > paginas/inicio/camara.json
 set -e; B="$1" T="$2"; shift 2; A="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$A/../.." && pwd)"; mkdir -p "$T"
 foto() { "$B" $1 $2 $3 $4 $5 "$T/$6.ppm"; }
 codifica() { ffmpeg -nostdin -v error -y -i "$1" -an -c:v libx264 -preset slow -profile:v high -level 5.0 -crf $3 -refs 3 -x264-params "me=umh:subme=9:trellis=2:bframes=0:keyint=6:min-keyint=4:scenecut=0:rc-lookahead=6" -vf "scale=in_color_matrix=bt709:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 -color_range tv -movflags +faststart "$2"; }   # con esa curva (la de las fotos) el video se ve del mismo color que la foto fija; con bt709 los navegadores lo aclaran
+corre() { ffmpeg -nostdin -v error -y -r 30 -i "$1" -an -c:v libx264 -preset slow -profile:v high -level 5.0 -crf $3 -x264-params "me=umh:subme=9:trellis=2:keyint=60:scenecut=0" -vf "scale=in_color_matrix=bt709:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 -color_range tv -movflags +faststart "$2"; }   # el arranque se ve de corrido, a 30 cuadros por segundo
 for p in "$@"; do case $p in
- fotos) foto portada 0 2880 1824 4 ancha0; foto portada 1 1920 1216 4 ancha1; foto vuelo .9019 1920 1216 4 ancha2; foto portada-alto 0 1440 3120 4 alta0; foto portada-alto 1 900 1950 4 alta1; foto vuelo-alto .9019 900 1950 4 alta2   # 0: la obra que empieza; 1: la nave terminada; 2: el cielo con la frase completa
-  foto vuelo .5214 1920 1216 4 comparte; ARMADO=-1 foto portada 0 2880 1824 2 ancha0-sin; ARMADO=-1 foto portada-alto 0 1440 3120 2 alta0-sin;;
- ancha) bash "$A/../paisaje/filma.sh" "$B" vuelo 1920 1216 3 600 "$T/ancha" 60;;
- alta) bash "$A/../paisaje/filma.sh" "$B" vuelo-alto 900 1950 3 600 "$T/alta" 60;;
- pon) F="node $A/foto.mjs"; P="$R/recursos/paisajes"; $F "$T/ancha0.ppm" "$P/inicio.webp" 79; $F "$T/ancha1.ppm" "$P/inicio-fin.webp" 78; $F "$T/alta0.ppm" "$P/inicio-alto.webp" 78; $F "$T/alta1.ppm" "$P/inicio-fin-alto.webp" 78; $F "$T/ancha2.ppm" "$P/inicio-cielo.webp" 80; $F "$T/alta2.ppm" "$P/inicio-cielo-alto.webp" 80; $F "$T/comparte.ppm" "$R/recursos/compartir/paisajes-inicio.jpg" 84 1200 630 .8
-  node "$A/../paisaje/cielos.mjs" "$T/ancha0.ppm" "$T/ancha0-sin.ppm" "$T/alta0.ppm" "$T/alta0-sin.ppm" "$R/paginas/inicio/cielos.json"
-  codifica "$T/ancha/maestro.mp4" "$R/recursos/portada/vuelo.mp4" 28 & codifica "$T/alta/maestro.mp4" "$R/recursos/portada/vuelo-alto.mp4" 27.5; wait $!; ls -la "$R/recursos/portada";;
+ fotos) foto portada 0 2880 1824 4 ancha0; foto portada 1 1920 1216 4 ancha1; foto vuelo 1 960 608 3 ancha2; foto portada-alto 0 1440 3120 4 alta0; foto portada-alto 1 900 1950 4 alta1; foto vuelo-alto 1 450 975 3 alta2; foto arranque 0 960 608 3 ancha3; foto arranque-alto 0 450 975 3 alta3;;   # 0: la obra como queda al abrir; 1: la nave terminada; 2: el cielo del final; 3: el terreno antes de la obra, para los puntitos de la entrada
+ arranque) for q in "arranque 1920 1216" "arranque-alto 900 1950"; do set -- $q; bash "$A/../paisaje/filma.sh" "$B" $1 $2 $3 3 165 "$T/$1" 55; done;;
+ ancha) bash "$A/../paisaje/filma.sh" "$B" vuelo 1920 1216 3 536 "$T/ancha" 67;;
+ alta) bash "$A/../paisaje/filma.sh" "$B" vuelo-alto 900 1950 3 536 "$T/alta" 67;;
+ pon) F="node $A/foto.mjs"; P="$R/recursos/paisajes" O="$R/recursos/portada"; $F "$T/ancha0.ppm" "$P/inicio.webp" 79; $F "$T/ancha1.ppm" "$P/inicio-fin.webp" 78; $F "$T/alta0.ppm" "$P/inicio-alto.webp" 78; $F "$T/alta1.ppm" "$P/inicio-fin-alto.webp" 78; $F "$T/ancha2.ppm" "$P/inicio-cielo.webp" 80; $F "$T/alta2.ppm" "$P/inicio-cielo-alto.webp" 80; $F "$T/ancha3.ppm" "$P/inicio-terreno.webp" 62; $F "$T/alta3.ppm" "$P/inicio-terreno-alto.webp" 62
+  codifica "$T/ancha/maestro.mp4" "$O/vuelo.mp4" 28 & codifica "$T/alta/maestro.mp4" "$O/vuelo-alto.mp4" 27.5 & corre "$T/arranque/maestro.mp4" "$O/arranque.mp4" 25 & corre "$T/arranque-alto/maestro.mp4" "$O/arranque-alto.mp4" 25 & wait; "$B" angulos 64 > "$R/paginas/inicio/camara.json"; ls -la "$O";;
 esac; done
