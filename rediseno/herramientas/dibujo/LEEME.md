@@ -30,7 +30,7 @@ Dibuja por código, con la misma mano que la portada (`../paisaje/`), naves, pat
 
 `portada.h` lleva la carretera, la nave que se arma, los camiones y las cámaras, sobre las lomas y las nubes de siempre (`../paisaje/`). Todo es función del avance: cada cuadro se arma desde cero, así que al subir se desarma igual y las películas se pueden filmar por tramos.
 
-- `portada <p>` recibe el avance de la historia (0 a 1); `vuelo <t>`, el del video. `TARMA` (.72) es la parte del video que dura el armado: es la misma que `CORTE` en `paginas/inicio/portada.js`; si se cambia una, se cambia la otra.
+- `portada <p>` recibe el avance de la historia (0 a 1); `vuelo <t>`, el del video. `CARMA`, `CALZA`, `VALZA` y `VFIN` dicen en qué cuadro termina el armado, en cuál termina la subida al cielo y a cuántas pantallas de scroll; son los mismos números que en `paginas/inicio/portada.js`: si se cambian en uno, se cambian en el otro. Las nubes se graban una sola vez al abrir la película, así que todas deben existir desde el primer cuadro.
 - `K` y `KA` son los pasos de las cámaras, ancha y alta; `Q`, el eje de la carretera; `VIENTO`, cuánto se recorren las nubes.
 - Para probar: `CAMARA="x,y,z,giro,sube,campo"` pone la cámara donde quieras, `ARMADO=<0 a 1>` fija la obra (−1 la quita, con todo y grúas) y `AVISA=1` dice cuánto mide la carretera y qué tan centrada queda cada caja en su andén.
 - Los videos van etiquetados con la curva de color de las fotos (`iec61966-2-1`, en `portada.sh`). Con `bt709`, Chrome y Safari los aclaran y se nota el brinco entre la foto fija y la película.

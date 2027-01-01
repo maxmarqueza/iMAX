@@ -1,4 +1,4 @@
-// La portada: puntitos que dibujan el paisaje, la nave que se arma con el scroll, frase palabra por palabra, onda y estela sobre el cielo, y la hoja que sube encima.
+// La portada: puntitos que dibujan el paisaje, la nave que se arma con el scroll, la vista que sube al cielo, la frase palabra por palabra, onda y estela, y la hoja que sube encima.
 import { $, $$, raiz, quieto, fino, acota, suave, tramo, mezcla, cuadro, espera, copiable, foco } from "../../comun/guion/utiles.js";
 import { irA, detente, alRodar } from "../../comun/guion/rueda.js";
 import { estela, trama } from "../../comun/guion/estela.js";
@@ -7,23 +7,19 @@ import { pasoListo, llegada } from "../../comun/guion/paso.js";
 import { viva } from "./viva.js";
 import cielos from "./cielos.json";
 
-const por = $("#portada"), escena = $(".portada-escena", por), medio = $(".portada-medio", por), foto = $("#portada-foto"), film = $("#vuelo"), fin = $("#portada-fin"), suelo = $(".portada-suelo", por), grano = $(".portada-grano", por), texto = $(".portada-texto", por), baja = $(".portada-baja", por), caja = $(".portada-frase", por), frase = $("#frase"), hoja = $("#hoja"), clase = raiz.classList;
-const CPS = 48, CUADROS = 480;                                            // el video completo
-const ARMA = 1, DICHA = 1.2, FIN = 1.9, CORTE = .72;                      // en cuántas pantallas de scroll se arma la nave; luego, en veces de eso: cuándo queda completa la frase y hasta dónde llega el video. CORTE: la parte del video que es el armado (la misma que en herramientas/dibujo/portada.h)
-const cinta = v => v <= 1 ? v * CORTE : CORTE + (v - 1) / (FIN - 1) * (1 - CORTE);   // el video guarda más cuadros para el final, donde la cámara casi se detiene
+const por = $("#portada"), escena = $(".portada-escena", por), medio = $(".portada-medio", por), foto = $("#portada-foto"), film = $("#vuelo"), fin = $("#portada-fin"), cielo = $("#portada-cielo"), suelo = $(".portada-suelo", por), grano = $(".portada-grano", por), texto = $(".portada-texto", por), baja = $(".portada-baja", por), caja = $(".portada-frase", por), frase = $("#frase"), hoja = $("#hoja"), clase = raiz.classList;
+// El orden, en pantallas de scroll: se arma la nave (1), la vista sube (hasta ALZA) y, ya en el cielo, la frase (de DICE a DICHA); un descanso, y la hoja encima (el alto de .portada). FIN: hasta dónde llega el video. ARMA estira o acorta todo
+const ARMA = 1, ALZA = 1.58, DICE = 1.44, DICHA = 1.68, FIN = 2.8;
+const CPS = 48, CUADROS = 600, CARMA = 344.88, CALZA = 535;               // el video: a qué cuadro llega al terminar la nave y al terminar de subir. Son las mismas cuentas que en herramientas/dibujo/portada.h
+const cinta = v => (v <= 1 ? v * CARMA : v <= ALZA ? mezcla(CARMA, CALZA, (v - 1) / (ALZA - 1)) : mezcla(CALZA, CUADROS - 1, (v - ALZA) / (FIN - ALZA))) / (CUADROS - 1);
 const calma = quieto(), alto = matchMedia("(max-aspect-ratio: 4/5)"), chico = matchMedia("(max-width: 900px)");
 
 /* ——— Medidas ——— */
 let arriba = 0, pantalla = innerHeight; const regla = Object.assign(document.createElement("i"), { ariaHidden: "true" }); regla.style.cssText = "position:absolute;visibility:hidden;width:0;height:100svh"; por.append(regla);
-function mide() { arriba = por.offsetTop; pantalla = regla.offsetHeight || innerHeight; const h = escena.clientHeight, H = escena.clientWidth * cielos.ancho.alto / cielos.ancho.ancho; y0 = foco(getComputedStyle(foto).objectPosition)[1]; y1 = alto.matches || H < h + 2 ? y0 : acota((.935 * H - h) / (H - h), Math.max(y0, .5), 1); acomoda(); }
-/* en ventanas muy anchas o muy bajas el video se recorta de arriba y de abajo: la ventana va bajando para que la nave terminada se vea entera */
-let y0 = .5, y1 = .5; const encuadre = v => y1 - y0 < .004 ? "" : `50% ${(mezcla(y0, y1, suave(tramo(v, .4, 1.1))) * 100).toFixed(2)}%`;
+function mide() { arriba = por.offsetTop; pantalla = regla.offsetHeight || innerHeight; const h = escena.clientHeight, H = escena.clientWidth * cielos.ancho.alto / cielos.ancho.ancho; y0 = foco(getComputedStyle(foto).objectPosition)[1]; y1 = alto.matches || H < h + 2 ? y0 : acota((.935 * H - h) / (H - h), Math.max(y0, .5), 1); }
+/* en ventanas muy anchas o muy bajas el video se recorta de arriba y de abajo: la ventana va bajando para que la nave terminada se vea entera, y vuelve a subir con la vista */
+let y0 = .5, y1 = .5; const ENTERA = 1.06, encuadre = v => y1 - y0 < .004 ? "" : `50% ${(mezcla(y0, y1, suave(tramo(v, .4, ENTERA)) * (1 - suave(tramo(v, ENTERA, ALZA)))) * 100).toFixed(2)}%`;
 export const parada = () => arriba + pantalla * ARMA * DICHA + 4;          // aquí la frase ya está completa
-/* la frase queda al centro del cielo que dejan libre la barra y las lomas */
-function acomoda() {
-  const h = escena.clientHeight, w = escena.clientWidth, t = cielos[alto.matches ? "alto" : "ancho"], v = film.videoWidth || t.ancho, a = film.videoHeight || t.alto, k = Math.max(w / v, h / a), y = (h - a * k) * y1 + t.horizonte * a * k, f = frase.offsetHeight, techo = 68, aire = acota(h * .04, 24, 32), min = techo + f / 2, max = y - aire - f / 2, c = min > max ? (techo + y - aire) / 2 : acota((techo + y) / 2, min, max);
-  caja.style.setProperty("--frase-arriba", Math.max(0, Math.round(2 * c - h)) + "px"); caja.style.setProperty("--frase-abajo", Math.max(0, Math.round(h - 2 * c)) + "px");
-}
 
 /* ——— El video del vuelo: se trae completo y el scroll lo recorre cuadro por cuadro ——— */
 let lista = false, frenado = false, trayendo = false, dura = CUADROS / CPS, meta = 0, otra = false;
@@ -37,10 +33,10 @@ async function trae() {
   try {
     const f = await fetch(r, { priority: "low" }); if (!f.ok) throw new Error(f.status); const url = URL.createObjectURL(await f.blob()); film.preload = "auto"; film.src = url; if (vieja.startsWith("blob:")) URL.revokeObjectURL(vieja);
     if (film.readyState < 2) await new Promise((ok, mal) => { film.addEventListener("loadeddata", ok, { once: true }); film.addEventListener("error", mal, { once: true }); film.load(); });
-    dura = film.duration || dura; film.play()?.then(() => { film.pause(); busca(meta); }, e => { if (e?.name === "NotAllowedError" && !frenado) { frenado = true; GESTOS.forEach(g => addEventListener(g, destraba, true)); } }); film.pause(); film.currentTime = .001; lista = true; film.classList.add("lista"); trayendo = false; acomoda(); if (r !== ruta()) trae();
+    dura = film.duration || dura; film.play()?.then(() => { film.pause(); busca(meta); }, e => { if (e?.name === "NotAllowedError" && !frenado) { frenado = true; GESTOS.forEach(g => addEventListener(g, destraba, true)); } }); film.pause(); film.currentTime = .001; lista = true; film.classList.add("lista"); trayendo = false; if (r !== ruta()) trae();
   } catch { trayendo = false; if (!otra) { otra = true; setTimeout(() => lista || trae(), 4000); } else if (!film.src) derecho(r); }
 }
-function derecho(r) { film.preload = "auto"; film.src = r; film.addEventListener("loadeddata", () => { dura = film.duration || dura; lista = true; film.classList.add("lista"); acomoda(); }, { once: true }); film.load(); }   // si no se deja traer completo, se pide como cualquier video
+function derecho(r) { film.preload = "auto"; film.src = r; film.addEventListener("loadeddata", () => { dura = film.duration || dura; lista = true; film.classList.add("lista"); }, { once: true }); film.load(); }   // si no se deja traer completo, se pide como cualquier video
 alto.addEventListener("change", () => { lista = false; film.classList.remove("lista"); mide(); if (film.src) trae(); });
 const revisa = () => { if (lista && !trayendo && !document.hidden && (film.error || (film.readyState < 2 && !film.seeking))) { lista = false; trae(); } };   // al volver a la pestaña algunos teléfonos sueltan el video
 document.addEventListener("visibilitychange", revisa); addEventListener("pageshow", e => e.persisted && revisa());
@@ -69,14 +65,14 @@ function dice(w) {
 /* ——— Un cuadro ——— */
 const pon = (el, k, v) => { const m = el.__p ||= {}; if (m[k] !== v) el.style[k] = m[k] = v; };
 let ahora = 0, dormida = false, sinVideo = 0, anda = false, finListo = false;
-const pideFin = () => { if (fin.hasAttribute("src")) return; const s = fin.previousElementSibling; s.srcset = s.dataset.srcset; fin.addEventListener("load", () => { finListo = true; }); fin.src = fin.dataset.src; };   // la nave terminada, en foto: solo si el video no llega o se pidió menos movimiento
+const pideFin = () => { if (fin.hasAttribute("src")) return; for (const i of [cielo, fin]) { const s = i.previousElementSibling; s.srcset = s.dataset.srcset; i.src = i.dataset.src; } fin.addEventListener("load", () => { finListo = true; }); };   // la nave terminada y el cielo, en foto: solo si el video no llega o se pidió menos movimiento
 const avanzado = () => acota((scrollY - arriba) / (pantalla * ARMA), 0, FIN);
 function mueve(t, dt) {
-  const v = avanzado(); ahora = v; if (anda !== v > .035) por.classList.toggle("anda", anda = !anda); cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", encuadre(v)); pon(fin, "objectPosition", encuadre(FIN)); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(cinta(v) * dura, dura - .001); busca(meta);
+  const v = avanzado(); ahora = v; if (anda !== v > .035) por.classList.toggle("anda", anda = !anda); cambia(t, acota((scrollY - arriba) / (por.offsetHeight - pantalla))); pon(film, "objectPosition", encuadre(v)); pon(fin, "objectPosition", encuadre(ENTERA)); meta = modo === "foto" || modo === "vuelve" ? 0 : Math.min(cinta(v) * dura, dura - .001); busca(meta);
   const s = suave(tramo(v, 0, .2)); pon(texto, "opacity", (1 - s).toFixed(3)); pon(texto, "translate", `0 ${(-s * 70).toFixed(1)}px`); pon(texto, "pointerEvents", s > .6 ? "none" : ""); pon(texto, "visibility", s >= 1 ? "hidden" : ""); pon(suelo, "opacity", (1 - s).toFixed(3));
-  const video = lista && !frenado && !calma; if (!video && (calma || v > .02)) pideFin(); sinVideo = acota(sinVideo + (!video && finListo && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .38, .64));   // si el video todavía no llega, la foto de la nave terminada hace su lugar
-  pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(fin, "opacity", (video ? f : +(f > 0)).toFixed(3));
-  dice(calma ? +(v > .75) : tramo(v, .97, DICHA)); pon(baja, "opacity", (suave(tramo(v, 1.18, 1.24)) * (1 - suave(tramo(v, 1.27, 1.33))) * .85).toFixed(3));
+  const video = lista && !frenado && !calma; if (!video && (calma || v > .02)) pideFin(); sinVideo = acota(sinVideo + (!video && finListo && v > .3 ? 1 : -1) * dt / 260); const f = sinVideo * suave(tramo(v, .38, .64));   // si el video todavía no llega, hacen su lugar la foto de la nave terminada y luego la del cielo
+  pon(foto, "opacity", (ve * (1 - f)).toFixed(3)); if (grano) pon(grano, "opacity", (.06 + (1 - ve) * .1).toFixed(3)); pon(fin, "opacity", (video ? f : +(f > 0)).toFixed(3)); pon(cielo, "opacity", (sinVideo * suave(tramo(v, 1, 1.3))).toFixed(3));
+  dice(calma ? +(v > 1.25) : tramo(v, DICE, DICHA)); pon(baja, "opacity", (suave(tramo(v, DICHA - .02, DICHA + .04)) * (1 - suave(tramo(v, DICHA + .07, DICHA + .13))) * .85).toFixed(3));
   nubes?.(t, foto.style.opacity === "" ? 1 : +foto.style.opacity, v);
   if (scrollY > arriba + por.offsetHeight + pantalla * .3) { dormida = true; return false; }
 }
@@ -95,7 +91,7 @@ const cabeAbajo = (x, y) => { const c = calma ? null : miraCielo(); if (!c) retu
 const perfil = { ancho: null, alto: null };                               // en cada columna de la foto fija, hasta dónde baja el cielo libre: las lomas o lo que está en obra
 for (const k in perfil) perfil[k] = cielos[k].cosas || cielos[k].perfil;
 const cabeArriba = (x, y) => { if (scrollY > 8 || !foto.naturalWidth) return 0; const r = foto.getBoundingClientRect(), k = Math.max(r.width / foto.naturalWidth, r.height / foto.naturalHeight), [fx, fy] = foco(getComputedStyle(foto).objectPosition), u = (x - r.left - (r.width - foto.naturalWidth * k) * fx) / (foto.naturalWidth * k), v = (y - r.top - (r.height - foto.naturalHeight * k) * fy) / (foto.naturalHeight * k), p = perfil[alto.matches ? "alto" : "ancho"]; return u < 0 || u > 1 ? 0 : +(v < p[Math.min(p.length - 1, Math.floor(u * p.length))]); };
-const rastro = estela($("#portada-estela"), { activa: () => !clase.contains("puntos") && (ahora > .97 || ahora < .02), cabe: (x, y) => ahora > .97 ? cabeAbajo(x, y) : cabeArriba(x, y) });
+const rastro = estela($("#portada-estela"), { activa: () => !clase.contains("puntos") && (ahora > DICE || ahora < .02), cabe: (x, y) => ahora > DICE ? cabeAbajo(x, y) : cabeArriba(x, y) });
 
 /* ——— La foto fija se mueve apenas, en contra del cursor ——— */
 if (fino() && !calma) {
@@ -117,12 +113,12 @@ async function entraTira() {
   tira.classList.add("entra"); void tira.offsetWidth; tira.classList.remove("espera"); await espera(2600); tira.classList.remove("entra"); $$("li", tira).forEach(l => { l.style.transitionDelay = ""; });
 }
 
-/* ——— «Cómo trabajamos»: baja solo, la nave se arma a paso parejo y se detiene con la frase completa; cualquier gesto lo suelta ——— */
+/* ——— «Cómo trabajamos»: baja solo, la nave se arma a paso parejo, la vista sube y se detiene con la frase completa; cualquier gesto lo suelta ——— */
 $(".portada-flecha", por).append($(".portada-flecha svg", por).cloneNode(true));
 $(".portada-mas", por).addEventListener("click", async e => {
   e.preventDefault(); e.stopPropagation(); if (calma) return scrollTo(0, parada()); const suelta = () => detente(), G = ["wheel", "touchstart", "keydown"]; G.forEach(g => addEventListener(g, suelta, { capture: true, passive: true, once: true }));
   if (scrollY < 2) scrollTo(0, 2); const t = performance.now(); while (lista && !frenado && modo !== "vuelo" && performance.now() - t < 400) await espera(16);
-  await irA(parada(), chico.matches ? 3200 : 4200, n => n < .12 ? 5.274 * n * n : n < .7 ? 1.2658 * (n - .06) : 1 - 2.1097 * (1 - n) ** 2); G.forEach(g => removeEventListener(g, suelta, { capture: true }));
+  await irA(parada(), chico.matches ? 4200 : 5200, n => n < .12 ? 5.274 * n * n : n < .7 ? 1.2658 * (n - .06) : 1 - 2.1097 * (1 - n) ** 2); G.forEach(g => removeEventListener(g, suelta, { capture: true }));
 });
 
 /* ——— Un empujón fuerte de la rueda no se salta la frase: se detiene cuando está completa y sigue con el siguiente empujón ——— */

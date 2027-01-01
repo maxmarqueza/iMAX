@@ -1,7 +1,7 @@
 /* ——— Portada ———  Un tramo alto con la escena pegada: el scroll mueve el vuelo (guion en portada.js). La hoja de papel sube encima. */
 .inicio { --barras: 0px; --sobra: 0px; }
 .portada { --foco: 50% 50%; } @media (max-aspect-ratio: 4/5) and (max-width: 640px) { .portada { --foco: 50% 25%; } } @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) { .portada { --foco: 72% 50%; } } @media (max-height: 500px) and (min-aspect-ratio: 11/10) { .portada { --foco: 50% 10%; } }   /* en el teléfono, con las barras del navegador puestas, se guarda más cielo para el texto */
-.portada { position: relative; height: calc(330svh - 28px); background: var(--cielo); color: var(--nube); }
+.portada { position: relative; height: calc(382svh - 28px); background: var(--cielo); color: var(--nube); }
 .portada-pega { display: contents; }
 .portada-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--cielo); }
 .portada-medio { position: absolute; inset: 0; isolation: isolate; }
@@ -15,7 +15,7 @@
 .portada-sombra::before { content: ""; position: absolute; inset: 0 0 auto; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 94 186 / .74) 46%, rgb(1 96 190 / 0)); opacity: 0; transition: opacity .35s var(--curva-ui); }
 html:has(.barra:not(.suelta, .recogida)) .portada.anda .portada-sombra::before { opacity: 1; }
 /* en ventanas más anchas que altas la nube grande queda detrás de «WhatsApp»: se deshace hacia arriba para que las ligas de la derecha se lean */
-@media (min-aspect-ratio: 5/4) { .portada-sombra::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 46%; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 93 185 / .74) 44px, rgb(1 96 190 / 0)); -webkit-mask: linear-gradient(to right, transparent, #000 44%); mask: linear-gradient(to right, transparent, #000 44%); } }
+@media (min-aspect-ratio: 5/4) { .portada-sombra::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 46%; height: 112px; background: linear-gradient(to bottom, rgb(1 92 184 / .84), rgb(1 93 185 / .74) 44px, rgb(1 96 190 / 0)); -webkit-mask: linear-gradient(to right, transparent, #000 44%); mask: linear-gradient(to right, transparent, #000 44%); transition: opacity .35s var(--curva-ui); } .portada.anda .portada-sombra::after { opacity: 0; } }
 .portada-suelo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #0a16006b, #0a16001f 14%, #0a160000 26%); }
 .portada-grano { position: absolute; inset: -256px; pointer-events: none; mix-blend-mode: overlay; opacity: .06; }
 .portada-grano::before { content: ""; position: absolute; inset: 0; background-image: var(--grano-cielo, none); background-size: var(--grano-t, 128px) var(--grano-t, 128px); animation: portada-grano 1s steps(1) infinite; }
@@ -74,8 +74,8 @@ html.rapida:not(.previa, .quieto) .portada-acciones > .boton > .boton-texto { an
 html.rapida:not(.previa, .quieto) .portada-acciones > .boton > .boton-icono { animation-delay: .78s; }
 html.rapida:not(.previa, .quieto) .portada-mas { animation-delay: .85s; }
 
-/* ——— La frase que se arma palabra por palabra ——— */
-.portada-frase { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: var(--frase-arriba, 0px) var(--margen) var(--frase-abajo, 38svh); pointer-events: none; }
+/* ——— La frase que se arma palabra por palabra, al centro, sobre el puro cielo ——— */
+.portada-frase { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 68px var(--margen); pointer-events: none; }
 .frase { max-width: min(18em, 100%); font: 400 clamp(2rem, min(3.9vw, 7svh), 3.6rem)/1.04 var(--letra); letter-spacing: -.025em; text-align: center; text-wrap: balance; color: var(--nube-2); }
 .frase-parte { display: block; text-wrap: balance; } .frase-parte + .frase-parte { margin-top: .75em; }
 .frase b { font-weight: 500; transition: color .45s var(--curva-ui); transition-delay: calc(var(--k, 0) * 70ms); }
@@ -103,7 +103,7 @@ html.js .frase:not(.partida) { visibility: hidden; }
   /* la barra del navegador aparece y desaparece: la escena mide la pantalla completa y un poco más, para que nunca asome un hueco */
   @supports (height: 100lvh) {
     .inicio { --barras: calc(100lvh - 100svh); --sobra: 7lvh; }
-    .portada { height: calc(330svh - 28px + var(--barras) + var(--sobra)); }
+    .portada { height: calc(382svh - 28px + var(--barras) + var(--sobra)); }
     .portada-pega { display: block; position: sticky; top: 0; height: calc(100lvh + var(--sobra)); overflow: hidden; background: var(--cielo); }
     .portada-escena { position: relative; top: auto; height: 100lvh; }
     .portada-texto, .portada-sombra, .portada-suelo { bottom: var(--barras); }
