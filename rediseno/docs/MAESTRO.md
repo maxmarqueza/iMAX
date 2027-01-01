@@ -9,7 +9,7 @@ Este documento lo actualiza solo el coordinador. Cada agente escribe en `docs/en
 
 ## Para retomar (2026-12-29)
 
-- El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 9571413, 2026-12-31). Todo está en `main`; no quedó ningún encargo a medias.
+- El sitio está publicado y revisado en https://unoimax.com (`gh-pages` 2fe6fa2, 2026-12-31). Todo está en `main`; no quedó ningún encargo a medias.
 - **Google Search Console, hecho el 2026-12-28:** solo unoimax.com, como pidió Max, con su cuenta de Google. El registro TXT `google-site-verification` de GoDaddy no se quita: con él Google comprueba que el dominio es suyo. Se envió `https://unoimax.com/sitemap.xml` y se pidió que revise la portada; falta que Google lo lea y meta las páginas a su buscador (ese día la portada todavía no estaba). grupoimax.mx no se da de alta.
 - **Aprendido con Google:** en Search Console, «Cualquier proveedor de DNS» da el registro para ponerlo a mano, sin darle a Google acceso a GoDaddy. Al día siguiente del alta es muy pronto para revisar.
 - **Lo que sigue:** a partir del 2027-01-04, entrar a Search Console y ver si Google ya leyó el mapa del sitio y si la portada ya sale en su buscador. Si el mapa sigue en «No se ha podido obtener», enviarlo otra vez. No proponer dar de alta otros sitios: Max ya decidió que solo unoimax.com.
@@ -167,3 +167,4 @@ Los doce chats arrancan a la vez (Max, 2026-12-24: «Arráncalo todos de corrido
 - 2026-12-31. Cobertura. Max: «Todo México. Digo que trabajan en todo el país, sin lista de ciudades». Se dice en Inicio, Nosotros y en una pregunta nueva de Preguntas, «¿En qué ciudades trabajan?». Las seis industrias se quedan igual. Sin publicar: falta su permiso.
 - 2026-12-31. Textos. Max: «Entre menos texto y más conciso sea mejor.» Se acortaron los de Inicio, Nosotros y la pregunta nueva. Sin publicar.
 - 2026-12-31. Textos de todo el sitio. Con su «Sí, recórtalos. Acorto todas las páginas y te las enseño; no publico todavía», se acortaron todas las páginas: de unas 13,100 a unas 8,700 palabras. El aviso de privacidad y los términos se quedan enteros. En Preguntas y Glosario, los datos para buscadores llevan el mismo texto que la página: si cambia uno, cambia el otro. Revisado en los tres tamaños, sin errores ni desbordes. Sin publicar: falta su permiso.
+- 2026-12-31. Con su «Sí, publícalos», se publicaron los textos cortos de todo el sitio y la cobertura en todo México (`gh-pages` 2fe6fa2; lo anterior, 9571413). En vivo: archivos idénticos a los armados y 19 páginas sin errores en 1440×900 y 390×844.
