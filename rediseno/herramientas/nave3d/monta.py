@@ -10,7 +10,7 @@ o = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo
 for k in range(a, b):
     if not fija: r = c.stdout.read(N); assert len(r) == N, (k, len(r)); f = np.frombuffer(r, np.uint8).reshape(H, W, 3)
     e = '%s/peli/%s/b%04d.exr' % (T, toma, k)
-    if os.path.exists(e): f = (junta(lee(e), campo if fija else f.astype(np.float32) / 255) * 255 + .5).astype(np.uint8)
+    if os.path.exists(e): f = (junta(lee(e), campo if fija else f.astype(np.float32) / 255, 1., .8) * 255 + .5).astype(np.uint8)
     else: falta.append(k)                                   # al final de la toma ya solo hay cielo
     o.stdin.write(np.ascontiguousarray(f).tobytes())
 o.stdin.close(); assert o.wait() == 0; os.rename(sale + '.x.mp4', sale); print('%s %d a %d listo%s' % (toma, a, b - 1, ' · sin nave: %d a %d' % (falta[0], falta[-1]) if falta else ''), flush=True)

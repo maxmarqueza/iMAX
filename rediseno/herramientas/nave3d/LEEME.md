@@ -21,11 +21,11 @@ SOLO=campo PASTO=.18,170,.40 ../dibujo/dibujo vuelo .64486 2400 1520 3 $T/a.ppm 
 | `obra.py` | Grúa, plataformas, cuadrilla, acopio, cimbra, trazo |
 | `escena.py` | Junta todo; saca fotos sueltas |
 | `filma.py` | La película cuadro por cuadro. Si se corta, sigue donde iba. Espera si la máquina anda sin memoria o sin cargador |
-| `junta.py`, `monta.py` | Montan la nave sobre las lomas: un cuadro, o la película por tramos |
+| `junta.py`, `monta.py` | Montan la nave sobre las lomas: un cuadro, o la película por tramos. El «filo» (.8) devuelve la nitidez que Blender suaviza en las orillas, solo donde hay nave |
 
 - **Todo es función del avance** (`PTA` a `PT0` corre sola al abrir la página; de `PT0` a 1 la lleva el scroll). `tArma` dice cuándo se arma cada marco: es la misma cuenta que en `../dibujo/portada.h`, porque de ahí sale la sombra que la nave deja en el pasto. Si se cambia en uno, se cambia en el otro.
 - **Las cámaras, el terreno, la gente y las máquinas vienen del dibujador** (`maqueta.bin` y `piezas.bin`, paso `modelo`). Si cambia `portada.h`, hay que volver a sacarlos.
 - **Ningún cristal por encima del horizonte puede ser azul cielo:** las nubes en vivo se pintan donde el fondo es azul, y lo atravesarían.
 - **Las piezas no se apagan, se mandan lejos** (4 km bajo tierra, `esconde` y `acomoda`). Blender guarda la escena de un cuadro a otro para ir rápido, y al apagar y prender piezas (`hide_render`) a otras se les perdía el material y salían negras: un árbol, la caseta, la tierra entera. Después de filmar conviene revisarlo.
 - **Memoria.** Sin límites, Blender aparta de 12 a 15 GB y la Mac se atora. Con `CYCLES_CONCURRENT_STATES_*` (en `portada.sh`) y el limpiador de grano en `FAST` usa de 6 a 7 GB, se ve igual y tarda menos. Nunca dos filmaciones a la vez.
-- **Tiempo.** En una M4 Max, conectada y libre, unos 3 segundos por cuadro de 2400×1520 con 40 muestras. Con más muestras no se nota la diferencia ya comprimido (se midió contra 512).
+- **Tiempo.** En una M4 Max, conectada y libre, de 2.5 a 4 segundos por cuadro de 2400×1520 con 40 muestras; las cuatro tomas son 1,305 cuadros, cosa de hora y media. Si otros programas la cargan, tarda el triple. Con más muestras no se nota la diferencia ya comprimido (se midió contra 512).
