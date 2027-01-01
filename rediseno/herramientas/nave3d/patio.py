@@ -9,11 +9,11 @@ def borra(a, n):                                            # desenfoque de caja
     for _ in range(3):
         for e in (0, 1): c = np.cumsum(np.concatenate([np.repeat(np.take(a, [0], e), n + 1, e), a, np.repeat(np.take(a, [-1], e), n, e)], e), e); a = (np.take(c, range(2 * n + 1, c.shape[e]), e) - np.take(c, range(0, c.shape[e] - 2 * n - 1), e)) / (2 * n + 1)
     return a
-def mapa_patio(ruta, paso=.04):                             # color del concreto: tono por losa, juntas sucias, aceite, huellas de llanta y escurrimientos
+def mapa_patio(ruta, paso=.04):                             # color del concreto: tono por losa, juntas y huellas de llanta apenas marcadas. Es un patio recién hecho: sin grietas ni manchas de aceite
     w, h = int((PP1 - PP0) / paso), int(-PF0 / paso); X = PP0 + (np.arange(w) + .5) * paso; Z = PF0 + (np.arange(h) + .5) * paso; r = azar(4); n = nudo(h, w, 90, 1) * .5 + nudo(h, w, 34, 2) * .3 + nudo(h, w, 11, 3) * .2; f = nudo(h, w, 3, 5) * .6 + nudo(h, w, 1.4, 6) * .4
-    i, j = np.floor((X - PP0) / OX).astype(int), np.floor((Z - PF0) / OZ).astype(int); tono = r.random((j.max() + 1, i.max() + 1))[j][:, i]; k = .955 + .06 * tono; k *= 1 - .11 * (n - .38).clip(0) / .5; k *= .97 + .06 * f
+    i, j = np.floor((X - PP0) / OX).astype(int), np.floor((Z - PF0) / OZ).astype(int); tono = r.random((j.max() + 1, i.max() + 1))[j][:, i]; k = .955 + .06 * tono; k *= 1 - .08 * (n - .38).clip(0) / .5; k *= .97 + .06 * f
     dx = np.abs((X - PP0) / OX - np.round((X - PP0) / OX)) * OX; dz = np.abs((Z - PF0) / OZ - np.round((Z - PF0) / OZ)) * OZ; d = np.minimum(dx[None], dz[:, None]); k *= 1 - .10 * np.exp(-(d / .16) ** 2) * (.4 + nudo(h, w, 20, 8)); k = np.where(d < .016, k * .55, k)
-    m = np.zeros((h, w)); ac = np.zeros((h, w))
+    m = np.zeros((h, w))
     def huella(P, fuerza):                                  # dos pares de llantas a lo largo de un camino
         P = np.array(P, float); s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))]); u = np.arange(0, s[-1], .03); x, z = np.interp(u, s, P[:, 0]), np.interp(u, s, P[:, 1]); tx, tz = np.gradient(x), np.gradient(z); l = np.hypot(tx, tz) + 1e-9
         for o in (-1.05, -.74, .74, 1.05):
@@ -23,14 +23,10 @@ def mapa_patio(ruta, paso=.04):                             # color del concreto
         P = [np.array(p, float) for p in P]; t = np.linspace(0, 1, n)[:, None]; return (1 - t) ** 3 * P[0] + 3 * (1 - t) ** 2 * t * P[1] + 3 * (1 - t) * t * t * P[2] + t ** 3 * P[3]
     for c in PAN:
         for q in range(5): e = r.normal(0, .22); y = r.uniform(-19, -14); huella(np.concatenate([curva([(28 + r.normal(0, 1.4), PF0), (30, -28), (c - 9 - r.random() * 5, -34 + r.random() * 5), (c + 7, -27 + r.random() * 4)]), curva([(c + 7, -27), (c + 3, -26), (c + e, -24), (c + e, y)])[1:], [(c + e * .4, 0)]]), .10)
-        for q in range(7): a, b = c + r.normal(0, .5), r.uniform(-21, -13); g = r.uniform(.15, .55); ac += np.exp(-(((X - a) / g) ** 2)[None] - (((Z - b) / (g * r.uniform(.8, 2.2))) ** 2)[:, None]) * r.uniform(.2, .8)
     for q in range(9): huella(curva([(28 + r.normal(0, 1.5), PF0), (29, -32), (34 + r.random() * 20, -30 + r.random() * 6), (128, -27 + r.normal(0, 3))]), .09)
     for q in range(6): huella(curva([(28 + r.normal(0, 1.2), PF0), (27, -30), (20, -24), (2 + r.random() * 20, -15)]), .07)
-    m = borra(np.minimum(m, 1.3), 1) * (.45 + .8 * nudo(h, w, 8, 9)); k *= 1 - .20 * np.minimum(m, 1.); k *= 1 - .34 * np.minimum(ac, 1) * (.5 + nudo(h, w, 5, 12) * .8)
-    for q in range(26):                                     # grietas finas
-        x, z = r.uniform(PP0 + 4, PP1 - 4), r.uniform(PF0 + 6, -14); g = r.uniform(0, 6.28)
-        for _ in range(int(r.uniform(40, 130))): g += r.normal(0, .25); x += math.cos(g) * .05; z += math.sin(g) * .05; a, b = int((x - PP0) / paso), int((z - PF0) / paso); (k.__setitem__((b, a), k[b, a] * .62) if 0 <= a < w and 0 <= b < h else None)
-    c = np.array((219, 212, 197)) * k[..., None] + (n[..., None] - .5) * np.array((6, 2, -6)); im = c.clip(0, 255).astype(np.uint8)[::-1]; o = oiio.ImageOutput.create(ruta); o.open(ruta, oiio.ImageSpec(w, h, 3, 'uint8')); o.write_image(np.ascontiguousarray(im)); o.close()
+    m = borra(np.minimum(m, 1.3), 1) * (.45 + .8 * nudo(h, w, 8, 9)); k *= 1 - .07 * np.minimum(m, 1.)
+    c = np.array((205, 199, 185)) * k[..., None] + (n[..., None] - .5) * np.array((6, 2, -6)); im = c.clip(0, 255).astype(np.uint8)[::-1]; o = oiio.ImageOutput.create(ruta); o.open(ruta, oiio.ImageSpec(w, h, 3, 'uint8')); o.write_image(np.ascontiguousarray(im)); o.close()
 def rejilla(m, xs, zs, tapa, y, mat):                       # piso plano con huecos: pone cada cuadro que tapa(x, z) deje
     for a, b in zip(xs[:-1], xs[1:]):
         for c, d in zip(zs[:-1], zs[1:]):

@@ -29,8 +29,7 @@ class Grua:
         m = Malla(); [m.tubo((x, 0, 0), (x, 0, 1), .022, 'CABLE', 6) for x in (-.16, -.05, .05, .16)]; s.cab = pon(m, 'cable'); m = Malla(); m.caja(-.24, .24, -.10, .62, -.15, .15, 'AMARILLO'); m.caja(-.26, .26, .05, .45, -.17, .17, 'NEGRO', 'tb'); m.cano([(0, -.1, 0), (0, -.34, 0), (.13, -.5, 0), (.02, -.66, 0), (-.13, -.54, 0)], .05, 'GRISO', 8); s.gan = pon(m, 'gancho')
     def mueve(s, t):
         r = s.f(t)
-        for o in s.o: o.hide_render = r is None
-        if r is None: return
+        if r is None: return esconde(s.o)
         x, z, g, tip, cuelga = r; B = T(x, 0, z) @ RY(g); s.a.matrix_world = B; c = B @ T(0, 1.5, -1.6); cw = c.translation; h = (tip[0] - cw.x, tip[2] - cw.y); gi = math.atan2(h[0], h[1]) / GR; S_ = T(cw.x, cw.z, cw.y) @ RY(gi); s.b.matrix_world = S_; p = S_ @ T(0, 1.55, -1.1); pv = (p.translation.x, p.translation.z, p.translation.y)
         M = entre_puntos(pv, tip); l = math.dist(pv, tip); paso = max(.35, (l - 11.9) / 5)
         for i, o in enumerate(s.pl): o.matrix_world = M @ T(0, 0, i * paso)
@@ -56,8 +55,7 @@ class Tijera:
         m.caja(.95, 1.12, .8, 1.1, -.58, -.44, 'NEGRO'); s.pla = pieza(m, None, 'tijeraP')
     def mueve(s, t):
         r = s.f(t); ve = r is not None
-        for o in [s.base, s.pla, *s.br, *[g[0] for g in s.gente]]: o.hide_render = not ve
-        if not ve: return
+        if not ve: return esconde([s.base, s.pla, *s.br, *[g[0] for g in s.gente]])
         x, z, g, h = r; B = T(x, .02, z) @ RY(g); s.base.matrix_world = B; n = 4; e = max(.12, (h - .75) / n); a = math.asin(min(.95, e / 2.16)) / GR; w = 1.08 * (1 - math.cos(a * GR))
         for i in range(n):
             for k, (zz, sg) in enumerate(((-.47, 1), (-.40, -1), (.40, 1), (.47, -1))): s.br[i * 4 + k].matrix_world = B @ T(-w * .5, .70 + e * (i + .5), zz) @ RZ(a * sg)
@@ -85,8 +83,7 @@ class Excavadora:                                           # abre las rampas: o
         m = Malla(); m.perfil([(-.05, -.22), (.25, .28), (2.3, 1.45), (3.0, 1.5), (5.2, .42), (5.25, .1), (5.0, .05), (2.9, 1.0), (2.45, .95), (.3, -.28)], -.20, .20, 'AMARILLO'); m.tubo((-.27, -.15, .9), (-.27, .95, 2.5), .07, 'CROMO', 8); m.tubo((.27, -.15, .9), (.27, .95, 2.5), .07, 'CROMO', 8); m.tubo((0, 1.62, 2.9), (0, 1.18, 4.9), .09, 'GRISO', 8); s.agu = pieza(m, None, 'aguilon'); m = Malla(); m.perfil([(-.75, .12), (-.2, .26), (2.5, .12), (2.6, -.08), (-.1, -.24)], -.15, .15, 'AMARILLO'); m.tubo((0, .30, -.3), (0, .28, 1.7), .07, 'CROMO', 8); s.bra = pieza(m, None, 'brazoE'); m = Malla(); m.perfil([(0, .12), (.34, .02), (.74, -.42), (.66, -.95), (.22, -1.12), (-.16, -.98), (-.05, -.4)], -.52, .52, 'GRISO'); [m.perfil([(-.12, -.95), (-.34, -1.10), (-.10, -1.05)], x - .05, x + .05, 'GALV') for x in (-.42, -.2, 0, .2, .42)]; s.cuc = pieza(m, None, 'cucharon')
     def mueve(s, t):
         r = s.f(t); ve = r is not None
-        for o in (s.base, s.tor, s.agu, s.bra, s.cuc): o.hide_render = not ve
-        if not ve: return
+        if not ve: return esconde([s.base, s.tor, s.agu, s.bra, s.cuc])
         x, z, g, gt, a, b, c = r; B = T(x, 0, z) @ RY(g); s.base.matrix_world = B; C = B @ RY(gt); s.tor.matrix_world = C; A = C @ T(.05, 1.75, .55) @ RX(a); s.agu.matrix_world = A; D = A @ T(0, .25, 5.1) @ RX(b); s.bra.matrix_world = D; s.cuc.matrix_world = D @ T(0, .0, 2.52) @ RX(c)
 def excava_(t):
     a, b = .415, .60

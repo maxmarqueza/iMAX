@@ -6,6 +6,9 @@ VISTO = {'ancha': 484, 'alta': 491, 'arranque': 165, 'arranque-alto': 165}      
 def libre():                                                # qué tanta memoria le queda a la máquina, en %
     try: return int(subprocess.run(['memory_pressure'], capture_output=True, text=True, timeout=20).stdout.strip().split()[-1].strip('%'))
     except Exception: return 100
+def pila():                                                 # con qué batería anda: 100 si está conectada
+    try: t = subprocess.run(['pmset', '-g', 'ps'], capture_output=True, text=True, timeout=20).stdout; return 100 if 'AC Power' in t or '%' not in t else int(t.split('%')[0].split()[-1])
+    except Exception: return 100
 def orden_(n):                                              # primero uno de cada ocho, luego los de en medio: así se ve pronto la película entera
     v = [0, n - 1]; p = 16
     while p: v += [k for k in range(0, n, p) if k not in set(v)]; p //= 2
@@ -15,6 +18,7 @@ def filma(M, cam, sale, toma, an, al, mu):
     for k in orden_(n):
         f = '%s/b%04d.exr' % (d, k)
         if os.path.exists(f): continue
+        while pila() < 15: print('espero: está sin cargador y con poca batería', flush=True); time.sleep(60)
         for _ in range(40):
             if libre() > 9: break
             print('espero: la máquina anda corta de memoria', flush=True); time.sleep(15)

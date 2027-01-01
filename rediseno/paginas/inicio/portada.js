@@ -25,28 +25,28 @@ export const parada = () => arriba + pantalla * ARMA * DICHA + 4;          // aq
 
 /* ——— El video del vuelo: se trae completo y el scroll lo recorre cuadro por cuadro ——— */
 let lista = false, frenado = false, trayendo = false, dura = CUADROS / CPS, meta = 0, otra = false;
-const hevc = !!film.canPlayType && film.canPlayType('video/mp4; codecs="hvc1.1.6.L150.B0"') !== "";
+let hevc = false; const prueba = Promise.race([espera(400), (async () => { try { const q = await navigator.mediaCapabilities.decodingInfo({ type: "file", video: { contentType: 'video/mp4; codecs="hvc1.1.6.L150.B0"', width: 2400, height: 1520, bitrate: 15e6, framerate: 48 } }); hevc = q.supported && q.powerEfficient; } catch {} })()]);   // la película nítida solo donde el aparato la abre con su propio chip: así el scroll la recorre sin trabarse
 const ruta = (de = film) => { const n = alto.matches ? "alto" : "ancho"; return (hevc && de.dataset[n + "Hevc"]) || de.dataset[n]; };   // con más nitidez donde el navegador la aguanta; en los demás, el video de siempre
 const busca = t => { if (lista && !film.seeking && Math.abs(film.currentTime - t) > 1 / (CPS * 2)) film.currentTime = t; };
 const GESTOS = ["touchend", "click", "keydown"];
 function destraba() { film.play()?.then(() => { film.pause(); frenado = false; busca(meta); GESTOS.forEach(g => removeEventListener(g, destraba, true)); }, () => {}); }   // un teléfono en ahorro de batería pide un toque antes de mover un video
 async function trae() {
-  if (trayendo || calma) return; trayendo = true; const r = ruta(), vieja = film.src;
+  if (trayendo || calma) return; trayendo = true; await prueba; const r = ruta(), vieja = film.src;
   try {
     const f = await fetch(r, { priority: "low" }); if (!f.ok) throw new Error(f.status); const url = URL.createObjectURL(await f.blob()); film.preload = "auto"; film.src = url; if (vieja.startsWith("blob:")) URL.revokeObjectURL(vieja);
     if (film.readyState < 2) await new Promise((ok, mal) => { film.addEventListener("loadeddata", ok, { once: true }); film.addEventListener("error", mal, { once: true }); film.load(); });
     dura = film.duration || dura; film.play()?.then(() => { film.pause(); busca(meta); }, e => { if (e?.name === "NotAllowedError" && !frenado) { frenado = true; GESTOS.forEach(g => addEventListener(g, destraba, true)); } }); film.pause(); film.currentTime = .001; lista = true; film.classList.add("lista"); trayendo = false; if (r !== ruta()) trae();
-  } catch { trayendo = false; if (!otra) { otra = true; setTimeout(() => lista || trae(), 4000); } else if (!film.src) derecho(r); }
+  } catch { trayendo = false; if (hevc) { hevc = false; return trae(); } if (!otra) { otra = true; setTimeout(() => lista || trae(), 4000); } else if (!film.src) derecho(r); }
 }
 function derecho(r) { film.preload = "auto"; film.src = r; film.addEventListener("loadeddata", () => { dura = film.duration || dura; lista = true; film.classList.add("lista"); }, { once: true }); film.load(); }   // si no se deja traer completo, se pide como cualquier video
 alto.addEventListener("change", () => { lista = false; film.classList.remove("lista"); mide(); if (film.src) trae(); });
-const revisa = () => { if (lista && !trayendo && !document.hidden && (film.error || (film.readyState < 2 && !film.seeking))) { lista = false; trae(); } };   // al volver a la pestaña algunos teléfonos sueltan el video
+const revisa = () => { if (lista && !trayendo && !document.hidden && (film.error || (film.readyState < 2 && !film.seeking))) { lista = false; if (film.error) hevc = false; trae(); } };   // al volver a la pestaña algunos teléfonos sueltan el video
 document.addEventListener("visibilitychange", revisa); addEventListener("pageshow", e => e.persisted && revisa());
 
 /* ——— Al abrir, la obra arranca sola: del terreno limpio a las columnas y las armaduras, hasta quedar como la foto fija. Si no alcanza a llegar o el teléfono no deja, se queda la foto ——— */
 let arranque = calma ? "no" : "pide", oa = 0; const comoEs = performance.getEntriesByType("navigation")[0]?.type, deCero = clase.contains("puntos") && !calma && !location.hash && !navigator.connection?.saveData && !/2g|3g/.test(navigator.connection?.effectiveType || "");
 async function traeObra() {
-  if (!deCero) { arranque = "no"; return; } try { const f = await fetch(ruta(obra)); if (!f.ok) throw 0; const b = await f.blob(); if (arranque !== "pide") return; obra.preload = "auto"; obra.src = URL.createObjectURL(b); if (obra.readyState < 2) await new Promise((ok, mal) => { obra.addEventListener("loadeddata", ok, { once: true }); obra.addEventListener("error", mal, { once: true }); obra.load(); }); await obra.play(); obra.pause(); if (obra.currentTime) await new Promise(ok => { obra.addEventListener("seeked", ok, { once: true }); obra.currentTime = 0; setTimeout(ok, 400); }); if (arranque === "pide") arranque = "lista"; else sueltaObra(); } catch { arranque = "no"; }
+  if (!deCero) { arranque = "no"; return; } await prueba; try { const f = await fetch(ruta(obra)); if (!f.ok) throw 0; const b = await f.blob(); if (arranque !== "pide") return; obra.preload = "auto"; obra.src = URL.createObjectURL(b); if (obra.readyState < 2) await new Promise((ok, mal) => { obra.addEventListener("loadeddata", ok, { once: true }); obra.addEventListener("error", mal, { once: true }); obra.load(); }); await obra.play(); obra.pause(); if (obra.currentTime) await new Promise(ok => { obra.addEventListener("seeked", ok, { once: true }); obra.currentTime = 0; setTimeout(ok, 400); }); if (arranque === "pide") arranque = "lista"; else sueltaObra(); } catch { arranque = "no"; }
 }
 function sueltaObra() { arranque = "no"; oa = 0; obra.style.opacity = ""; if (obra.src) { obra.pause(); URL.revokeObjectURL(obra.src); obra.removeAttribute("src"); obra.load(); } }
 const hayObra = () => { if (arranque !== "lista" || scrollY > 8) { if (arranque !== "no") sueltaObra(); return false; } arranque = "quieta"; oa = 1; pon(obra, "opacity", "1"); return true; };   // se decide justo antes de quitar los puntitos

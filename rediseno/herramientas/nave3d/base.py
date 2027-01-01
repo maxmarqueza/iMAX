@@ -160,6 +160,9 @@ def brota(a, d, c, kx=False, ky=True, kz=False, curva=cae):                 # cr
 COLORES = []                                                # (objeto, función): un número de 0 a 1 que el material lee como color del objeto (colado fresco, pasto que prende)
 def tiñe(ob, f): COLORES.append([ob, f, None]); return ob
 def fresco(a, d): return lambda t: 1 - ss(0, 1, (t - a) / d)
+LEJOS = Matrix.Translation((0, 0, -4000))                   # las piezas que no tocan no se apagan, se mandan lejos, bajo tierra: si Blender quita y pone piezas entre un cuadro y otro, a veces otras pierden su color y salen negras
+def esconde(L):
+    for o in L: o.matrix_world = LEJOS
 def acomoda(t):                                             # pone todo como va en ese avance; lo que devuelve cada pieza se mide desde su propio sitio
     for p in COLORES:
         v = round(p[1](t), 3)
@@ -167,9 +170,10 @@ def acomoda(t):                                             # pone todo como va 
     for p in PIEZAS:
         ob, f, mat, est = p
         if f is None: continue
-        r = f(t); ve = r is not None
-        if ob.hide_render == ve: ob.hide_render = not ve
-        if ve and (isinstance(r, Matrix) or est != 0):
+        r = f(t)
+        if r is None:
+            if est != 2: ob.matrix_world = LEJOS; p[3] = 2
+        elif isinstance(r, Matrix) or est != 0:
             ob.matrix_world = (mat @ r if mat is not None else r) if isinstance(r, Matrix) else (mat if mat is not None else Matrix.Identity(4)); p[3] = 1 if isinstance(r, Matrix) else 0
 
 # ——— lo que sale del dibujador en C++ ———
@@ -200,7 +204,7 @@ def apunta(o, v):                                           # v: x, y, z, giro, 
 SOL = np.array((-.76, .47, -.46)); SOL /= np.linalg.norm(SOL)      # el mismo sol que da la sombra en el campo (../dibujo/portada.h)
 def luz(sol=4.6, cielo=.80):
     s = bpy.context.scene; l = bpy.data.lights.new('sol', 'SUN'); l.energy = sol; l.color = (1, .875, .69); l.angle = .9 * GR; o = bpy.data.objects.new('sol', l); d = Vector(a_bl(SOL)); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); s.collection.objects.link(o)
-    w = bpy.data.worlds.new('cielo'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); sale = t.nodes.new('ShaderNodeOutputWorld'); tc = t.nodes.new('ShaderNodeTexCoord'); se = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Generated'], se.inputs[0]); ra = t.nodes.new('ShaderNodeValToRGB'); t.links.new(se.outputs[2], ra.inputs[0]); cr = ra.color_ramp; cr.elements[0].position = 0; cr.elements[0].color = (.52, .66, .86, 1); cr.elements[1].position = 1; cr.elements[1].color = (.05, .17, .46, 1); e = cr.elements.new(.22); e.color = (.20, .40, .74, 1)
+    w = bpy.data.worlds.new('cielo'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); sale = t.nodes.new('ShaderNodeOutputWorld'); tc = t.nodes.new('ShaderNodeTexCoord'); se = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Generated'], se.inputs[0]); ra = t.nodes.new('ShaderNodeValToRGB'); t.links.new(se.outputs[2], ra.inputs[0]); cr = ra.color_ramp; cr.elements[0].position = 0; cr.elements[0].color = (.60, .70, .83, 1); cr.elements[1].position = 1; cr.elements[1].color = (.07, .19, .45, 1); e = cr.elements.new(.22); e.color = (.27, .44, .71, 1)
     b1 = t.nodes.new('ShaderNodeBackground'); t.links.new(ra.outputs[0], b1.inputs[0]); b1.inputs[1].default_value = 1.15; b2 = t.nodes.new('ShaderNodeBackground'); b2.inputs[0].default_value = (.50, .62, .86, 1); b2.inputs[1].default_value = cielo; lp = t.nodes.new('ShaderNodeLightPath'); mx = t.nodes.new('ShaderNodeMixShader'); t.links.new(lp.outputs['Is Glossy Ray'], mx.inputs[0]); t.links.new(b2.outputs[0], mx.inputs[1]); t.links.new(b1.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], sale.inputs[0])
 def motor(an, al, muestras=64, rayos=6):
     bpy.ops.preferences.addon_enable(module='cycles') if 'cycles' not in bpy.context.preferences.addons else None; p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices()

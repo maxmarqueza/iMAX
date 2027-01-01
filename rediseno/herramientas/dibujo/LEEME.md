@@ -25,16 +25,20 @@ Dibuja por código, con la misma mano que la portada (`../paisaje/`), naves, pat
 
 ```bash
 ./haz.sh /tmp/dibujo
-./portada.sh /tmp/dibujo /tmp/portada fotos arranque ancha alta pon
+./portada.sh /tmp/dibujo /tmp/portada modelo campo nave monta fotos pon
+node ../paisaje/nubes.mjs
 ```
 
-`portada.h` lleva la carretera, la nave que se arma y las cámaras, sobre las lomas de siempre (`../paisaje/`). **El cielo sale limpio a propósito:** las nubes se dibujan en vivo en la página (`paginas/inicio/cielo.js`), igual que en la foto fija. No hay vehículos: Max no los quiere en la portada (2026-12-31). Todo es función del avance: cada cuadro se arma desde cero, así que al subir se desarma igual y las películas se pueden filmar por tramos.
+Sale de dos programas que se juntan al final: este dibuja las lomas, el pasto, la carretera y el cielo; Blender, la nave, el patio, los árboles y la obra (`../nave3d/LEEME.md`). `portada.h` lleva la carretera, las cámaras y la nave que se arma; con `SOLO=campo`, la nave, la obra y los árboles solo dejan su sombra en el pasto. `PASTO=paso,lejos,alto` pone el pasto hoja por hoja (cada cuántos metros, hasta dónde y de qué alto), y el grano del asfalto y la grava. `maqueta` y `piezas` sacan lo que Blender necesita.
+
+**El cielo sale limpio a propósito:** las nubes se dibujan en vivo en la página (`paginas/inicio/cielo.js`), igual que en la foto fija. No hay vehículos: Max no los quiere en la portada (2026-12-31). Todo es función del avance: cada cuadro se arma desde cero, así que al subir se desarma igual y las películas se pueden filmar por tramos.
 
 - `portada <p>` recibe el avance de la historia (0 a 1); `vuelo <t>`, el del video; `arranque <t>`, la obra que corre sola al abrir, del terreno a como está la foto fija. `CARMA`, `CALZA` y `VALZA` dicen en qué cuadro termina el armado, en cuál termina la subida al cielo y a cuántas pantallas de scroll; son los mismos números que en `paginas/inicio/portada.js`: si se cambian en uno, se cambian en el otro. Si cambia la cámara, `angulos 64` saca hacia dónde mira en todo el recorrido (`paginas/inicio/camara.json`, lo hace `pon`): con eso las nubes se quedan pegadas al paisaje. Después hay que correr `../paisaje/nubes.mjs`.
 - `K` y `KA` son los pasos de las cámaras, ancha y alta; `Q`, el eje de la carretera.
 - Para probar: `CAMARA="x,y,z,giro,sube,campo"` pone la cámara donde quieras, `ARMADO=<0 a 1>` fija la obra (−1 la quita, con todo y grúas) y `AVISA=1` dice cuánto mide la carretera y qué tan centrada queda cada caja en su andén.
+- Cada película va en dos versiones: la nítida (HEVC, 2400×1520 y 1080×2340) para los navegadores que la aguantan y la de siempre (H.264, 1920×1216 y 900×1950) para los demás; la página escoge (`ruta` en `portada.js`).
 - Los videos van etiquetados con la curva de color de las fotos (`iec61966-2-1`, en `portada.sh`). Con `bt709`, Chrome y Safari los aclaran y se nota el brinco entre la foto fija y la película.
-- Un tráiler no cabe en cualquier curva: con menos de 38 m de radio, los ejes de la caja pisan el pasto (`porVia`).
+- La carretera lleva curvas de 38 m de radio o más: con menos, un tráiler pisaría el pasto.
 
 ## Reglas
 
