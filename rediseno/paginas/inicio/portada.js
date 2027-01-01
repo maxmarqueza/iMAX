@@ -26,7 +26,7 @@ export const parada = () => arriba + pantalla * ARMA * DICHA + 4;          // aq
 /* ——— El video del vuelo: se trae completo y el scroll lo recorre cuadro por cuadro ——— */
 let lista = false, frenado = false, trayendo = false, dura = CUADROS / CPS, meta = 0, otra = false;
 const hevc = !!film.canPlayType && film.canPlayType('video/mp4; codecs="hvc1.1.6.L150.B0"') !== "";
-const ruta = () => { const n = alto.matches ? "alto" : "ancho"; return (hevc && film.dataset[n + "Hevc"]) || film.dataset[n]; };
+const ruta = (de = film) => { const n = alto.matches ? "alto" : "ancho"; return (hevc && de.dataset[n + "Hevc"]) || de.dataset[n]; };   // con más nitidez donde el navegador la aguanta; en los demás, el video de siempre
 const busca = t => { if (lista && !film.seeking && Math.abs(film.currentTime - t) > 1 / (CPS * 2)) film.currentTime = t; };
 const GESTOS = ["touchend", "click", "keydown"];
 function destraba() { film.play()?.then(() => { film.pause(); frenado = false; busca(meta); GESTOS.forEach(g => removeEventListener(g, destraba, true)); }, () => {}); }   // un teléfono en ahorro de batería pide un toque antes de mover un video
@@ -46,7 +46,7 @@ document.addEventListener("visibilitychange", revisa); addEventListener("pagesho
 /* ——— Al abrir, la obra arranca sola: del terreno limpio a las columnas y las armaduras, hasta quedar como la foto fija. Si no alcanza a llegar o el teléfono no deja, se queda la foto ——— */
 let arranque = calma ? "no" : "pide", oa = 0; const comoEs = performance.getEntriesByType("navigation")[0]?.type, deCero = clase.contains("puntos") && !calma && !location.hash && !navigator.connection?.saveData && !/2g|3g/.test(navigator.connection?.effectiveType || "");
 async function traeObra() {
-  if (!deCero) { arranque = "no"; return; } try { const f = await fetch(obra.dataset[alto.matches ? "alto" : "ancho"]); if (!f.ok) throw 0; const b = await f.blob(); if (arranque !== "pide") return; obra.preload = "auto"; obra.src = URL.createObjectURL(b); if (obra.readyState < 2) await new Promise((ok, mal) => { obra.addEventListener("loadeddata", ok, { once: true }); obra.addEventListener("error", mal, { once: true }); obra.load(); }); await obra.play(); obra.pause(); if (obra.currentTime) await new Promise(ok => { obra.addEventListener("seeked", ok, { once: true }); obra.currentTime = 0; setTimeout(ok, 400); }); if (arranque === "pide") arranque = "lista"; else sueltaObra(); } catch { arranque = "no"; }
+  if (!deCero) { arranque = "no"; return; } try { const f = await fetch(ruta(obra)); if (!f.ok) throw 0; const b = await f.blob(); if (arranque !== "pide") return; obra.preload = "auto"; obra.src = URL.createObjectURL(b); if (obra.readyState < 2) await new Promise((ok, mal) => { obra.addEventListener("loadeddata", ok, { once: true }); obra.addEventListener("error", mal, { once: true }); obra.load(); }); await obra.play(); obra.pause(); if (obra.currentTime) await new Promise(ok => { obra.addEventListener("seeked", ok, { once: true }); obra.currentTime = 0; setTimeout(ok, 400); }); if (arranque === "pide") arranque = "lista"; else sueltaObra(); } catch { arranque = "no"; }
 }
 function sueltaObra() { arranque = "no"; oa = 0; obra.style.opacity = ""; if (obra.src) { obra.pause(); URL.revokeObjectURL(obra.src); obra.removeAttribute("src"); obra.load(); } }
 const hayObra = () => { if (arranque !== "lista" || scrollY > 8) { if (arranque !== "no") sueltaObra(); return false; } arranque = "quieta"; oa = 1; pon(obra, "opacity", "1"); return true; };   // se decide justo antes de quitar los puntitos
@@ -92,7 +92,7 @@ const despierta = () => { if (dormida && scrollY < arriba + por.offsetHeight + p
 addEventListener("scroll", despierta, { passive: true }); addEventListener("resize", () => { mide(); despierta(); });
 
 /* ——— Las nubes: se dibujan en vivo encima de lo que se esté viendo (la foto, la obra que arranca o la película) y solo donde ahí hay cielo ——— */
-const forma = () => alto.matches ? "alto" : "ancho", cuales = () => forma() === "ancho" && innerHeight < 500 ? nubes.ancho.map((n, i) => i === 0 ? { ...n, x: n.x + .09 } : i === 1 ? { ...n, x: n.x - .06 } : i === 3 ? { ...n, esta: 0 } : n) : nubes[forma()];   // con el teléfono acostado o muy de cerca, las nubes grandes se hacen a un lado del texto y la chica no sale: quedaría detrás de «Cómo trabajamos»
+const forma = () => alto.matches ? "alto" : "ancho", cuales = () => forma() === "ancho" && innerHeight < 500 ? nubes.ancho.map((n, i) => i === 0 ? { ...n, x: n.x + .09 } : i === 1 ? { ...n, x: n.x - .06 } : n) : nubes[forma()];   // con el teléfono acostado o muy de cerca, las nubes grandes se hacen a un lado del texto
 let aire = abreCielo(lienzo, { nubes: cuales(), quieta: calma, fino: fino() }), fijas = null; alto.addEventListener("change", () => { aire?.nubes(cuales()); if (fijas) fijas.src = lienzo.dataset[forma()]; });
 function sinAire() { aire = null; fijas = new Image(); fijas.className = "portada-nubes"; fijas.alt = ""; fijas.src = lienzo.dataset[forma()]; lienzo.replaceWith(fijas); }   // si el navegador no puede dibujarlas, quedan en foto y se van al empezar a bajar
 if (!aire) sinAire();
@@ -103,7 +103,7 @@ const corteDe = (w, h, fx, fy) => { const k = Math.max(marco[0] / w, marco[1] / 
 const REMATE = { ancho: 5.7, alto: 0 };                                    // en la película ya solo queda cielo desde antes del final: de ahí en adelante la vista sube un poco más, para que la frase quede entre las nubes y no encima
 function mira(v, [x, y, a, b], z = v) {                                   // hacia dónde mira la cámara en ese punto del recorrido, ya con el recorte de esta pantalla
   const T = camara[alto.matches ? "alto" : "ancho"], n = (T.length - 1) / 2 - 1, q = acota(v / ALZA) * n, i = Math.min(n - 1, Math.floor(q)), f = q - i, m = Math.tan(T[0] * Math.PI / 360), r = alto.matches ? 1950 / 900 : 1216 / 1920;
-  return { abre: Math.atan(m * a), gira: mezcla(T[1 + i * 2], T[3 + i * 2], f) / 1e4 + Math.atan(m * (2 * x + a - 1)), sube: mezcla(T[2 + i * 2], T[4 + i * 2], f) / 1e4 + Math.max(0, sube2(v) - sube2(ALZA)) + REMATE[alto.matches ? "alto" : "ancho"] * Math.PI / 180 * suave(tramo(z, 1.4, 1.7)) + Math.atan(m * r * (2 * y + b - 1)) };
+  return { v, abre: Math.atan(m * a), gira: mezcla(T[1 + i * 2], T[3 + i * 2], f) / 1e4 + Math.atan(m * (2 * x + a - 1)), sube: mezcla(T[2 + i * 2], T[4 + i * 2], f) / 1e4 + Math.max(0, sube2(v) - sube2(ALZA)) + REMATE[alto.matches ? "alto" : "ancho"] * Math.PI / 180 * suave(tramo(z, 1.4, 1.7)) + Math.atan(m * r * (2 * y + b - 1)) };
 }
 let legible = false, fuente = null, hora = 0, tarde = 0, trabada = 0, cada = 31, pinto = 0, va = 0, sello = "";
 function cualSeVe(v) {                                                    // (legible: hay teléfonos que tardan en dejar copiar una foto ya cargada) de lo que hay apilado, lo que está encima: [de dónde se lee el cielo, su avance, qué tanto se ven las nubes, dónde está recortado]

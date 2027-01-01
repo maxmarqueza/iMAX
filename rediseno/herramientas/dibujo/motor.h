@@ -55,8 +55,9 @@ struct Arbolito {
 struct Trr { V a, e, g; int id; };
 static Arbolito BV, BL, BH, BS; static vector<Hojita> RS; static vector<Trr> RV, RL; static vector<Hojita> RH;       // todo; lo que tapa la luz (sin vidrios); hojas
 static bool pasaLuz(int m) { return m == VIDRIO || m == LOGO; }
+static vector<char> OCULTA;                                                              // piezas que dan sombra pero no se ven: las que se dibujan aparte y se montan encima (../nave3d)
 static void armaArboles() {
-  auto hace = [&](Arbolito &B, vector<Trr> &R, bool luz) { vector<V> lo, hi; vector<int> id; for (int i = 0; i < (int)T3.size(); i++) { auto &t = T3[i]; if (luz && pasaLuz(t.mat)) continue; lo.push_back(mn(mn(t.a, t.b), t.c)); hi.push_back(mx(mx(t.a, t.b), t.c)); id.push_back(i); } B.arma(lo, hi); R.resize(id.size()); for (size_t k = 0; k < id.size(); k++) { auto &t = T3[id[B.p[k]]]; R[k] = {t.a, t.b - t.a, t.c - t.a, id[B.p[k]]}; } };
+  auto hace = [&](Arbolito &B, vector<Trr> &R, bool luz) { vector<V> lo, hi; vector<int> id; for (int i = 0; i < (int)T3.size(); i++) { auto &t = T3[i]; if (luz ? pasaLuz(t.mat) : i < (int)OCULTA.size() && OCULTA[i]) continue; lo.push_back(mn(mn(t.a, t.b), t.c)); hi.push_back(mx(mx(t.a, t.b), t.c)); id.push_back(i); } B.arma(lo, hi); R.resize(id.size()); for (size_t k = 0; k < id.size(); k++) { auto &t = T3[id[B.p[k]]]; R[k] = {t.a, t.b - t.a, t.c - t.a, id[B.p[k]]}; } };
   hace(BV, RV, false); hace(BL, RL, true); vector<V> lo, hi; for (auto &h : HO) lo.push_back(h.p - V{h.r, h.r, h.r}), hi.push_back(h.p + V{h.r, h.r, h.r}); BH.arma(lo, hi, 4); RH.resize(HO.size()); for (size_t k = 0; k < HO.size(); k++) RH[k] = HO[BH.p[k]];
   lo.clear(); hi.clear(); for (auto &h : HS) lo.push_back(h.p - V{h.r, h.r, h.r}), hi.push_back(h.p + V{h.r, h.r, h.r}); BS.arma(lo, hi, 4); RS.resize(HS.size()); for (size_t k = 0; k < HS.size(); k++) RS[k] = HS[BS.p[k]];
 }
